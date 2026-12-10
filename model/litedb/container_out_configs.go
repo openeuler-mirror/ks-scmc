@@ -127,3 +127,68 @@ func GetContainerOutConfigByName(containerName string) (*ContainerOutConfig, err
 		return nil, result.Error
 	}
 
+	return &config, nil
+}
+
+func GetAllContainerOutConfig() ([]ContainerOutConfig, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var configs []ContainerOutConfig
+	result := db.Find(&configs)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return configs, nil
+}
+
+// 根据 JSON 字段条件查询
+func GetContainerOutConfigByJsonField(field string, value interface{}) ([]ContainerOutConfig, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var configs []ContainerOutConfig
+	// 使用SQLite的json_extract函数查询JSON字段
+	query := fmt.Sprintf("json_extract(config, '$.%s') = ?", field)
+	result := db.Where(query, value).Find(&configs)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return configs, nil
+}
+
+// 更新记录
+func UpdateContainerOutConfig(config *ContainerOutConfig) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+	result := db.Save(config)
+	if result.Error != nil {
+		return result.Error
+	}
+	return nil
+}
+
+// 删除记录
+func DeleteContainerOutConfigByIDs(containerIDs []string) error {
+	if len(containerIDs) == 0 {
+		return nil
+	}
+
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	result := db.Where("container_id IN (?)", containerIDs).Delete(&ContainerOutConfig{})
+	if result.Error != nil {
+		return result.Error
+	}
+
+	return nil // result.RowsAffected
+}

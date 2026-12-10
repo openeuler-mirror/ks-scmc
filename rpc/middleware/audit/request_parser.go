@@ -62,3 +62,24 @@ func (p parser) Parse(v interface{}) *db.RuntimeLog {
 		return p.UploadImage(m)
 	case *image.UpdateRequest:
 		return p.UpdateImage(m)
+	case *image.DownloadRequest:
+		return p.DownloadImage(m)
+	case nil:
+		return nil
+	default:
+		log.Debugf("ignore message type=%T", m)
+		return nil
+	}
+}
+
+func (parser) Login(r *user.LoginRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_USER_LOGIN),
+		EventModule: int64(logging.EVENT_MODULE_USER),
+		Target:      r.Username,
+	}
+}
+
+func (parser) Logout(r *user.LogoutRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_USER_LOGOUT),

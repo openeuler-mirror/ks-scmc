@@ -423,3 +423,9 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 
 func freeWhiteListToKern(fd int, id []byte, who int) error {
 	if id == nil || len(id) > ID_MAX_SIZE {
+		return os.ErrInvalid
+	}
+
+	var realID [ID_MAX_SIZE]byte
+	copy(realID[:], id)
+	buf := new(bytes.Buffer)

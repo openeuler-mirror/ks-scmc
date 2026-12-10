@@ -595,3 +595,9 @@ func UpdateNprocProtection(containerId string, enable bool, addfilePath []string
 	return nil
 }
 
+func UpdateWhiteList(containerId string, enable bool, add []string, del []string) error {
+	fd, err := initKsimcPolicy()
+	if err != nil {
+		return err
+	}
+	defer deinitKsimc(fd)

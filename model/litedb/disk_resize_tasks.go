@@ -197,3 +197,9 @@ func DeleteCompletedTasksByContainer(containerID string) error {
 	db, err := getConn()
 	if err != nil {
 		return err
+	}
+
+	result := db.Where("container_id = ? AND status = ?", containerID, int(DiskResizeTaskStatusCompleted)).
+		Delete(&DiskResizeTask{})
+	if result.Error != nil {
+		log.Errorf("Failed to delete completed tasks: container=%s err=%v", containerID, result.Error)

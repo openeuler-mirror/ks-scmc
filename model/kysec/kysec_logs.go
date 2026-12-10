@@ -155,3 +155,16 @@ func FetchKernelLogs() {
 		} else if adtLog.Type == 2 {
 			evType = logging.EVENT_TYPE_WARN_FILE_LIST
 			detail = detail + "文件保护:"
+
+			detail = detail + strings.Trim(string(adtLog.Sub[:]), "\x00")
+			if adtLog.Op == 1 {
+				detail = detail + " 执行"
+			} else if adtLog.Op == 2 {
+				detail = detail + " 修改"
+			} else {
+				log.Warnf("FetchKernelLogs invalide Op value: %d", adtLog.Op)
+				continue
+			}
+
+			detail = detail + strings.TrimSpace(adtLog.Path) + " 操作结果:"
+			if adtLog.Result == 0 {

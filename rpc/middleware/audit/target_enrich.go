@@ -54,3 +54,8 @@ func enrichRuntimeLogTarget(logData *db.RuntimeLog, v proto.Message) {
 
 func isContainerLifecycleAudit(logData *db.RuntimeLog) bool {
 	if logData.EventModule != int64(logging.EVENT_MODULE_CONTAINER) {
+		return false
+	}
+	switch logData.EventType {
+	case int64(logging.EVENT_TYPE_START_CONTAINER),
+		int64(logging.EVENT_TYPE_STOP_CONTAINER),

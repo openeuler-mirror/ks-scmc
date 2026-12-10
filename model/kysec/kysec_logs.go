@@ -102,3 +102,17 @@ const (
 type AuditLog struct {
 	TvSec  uint64
 	Type   uint8
+	Id     [ID_MAX_SIZE]byte
+	Sub    [TASK_COMM_LEN]byte
+	Op     uint8
+	Result uint8
+	ObjLen int32
+	Path   string
+}
+
+// ProcListEntry 程序进程列表条目：hash + 程序全路径
+type ProcListEntry struct {
+	HashHex string
+	Path    string
+}
+

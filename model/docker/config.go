@@ -72,3 +72,28 @@ func parseConfigFile(fileName string) (map[string]interface{}, error) {
 	}
 
 	return dataBuf, nil
+}
+
+func readConfigFile(fileName string) ([]byte, error) {
+	var data []byte
+	rfile, err := os.Open(fileName)
+	if err != nil {
+		log.Errorf("open file err: %v", err)
+		return data, err
+	}
+	defer rfile.Close()
+
+	fileInfo, err := rfile.Stat()
+	fileSize := fileInfo.Size()
+	reader := bufio.NewReader(rfile)
+	buffer := make([]byte, fileSize)
+	if _, err := reader.Read(buffer); err != nil {
+		log.Errorf("read file %v err: %v", fileName, err)
+		return data, err
+	}
+
+	return buffer, nil
+}
+
+func writeConfigFile(fileName string, dataBuf map[string]interface{}) error {
+	data, err := json.Marshal(dataBuf)

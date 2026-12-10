@@ -1901,3 +1901,27 @@ func (x *UpdateBackupRequest) ProtoReflect() protoreflect.Message {
 func (*UpdateBackupRequest) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{33}
 }
+
+func (x *UpdateBackupRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *UpdateBackupRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *UpdateBackupRequest) GetBackupDesc() string {
+	if x != nil {
+		return x.BackupDesc
+	}
+	return ""
+}
+
+type UpdateBackupReply struct {
+	state         protoimpl.MessageState

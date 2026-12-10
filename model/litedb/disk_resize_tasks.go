@@ -49,3 +49,9 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 	// 检查是否有正在运行或待执行的任务
 	var existingTask DiskResizeTask
 	result := db.Where("container_id = ? AND status IN ?", task.ContainerID, []int{
+		int(DiskResizeTaskStatusRunning),
+		int(DiskResizeTaskStatusPending),
+	}).First(&existingTask)
+	if result.Error == nil {
+		// 有正在运行或待执行的任务，不创建新任务，返回错误
+		return fmt.Errorf("容器已有正在执行或待执行的磁盘调整任务，请等待完成后再创建新任务")

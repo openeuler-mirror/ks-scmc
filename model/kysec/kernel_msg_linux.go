@@ -78,3 +78,9 @@ func init() {
 		localEndian = binary.LittleEndian
 	case [2]byte{0x12, 0x34}:
 		localEndian = binary.BigEndian
+	default:
+		panic("Could not determine local endianness.")
+	}
+}
+
+func ksimcDevicePath() string {

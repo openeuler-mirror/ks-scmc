@@ -76,3 +76,16 @@ func getNodeInfos() (int64, string, string, error) {
 		return 0, "", "", err
 	}
 
+	var nodeid int64
+	var nodename string
+	var address string
+	for _, n := range nodes {
+		for _, ip := range ips {
+			if n.Address == ip {
+				nodeid = n.ID
+				nodename = n.Name
+				address = n.Address
+			}
+		}
+	}
+

@@ -96,3 +96,8 @@ func setNlmsgType(x, y, z int) uint16 {
 
 // 与 policy-tools 一致：PROCESS(WL)、NET 走 ioctl；FILE(AC)、PROCESS_PATH(PL) 走带帧 write。
 func policyPreferIoctl(msgType uint16) bool {
+	ft := (int(msgType) >> 8) & 0xF
+	return ft == NLMSG_FUNC_TYPE_WL || ft == NLMSG_FUNC_TYPE_NET
+}
+
+func ksimcIoctlPolicy(fd int, msgType uint16, payload []byte) error {

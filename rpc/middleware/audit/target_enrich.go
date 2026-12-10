@@ -65,3 +65,8 @@ func isContainerLifecycleAudit(logData *db.RuntimeLog) bool {
 	default:
 		return false
 	}
+}
+
+func resolveContainerTargetFromLists(lists []*container.ContainerIdList) string {
+	var parts []string
+	for _, list := range lists {

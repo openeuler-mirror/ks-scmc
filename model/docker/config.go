@@ -393,3 +393,28 @@ func SetContainerDiskLimit(key, containerID string, value string) error {
 	path := filepath.Join("/sys/fs/cgroup/blkio/docker", containerID, file)
 	if _, err := os.Stat(path); os.IsNotExist(err) {
 		log.Warnf("SetContainerDiskLimit cgroup path not found key=%s containerID=%s path=%s", key, containerID, path)
+		return fmt.Errorf("cgroup path not found")
+	}
+
+	devSet := make(map[string]struct{})
+
+	nonLoop, err := getNonLoopBlockDeviceKeys()
+	if err != nil {
+		log.Warnf("getNonLoopBlockDeviceKeys: %v", err)
+	}
+	log.Infof("SetContainerDiskLimit nonLoopCount=%d key=%s containerID=%s", len(nonLoop), key, containerID)
+	for _, id := range nonLoop {
+		devSet[id] = struct{}{}
+	}
+	if len(nonLoop) == 0 {
+		all, _ := getDevID()
+		log.Infof("SetContainerDiskLimit fallbackAllDevIDCount=%d key=%s containerID=%s", len(all), key, containerID)
+		for _, id := range all {
+			if !isLoopBlockDevKey(id) {
+				devSet[id] = struct{}{}
+			}
+		}
+	}
+	if rootLoopKey, err := BlkioDeviceKeyForUpperImageLoop(containerID); err != nil {
+		log.Warnf("BlkioDeviceKeyForUpperImageLoop err containerID=%s: %v", containerID, err)
+	} else {

@@ -1019,3 +1019,27 @@ func (x *InspectBackupRequest) GetNodeId() int64 {
 	return 0
 }
 
+func (x *InspectBackupRequest) GetBackupId() int64 {
+	if x != nil {
+		return x.BackupId
+	}
+	return 0
+}
+
+type InspectBackupReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Backup *ContainerBackup `protobuf:"bytes,1,opt,name=backup,proto3" json:"backup,omitempty"`
+}
+
+func (x *InspectBackupReply) Reset() {
+	*x = InspectBackupReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[17]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+

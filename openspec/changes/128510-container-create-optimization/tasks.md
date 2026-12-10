@@ -40,3 +40,8 @@
 - [ ] 6.1 Add `UpdateStartCommand` call in `ks-scmc-gui/src/base/interface/container.cpp`
 - [ ] 6.2 Add start command edit field in configuration page
 - [ ] 6.3 Implement "修改成功，需重启容器后生效" toast notification
+- [ ] 6.4 Add "配置已修改" status indicator in container list
+- [ ] 6.5 Show current start command in container inspect view
+
+## 7. Testing
+

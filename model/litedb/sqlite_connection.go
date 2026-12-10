@@ -71,6 +71,9 @@ func getConn() (*gorm.DB, error) {
 	if !m.HasTable(&NetworkLimit{}) {
 		_ = m.CreateTable(&NetworkLimit{})
 	}
+	if !m.HasTable(&DiskResizeTask{}) {
+		_ = m.CreateTable(&DiskResizeTask{})
+	}
 
 	conn, err := _db.DB()
 	if err != nil {

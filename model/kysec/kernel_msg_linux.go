@@ -612,3 +612,9 @@ func UpdateWhiteList(containerId string, enable bool, add []string, del []string
 			log.Warnf("add %v white list ([%v]) err: %v", containerId, v, err)
 		}
 	}
+
+	if err := setStatusToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_WL, enable); err != nil {
+		log.Warnf("set %v white list status([%v]) err: %v", containerId, enable, err)
+	}
+
+	for _, v := range del {

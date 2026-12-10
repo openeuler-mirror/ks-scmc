@@ -95,3 +95,8 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 
 // GetDiskResizeTask 获取磁盘调整任务
 func GetDiskResizeTask(containerID string) (*DiskResizeTask, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+

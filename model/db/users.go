@@ -146,3 +146,18 @@ func UpdateLoginFailCount(userID int64, source string) error {
 	db, err := getConn()
 	if err != nil {
 		return err
+	}
+
+	err = db.Transaction(func(tx *gorm.DB) error {
+		var o UserLoginFail
+		if err := tx.Where("user_id = ? AND source = ?", userID, source).First(&o).Error; err != nil {
+			if errors.Is(err, gorm.ErrRecordNotFound) {
+				failRecord := UserLoginFail{
+					UserID:  userID,
+					Source:  source,
+					FailCnt: 1,
+				}
+				return tx.Create(&failRecord).Error
+			}
+			return err
+		}

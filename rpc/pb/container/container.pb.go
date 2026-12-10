@@ -1066,3 +1066,26 @@ func (*InspectBackupReply) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{17}
 }
 
+func (x *InspectBackupReply) GetBackup() *ContainerBackup {
+	if x != nil {
+		return x.Backup
+	}
+	return nil
+}
+
+type AppEntry struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id          int64  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	ContainerId string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	Name        string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	ExePath     string `protobuf:"bytes,4,opt,name=exe_path,json=exePath,proto3" json:"exe_path,omitempty"`        // 应用程序路径
+	IsGui       bool   `protobuf:"varint,5,opt,name=is_gui,json=isGui,proto3" json:"is_gui,omitempty"`             // 是否是图形程序
+	IsRunning   bool   `protobuf:"varint,6,opt,name=is_running,json=isRunning,proto3" json:"is_running,omitempty"` // 应用是否正在运行
+}
+
+func (x *AppEntry) Reset() {
+	*x = AppEntry{}
+	if protoimpl.UnsafeEnabled {

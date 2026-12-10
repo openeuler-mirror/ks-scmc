@@ -270,3 +270,27 @@ func ModifyContainerConfig(containerId string, which int, envs []string, mounts 
 
 	// modify ipc
 	if which&IpcBit != 0 {
+		outCfg, err := litedb.GetContainerOutConfig(containerId)
+		if err != nil {
+			log.Warnf("config GetContainerOutConfig id: %v, err:%v", containerId, err)
+		} else {
+			modifyIPC(dataBuf, containerId, outCfg.Config.IpcID)
+		}
+	}
+
+	if err := writeConfigFile(fileName, dataBuf); err != nil {
+		return err
+	}
+
+	cmd := exec.Command("/bin/bash", "-c", "systemctl restart docker; sleep 1")
+	err = cmd.Run()
+	log.Debugf("CMD[%s]", cmd)
+	if err != nil {
+		log.Warnf("CMD[%s] error=%v", cmd, err)
+	}
+
+	return err
+}
+
+// 设置容器磁盘限制
+func readSysFile(filename string) (string, error) {

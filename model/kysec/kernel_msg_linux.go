@@ -182,3 +182,9 @@ func readFullKsimc(fd int, buf []byte) error {
 	return nil
 }
 
+func recvKsimcAuditPayload(fd int) ([]byte, error) {
+	buf := make([]byte, 16+ksimcMsgMaxPayload)
+	n, err := unix.Read(fd, buf)
+	if err != nil {
+		if errors.Is(err, unix.EINTR) {
+			return recvKsimcAuditPayload(fd)

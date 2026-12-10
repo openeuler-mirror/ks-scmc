@@ -38,3 +38,8 @@ func UnaryInterceptor() grpc.UnaryServerInterceptor {
 
 // StreamInterceptor 流式版本
 func StreamInterceptor() grpc.StreamServerInterceptor {
+	return func(srv interface{}, ss grpc.ServerStream, info *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
+		serverIP := GetServerIP(ss.Context())
+		if serverIP == "" {
+			log.Warnf("Stream RPC: unable to obtain server IP, skipping validation, method=%s", info.FullMethod)
+		} else if !isVIP(serverIP) {

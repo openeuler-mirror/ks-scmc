@@ -19,7 +19,7 @@ func rpcNeedLog(method string) bool {
 		"/user.User/Logout",
 		"/user.User/UpdatePassword",
 		"/user.User/CreateUser",
-		"/user.User/RemoveUser",
+		// "/user.User/RemoveUser",
 		"/user.User/UpdateUser",
 		"/user.User/CreateRole",
 		"/user.User/RemoveRole",
@@ -94,6 +94,9 @@ func writeLog(uid int64, v interface{}, err error) {
 
 		if t, ok := logging.EVENT_TYPE_name[int32(logData.EventType)]; ok {
 			logData.EventType_ = t
+		}
+		if pm, ok := v.(proto.Message); ok {
+			enrichRuntimeLogTarget(logData, pm)
 		}
 		data := []*db.RuntimeLog{logData}
 		if err = db.CreateRuntimeLog(data); err != nil {

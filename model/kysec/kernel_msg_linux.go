@@ -440,3 +440,9 @@ func freeWhiteListToKern(fd int, id []byte, who int) error {
 	msgtype := setNlmsgType(NLMSG_COM_TYPE_REQUEST, who, NLMSG_ACTION_TYPE_FREE)
 
 	return sendKsimcPolicy(fd, buf.Bytes(), msgtype)
+}
+
+func freeProcListToKern(fd int, id []byte) error {
+	if id == nil || len(id) > ID_MAX_SIZE {
+		return os.ErrInvalid
+	}

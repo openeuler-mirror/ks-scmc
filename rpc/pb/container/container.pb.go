@@ -416,3 +416,26 @@ func (x *LoadProgress) ProtoReflect() protoreflect.Message {
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LoadProgress.ProtoReflect.Descriptor instead.
+func (*LoadProgress) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{6}
+}
+
+func (m *LoadProgress) GetUpdate() isLoadProgress_Update {
+	if m != nil {
+		return m.Update
+	}
+	return nil
+}
+
+func (x *LoadProgress) GetPercent() float32 {
+	if x, ok := x.GetUpdate().(*LoadProgress_Percent); ok {
+		return x.Percent
+	}

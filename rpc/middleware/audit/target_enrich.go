@@ -31,3 +31,9 @@ func enrichRuntimeLogTarget(logData *db.RuntimeLog, v proto.Message) {
 		}
 	case *container.RestartRequest:
 		if isContainerLifecycleAudit(logData) && logData.EventType == int64(logging.EVENT_TYPE_RESTART_CONTAINER) {
+			logData.Target = resolveContainerTargetFromLists(m.Ids)
+		}
+	case *image.DownloadRequest:
+		if logData.EventModule == int64(logging.EVENT_MODULE_IMAGE) && logData.EventType == int64(logging.EVENT_TYPE_DOWNLOAD_IMAGE) {
+			logData.Target = db.ResolveImageAuditTargetOne(m.ImageId)
+		}

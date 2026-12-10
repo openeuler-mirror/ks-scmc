@@ -84,3 +84,9 @@ func init() {
 }
 
 func ksimcDevicePath() string {
+	if p := strings.TrimSpace(common.Config.Ksimc.Device); p != "" {
+		return p
+	}
+	return "/dev/ksimc"
+}
+

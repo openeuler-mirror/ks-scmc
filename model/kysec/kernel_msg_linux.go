@@ -302,3 +302,9 @@ func GetAuditLog() {
 			continue
 		}
 
+		logHdrlen := int32(unsafe.Sizeof(AuditLog{})) - int32(unsafe.Sizeof(""))
+		if int32(len(buf)) < logHdrlen {
+			log.Warnf("GetAuditLog buf too short: %v", len(buf))
+			continue
+		}
+		adtLog := *(*AuditLog)(unsafe.Pointer(&buf[0]))

@@ -418,3 +418,28 @@ func SetContainerDiskLimit(key, containerID string, value string) error {
 	if rootLoopKey, err := BlkioDeviceKeyForUpperImageLoop(containerID); err != nil {
 		log.Warnf("BlkioDeviceKeyForUpperImageLoop err containerID=%s: %v", containerID, err)
 	} else {
+		log.Infof("BlkioDeviceKeyForUpperImageLoop containerID=%s rootLoopKey=%s", containerID, rootLoopKey)
+		if rootLoopKey != "" {
+			devSet[rootLoopKey] = struct{}{}
+		}
+	}
+
+	log.Infof("SetContainerDiskLimit finalDevSetCount=%d key=%s containerID=%s numValue=%d path=%s", len(devSet), key, containerID, numValue, path)
+	// blkio.throttle.*_bps_device 通常要求“一次写一行”，不能一次写入多行；
+	// 这里对每个设备单独写入，避免只处理第一行导致丢条目。
+	f, err := os.OpenFile(path, os.O_WRONLY, 0)
+	if err != nil {
+		log.Warnf("SetContainerDiskLimit open failed key=%s containerID=%s path=%s err=%v", key, containerID, path, err)
+		return err
+	}
+	defer f.Close()
+
+	ids := make([]string, 0, len(devSet))
+	for devid := range devSet {
+		ids = append(ids, devid)
+	}
+	sort.Strings(ids)
+	for _, devid := range ids {
+		line := fmt.Sprintf("%s %d\n", devid, numValue)
+		if _, err := f.WriteString(line); err != nil {
+			log.Warnf("SetContainerDiskLimit write failed key=%s containerID=%s path=%s line=%q err=%v", key, containerID, path, line, err)

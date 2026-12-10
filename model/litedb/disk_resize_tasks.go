@@ -100,3 +100,9 @@ func GetDiskResizeTask(containerID string) (*DiskResizeTask, error) {
 		return nil, err
 	}
 
+	var task DiskResizeTask
+	result := db.Where("container_id = ?", containerID).
+		Order("created_at DESC").
+		First(&task)
+	if result.Error != nil {
+		return nil, result.Error

@@ -745,3 +745,8 @@ func CleanAll(containerID string, force bool) error {
 	}
 
 	err = CleanNProcRule(containerID)
+	if err != nil {
+		log.Warnf("%v CleanNProcRule: %v", containerID, err)
+	}
+
+	err = CleanProcList(containerID)

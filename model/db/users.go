@@ -102,3 +102,17 @@ func CheckUserLoginFail(userID int64, source string) (*UserLoginFail, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	var userloginfail UserLoginFail
+	result := db.Where("user_id = ? AND source = ?", userID, source).First(&userloginfail)
+	if result.Error != nil {
+		log.Warn("CheckUserLocked db error: ", result.Error)
+		return nil, result.Error
+	}
+
+	if result.RowsAffected == 0 {
+		return nil, nil
+	}
+	return &userloginfail, nil
+}
+

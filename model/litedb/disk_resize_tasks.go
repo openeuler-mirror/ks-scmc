@@ -157,3 +157,9 @@ func UpdateDiskResizeTaskStatus(taskID int64, status DiskResizeTaskStatus, error
 		return result.Error
 	}
 
+	return nil
+}
+
+// DeleteDiskResizeTask 删除任务（通常用于清理已完成的任务）
+func DeleteDiskResizeTask(taskID int64) error {
+	db, err := getConn()

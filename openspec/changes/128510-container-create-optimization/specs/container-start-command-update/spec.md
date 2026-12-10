@@ -71,3 +71,9 @@ The agent service SHALL apply the updated start command to the container configu
 - **WHEN** Controller 传入新的启动命令
 - **THEN** Agent 更新本地容器配置文件/元数据
 - **AND** 返回更新成功响应
+
+#### Scenario: Agent notifies of restart requirement
+
+- **WHEN** 启动命令更新完成
+- **THEN** Agent 返回响应，包含重启提示信息
+

@@ -220,3 +220,28 @@ func modifyMounts(dataBuf map[string]interface{}, mounts map[string]*pb.Mount) {
 			if _, ok := data[k]; !ok {
 				spec := make(map[string]interface{})
 				spec["ReadOnly"] = v.ReadOnly
+				spec["Source"] = v.Source
+				spec["Type"] = v.Type
+				spec["Target"] = k
+				m := make(map[string]interface{})
+				m["RW"] = !v.ReadOnly
+				m["Source"] = v.Source
+				m["Type"] = v.Type
+				m["Destination"] = k
+				m["Spec"] = spec
+				m["SkipMountpointCreation"] = true
+				m["Propagation"] = "rprivate"
+				m["Driver"] = ""
+				m["Name"] = ""
+				data[k] = m
+			}
+		}
+	}
+}
+
+func ModifyContainerConfig(containerId string, which int, envs []string, mounts map[string]*pb.Mount) error {
+	dir, err := getDockerRootDir()
+	if err != nil {
+		return err
+	}
+

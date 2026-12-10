@@ -94,3 +94,9 @@
    ```bash
    cd rpc && make
    ```
+
+3. **实现 handler** (`server/controller/internal/container_handler.go`)
+   - 实现 `UpdateStartCommand` 方法
+   - 调用 agent 执行实际更新
+   - 记录 operation log
+

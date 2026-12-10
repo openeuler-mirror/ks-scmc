@@ -256,3 +256,9 @@ func GetAuditLog() {
 					log.Warnf("GetAuditLog: open %s: %v", path, err)
 				}
 				time.Sleep(2 * time.Second)
+				continue
+			}
+		}
+
+		pfd := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
+		_, err := unix.Poll(pfd, -1)

@@ -125,3 +125,24 @@ func (parser) UpdateRole(r *user.UpdateRoleRequest) *db.RuntimeLog {
 		l.Target = fmt.Sprintf("角色ID=%v", r.RoleInfo.Id)
 		l.Detail = fmt.Sprintf("权限数=%v", len(r.RoleInfo.Perms))
 	}
+
+	return l
+}
+
+func (parser) CreateUser(r *user.CreateUserRequest) *db.RuntimeLog {
+	l := &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_CREATE_USER),
+		EventModule: int64(logging.EVENT_MODULE_USER),
+	}
+
+	if r.UserInfo != nil {
+		l.Target = r.UserInfo.LoginName
+	}
+
+	return l
+}
+
+func (parser) RemoveUser(r *user.RemoveUserRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_REMOVE_USER),
+		EventModule: int64(logging.EVENT_MODULE_USER),

@@ -222,3 +222,9 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 		}
 		if nn == 0 {
 			return nil, fmt.Errorf("ksimc: short frame need %d have %d", length, n)
+		}
+		n += nn
+	}
+	if n != lim {
+		return nil, fmt.Errorf("ksimc: length mismatch %d/%d", n, length)
+	}

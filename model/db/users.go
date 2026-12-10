@@ -324,3 +324,18 @@ func CreateSession(u *UserInfo, sessionKey, source string) (old *UserSession, er
 			}
 
 			log.Debugf("delete old session id=%v (expired: %v) for user_id=%v source=%v",
+				o.ID, o.ExpiredAt < now, u.ID, source)
+		}
+
+		sess := UserSession{
+			UserID:     u.ID,
+			SessionKey: sessionKey,
+			Source:     source,
+			ExpiredAt:  time.Now().Add(common.Config.Controller.SessionLiveDuration()).Unix(),
+		}
+
+		if err := tx.Create(&sess).Error; err != nil {
+			log.Warnf("db create session for user_id=%v: %v", u.ID, err)
+			return translateError(err)
+		}
+

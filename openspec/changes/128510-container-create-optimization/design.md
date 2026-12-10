@@ -4,3 +4,8 @@
 
 **当前状态**：
 - 容器配置通过 `ContainerConfigs` 消息定义，包含 `cmd` 字段用于启动命令
+- 更新容器配置通过 `Update` RPC 方法实现，但 primarily 用于资源限制、网络等配置
+- 启动命令修改需要通过完整的 Update 接口，缺乏明确的语义支持
+- 操作日志已通过 `RuntimeLog` 机制实现，支持容器相关的事件记录
+
+## Goals / Non-Goals

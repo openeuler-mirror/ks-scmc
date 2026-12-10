@@ -1321,3 +1321,26 @@ type AddAppEntryReply struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+}
+
+func (x *AddAppEntryReply) Reset() {
+	*x = AddAppEntryReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[22]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *AddAppEntryReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddAppEntryReply) ProtoMessage() {}
+
+func (x *AddAppEntryReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[22]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)

@@ -503,3 +503,9 @@ func setFileAccessToKern(fd int, id, filePath []byte, add bool) error {
 		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_AC, NLMSG_ACTION_TYPE_DEL)
 	}
 
+	return sendKsimcPolicy(fd, buf.Bytes(), msgtype)
+}
+
+func setNProcAccess(fd int, id, filePath []byte, add bool) error {
+	if id == nil || filePath == nil || len(id) > ID_MAX_SIZE {
+		return os.ErrInvalid

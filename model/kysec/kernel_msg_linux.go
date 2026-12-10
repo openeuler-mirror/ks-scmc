@@ -601,3 +601,9 @@ func UpdateWhiteList(containerId string, enable bool, add []string, del []string
 		return err
 	}
 	defer deinitKsimc(fd)
+
+	for _, v := range add {
+		decoded, err := hex.DecodeString(v)
+		if err != nil {
+			log.Warnf("decode %v err: %v", v, err)
+			continue

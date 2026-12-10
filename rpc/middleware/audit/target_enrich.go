@@ -48,3 +48,9 @@ func enrichRuntimeLogTarget(logData *db.RuntimeLog, v proto.Message) {
 	case *image.RemoveRequest:
 		if logData.EventModule == int64(logging.EVENT_MODULE_IMAGE) && logData.EventType == int64(logging.EVENT_TYPE_REMOVE_IMAGE) {
 			logData.Target = db.ResolveImageAuditTarget(m.ImageIds)
+		}
+	}
+}
+
+func isContainerLifecycleAudit(logData *db.RuntimeLog) bool {
+	if logData.EventModule != int64(logging.EVENT_MODULE_CONTAINER) {

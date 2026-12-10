@@ -43,3 +43,9 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 
 	db, err := getConn()
 	if err != nil {
+		return err
+	}
+
+	// 检查是否有正在运行或待执行的任务
+	var existingTask DiskResizeTask
+	result := db.Where("container_id = ? AND status IN ?", task.ContainerID, []int{

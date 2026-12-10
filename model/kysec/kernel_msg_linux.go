@@ -469,3 +469,9 @@ func CleanProcList(containerId string) error {
 	deinitKsimc(fd)
 	return nil
 }
+
+func setFileAccessToKern(fd int, id, filePath []byte, add bool) error {
+	if id == nil || filePath == nil || len(id) > ID_MAX_SIZE {
+		return os.ErrInvalid
+	}
+

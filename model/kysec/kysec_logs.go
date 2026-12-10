@@ -116,3 +116,16 @@ type ProcListEntry struct {
 	Path    string
 }
 
+var auditLogChan = make(chan *AuditLog, 10)
+
+func FetchKernelLogs() {
+	for r := range auditLogChan {
+		log.Warnf("FetchKernelLogs auditLog: %++v", r)
+		warnLogs := make([]*db.WarnLog, 0)
+		adtLog := r
+		if adtLog == nil {
+			continue
+		}
+
+		detail := ""
+		evType := logging.EVENT_TYPE_WARN_FILE_LIST

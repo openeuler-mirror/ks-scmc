@@ -325,3 +325,9 @@ func updateWhiteListToKern(fd int, id, hash, name []byte, add bool) error {
 	}
 
 	if len(hash) > WL_HASH_SIZE || len(id) > ID_MAX_SIZE {
+		log.Warnf("param len err: %v, %v", len(hash), len(id))
+		return os.ErrInvalid
+	}
+
+	var realID [ID_MAX_SIZE]byte
+	copy(realID[:], id)

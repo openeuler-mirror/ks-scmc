@@ -383,3 +383,18 @@ func CheckUserSession(userID, sessionKey string) (*UserSession, error) {
 			return nil, err
 		}
 		return nil, nil
+	}
+
+	if now.Unix() > s.UpdatedAt {
+		s.ExpiredAt = now.Add(common.Config.Controller.SessionLiveDuration()).Unix()
+		s.UpdatedAt = now.Unix()
+		if r := db.Save(&s); r.Error != nil {
+			log.Warnf("CheckUserSession update session for user_id=%v error=%v", userID, r.Error)
+		}
+	}
+
+	return &s, nil
+}
+
+func RemoveAllSessionsByUserID(userID interface{}) error {
+	db, err := getConn()

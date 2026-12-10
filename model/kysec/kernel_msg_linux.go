@@ -136,3 +136,9 @@ func ksimcWriteFramed(fd int, payload []byte, msgType uint16) error {
 	if n != int(total) {
 		return fmt.Errorf("ksimc write short: %d/%d", n, total)
 	}
+	return nil
+}
+
+func sendKsimcPolicy(fd int, payload []byte, msgType uint16) error {
+	if policyPreferIoctl(msgType) {
+		return ksimcIoctlPolicy(fd, msgType, payload)

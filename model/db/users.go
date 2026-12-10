@@ -368,3 +368,18 @@ func CreateSession(u *UserInfo, sessionKey, source string) (old *UserSession, er
 func CheckUserSession(userID, sessionKey string) (*UserSession, error) {
 	db, err := getConn()
 	if err != nil {
+		return nil, err
+	}
+
+	var (
+		now = time.Now()
+		s   UserSession
+	)
+
+	result := db.Where("user_id = ? AND session_key = ? AND expired_at > ?", userID, sessionKey, now.Unix()).First(&s)
+	if err := result.Error; err != nil {
+		if err != gorm.ErrRecordNotFound {
+			log.Warnf("CheckUserSession user_id=%v error=%v", userID, err)
+			return nil, err
+		}
+		return nil, nil

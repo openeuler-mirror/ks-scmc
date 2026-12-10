@@ -140,3 +140,9 @@ func UpdateDiskResizeTaskStatus(taskID int64, status DiskResizeTaskStatus, error
 	}
 
 	updates := map[string]interface{}{
+		"status": int(status),
+	}
+	if status == DiskResizeTaskStatusRunning {
+		updates["started_at"] = time.Now().Unix()
+	} else if status == DiskResizeTaskStatusCompleted || status == DiskResizeTaskStatusFailed {
+		updates["completed_at"] = time.Now().Unix()

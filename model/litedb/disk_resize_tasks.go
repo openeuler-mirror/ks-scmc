@@ -123,3 +123,9 @@ func GetPendingDiskResizeTasks() ([]*DiskResizeTask, error) {
 		int(DiskResizeTaskStatusPending),
 		int(DiskResizeTaskStatusRunning),
 	}).
+		Order("created_at ASC").
+		Find(&tasks)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+

@@ -100,3 +100,9 @@
    - 调用 agent 执行实际更新
    - 记录 operation log
 
+4. **注册后台日志写入** (`server/controller/controller.go`)
+   - 确保 `RuntimeLogWriter` goroutine 已启动
+
+5. **前端更新** (`ks-scmc-gui/src/base/interface/container.cpp`)
+   - 添加 `UpdateStartCommand` 客户端调用
+   - UI 添加启动命令编辑入口

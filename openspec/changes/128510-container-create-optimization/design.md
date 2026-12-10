@@ -117,3 +117,9 @@
 ### Rollback Strategy
 
 如需回滚：
+1. 恢复旧版本 Controller 和 GUI
+2. 新的 UpdateStartCommand 调用将失败（方法不存在），不会导致数据损坏
+3. 操作日志保留完整变更历史
+
+## Open Questions
+

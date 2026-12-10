@@ -555,3 +555,9 @@ func setStatusToKern(fd int, id []byte, who int, enabled bool) error {
 	var isOn int32
 	if enabled {
 		isOn = 1
+	}
+	if binary.Write(buf, localEndian, realID) != nil ||
+		binary.Write(buf, localEndian, isOn) != nil {
+		log.Warnf("to []byte err")
+		return os.ErrInvalid
+	}

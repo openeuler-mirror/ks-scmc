@@ -383,3 +383,8 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 	var realID [ID_MAX_SIZE]byte
 	copy(realID[:], id)
 	var realHash [WL_HASH_SIZE]byte
+	copy(realHash[:], hash)
+
+	var pathLen int32
+	if path != nil {
+		pathLen = int32(len(path))

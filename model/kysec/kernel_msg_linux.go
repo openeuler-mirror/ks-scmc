@@ -262,3 +262,9 @@ func GetAuditLog() {
 
 		pfd := []unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}
 		_, err := unix.Poll(pfd, -1)
+		if err != nil {
+			if errors.Is(err, unix.EINTR) {
+				continue
+			}
+			log.Warnf("GetAuditLog: poll: %v", err)
+			_ = unix.Close(fd)

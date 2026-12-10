@@ -83,3 +83,24 @@ func (parser) Login(r *user.LoginRequest) *db.RuntimeLog {
 func (parser) Logout(r *user.LogoutRequest) *db.RuntimeLog {
 	return &db.RuntimeLog{
 		EventType:   int64(logging.EVENT_TYPE_USER_LOGOUT),
+		EventModule: int64(logging.EVENT_MODULE_USER),
+	}
+}
+
+func (parser) UpdatePassword(r *user.UpdatePasswordRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_UPDATE_PASSWORD),
+		EventModule: int64(logging.EVENT_MODULE_USER),
+	}
+}
+
+func (parser) CreateRole(r *user.CreateRoleRequest) *db.RuntimeLog {
+	l := &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_CREATE_ROLE),
+		EventModule: int64(logging.EVENT_MODULE_USER),
+	}
+
+	if r.RoleInfo != nil {
+		l.Target = r.RoleInfo.Name
+	}
+

@@ -151,3 +151,9 @@ func UpdateDiskResizeTaskStatus(taskID int64, status DiskResizeTaskStatus, error
 		updates["error_message"] = errorMsg
 	}
 
+	result := db.Model(&DiskResizeTask{}).Where("id = ?", taskID).Updates(updates)
+	if result.Error != nil {
+		log.Errorf("Failed to update disk resize task status: taskID=%d status=%d err=%v", taskID, status, result.Error)
+		return result.Error
+	}
+

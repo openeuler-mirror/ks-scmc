@@ -294,3 +294,25 @@ func (parser) RemoveImage(r *image.RemoveRequest) *db.RuntimeLog {
 
 func (parser) ApproveImage(r *image.ApproveRequest) *db.RuntimeLog {
 	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_APPROVE_IMAGE),
+		EventModule: int64(logging.EVENT_MODULE_IMAGE),
+		Target:      fmt.Sprintf("%v", r.ImageId),
+	}
+}
+
+func (parser) DownloadImage(r *image.DownloadRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_DOWNLOAD_IMAGE),
+		EventModule: int64(logging.EVENT_MODULE_IMAGE),
+		Target:      fmt.Sprintf("%v", r.ImageId),
+	}
+}
+
+type WrapperStream struct {
+	Ss  grpc.ServerStream
+	Ctx context.Context
+	msg int
+}
+
+func NewWrapperStream(ss grpc.ServerStream, ctx context.Context) grpc.ServerStream {
+	return &WrapperStream{

@@ -159,3 +159,9 @@ func deinitKsimc(fd int) {
 	if fd >= 0 {
 		_ = unix.Close(fd)
 	}
+}
+
+func readFullKsimc(fd int, buf []byte) error {
+	off := 0
+	for off < len(buf) {
+		n, err := unix.Read(fd, buf[off:])

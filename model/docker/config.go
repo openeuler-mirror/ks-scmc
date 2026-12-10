@@ -368,3 +368,28 @@ func SetContainerDiskLimit(key, containerID string, value string) error {
 	case key == "disk_rbw" || key == "disk_wbw":
 		var num float64
 		num, err = strconv.ParseFloat(value, 64)
+		num = math.Round(num * 1024 * 1024)
+		numValue = int64(num)
+	case key == "disk_rio" || key == "disk_wio":
+		var num int64
+		num, err = strconv.ParseInt(value, 10, 32)
+		numValue = num
+	default:
+		return errors.New("unsupported key type")
+	}
+
+	if err != nil {
+		log.Warnf("invalid value %s for key %s: %v", value, key, err)
+		return fmt.Errorf("invalid value %s for key %s: %v", value, key, err)
+	}
+
+	/*
+		device, err := findProcessDevice(containerID)
+		if err != nil {
+			return err
+		}
+	*/
+
+	path := filepath.Join("/sys/fs/cgroup/blkio/docker", containerID, file)
+	if _, err := os.Stat(path); os.IsNotExist(err) {
+		log.Warnf("SetContainerDiskLimit cgroup path not found key=%s containerID=%s path=%s", key, containerID, path)

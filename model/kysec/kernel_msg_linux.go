@@ -147,3 +147,9 @@ func sendKsimcPolicy(fd int, payload []byte, msgType uint16) error {
 }
 
 func initKsimcPolicy() (int, error) {
+	path := ksimcDevicePath()
+	fd, err := unix.Open(path, unix.O_WRONLY|unix.O_CLOEXEC, 0)
+	if err != nil {
+		return -1, err
+	}
+	return fd, nil

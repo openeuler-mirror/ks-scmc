@@ -112,3 +112,8 @@ func GetDiskResizeTask(containerID string) (*DiskResizeTask, error) {
 }
 
 // GetPendingDiskResizeTasks 获取所有待执行和执行中的磁盘调整任务
+func GetPendingDiskResizeTasks() ([]*DiskResizeTask, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}

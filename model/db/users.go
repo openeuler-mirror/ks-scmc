@@ -87,3 +87,18 @@ type UserLoginFail struct {
 	UserID    int64
 	Source    string
 	FailCnt   int32
+	LockUntil int64
+	CreatedAt int64 `gorm:"autoCreateTime"`
+	UpdatedAt int64 `gorm:"autoUpdateTime"`
+}
+
+func (UserLoginFail) TableName() string {
+	return "user_login_fails"
+}
+
+// 查询用户是否被锁了
+func CheckUserLoginFail(userID int64, source string) (*UserLoginFail, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}

@@ -857,3 +857,26 @@ func (x *ExportBackupRequest) ProtoReflect() protoreflect.Message {
 func (*ExportBackupRequest) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{14}
 }
+
+func (x *ExportBackupRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *ExportBackupRequest) GetBackupId() int64 {
+	if x != nil {
+		return x.BackupId
+	}
+	return 0
+}
+
+func (x *ExportBackupRequest) GetIsDownload() bool {
+	if x != nil {
+		return x.IsDownload
+	}
+	return false
+}
+
+func (x *ExportBackupRequest) GetImgName() string {

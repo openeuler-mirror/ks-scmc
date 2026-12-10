@@ -189,3 +189,24 @@ func (parser) UpdateNode(r *node.UpdateRequest) *db.RuntimeLog {
 
 func (parser) CreateContainer(r *container.CreateRequest) *db.RuntimeLog {
 	l := &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_CREATE_CONTAINER),
+		EventModule: int64(logging.EVENT_MODULE_CONTAINER),
+	}
+
+	if r.Configs != nil {
+		l.Target = fmt.Sprintf("%v", r.Configs.Name)
+	}
+
+	return l
+}
+
+func (parser) RemoveContainer(r *container.RemoveRequest) *db.RuntimeLog {
+	target := ""
+	for _, id := range r.Ids {
+		target += fmt.Sprintf("%v;", id.ContainerIds)
+	}
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_REMOVE_CONTAINER),
+		EventModule: int64(logging.EVENT_MODULE_CONTAINER),
+		Target:      target,
+	}

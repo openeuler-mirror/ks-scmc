@@ -618,3 +618,9 @@ func UpdateWhiteList(containerId string, enable bool, add []string, del []string
 	}
 
 	for _, v := range del {
+		decoded, err := hex.DecodeString(v)
+		if err != nil {
+			log.Warnf("decode %v err: %v", v, err)
+			continue
+		}
+		if err := updateWhiteListToKern(fd, []byte(containerId), decoded, []byte{}, false); err != nil {

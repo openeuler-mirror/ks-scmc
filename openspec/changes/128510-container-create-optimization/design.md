@@ -49,3 +49,9 @@
 **Decision**: 在 `UpdateStartCommand` handler 中调用 `db.CreateRuntimeLog` 记录操作日志。
 
 **Rationale**:
+- 复用现有的日志机制
+- 包含用户、容器、操作类型、时间戳等信息
+- 事件类型使用新定义的 `UPDATE_CONTAINER_START_COMMAND = 207`
+
+**Alternative considered**: 审计日志中间件自动捕获，但会丢失具体的启动命令变更详情。
+

@@ -457,3 +457,18 @@ func QuerySession(userID interface{}, sessionKey string) (*UserSession, error) {
 		log.Warnf("QuerySession user_id=%v session_key=%v err=%v", userID, sessionKey, err)
 		return nil, translateError(err)
 	}
+	return &data, nil
+}
+
+func QueryUserRole(userID interface{}) (*UserRoleInfo, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var r UserRoleInfo
+	db.Model(&UserRoleInfo{}).Joins("LEFT JOIN user_roles ON user_infos.role_id = user_roles.id").
+		Select("user_infos.*, user_roles.perms_json").First(&r, "user_infos.id = ?", userID)
+
+	return &r, nil
+}

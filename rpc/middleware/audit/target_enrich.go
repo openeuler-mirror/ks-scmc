@@ -76,3 +76,8 @@ func resolveContainerTargetFromLists(lists []*container.ContainerIdList) string 
 		names := db.ResolveContainerNamesForNode(list.NodeId, list.ContainerIds)
 		for _, cid := range list.ContainerIds {
 			if cid == "" {
+				continue
+			}
+			if n := names[cid]; n != "" {
+				parts = append(parts, n)
+			} else {

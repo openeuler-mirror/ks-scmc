@@ -467,3 +467,28 @@ func findProcessDevice(containerID string) (string, error) {
 		_, err := fmt.Sscanf(scanner.Text(), "%d:%d Read %d", &devMajor, &devMinor, &count)
 		if err != nil {
 			continue
+		}
+		device := fmt.Sprintf("%d:%d", devMajor, devMinor)
+		deviceMap[device] += count
+	}
+
+	// 找出使用最多的设备
+	maxCount := 0
+	var activeDevice string
+	for dev, count := range deviceMap {
+		if count > maxCount {
+			maxCount = count
+			activeDevice = dev
+		}
+	}
+
+	if activeDevice == "" {
+		return "", fmt.Errorf("can not find io device")
+	}
+	return activeDevice, nil
+}
+// */
+
+/*
+func setContainerNetWbw(netWbw float64, containerPid string) error {
+	// 加载ifb模块

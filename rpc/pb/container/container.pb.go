@@ -1344,3 +1344,27 @@ func (x *AddAppEntryReply) ProtoReflect() protoreflect.Message {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
 			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddAppEntryReply.ProtoReflect.Descriptor instead.
+func (*AddAppEntryReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{22}
+}
+
+type UpdateAppEntryRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64     `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	App    *AppEntry `protobuf:"bytes,2,opt,name=app,proto3" json:"app,omitempty"`
+}
+
+func (x *UpdateAppEntryRequest) Reset() {
+	*x = UpdateAppEntryRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[23]

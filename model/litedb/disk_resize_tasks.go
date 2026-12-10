@@ -61,3 +61,8 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 	tx := db.Begin()
 	defer func() {
 		if r := recover(); r != nil {
+			tx.Rollback()
+		}
+	}()
+
+	// 删除该容器的所有旧任务（已完成、失败）

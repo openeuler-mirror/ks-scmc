@@ -30,3 +30,9 @@ func applyBlkioBpsPatch(containerID, fileBase string, patch map[string]int64) er
 	defer f.Close()
 
 	keys := make([]string, 0, len(patch))
+	for k := range patch {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, dev := range keys {
+		line := fmt.Sprintf("%s %d\n", strings.TrimSpace(dev), patch[dev])

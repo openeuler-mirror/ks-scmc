@@ -116,3 +116,18 @@ func CheckUserLoginFail(userID int64, source string) (*UserLoginFail, error) {
 	return &userloginfail, nil
 }
 
+// 删除被锁的用户记录
+func RemoveUserLoginFail(userID int64, source string) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	result := db.Where("user_id = ? AND source = ?", userID, source).Delete(&UserLoginFail{})
+	if result.Error != nil {
+		log.Warnf("RemoveUserLocked user_id=%v error=%v", userID, result.Error)
+		return result.Error
+	}
+
+	if result.RowsAffected < 1 {
+		log.Infof("RemoveUserLocked user_id=%v source=%s affected rows=%d (no record deleted)",

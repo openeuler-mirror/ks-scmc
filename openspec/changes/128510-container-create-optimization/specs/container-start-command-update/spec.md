@@ -15,3 +15,8 @@ The system SHALL allow管理员修改已创建容器的启动命令。容器启�
 - **AND** 日志中记录变更前后的启动命令值
 - **AND** UI 显示"配置已修改"状态标识
 
+#### Scenario: Failed update due to invalid container state
+
+- **WHEN** 尝试修改已删除或不存在的容器的启动命令
+- **THEN** 系统返回错误消息 "容器不存在"
+- **AND** 不记录操作日志

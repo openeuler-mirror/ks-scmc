@@ -42,3 +42,9 @@ func enrichRuntimeLogTarget(logData *db.RuntimeLog, v proto.Message) {
 			logData.Target = db.ResolveImageAuditTargetOne(m.ImageId)
 		}
 	case *image.UpdateRequest:
+		if logData.EventModule == int64(logging.EVENT_MODULE_IMAGE) && logData.EventType == int64(logging.EVENT_TYPE_UPDATE_IMAGE) {
+			logData.Target = db.ResolveImageAuditTargetOne(m.ImageId)
+		}
+	case *image.RemoveRequest:
+		if logData.EventModule == int64(logging.EVENT_MODULE_IMAGE) && logData.EventType == int64(logging.EVENT_TYPE_REMOVE_IMAGE) {
+			logData.Target = db.ResolveImageAuditTarget(m.ImageIds)

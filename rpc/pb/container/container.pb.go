@@ -1507,3 +1507,26 @@ func (x *RemoveAppEntryRequest) GetContainerId() string {
 func (x *RemoveAppEntryRequest) GetAppIds() []int64 {
 	if x != nil {
 		return x.AppIds
+	}
+	return nil
+}
+
+type RemoveAppEntryReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *RemoveAppEntryReply) Reset() {
+	*x = RemoveAppEntryReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[26]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RemoveAppEntryReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+

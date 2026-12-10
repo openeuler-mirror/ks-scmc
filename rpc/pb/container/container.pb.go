@@ -1251,3 +1251,27 @@ func (x *ListAppEntryReply) ProtoReflect() protoreflect.Message {
 }
 
 // Deprecated: Use ListAppEntryReply.ProtoReflect.Descriptor instead.
+func (*ListAppEntryReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ListAppEntryReply) GetApps() []*AppEntry {
+	if x != nil {
+		return x.Apps
+	}
+	return nil
+}
+
+type AddAppEntryRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64     `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	App    *AppEntry `protobuf:"bytes,2,opt,name=app,proto3" json:"app,omitempty"`
+}
+
+func (x *AddAppEntryRequest) Reset() {
+	*x = AddAppEntryRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[21]

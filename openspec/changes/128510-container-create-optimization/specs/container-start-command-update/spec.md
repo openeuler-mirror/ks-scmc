@@ -49,3 +49,8 @@ The system SHALL record all start command modification operations in the runtime
   - `detail`: 包含原命令和新命令的 JSON 描述，例如：`{"old_command": "do.sh", "new_command": "custom-start.sh"}`
 
 ### Requirement: Default start command
+
+The system SHALL use `do.sh` as the default start command for newly created containers unless explicitly specified otherwise during creation.
+
+#### Scenario: Create container with default command
+

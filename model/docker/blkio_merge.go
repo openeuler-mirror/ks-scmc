@@ -20,3 +20,8 @@ func applyBlkioBpsPatch(containerID, fileBase string, patch map[string]int64) er
 		return nil
 	}
 	path := blkioThrottlePath(containerID, fileBase)
+	if _, err := os.Stat(path); err != nil {
+		return err
+	}
+	f, err := os.OpenFile(path, os.O_WRONLY, 0)
+	if err != nil {

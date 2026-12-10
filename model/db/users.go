@@ -161,3 +161,18 @@ func UpdateLoginFailCount(userID int64, source string) error {
 			}
 			return err
 		}
+
+		o.FailCnt += 1
+		if o.FailCnt >= 3 {
+			t := time.Now().Add(time.Minute * 5)
+			o.LockUntil = t.Unix()
+			log.Infof("user=%s failcount=%v source=%s lock until=%v", o.UserID, o.FailCnt, source, t)
+		}
+		return tx.Save(&o).Error
+	})
+
+	return err
+}
+
+func CreateUser(ctx context.Context, userInfo *UserInfo) error {
+	db, err := getConn()

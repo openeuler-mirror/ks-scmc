@@ -60,3 +60,9 @@
 **Decision**: 使用现有 `container` 表的 `cmd` 字段（或通过 `ContainerConfigs` 的 cmd 字段存储）。
 
 **Rationale**:
+- 最小化变更范围
+- 不需要数据库迁移
+- 通过 JSON 序列化保存到现有表结构
+
+### 5. 启动命令校验逻辑
+

@@ -68,3 +68,26 @@ func (x BACKUP_STATUS) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BACKUP_STATUS.Descriptor instead.
 func (BACKUP_STATUS) EnumDescriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{0}
+}
+
+type SetHostsRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId              int64    `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerId         string   `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	ContainerExtrahosts []string `protobuf:"bytes,3,rep,name=container_extrahosts,json=containerExtrahosts,proto3" json:"container_extrahosts,omitempty"`
+}
+
+func (x *SetHostsRequest) Reset() {
+	*x = SetHostsRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[0]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SetHostsRequest) String() string {

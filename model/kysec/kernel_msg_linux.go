@@ -130,3 +130,9 @@ func ksimcWriteFramed(fd int, payload []byte, msgType uint16) error {
 	binary.LittleEndian.PutUint32(buf[12:16], seq)
 	copy(buf[16:], payload)
 	n, err := unix.Write(fd, buf)
+	if err != nil {
+		return err
+	}
+	if n != int(total) {
+		return fmt.Errorf("ksimc write short: %d/%d", n, total)
+	}

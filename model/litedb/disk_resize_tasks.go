@@ -89,3 +89,9 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 		return err
 	}
 
+	log.Infof("Created disk resize task: container=%s newSize=%.2fMB", task.ContainerID, task.NewSizeMB)
+	return nil
+}
+
+// GetDiskResizeTask 获取磁盘调整任务
+func GetDiskResizeTask(containerID string) (*DiskResizeTask, error) {

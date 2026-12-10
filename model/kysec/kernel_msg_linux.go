@@ -429,3 +429,8 @@ func freeWhiteListToKern(fd int, id []byte, who int) error {
 	var realID [ID_MAX_SIZE]byte
 	copy(realID[:], id)
 	buf := new(bytes.Buffer)
+	if binary.Write(buf, localEndian, realID) != nil ||
+		binary.Write(buf, localEndian, [WL_HASH_SIZE]byte{}) != nil ||
+		binary.Write(buf, localEndian, int32(0)) != nil ||
+		binary.Write(buf, localEndian, []byte{}) != nil {
+		log.Warnf("freeWhiteListToKern to []byte err")

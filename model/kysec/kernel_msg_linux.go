@@ -113,3 +113,9 @@ func ksimcIoctlPolicy(fd int, msgType uint16, payload []byte) error {
 	runtime.KeepAlive(payload)
 	if e != 0 {
 		return e
+	}
+	return nil
+}
+
+func ksimcWriteFramed(fd int, payload []byte, msgType uint16) error {
+	if len(payload) == 0 || len(payload) > ksimcMsgMaxPayload {

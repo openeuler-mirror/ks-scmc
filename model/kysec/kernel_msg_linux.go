@@ -21,3 +21,9 @@ import (
 
 	"scmc/common"
 )
+
+// 与 ks-scmc-kmod/ksimc_uapi.h 保持一致。
+const (
+	ksimcMsgMagic       = 0x4B53494D
+	ksimcMsgMaxPayload  = 64 * 1024
+	ksimcIocMagic       = 'K'

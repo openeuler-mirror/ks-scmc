@@ -439,3 +439,26 @@ func (x *LoadProgress) GetPercent() float32 {
 	if x, ok := x.GetUpdate().(*LoadProgress_Percent); ok {
 		return x.Percent
 	}
+	return 0
+}
+
+func (x *LoadProgress) GetMessage() string {
+	if x, ok := x.GetUpdate().(*LoadProgress_Message); ok {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *LoadProgress) GetResult() *LoadResult {
+	if x, ok := x.GetUpdate().(*LoadProgress_Result); ok {
+		return x.Result
+	}
+	return nil
+}
+
+type isLoadProgress_Update interface {
+	isLoadProgress_Update()
+}
+
+type LoadProgress_Percent struct {
+	Percent float32 `protobuf:"fixed32,1,opt,name=percent,proto3,oneof"` // 进度百分比 (0~100)

@@ -83,3 +83,9 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 		log.Errorf("Failed to create disk resize task: %v", result.Error)
 		return result.Error
 	}
+
+	if err := tx.Commit().Error; err != nil {
+		log.Errorf("Failed to commit transaction: %v", err)
+		return err
+	}
+

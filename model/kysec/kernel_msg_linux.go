@@ -233,3 +233,9 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 		return nil, nil
 	}
 	out := make([]byte, rem)
+	copy(out, buf[16:lim])
+	return out, nil
+}
+
+func GetAuditLog() {
+	if !atomic.CompareAndSwapUint32(&auditLogStarted, 0, 1) {

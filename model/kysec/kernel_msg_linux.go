@@ -216,3 +216,9 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 		nn, err := unix.Read(fd, buf[n:lim])
 		if err != nil {
 			if errors.Is(err, unix.EINTR) {
+				continue
+			}
+			return nil, err
+		}
+		if nn == 0 {
+			return nil, fmt.Errorf("ksimc: short frame need %d have %d", length, n)

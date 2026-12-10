@@ -268,3 +268,9 @@ func GetAuditLog() {
 			}
 			log.Warnf("GetAuditLog: poll: %v", err)
 			_ = unix.Close(fd)
+			fd = -1
+			time.Sleep(2 * time.Second)
+			continue
+		}
+		if pfd[0].Revents&(unix.POLLERR|unix.POLLHUP|unix.POLLNVAL) != 0 {
+			log.Warnf("GetAuditLog: poll hangup/err (revents=0x%x)", pfd[0].Revents)

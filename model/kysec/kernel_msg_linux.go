@@ -561,3 +561,8 @@ func setStatusToKern(fd int, id []byte, who int, enabled bool) error {
 		log.Warnf("to []byte err")
 		return os.ErrInvalid
 	}
+
+	msgtype := setNlmsgType(NLMSG_COM_TYPE_REQUEST, who, NLMSG_ACTION_TYPE_ENABLED)
+
+	return sendKsimcPolicy(fd, buf.Bytes(), msgtype)
+}

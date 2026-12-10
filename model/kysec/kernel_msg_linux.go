@@ -544,3 +544,8 @@ func setNProcAccess(fd int, id, filePath []byte, add bool) error {
 }
 
 func setStatusToKern(fd int, id []byte, who int, enabled bool) error {
+	if id == nil || len(id) > ID_MAX_SIZE {
+		return os.ErrInvalid
+	}
+
+	buf := new(bytes.Buffer)

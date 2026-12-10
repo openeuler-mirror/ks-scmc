@@ -722,3 +722,8 @@ func CleanFileAccess(containerId string) error {
 func CleanNProcRule(containerId string) error {
 	fd, err := initKsimcPolicy()
 	if err != nil {
+		log.Warnf("initKsimcPolicy() err: %v", err)
+		return err
+	}
+	_ = freeWhiteListToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_NET)
+	deinitKsimc(fd)

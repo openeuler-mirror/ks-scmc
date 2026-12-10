@@ -193,3 +193,9 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 	}
 	if n == 0 {
 		return nil, io.EOF
+	}
+	if n < 16 {
+		if err := readFullKsimc(fd, buf[n:16]); err != nil {
+			return nil, err
+		}
+		n = 16

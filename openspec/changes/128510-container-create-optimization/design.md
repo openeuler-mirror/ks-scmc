@@ -106,3 +106,8 @@
 5. **前端更新** (`ks-scmc-gui/src/base/interface/container.cpp`)
    - 添加 `UpdateStartCommand` 客户端调用
    - UI 添加启动命令编辑入口
+   - 修改成功后显示"需重启"提示
+
+### 部署
+
+1. 先更新 Controller 服务（包含新 RPC 方法）

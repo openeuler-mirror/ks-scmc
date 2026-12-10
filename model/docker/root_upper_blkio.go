@@ -43,3 +43,8 @@ func BlkioDeviceKeyForUpperImageLoop(containerID string) (string, error) {
 	if strings.HasSuffix(loopDev, ":") {
 		loopDev = loopDev[:len(loopDev)-1]
 	}
+	var st syscall.Stat_t
+	if err := syscall.Stat(loopDev, &st); err != nil {
+		return "", err
+	}
+	rd := uint64(st.Rdev)

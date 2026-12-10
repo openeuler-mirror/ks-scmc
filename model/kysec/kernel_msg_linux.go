@@ -521,3 +521,8 @@ func setNProcAccess(fd int, id, filePath []byte, add bool) error {
 		binary.Write(buf, localEndian, filePath) != nil {
 		log.Warnf("setNProcAccess to []byte err")
 		return os.ErrInvalid
+	}
+
+	currentLen := 4 + 4 + len(filePath)
+	padAfterName := (8 - (currentLen % 8)) % 8
+	if padAfterName > 0 {

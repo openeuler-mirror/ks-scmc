@@ -699,3 +699,8 @@ func UpdateFileAccess(containerId string, enable bool, addfilePath []string, del
 	if err := setStatusToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_AC, enable); err != nil {
 		log.Warnf("set %v file access status(%v) err: %v", containerId, enable, err)
 	}
+
+	for _, filePath := range delfilePath {
+		if err := setFileAccessToKern(fd, []byte(containerId), []byte(filePath), false); err != nil {
+			log.Warnf("del %v file(%v) access err: %v", containerId, filePath, err)
+		}

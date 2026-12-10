@@ -314,3 +314,9 @@ func GetAuditLog() {
 		}
 		adtLog.Path = string(buf[logHdrlen : logHdrlen+adtLog.ObjLen])
 		log.Warnf("adtLog: %++v", adtLog)
+		auditLogChan <- &adtLog
+	}
+}
+
+func updateWhiteListToKern(fd int, id, hash, name []byte, add bool) error {
+	if id == nil || hash == nil {

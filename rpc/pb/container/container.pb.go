@@ -950,3 +950,26 @@ func (x *ExportBackupReply) GetData() []byte {
 	return nil
 }
 
+func (x *ExportBackupReply) GetImgSize() int64 {
+	if x != nil {
+		return x.ImgSize
+	}
+	return 0
+}
+
+func (x *ExportBackupReply) GetImgName() string {
+	if x != nil {
+		return x.ImgName
+	}
+	return ""
+}
+
+func (x *ExportBackupReply) GetImgVersion() string {
+	if x != nil {
+		return x.ImgVersion
+	}
+	return ""
+}
+
+type InspectBackupRequest struct {
+	state         protoimpl.MessageState

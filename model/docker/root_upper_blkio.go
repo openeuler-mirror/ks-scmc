@@ -20,3 +20,9 @@ func upperImageFileForContainer(containerID string) string {
 
 // BlkioDeviceKeyForUpperImageLoop 根分区为 loop+ext4 镜像时，返回 upper.img 当前关联 loop 的 major:minor（如 7:0）。
 // 无 losetup 关联则 ("", nil)。用于根盘 disk_rbw/disk_wbw 与「纯 loop」环境对齐。
+func BlkioDeviceKeyForUpperImageLoop(containerID string) (string, error) {
+	img := upperImageFileForContainer(containerID)
+	cmd := exec.Command("losetup", "-j", img)
+	output, err := cmd.Output()
+	if err != nil {
+		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {

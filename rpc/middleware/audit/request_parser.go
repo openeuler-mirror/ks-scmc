@@ -210,3 +210,24 @@ func (parser) RemoveContainer(r *container.RemoveRequest) *db.RuntimeLog {
 		EventModule: int64(logging.EVENT_MODULE_CONTAINER),
 		Target:      target,
 	}
+}
+
+func (parser) StartContainer(r *container.StartRequest) *db.RuntimeLog {
+	target := ""
+	for _, id := range r.Ids {
+		target += fmt.Sprintf("%v;", id.ContainerIds)
+	}
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_START_CONTAINER),
+		EventModule: int64(logging.EVENT_MODULE_CONTAINER),
+		Target:      target,
+	}
+}
+
+func (parser) StopContainer(r *container.StopRequest) *db.RuntimeLog {
+	target := ""
+	for _, id := range r.Ids {
+		target += fmt.Sprintf("%v;", id.ContainerIds)
+	}
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_STOP_CONTAINER),

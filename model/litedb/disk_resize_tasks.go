@@ -66,3 +66,9 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 	}()
 
 	// 删除该容器的所有旧任务（已完成、失败）
+	result = tx.Where("container_id = ? AND status IN ?", task.ContainerID, []int{
+		int(DiskResizeTaskStatusCompleted),
+		int(DiskResizeTaskStatusFailed),
+	}).Delete(&DiskResizeTask{})
+	if result.Error != nil {
+		tx.Rollback()

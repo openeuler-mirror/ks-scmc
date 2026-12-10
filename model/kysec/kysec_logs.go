@@ -220,3 +220,16 @@ func FetchKernelLogs() {
 			EventType:     int64(evType),
 			EventModule:   int64(evModule),
 			NodeId:        int64(node_id),
+			NodeInfo:      nodeinfo,
+			ContainerID:   containerId,
+			ContainerName: containerName,
+			Detail:        detail,
+		})
+
+		err = db.CreateWarnLog(warnLogs)
+		if err != nil {
+			log.Warnf("create kernel warn log failed!")
+			continue
+		}
+	}
+}

@@ -1809,3 +1809,26 @@ func (x *CreateBackupRequest) GetContainerId() string {
 }
 
 func (x *CreateBackupRequest) GetBackupDesc() string {
+	if x != nil {
+		return x.BackupDesc
+	}
+	return ""
+}
+
+func (x *CreateBackupRequest) GetBackupName() string {
+	if x != nil {
+		return x.BackupName
+	}
+	return ""
+}
+
+type CreateBackupReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *CreateBackupReply) Reset() {
+	*x = CreateBackupReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[32]

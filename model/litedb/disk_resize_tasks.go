@@ -55,3 +55,9 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 	if result.Error == nil {
 		// 有正在运行或待执行的任务，不创建新任务，返回错误
 		return fmt.Errorf("容器已有正在执行或待执行的磁盘调整任务，请等待完成后再创建新任务")
+	}
+
+	// 使用事务确保原子性
+	tx := db.Begin()
+	defer func() {
+		if r := recover(); r != nil {

@@ -199,3 +199,9 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 			return nil, err
 		}
 		n = 16
+	}
+	magic := binary.LittleEndian.Uint32(buf[0:4])
+	length := binary.LittleEndian.Uint32(buf[4:8])
+	if magic != ksimcMsgMagic {
+		return nil, fmt.Errorf("ksimc: bad magic %#x", magic)
+	}

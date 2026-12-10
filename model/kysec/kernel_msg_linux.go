@@ -388,3 +388,9 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 	var pathLen int32
 	if path != nil {
 		pathLen = int32(len(path))
+	}
+
+	pad := make([]byte, 4)
+	buf := new(bytes.Buffer)
+	if binary.Write(buf, localEndian, realID) != nil ||
+		binary.Write(buf, localEndian, realHash) != nil ||

@@ -37,3 +37,9 @@ The system SHALL allow管理员修改已创建容器的启动命令。容器启�
 
 The system SHALL record all start command modification operations in the runtime_logs table for audit purposes.
 
+#### Scenario: Operation log entry structure
+
+- **WHEN** 启动命令被修改
+- **THEN** 日志条目包含以下字段：
+  - `event_type`: 207 (UPDATE_CONTAINER_START_COMMAND)
+  - `event_module`: 2 (CONTAINER)

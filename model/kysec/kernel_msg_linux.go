@@ -320,3 +320,8 @@ func GetAuditLog() {
 
 func updateWhiteListToKern(fd int, id, hash, name []byte, add bool) error {
 	if id == nil || hash == nil {
+		log.Warnf("param is nil")
+		return os.ErrInvalid
+	}
+
+	if len(hash) > WL_HASH_SIZE || len(id) > ID_MAX_SIZE {

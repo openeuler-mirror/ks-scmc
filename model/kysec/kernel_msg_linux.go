@@ -739,3 +739,9 @@ func CleanAll(containerID string, force bool) error {
 		}
 	}
 
+	err = CleanWhiteList(containerID)
+	if err != nil {
+		log.Warnf("%v CleanWhiteList: %v", containerID, err)
+	}
+
+	err = CleanNProcRule(containerID)

@@ -44,3 +44,27 @@ var (
 	}
 )
 
+func (x BACKUP_STATUS) Enum() *BACKUP_STATUS {
+	p := new(BACKUP_STATUS)
+	*p = x
+	return p
+}
+
+func (x BACKUP_STATUS) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BACKUP_STATUS) Descriptor() protoreflect.EnumDescriptor {
+	return file_container_proto_enumTypes[0].Descriptor()
+}
+
+func (BACKUP_STATUS) Type() protoreflect.EnumType {
+	return &file_container_proto_enumTypes[0]
+}
+
+func (x BACKUP_STATUS) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BACKUP_STATUS.Descriptor instead.
+func (BACKUP_STATUS) EnumDescriptor() ([]byte, []int) {

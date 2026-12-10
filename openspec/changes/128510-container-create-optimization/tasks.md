@@ -30,3 +30,8 @@
 
 ## 5. Operation Logging
 
+- [ ] 5.1 Create `runtimeLogChan` entry for start command update (if not using existing)
+- [ ] 5.2 Format log detail with old and new command values
+- [ ] 5.3 Verify log entry appears in runtime_logs table
+- [ ] 5.4 Test log audit trail with database query
+

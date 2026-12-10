@@ -411,3 +411,9 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 		}
 	}
 
+	var msgtype uint16
+	if add {
+		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_PL, NLMSG_ACTION_TYPE_ADD)
+	} else {
+		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_PL, NLMSG_ACTION_TYPE_DEL)
+	}

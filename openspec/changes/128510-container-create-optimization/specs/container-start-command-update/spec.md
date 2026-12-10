@@ -54,3 +54,9 @@ The system SHALL use `do.sh` as the default start command for newly created cont
 
 #### Scenario: Create container with default command
 
+- **WHEN** 创建新容器且未指定启动命令
+- **THEN** 容器的启动命令设置为 `do.sh`
+
+#### Scenario: Create container with custom command
+
+- **WHEN** 创建新容器时指定了自定义启动命令

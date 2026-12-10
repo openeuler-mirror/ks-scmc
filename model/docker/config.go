@@ -97,3 +97,27 @@ func readConfigFile(fileName string) ([]byte, error) {
 
 func writeConfigFile(fileName string, dataBuf map[string]interface{}) error {
 	data, err := json.Marshal(dataBuf)
+	// data, err := json.MarshalIndent(dataBuf, "", "\t")
+	if err != nil {
+		log.Errorf("json err: %v", err)
+		return err
+	}
+
+	wfile, err := os.Create(fileName)
+	if err != nil {
+		log.Errorf("cannot create file: %v", fileName)
+		return err
+	}
+	defer wfile.Close()
+
+	_, err = wfile.Write(data)
+	if err != nil {
+		log.Errorf("cannot write json data to file: %v", err)
+		return err
+	}
+
+	buffer, _ := readConfigFile(fileName)
+	log.Tracef("read new file: %+v", string(buffer))
+	return nil
+}
+

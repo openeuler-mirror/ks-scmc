@@ -37,3 +37,9 @@ func BlkioDeviceKeyForUpperImageLoop(containerID string) (string, error) {
 	line := strings.TrimSpace(strings.Split(out, "\n")[0])
 	fields := strings.Fields(line)
 	if len(fields) == 0 {
+		return "", nil
+	}
+	loopDev := fields[0]
+	if strings.HasSuffix(loopDev, ":") {
+		loopDev = loopDev[:len(loopDev)-1]
+	}

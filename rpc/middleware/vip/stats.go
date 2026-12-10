@@ -20,3 +20,8 @@ func (h *StatsHandler) TagConn(ctx context.Context, info *stats.ConnTagInfo) con
 	return context.WithValue(ctx, localAddrKey, info.LocalAddr)
 }
 
+func (h *StatsHandler) TagRPC(ctx context.Context, info *stats.RPCTagInfo) context.Context {
+	return ctx // 继承连接 context
+}
+
+func (h *StatsHandler) HandleConn(context.Context, stats.ConnStats) {}

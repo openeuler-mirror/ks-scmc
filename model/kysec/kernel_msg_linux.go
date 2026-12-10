@@ -67,3 +67,9 @@ const (
 	NLMSG_ACTION_TYPE_FREE    = 3
 	NLMSG_ACTION_TYPE_ENABLED = 4
 )
+
+var localEndian binary.ByteOrder = binary.LittleEndian
+
+func init() {
+	buf := [2]byte{}
+	*(*uint16)(unsafe.Pointer(&buf[0])) = uint16(0x1234)

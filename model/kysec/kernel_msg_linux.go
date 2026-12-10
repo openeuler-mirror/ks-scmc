@@ -107,3 +107,9 @@ func ksimcIoctlPolicy(fd int, msgType uint16, payload []byte) error {
 	var iop ksimcIocPolicy
 	iop.MsgType = uint32(msgType)
 	iop.PayloadLen = uint32(len(payload))
+	iop.PayloadPtr = uint64(uintptr(unsafe.Pointer(&payload[0])))
+	_, _, e := unix.Syscall(unix.SYS_IOCTL, uintptr(fd), uintptr(ksimcIOCPolicy()), uintptr(unsafe.Pointer(&iop)))
+	runtime.KeepAlive(&iop)
+	runtime.KeepAlive(payload)
+	if e != 0 {
+		return e

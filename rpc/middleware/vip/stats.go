@@ -14,3 +14,9 @@ type contextKey string
 const localAddrKey = contextKey("vip-local-addr")
 
 // StatsHandler 实现 stats.Handler，在连接建立时将本地地址注入 context
+type StatsHandler struct{}
+
+func (h *StatsHandler) TagConn(ctx context.Context, info *stats.ConnTagInfo) context.Context {
+	return context.WithValue(ctx, localAddrKey, info.LocalAddr)
+}
+

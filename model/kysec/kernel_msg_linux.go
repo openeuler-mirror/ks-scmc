@@ -142,3 +142,8 @@ func ksimcWriteFramed(fd int, payload []byte, msgType uint16) error {
 func sendKsimcPolicy(fd int, payload []byte, msgType uint16) error {
 	if policyPreferIoctl(msgType) {
 		return ksimcIoctlPolicy(fd, msgType, payload)
+	}
+	return ksimcWriteFramed(fd, payload, msgType)
+}
+
+func initKsimcPolicy() (int, error) {

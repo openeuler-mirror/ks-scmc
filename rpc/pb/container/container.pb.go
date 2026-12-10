@@ -880,3 +880,26 @@ func (x *ExportBackupRequest) GetIsDownload() bool {
 }
 
 func (x *ExportBackupRequest) GetImgName() string {
+	if x != nil {
+		return x.ImgName
+	}
+	return ""
+}
+
+func (x *ExportBackupRequest) GetImgVersion() string {
+	if x != nil {
+		return x.ImgVersion
+	}
+	return ""
+}
+
+func (x *ExportBackupRequest) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+type ExportBackupReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache

@@ -480,3 +480,9 @@ func setFileAccessToKern(fd int, id, filePath []byte, add bool) error {
 	copy(realID[:], id)
 	if binary.Write(buf, localEndian, realID) != nil ||
 		binary.Write(buf, localEndian, int32(len(filePath))) != nil ||
+		binary.Write(buf, localEndian, int32(0)) != nil ||
+		binary.Write(buf, localEndian, filePath) != nil {
+		log.Warnf("setFileAccessToKern to []byte err")
+		return os.ErrInvalid
+	}
+

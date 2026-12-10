@@ -203,3 +203,8 @@ func DeleteCompletedTasksByContainer(containerID string) error {
 		Delete(&DiskResizeTask{})
 	if result.Error != nil {
 		log.Errorf("Failed to delete completed tasks: container=%s err=%v", containerID, result.Error)
+		return result.Error
+	}
+
+	return nil
+}

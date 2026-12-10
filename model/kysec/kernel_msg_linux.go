@@ -727,3 +727,9 @@ func CleanNProcRule(containerId string) error {
 	}
 	_ = freeWhiteListToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_NET)
 	deinitKsimc(fd)
+	return nil
+}
+
+func CleanAll(containerID string, force bool) error {
+	err := CleanFileAccess(containerID)
+	if err != nil {

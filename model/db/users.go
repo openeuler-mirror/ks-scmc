@@ -235,3 +235,18 @@ func ListUser() ([]*UserInfo, error) {
 	}
 
 	var users []*UserInfo
+	result := db.Find(&users)
+	if result.Error != nil {
+		log.Warnf("db get users err=%v", err)
+		return nil, translateError(result.Error)
+	}
+
+	return users, nil
+}
+
+func QueryUser(ctx context.Context, username string) (*UserInfo, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+

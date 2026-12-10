@@ -653,3 +653,8 @@ func UpdateProcList(containerId string, enable bool, add []ProcListEntry, del []
 		if err := updateProcListToKern(fd, []byte(containerId), decoded, []byte(e.Path), true); err != nil {
 			log.Warnf("add %v proc list ([%v] %v) err: %v", containerId, e.HashHex, e.Path, err)
 		}
+	}
+
+	if err := setStatusToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_PL, enable); err != nil {
+		log.Warnf("set %v proc list status([%v]) err: %v", containerId, enable, err)
+	}

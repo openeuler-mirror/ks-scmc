@@ -710,3 +710,9 @@ func UpdateFileAccess(containerId string, enable bool, addfilePath []string, del
 }
 
 func CleanFileAccess(containerId string) error {
+	fd, err := initKsimcPolicy()
+	if err != nil {
+		return err
+	}
+	_ = freeWhiteListToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_AC)
+	deinitKsimc(fd)

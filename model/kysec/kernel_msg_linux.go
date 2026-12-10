@@ -515,3 +515,9 @@ func setNProcAccess(fd int, id, filePath []byte, add bool) error {
 	copy(realID[:], id)
 	pad := make([]byte, 4)
 	buf := new(bytes.Buffer)
+	if binary.Write(buf, localEndian, realID) != nil ||
+		binary.Write(buf, localEndian, int32(len(filePath))) != nil ||
+		binary.Write(buf, localEndian, pad) != nil ||
+		binary.Write(buf, localEndian, filePath) != nil {
+		log.Warnf("setNProcAccess to []byte err")
+		return os.ErrInvalid

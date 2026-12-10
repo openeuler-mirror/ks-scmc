@@ -393,3 +393,26 @@ type LoadProgress struct {
 	//	*LoadProgress_Percent
 	//	*LoadProgress_Message
 	//	*LoadProgress_Result
+	Update isLoadProgress_Update `protobuf_oneof:"update"`
+}
+
+func (x *LoadProgress) Reset() {
+	*x = LoadProgress{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *LoadProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LoadProgress) ProtoMessage() {}
+
+func (x *LoadProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

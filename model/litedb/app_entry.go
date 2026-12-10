@@ -54,3 +54,31 @@ func UpdateAppEntry(e *AppEntry) error {
 
 	db, err := getConn()
 	if err != nil {
+		return err
+	}
+	if err := db.Save(e).Error; err != nil {
+		log.Warnf("UpdateAppEntrys data=%+v err=%v", e, err)
+		return err
+	}
+	return nil
+}
+
+func UpdateContainerApps(data interface{}) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	if err := db.Save(data).Error; err != nil {
+		log.Errorf("db update container apps %v", err)
+		return err
+	}
+
+	return nil
+}
+
+func ListAppEntry(containerID string) ([]*AppEntry, error) {
+	if containerID == "" {
+		return nil, nil
+	}
+

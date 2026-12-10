@@ -566,3 +566,9 @@ func setStatusToKern(fd int, id []byte, who int, enabled bool) error {
 
 	return sendKsimcPolicy(fd, buf.Bytes(), msgtype)
 }
+
+func UpdateNprocProtection(containerId string, enable bool, addfilePath []string, delfilePath []string) error {
+	fd, err := initKsimcPolicy()
+	if err != nil {
+		return err
+	}

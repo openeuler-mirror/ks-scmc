@@ -475,3 +475,8 @@ func setFileAccessToKern(fd int, id, filePath []byte, add bool) error {
 		return os.ErrInvalid
 	}
 
+	buf := new(bytes.Buffer)
+	var realID [ID_MAX_SIZE]byte
+	copy(realID[:], id)
+	if binary.Write(buf, localEndian, realID) != nil ||
+		binary.Write(buf, localEndian, int32(len(filePath))) != nil ||

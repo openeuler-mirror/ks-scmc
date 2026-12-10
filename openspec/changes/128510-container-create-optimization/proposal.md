@@ -20,3 +20,9 @@ None
 ## Impact
 
 **Affected Code:**
+- `rpc_proto/container.proto` - 需要添加更新启动命令的 RPC 方法
+- `server/controller/internal/container_handler.go` - 实现启动命令更新逻辑
+- `model/db/container.go` - 容器模型需要支持 start_command 字段更新
+- `common/tasks/` - 可能需要添加容器重启相关任务
+- `server/controller/controller.go` - 可能需要注册新的后台任务
+

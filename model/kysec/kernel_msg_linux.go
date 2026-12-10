@@ -733,3 +733,9 @@ func CleanNProcRule(containerId string) error {
 func CleanAll(containerID string, force bool) error {
 	err := CleanFileAccess(containerID)
 	if err != nil {
+		log.Warnf("%v CleanFileAccess: %v", containerID, err)
+		if !force {
+			return err
+		}
+	}
+

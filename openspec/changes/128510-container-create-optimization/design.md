@@ -26,3 +26,9 @@
 
 ### 1. 新增独立的 UpdateStartCommand RPC 方法
 
+**Decision**: 在 `container.proto` 中添加 `UpdateStartCommand` 方法，而非复用现有的 `Update` 方法。
+
+**Rationale**:
+- 语义清晰：专门用于启动命令更新
+- 安全隔离：独立的参数校验逻辑，避免误改其他配置
+- UI 简化：前端可单独调用此接口，无需传递完整配置

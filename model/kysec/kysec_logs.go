@@ -89,3 +89,16 @@ func getNodeInfos() (int64, string, string, error) {
 		}
 	}
 
+	return nodeid, nodename, address, nil
+}
+
+const (
+	WL_HASH_SIZE  = 16
+	ID_MAX_SIZE   = 64
+	TASK_COMM_LEN = 16
+)
+
+// AuditLog 与内核审计 NOTIFY payload（struct audit_log）布局一致。
+type AuditLog struct {
+	TvSec  uint64
+	Type   uint8

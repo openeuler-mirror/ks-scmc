@@ -27,3 +27,8 @@ const (
 	ksimcMsgMagic       = 0x4B53494D
 	ksimcMsgMaxPayload  = 64 * 1024
 	ksimcIocMagic       = 'K'
+	_iocDirShift        = 30
+	_iocSizeShift       = 16
+	_iocTypeShift       = 8
+	_iocNrShift         = 0
+	_iocWrite           = 1

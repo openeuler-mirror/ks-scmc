@@ -48,3 +48,9 @@ func CleanNProcRule(containerId string) error {
 }
 
 func CleanProcList(containerId string) error {
+	return fmt.Errorf("ksimc: linux only")
+}
+
+func CleanAll(containerID string, force bool) error {
+	return fmt.Errorf("ksimc: linux only")
+}

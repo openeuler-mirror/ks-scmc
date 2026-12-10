@@ -251,3 +251,8 @@ func GetAuditLog() {
 			fd, err = unix.Open(path, unix.O_RDONLY|unix.O_CLOEXEC, 0)
 			if err != nil {
 				if errors.Is(err, unix.EBUSY) {
+					log.Warnf("GetAuditLog: audit reader slot busy (another process holds %s), retry in 2s", path)
+				} else {
+					log.Warnf("GetAuditLog: open %s: %v", path, err)
+				}
+				time.Sleep(2 * time.Second)

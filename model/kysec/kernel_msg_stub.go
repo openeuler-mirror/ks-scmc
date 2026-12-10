@@ -20,3 +20,9 @@ func GetAuditLog() {
 }
 
 func UpdateNprocProtection(containerId string, enable bool, addfilePath []string, delfilePath []string) error {
+	return fmt.Errorf("ksimc: linux only")
+}
+
+func UpdateWhiteList(containerId string, enable bool, add []string, del []string) error {
+	return fmt.Errorf("ksimc: linux only")
+}

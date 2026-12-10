@@ -1484,3 +1484,26 @@ func (x *RemoveAppEntryRequest) ProtoReflect() protoreflect.Message {
 	}
 	return mi.MessageOf(x)
 }
+
+// Deprecated: Use RemoveAppEntryRequest.ProtoReflect.Descriptor instead.
+func (*RemoveAppEntryRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *RemoveAppEntryRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *RemoveAppEntryRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *RemoveAppEntryRequest) GetAppIds() []int64 {
+	if x != nil {
+		return x.AppIds

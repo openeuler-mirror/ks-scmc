@@ -1925,3 +1925,26 @@ func (x *UpdateBackupRequest) GetBackupDesc() string {
 
 type UpdateBackupReply struct {
 	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateBackupReply) Reset() {
+	*x = UpdateBackupReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[34]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateBackupReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBackupReply) ProtoMessage() {}
+
+func (x *UpdateBackupReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[34]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

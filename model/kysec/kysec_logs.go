@@ -194,3 +194,16 @@ func FetchKernelLogs() {
 
 		detail = strings.TrimSpace(detail)
 		detail = strings.Trim(detail, "\x00")
+
+		containerId := ""
+		containerName := ""
+		evModule := logging.EVENT_MODULE_NONE
+		node_id, node_name, address, err := getNodeInfos()
+		if err != nil {
+			log.Warnf("FetchKernelLogs get node id failed!")
+			continue
+		}
+
+		if strings.Trim(string(adtLog.Id[:]), "\x00") == "localhost" {
+			evModule = logging.EVENT_MODULE_NONE
+		} else {

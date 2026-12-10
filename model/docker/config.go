@@ -319,3 +319,28 @@ func getDevID() ([]string, error) {
 }
 
 // getNonLoopBlockDeviceKeys 返回宿主机块设备 major:minor（排除 loop*）。
+// 根盘若落在 upper loop 上，另由 BlkioDeviceKeyForUpperImageLoop 补一条；额外数据盘仍由 applyExtraDiskBlkioLimits 写各自 loop。
+func getNonLoopBlockDeviceKeys() ([]string, error) {
+	paths, err := filepath.Glob("/sys/block/*/dev")
+	if err != nil {
+		return nil, err
+	}
+	var ids []string
+	for _, path := range paths {
+		blockName := filepath.Base(filepath.Dir(path))
+		if strings.HasPrefix(blockName, "loop") {
+			continue
+		}
+		devid, err := readSysFile(path)
+		if err != nil || devid == "" {
+			continue
+		}
+		ids = append(ids, devid)
+	}
+	return ids, nil
+}
+
+// isLoopBlockDevKey major:minor 中 major==7 视为 loop；getDevID 回退时跳过，
+// 避免把「所有 loop」误设为根盘限速（额外盘 loop 由 applyExtraDiskBlkioLimits 单独写）。
+func isLoopBlockDevKey(devid string) bool {
+	parts := strings.Split(strings.TrimSpace(devid), ":")

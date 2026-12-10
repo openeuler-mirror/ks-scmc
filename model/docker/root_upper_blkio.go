@@ -15,3 +15,8 @@ import (
 const ksScmcUpperImageDir = "/var/lib/ks-scmc/upper-images"
 
 func upperImageFileForContainer(containerID string) string {
+	return filepath.Join(ksScmcUpperImageDir, containerID+".img")
+}
+
+// BlkioDeviceKeyForUpperImageLoop 根分区为 loop+ext4 镜像时，返回 upper.img 当前关联 loop 的 major:minor（如 7:0）。
+// 无 losetup 关联则 ("", nil)。用于根盘 disk_rbw/disk_wbw 与「纯 loop」环境对齐。

@@ -641,3 +641,9 @@ func UpdateProcList(containerId string, enable bool, add []ProcListEntry, del []
 	if clear {
 		if err := freeProcListToKern(fd, []byte(containerId)); err != nil {
 			log.Warnf("free %v proc list err: %v", containerId, err)
+		}
+	}
+
+	for _, e := range add {
+		decoded, err := hex.DecodeString(strings.TrimSpace(e.HashHex))
+		if err != nil {

@@ -26,3 +26,9 @@ type DiskResizeTask struct {
 	ErrorMessage string               `gorm:"type:text"`                         // 错误信息（如果失败）
 	CreatedAt    int64                `gorm:"autoCreateTime"`                    // 创建时间
 	UpdatedAt    int64                `gorm:"autoUpdateTime"`                    // 更新时间
+	StartedAt    int64                `gorm:"default:0"`                         // 开始执行时间
+	CompletedAt  int64                `gorm:"default:0"`                         // 完成时间
+}
+
+func (DiskResizeTask) TableName() string {
+	return "disk_resize_tasks"

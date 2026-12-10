@@ -607,3 +607,8 @@ func UpdateWhiteList(containerId string, enable bool, add []string, del []string
 		if err != nil {
 			log.Warnf("decode %v err: %v", v, err)
 			continue
+		}
+		if err := updateWhiteListToKern(fd, []byte(containerId), decoded, []byte{}, true); err != nil {
+			log.Warnf("add %v white list ([%v]) err: %v", containerId, v, err)
+		}
+	}

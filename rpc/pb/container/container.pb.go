@@ -230,3 +230,26 @@ func (x *ContainerLimit) ProtoReflect() protoreflect.Message {
 		}
 		return ms
 	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerLimit.ProtoReflect.Descriptor instead.
+func (*ContainerLimit) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ContainerLimit) GetNetRbw() float64 {
+	if x != nil {
+		return x.NetRbw
+	}
+	return 0
+}
+
+func (x *ContainerLimit) GetNetWbw() float64 {
+	if x != nil {
+		return x.NetWbw
+	}
+	return 0
+}
+
+type SetQuotaReply struct {

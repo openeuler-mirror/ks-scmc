@@ -181,3 +181,16 @@ func FetchKernelLogs() {
 			detail = "容器被篡改"
 			sub := strings.Trim(string(adtLog.Sub[:]), "\x00")
 			p := strings.TrimSpace(adtLog.Path)
+			if sub != "" {
+				detail = detail + " 程序:" + sub
+			}
+			if p != "" {
+				detail = detail + " 路径:" + p
+			}
+		} else {
+			// log.Warnf("FetchKernelLogs log type invalide: %d", adtLog.Type)
+			continue
+		}
+
+		detail = strings.TrimSpace(detail)
+		detail = strings.Trim(detail, "\x00")

@@ -245,3 +245,28 @@ func ModifyContainerConfig(containerId string, which int, envs []string, mounts 
 		return err
 	}
 
+	fileName := dir + "/containers/" + containerId + "/config.v2.json"
+	if _, err := os.Stat(fileName); os.IsNotExist(err) {
+		return err
+	}
+
+	log.Infof("fileName:%v", fileName)
+	dataBuf, err := parseConfigFile(fileName)
+	if err != nil {
+		return err
+	}
+
+	// modify envs
+	if which&EnvBit != 0 {
+		log.Debugf("modify %v envs", containerId)
+		modifyEnvs(dataBuf, envs)
+	}
+
+	// modify mounts
+	if which&MountBit != 0 {
+		log.Debugf("modify %v mounts", containerId)
+		modifyMounts(dataBuf, mounts)
+	}
+
+	// modify ipc
+	if which&IpcBit != 0 {

@@ -394,3 +394,9 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 	buf := new(bytes.Buffer)
 	if binary.Write(buf, localEndian, realID) != nil ||
 		binary.Write(buf, localEndian, realHash) != nil ||
+		binary.Write(buf, localEndian, pathLen) != nil ||
+		binary.Write(buf, localEndian, pad) != nil ||
+		binary.Write(buf, localEndian, path) != nil {
+		log.Warnf("updateProcListToKern to []byte err")
+		return os.ErrInvalid
+	}

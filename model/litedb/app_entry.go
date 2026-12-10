@@ -82,3 +82,31 @@ func ListAppEntry(containerID string) ([]*AppEntry, error) {
 		return nil, nil
 	}
 
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+	var data []*AppEntry
+	if err := db.Where("container_id = ?", containerID).Find(&data).Error; err != nil {
+		log.Errorf("db query app entries: %v", err)
+		return nil, err
+	}
+	return data, nil
+}
+
+func GetAppEntryByID(id int64) (*AppEntry, error) {
+	if id == 0 {
+		return nil, nil
+	}
+
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+	var data *AppEntry
+	if err := db.Where("id = ?", id).First(&data).Error; err != nil {
+		log.Errorf("db query app entry: %v", err)
+		return nil, err
+	}
+	return data, nil
+}

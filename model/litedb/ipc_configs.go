@@ -1,7 +1,10 @@
 package litedb
 
 import (
+	"errors"
+
 	log "github.com/sirupsen/logrus"
+	"gorm.io/gorm"
 )
 
 // CREATE TABLE `ipc_configs` (`id` integer NOT NULL,`container_id` text UNIQUE,`container_name` text UNIQUE,`ipc` text,`created_at` integer,`update_at` integer,PRIMARY KEY (`id`));
@@ -61,69 +64,5 @@ func GetIpcConfigByID(containerID string) (*IpcConfig, error) {
 	var data IpcConfig
 	result := db.First(&data, "container_id = ?", containerID)
 	if result.Error != nil {
-		return nil, result.Error
-	}
-
-	return &data, nil
-}
-
-// 通过 IPC 容器名称 返回记录
-func GetIpcConfigByName(name string) (*IpcConfig, error) {
-	db, err := getConn()
-	if err != nil {
-		return nil, err
-	}
-
-	var data IpcConfig
-	result := db.First(&data, "container_name = ?", name)
-	if result.Error != nil {
-		return nil, result.Error
-	}
-
-	return &data, nil
-}
-
-// 更新一条记录
-func UpdateIpcConfig(data *IpcConfig) error {
-	db, err := getConn()
-	if err != nil {
-		return err
-	}
-
-	// result := db.Model(data).Select("IPC").Updates(data)
-	result := db.Save(data)
-	if result.Error != nil {
-		return result.Error
-	}
-	return nil
-}
-
-// 返回所有的 IPC 记录信息
-func IpcConfigList() ([]*IpcConfig, error) {
-	db, err := getConn()
-	if err != nil {
-		return nil, err
-	}
-
-	var data []*IpcConfig
-	if r := db.Find(&data); r.Error != nil {
-		return nil, r.Error
-	}
-
-	return data, nil
-}
-
-// 依据 ID 删除记录
-func IpcConfigRemoveByID(id int64) error {
-	db, err := getConn()
-	if err != nil {
-		return err
-	}
-
-	result := db.Where("id = ?", id).Delete(IpcConfig{})
-	if result.Error != nil {
-		return result.Error
-	}
-
-	return nil
-}
+		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+			return nil, nil

@@ -70,3 +70,9 @@ func isContainerLifecycleAudit(logData *db.RuntimeLog) bool {
 func resolveContainerTargetFromLists(lists []*container.ContainerIdList) string {
 	var parts []string
 	for _, list := range lists {
+		if list == nil || list.NodeId <= 0 || len(list.ContainerIds) == 0 {
+			continue
+		}
+		names := db.ResolveContainerNamesForNode(list.NodeId, list.ContainerIds)
+		for _, cid := range list.ContainerIds {
+			if cid == "" {

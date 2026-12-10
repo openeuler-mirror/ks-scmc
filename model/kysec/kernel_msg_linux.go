@@ -463,3 +463,9 @@ func freeProcListToKern(fd int, id []byte) error {
 func CleanProcList(containerId string) error {
 	fd, err := initKsimcPolicy()
 	if err != nil {
+		return err
+	}
+	_ = freeProcListToKern(fd, []byte(containerId))
+	deinitKsimc(fd)
+	return nil
+}

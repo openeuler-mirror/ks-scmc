@@ -417,3 +417,9 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 	} else {
 		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_PL, NLMSG_ACTION_TYPE_DEL)
 	}
+
+	return sendKsimcPolicy(fd, buf.Bytes(), msgtype)
+}
+
+func freeWhiteListToKern(fd int, id []byte, who int) error {
+	if id == nil || len(id) > ID_MAX_SIZE {

@@ -83,3 +83,9 @@
 | 并发修改同一容器配置 | 通过数据库事务隔离；.LogError 中记录具体变更前后值 |
 
 ## Migration Plan
+
+### 代码变更步骤
+
+1. **更新 proto 定义** (`rpc_proto/container.proto`)
+   - 添加 `UpdateStartCommandRequest` 和 `UpdateStartCommandReply` 消息类型
+   - 在 service Container 中添加 `UpdateStartCommand` RPC 方法

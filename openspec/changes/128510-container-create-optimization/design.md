@@ -43,3 +43,9 @@
 - 保持 API 响应快速
 - 重启是用户显式操作，不应阻塞更新接口
 - 通知消息在 client 端统一处理显示
+
+### 3. 操作日志记录
+
+**Decision**: 在 `UpdateStartCommand` handler 中调用 `db.CreateRuntimeLog` 记录操作日志。
+
+**Rationale**:

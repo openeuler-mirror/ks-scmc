@@ -21,3 +21,8 @@ const (
 type DiskResizeTask struct {
 	ID           int64                `gorm:"primaryKey;not null"`
 	ContainerID  string               `gorm:"uniqueIndex:idx_container_pending"` // 容器ID，与状态一起建立唯一索引
+	NewSizeMB    float64              `gorm:"not null"`                          // 目标大小（MB）
+	Status       DiskResizeTaskStatus `gorm:"not null;default:0;index"`          // 任务状态
+	ErrorMessage string               `gorm:"type:text"`                         // 错误信息（如果失败）
+	CreatedAt    int64                `gorm:"autoCreateTime"`                    // 创建时间
+	UpdatedAt    int64                `gorm:"autoUpdateTime"`                    // 更新时间

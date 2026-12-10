@@ -26,3 +26,9 @@ func UpdateNprocProtection(containerId string, enable bool, addfilePath []string
 func UpdateWhiteList(containerId string, enable bool, add []string, del []string) error {
 	return fmt.Errorf("ksimc: linux only")
 }
+
+func UpdateProcList(containerId string, enable bool, add []ProcListEntry, del []ProcListEntry, clear bool) error {
+	return fmt.Errorf("ksimc: linux only")
+}
+
+func CleanWhiteList(containerId string) error {

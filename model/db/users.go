@@ -309,3 +309,18 @@ func CreateSession(u *UserInfo, sessionKey, source string) (old *UserSession, er
 		var o UserSession
 		if err := tx.Where("user_id = ? AND source = ?", u.ID, source).First(&o).Error; err != nil {
 			if err != gorm.ErrRecordNotFound {
+				log.Errorf("query session user_id=%v: %v", u.ID, err)
+				return translateError(err)
+			}
+		} else {
+			now := time.Now().Unix()
+			if o.ExpiredAt > now {
+				old = &o
+			}
+
+			if err := tx.Delete(&o).Error; err != nil {
+				log.Errorf("delete old session id=%v user_id=%v: %v", o.ID, u.ID, err)
+				return translateError(err)
+			}
+
+			log.Debugf("delete old session id=%v (expired: %v) for user_id=%v source=%v",

@@ -764,3 +764,26 @@ func (x *StatsReply) ProtoReflect() protoreflect.Message {
 }
 
 // Deprecated: Use StatsReply.ProtoReflect.Descriptor instead.
+func (*StatsReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *StatsReply) GetStatsData() string {
+	if x != nil {
+		return x.StatsData
+	}
+	return ""
+}
+
+type PauseReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *PauseReply) Reset() {
+	*x = PauseReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[13]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)

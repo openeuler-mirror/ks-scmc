@@ -72,3 +72,9 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 	}).Delete(&DiskResizeTask{})
 	if result.Error != nil {
 		tx.Rollback()
+		log.Errorf("Failed to delete old disk resize tasks: %v", result.Error)
+		return result.Error
+	}
+
+	// 创建新任务
+	result = tx.Create(task)

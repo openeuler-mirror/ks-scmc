@@ -47,3 +47,8 @@ func applyBlkioBpsPatch(containerID, fileBase string, patch map[string]int64) er
 // MergeBlkioThrottleBpsPatches 在容器 blkio cgroup 中合并读写 BPS 限速条目（按设备）。
 // patch 的 key 为 "major:minor"，value 为每秒字节数；0 表示去掉该设备限速。
 func MergeBlkioThrottleBpsPatches(containerID string, readPatch, writePatch map[string]int64) error {
+	if err := applyBlkioBpsPatch(containerID, "blkio.throttle.read_bps_device", readPatch); err != nil {
+		return err
+	}
+	return applyBlkioBpsPatch(containerID, "blkio.throttle.write_bps_device", writePatch)
+}

@@ -1460,3 +1460,27 @@ type RemoveAppEntryRequest struct {
 
 func (x *RemoveAppEntryRequest) Reset() {
 	*x = RemoveAppEntryRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[25]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RemoveAppEntryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveAppEntryRequest) ProtoMessage() {}
+
+func (x *RemoveAppEntryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[25]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}

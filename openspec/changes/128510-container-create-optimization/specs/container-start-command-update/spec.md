@@ -32,3 +32,8 @@ The system SHALL allow管理员修改已创建容器的启动命令。容器启�
 - **WHEN** 管理员执行容器重启操作
 - **THEN** 容器使用新的启动命令重新启动
 - **AND** UI 更新状态，移除"配置已修改"标识
+
+### Requirement: Log start command modifications
+
+The system SHALL record all start command modification operations in the runtime_logs table for audit purposes.
+

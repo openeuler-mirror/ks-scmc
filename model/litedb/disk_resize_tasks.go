@@ -168,3 +168,9 @@ func DeleteDiskResizeTask(taskID int64) error {
 	}
 
 	result := db.Delete(&DiskResizeTask{}, taskID)
+	if result.Error != nil {
+		log.Errorf("Failed to delete disk resize task: taskID=%d err=%v", taskID, result.Error)
+		return result.Error
+	}
+
+	return nil

@@ -39,3 +39,45 @@ func CreateNetworkLimit(data *NetworkLimit) error {
 }
 
 func UpdateNetworkLimit(data *NetworkLimit) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+	result := db.Save(data)
+	if result.Error != nil {
+		return result.Error
+	}
+	return nil
+}
+
+func UpdateNetworkLimits(data interface{}) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	if err := db.Save(data).Error; err != nil {
+		log.Errorf("db update container network limits %v", err)
+		return err
+	}
+
+	return nil
+}
+
+func GetNetworkLimitByNic(containerID string, nic string) (*NetworkLimit, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var data NetworkLimit
+	result := db.Where("container_id = ? AND docker_interface_name = ?", containerID, nic).First(&data)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+	return &data, nil
+}
+
+func DelNetworkLimit(containerID string) error {
+	db, err := getConn()
+	if err != nil {

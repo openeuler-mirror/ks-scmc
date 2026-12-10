@@ -486,3 +486,9 @@ func setFileAccessToKern(fd int, id, filePath []byte, add bool) error {
 		return os.ErrInvalid
 	}
 
+	currentLen := 4 + 4 + len(filePath)
+	padAfterName := (8 - (currentLen % 8)) % 8
+	if padAfterName > 0 {
+		padName := make([]byte, padAfterName)
+		if binary.Write(buf, localEndian, padName) != nil {
+			log.Warnf("setFileAccessToKern to []byte err")

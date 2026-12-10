@@ -36,3 +36,8 @@ func applyBlkioBpsPatch(containerID, fileBase string, patch map[string]int64) er
 	sort.Strings(keys)
 	for _, dev := range keys {
 		line := fmt.Sprintf("%s %d\n", strings.TrimSpace(dev), patch[dev])
+		// 每个设备单独 write 一次，确保内核逐条处理
+		if _, err := f.WriteString(line); err != nil {
+			return err
+		}
+	}

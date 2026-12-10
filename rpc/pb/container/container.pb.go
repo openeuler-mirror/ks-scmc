@@ -462,3 +462,26 @@ type isLoadProgress_Update interface {
 
 type LoadProgress_Percent struct {
 	Percent float32 `protobuf:"fixed32,1,opt,name=percent,proto3,oneof"` // 进度百分比 (0~100)
+}
+
+type LoadProgress_Message struct {
+	Message string `protobuf:"bytes,2,opt,name=message,proto3,oneof"` // 状态消息
+}
+
+type LoadProgress_Result struct {
+	Result *LoadResult `protobuf:"bytes,3,opt,name=result,proto3,oneof"` // 最终结果
+}
+
+func (*LoadProgress_Percent) isLoadProgress_Update() {}
+
+func (*LoadProgress_Message) isLoadProgress_Update() {}
+
+func (*LoadProgress_Result) isLoadProgress_Update() {}
+
+type LoadResult struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Success bool   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	Detail  string `protobuf:"bytes,2,opt,name=detail,proto3" json:"detail,omitempty"`

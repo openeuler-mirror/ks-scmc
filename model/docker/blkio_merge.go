@@ -14,3 +14,9 @@ func blkioThrottlePath(containerID, fileBase string) string {
 
 // applyBlkioBpsPatch 按行写入 blkio.throttle.*_bps_device：
 // 每次 write 仅写一行 "major:minor bps\n"（bps=0 表示删除该设备条目）。
+// 注意：此类 cgroup 文件通常不支持一次写入多行（可能只处理第一行）。
+func applyBlkioBpsPatch(containerID, fileBase string, patch map[string]int64) error {
+	if len(patch) == 0 {
+		return nil
+	}
+	path := blkioThrottlePath(containerID, fileBase)

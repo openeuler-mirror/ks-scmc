@@ -369,3 +369,27 @@ func (*LoadRequest) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{5}
 }
 
+func (x *LoadRequest) GetTarPath() string {
+	if x != nil {
+		return x.TarPath
+	}
+	return ""
+}
+
+func (x *LoadRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+type LoadProgress struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Types that are assignable to Update:
+	//
+	//	*LoadProgress_Percent
+	//	*LoadProgress_Message
+	//	*LoadProgress_Result

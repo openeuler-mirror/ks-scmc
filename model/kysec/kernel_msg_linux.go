@@ -205,3 +205,8 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 	if magic != ksimcMsgMagic {
 		return nil, fmt.Errorf("ksimc: bad magic %#x", magic)
 	}
+	if length < 16 || length > 16+ksimcMsgMaxPayload {
+		return nil, fmt.Errorf("ksimc: bad length %d", length)
+	}
+	lim := int(length)
+	if n > lim {

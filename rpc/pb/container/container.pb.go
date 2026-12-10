@@ -1043,3 +1043,26 @@ func (x *InspectBackupReply) Reset() {
 	}
 }
 
+func (x *InspectBackupReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InspectBackupReply) ProtoMessage() {}
+
+func (x *InspectBackupReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[17]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InspectBackupReply.ProtoReflect.Descriptor instead.
+func (*InspectBackupReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{17}
+}
+

@@ -15,3 +15,8 @@ Safe Container V1.3 需要优化容器创建流程，允许用户在容器创建
 - `container-start-command-update`: 支持修改容器启动命令的 API 能力，包括更新逻辑、重启通知和操作审计
 
 ### Modified Capabilities
+None
+
+## Impact
+
+**Affected Code:**

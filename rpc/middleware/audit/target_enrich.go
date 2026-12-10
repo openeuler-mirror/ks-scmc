@@ -20,3 +20,9 @@ func enrichRuntimeLogTarget(logData *db.RuntimeLog, v proto.Message) {
 	case *container.StartRequest:
 		if isContainerLifecycleAudit(logData) && logData.EventType == int64(logging.EVENT_TYPE_START_CONTAINER) {
 			logData.Target = resolveContainerTargetFromLists(m.Ids)
+		}
+	case *container.StopRequest:
+		if isContainerLifecycleAudit(logData) && logData.EventType == int64(logging.EVENT_TYPE_STOP_CONTAINER) {
+			logData.Target = resolveContainerTargetFromLists(m.Ids)
+		}
+	case *container.RemoveRequest:

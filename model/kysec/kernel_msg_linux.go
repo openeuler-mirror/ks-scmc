@@ -532,3 +532,9 @@ func setNProcAccess(fd int, id, filePath []byte, add bool) error {
 			return os.ErrInvalid
 		}
 	}
+
+	var msgtype uint16
+	if add {
+		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_NET, NLMSG_ACTION_TYPE_ADD)
+	} else {
+		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_NET, NLMSG_ACTION_TYPE_DEL)

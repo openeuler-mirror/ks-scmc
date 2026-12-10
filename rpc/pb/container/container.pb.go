@@ -1205,3 +1205,26 @@ func (x *ListAppEntryRequest) GetNodeId() int64 {
 	if x != nil {
 		return x.NodeId
 	}
+	return 0
+}
+
+func (x *ListAppEntryRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+type ListAppEntryReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Apps []*AppEntry `protobuf:"bytes,1,rep,name=apps,proto3" json:"apps,omitempty"`
+}
+
+func (x *ListAppEntryReply) Reset() {
+	*x = ListAppEntryReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[20]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

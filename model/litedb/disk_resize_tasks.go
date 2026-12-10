@@ -191,3 +191,9 @@ func DeleteDiskResizeTaskByContainerID(containerID string) error {
 
 	return nil
 }
+
+// DeleteCompletedTasksByContainer 删除指定容器的已完成任务
+func DeleteCompletedTasksByContainer(containerID string) error {
+	db, err := getConn()
+	if err != nil {
+		return err

@@ -66,3 +66,70 @@ func GetIpcConfigByID(containerID string) (*IpcConfig, error) {
 	if result.Error != nil {
 		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
 			return nil, nil
+		}
+		return nil, result.Error
+	}
+
+	return &data, nil
+}
+
+// 通过 IPC 容器名称 返回记录
+func GetIpcConfigByName(name string) (*IpcConfig, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var data IpcConfig
+	result := db.First(&data, "container_name = ?", name)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+
+	return &data, nil
+}
+
+// 更新一条记录
+func UpdateIpcConfig(data *IpcConfig) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	// result := db.Model(data).Select("IPC").Updates(data)
+	result := db.Save(data)
+	if result.Error != nil {
+		return result.Error
+	}
+	return nil
+}
+
+// 返回所有的 IPC 记录信息
+func IpcConfigList() ([]*IpcConfig, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var data []*IpcConfig
+	if r := db.Find(&data); r.Error != nil {
+		return nil, r.Error
+	}
+
+	return data, nil
+}
+
+// 依据 ID 删除记录
+func IpcConfigRemoveByID(id int64) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	result := db.Where("id = ?", id).Delete(IpcConfig{})
+	if result.Error != nil {
+		return result.Error
+	}
+
+	return nil
+}

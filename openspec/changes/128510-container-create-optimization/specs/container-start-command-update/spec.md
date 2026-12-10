@@ -43,3 +43,9 @@ The system SHALL record all start command modification operations in the runtime
 - **THEN** 日志条目包含以下字段：
   - `event_type`: 207 (UPDATE_CONTAINER_START_COMMAND)
   - `event_module`: 2 (CONTAINER)
+  - `node_id`: 容器所在节点ID
+  - `user_id`: 执行修改的用户ID
+  - `target`: 容器名称
+  - `detail`: 包含原命令和新命令的 JSON 描述，例如：`{"old_command": "do.sh", "new_command": "custom-start.sh"}`
+
+### Requirement: Default start command

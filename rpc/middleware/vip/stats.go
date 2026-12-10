@@ -25,3 +25,9 @@ func (h *StatsHandler) TagRPC(ctx context.Context, info *stats.RPCTagInfo) conte
 }
 
 func (h *StatsHandler) HandleConn(context.Context, stats.ConnStats) {}
+func (h *StatsHandler) HandleRPC(context.Context, stats.RPCStats)   {}
+
+// GetServerIP 从 context 中提取服务端 IP（供拦截器内部使用）
+func GetServerIP(ctx context.Context) string {
+	if localAddr, ok := ctx.Value(localAddrKey).(net.Addr); ok {
+		if host, _, err := net.SplitHostPort(localAddr.String()); err == nil {

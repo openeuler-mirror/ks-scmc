@@ -316,3 +316,24 @@ type WrapperStream struct {
 
 func NewWrapperStream(ss grpc.ServerStream, ctx context.Context) grpc.ServerStream {
 	return &WrapperStream{
+		Ss:  ss,
+		Ctx: ctx,
+		msg: 0,
+	}
+}
+
+func (w *WrapperStream) Context() context.Context {
+	return w.Ctx
+}
+
+func (w *WrapperStream) RecvMsg(msg interface{}) error {
+	err := w.Ss.RecvMsg(msg)
+	if w.msg == 0 {
+		ctx := context.WithValue(w.Ctx, "message", msg)
+		w.Ctx = ctx
+		w.msg++
+	}
+
+	return err
+}
+

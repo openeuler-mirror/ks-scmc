@@ -26,3 +26,9 @@ The system SHALL allow管理员修改已创建容器的启动命令。容器启�
 - **WHEN** 管理员在容器配置页面查看启动命令
 - **THEN** 系统显示最近一次修改后的启动命令值
 - **AND** 如果容器已重启，显示最新应用的命令
+
+#### Scenario: Restart container to apply changes
+
+- **WHEN** 管理员执行容器重启操作
+- **THEN** 容器使用新的启动命令重新启动
+- **AND** UI 更新状态，移除"配置已修改"标识

@@ -279,3 +279,18 @@ func QueryUserByID(id interface{}) (*UserInfo, error) {
 	log.Debugf("db query user: RowsAffected=%v", result.RowsAffected)
 	if result.RowsAffected == 0 {
 		return nil, nil
+	}
+	return &userInfo, nil
+}
+
+func QueryUsers(ids []int64) ([]*UserInfo, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var users []*UserInfo
+	result := db.Find(&users, "id IN ?", ids)
+	if result.Error != nil {
+		log.Warn("QueryUsers db error: ", result.Error)
+		return nil, result.Error

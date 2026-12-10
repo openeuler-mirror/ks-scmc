@@ -32,3 +32,9 @@ const (
 	_iocTypeShift       = 8
 	_iocNrShift         = 0
 	_iocWrite           = 1
+)
+
+type ksimcIocPolicy struct {
+	MsgType    uint32
+	PayloadLen uint32
+	PayloadPtr uint64

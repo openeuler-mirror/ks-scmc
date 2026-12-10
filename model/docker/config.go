@@ -443,3 +443,27 @@ func SetContainerDiskLimit(key, containerID string, value string) error {
 		line := fmt.Sprintf("%s %d\n", devid, numValue)
 		if _, err := f.WriteString(line); err != nil {
 			log.Warnf("SetContainerDiskLimit write failed key=%s containerID=%s path=%s line=%q err=%v", key, containerID, path, line, err)
+			return err
+		}
+	}
+	log.Infof("SetContainerDiskLimit done key=%s containerID=%s path=%s", key, containerID, path)
+	return nil
+}
+
+/*
+func findProcessDevice(containerID string) (string, error) {
+	// 通过容器进程的cgroup信息查找
+	cgroupPath := filepath.Join("/sys/fs/cgroup/blkio/docker", containerID, "blkio.throttle.io_serviced")
+	data, err := ioutil.ReadFile(cgroupPath)
+	if err != nil {
+		return "", err
+	}
+
+	// 解析IO操作最多的设备
+	deviceMap := make(map[string]int)
+	scanner := bufio.NewScanner(strings.NewReader(string(data)))
+	for scanner.Scan() {
+		var devMajor, devMinor, count int
+		_, err := fmt.Sscanf(scanner.Text(), "%d:%d Read %d", &devMajor, &devMinor, &count)
+		if err != nil {
+			continue

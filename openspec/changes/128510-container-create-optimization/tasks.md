@@ -9,3 +9,8 @@
 ## 2. Generate gRPC Code
 
 - [ ] 2.1 Run `cd rpc && make` to regenerate protobuf code
+- [ ] 2.2 Verify new RPC method signatures in generated code
+- [ ] 2.3 Verify new event type constants in loggingpb
+
+## 3. Controller Handler Implementation
+

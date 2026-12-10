@@ -146,3 +146,24 @@ func (parser) RemoveUser(r *user.RemoveUserRequest) *db.RuntimeLog {
 	return &db.RuntimeLog{
 		EventType:   int64(logging.EVENT_TYPE_REMOVE_USER),
 		EventModule: int64(logging.EVENT_MODULE_USER),
+		Target:      fmt.Sprintf("用户数=%v", len(r.UserIds)),
+	}
+}
+
+func (parser) UpdateUser(r *user.UpdateUserRequest) *db.RuntimeLog {
+	l := &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_UPDATE_USER),
+		EventModule: int64(logging.EVENT_MODULE_USER),
+	}
+
+	if r.UserInfo != nil {
+		l.Target = r.UserInfo.LoginName
+	}
+
+	return l
+}
+
+func (parser) CreateNode(r *node.CreateRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_CREATE_NODE),
+		EventModule: int64(logging.EVENT_MODULE_NODE),

@@ -245,3 +245,9 @@ func GetAuditLog() {
 
 	fd := -1
 	path := ksimcDevicePath()
+	for {
+		if fd < 0 {
+			var err error
+			fd, err = unix.Open(path, unix.O_RDONLY|unix.O_CLOEXEC, 0)
+			if err != nil {
+				if errors.Is(err, unix.EBUSY) {

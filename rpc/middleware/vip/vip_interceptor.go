@@ -26,3 +26,9 @@ func UnaryInterceptor() grpc.UnaryServerInterceptor {
 		if serverIP == "" {
 			log.Warnf("Unable to obtain server IP, skipping validation, method=%s", info.FullMethod)
 			return handler(ctx, req)
+		}
+
+		if !isVIP(serverIP) {
+			log.Warnf("Non-VIP access attempt, serverIP=%s, method=%s", serverIP, info.FullMethod)
+			return nil, status.Errorf(codes.PermissionDenied, "请通过VIP登录系统")
+		}

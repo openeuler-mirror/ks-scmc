@@ -89,3 +89,8 @@
 1. **更新 proto 定义** (`rpc_proto/container.proto`)
    - 添加 `UpdateStartCommandRequest` 和 `UpdateStartCommandReply` 消息类型
    - 在 service Container 中添加 `UpdateStartCommand` RPC 方法
+
+2. **生成 gRPC 代码**
+   ```bash
+   cd rpc && make
+   ```

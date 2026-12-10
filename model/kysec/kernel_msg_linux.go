@@ -176,3 +176,9 @@ func readFullKsimc(fd int, buf []byte) error {
 				return io.EOF
 			}
 			return fmt.Errorf("ksimc: unexpected EOF after %d bytes", off)
+		}
+		off += n
+	}
+	return nil
+}
+

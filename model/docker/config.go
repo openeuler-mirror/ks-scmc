@@ -121,3 +121,28 @@ func writeConfigFile(fileName string, dataBuf map[string]interface{}) error {
 	return nil
 }
 
+func modifyEnvs(dataBuf map[string]interface{}, envs []string) {
+	if data, ok := dataBuf["Config"].(map[string]interface{}); ok {
+		if env, ok := data["Env"]; ok {
+			log.Debugf("old env:%+v, new env:%+v", env, envs)
+			dataBuf["Config"].(map[string]interface{})["Env"] = envs
+		}
+	}
+}
+
+/*
+ * IPC 共享， 修改 IPC 配置信息
+ * /config.v2.json 里面的 ShmPath 路径
+ * /hostconfig.json 里面的 IpcMode 字段
+ * "IpcMode":"container:f9873b27177a53b2b6a6da561fe9d56cc7508528a25ac0109c29f000daa11ae2"
+ * "ShmPath":"/var/lib/docker/containers/f9873b27177a53b2b6a6da561fe9d56cc7508528a25ac0109c29f000daa11ae2/mounts/shm"
+ * 其中 f9873b27177a53b2b6a6da561fe9d56cc7508528a25ac0109c29f000daa11ae2 为基准容器的容器ID
+ */
+func modifyIPC(dataBuf map[string]interface{}, containerId string, baseIPCID string) {
+	baseIPCID = strings.TrimSpace(baseIPCID)
+	dir, err := getDockerRootDir()
+	if err != nil {
+		log.Warnf("getDockerRootDir error: %v", err)
+		return
+	}
+

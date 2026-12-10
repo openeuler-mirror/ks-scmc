@@ -146,3 +146,28 @@ func modifyIPC(dataBuf map[string]interface{}, containerId string, baseIPCID str
 		return
 	}
 
+	// 修改 config.v2.json 里面的 ShmPath
+	shmPathValue := filepath.Join(dir, "containers", baseIPCID, "mounts", "shm")
+	if len(baseIPCID) == 0 {
+		shmPathValue = ""
+	}
+	_, ok := dataBuf["ShmPath"].(string)
+	if ok {
+		dataBuf["ShmPath"] = shmPathValue
+	}
+
+	// 修改 IpcMode
+	hostconfigPath := filepath.Join(dir, "containers", containerId, "hostconfig.json")
+	if _, err := os.Stat(hostconfigPath); os.IsNotExist(err) {
+		log.Warnf("find file : %s error!, err: %v", hostconfigPath, err)
+		return
+	}
+
+	hostconfigDataBuf, err := parseConfigFile(hostconfigPath)
+	if err != nil {
+		log.Warnf("parseConfigFile: %s, err: %v", hostconfigPath, err)
+		return
+	}
+
+	ipcModeValue := "container:" + baseIPCID
+	if len(baseIPCID) == 0 {

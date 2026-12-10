@@ -32,3 +32,9 @@ type DiskResizeTask struct {
 
 func (DiskResizeTask) TableName() string {
 	return "disk_resize_tasks"
+}
+
+// CreateDiskResizeTask 创建磁盘调整任务
+// 对于同一个容器，只保留最近的一个任务，删除该容器的其他旧任务（除了当前正在运行或待执行的）
+func CreateDiskResizeTask(task *DiskResizeTask) error {
+	if task == nil {

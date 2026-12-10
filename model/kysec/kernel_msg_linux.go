@@ -446,3 +446,9 @@ func freeProcListToKern(fd int, id []byte) error {
 	if id == nil || len(id) > ID_MAX_SIZE {
 		return os.ErrInvalid
 	}
+	var realID [ID_MAX_SIZE]byte
+	copy(realID[:], id)
+	buf := new(bytes.Buffer)
+	if binary.Write(buf, localEndian, realID) != nil ||
+		binary.Write(buf, localEndian, [WL_HASH_SIZE]byte{}) != nil ||
+		binary.Write(buf, localEndian, int32(0)) != nil ||

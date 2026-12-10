@@ -354,3 +354,9 @@ func updateWhiteListToKern(fd int, id, hash, name []byte, add bool) error {
 	padAfterName := (8 - (currentLen % 8)) % 8
 	if padAfterName > 0 {
 		padName := make([]byte, padAfterName)
+		if binary.Write(buf, localEndian, padName) != nil {
+			log.Warnf("updateWhiteListToKern to []byte err")
+			return os.ErrInvalid
+		}
+	}
+

@@ -81,3 +81,44 @@ func GetNetworkLimitByNic(containerID string, nic string) (*NetworkLimit, error)
 func DelNetworkLimit(containerID string) error {
 	db, err := getConn()
 	if err != nil {
+		return err
+	}
+
+	result := db.Where("container_id = ?", containerID).Delete(NetworkLimit{})
+	if result.Error != nil {
+		return result.Error
+	}
+
+	return nil
+}
+
+func DelNetworkLimitByDockNic(containerID, nic string) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	result := db.Where("container_id = ? AND docker_interface_name = ?", containerID, nic).Delete(NetworkLimit{})
+	if result.Error != nil {
+		return result.Error
+	}
+
+	return nil
+}
+
+func ListNetworkLimit(containerID string) ([]*NetworkLimit, error) {
+	if containerID == "" {
+		return nil, fmt.Errorf("invalid argument")
+	}
+
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+	var data []*NetworkLimit
+	if err := db.Where("container_id = ?", containerID).Find(&data).Error; err != nil {
+		log.Errorf("DB query network limit entries err: %v", err)
+		return nil, err
+	}
+	return data, nil
+}

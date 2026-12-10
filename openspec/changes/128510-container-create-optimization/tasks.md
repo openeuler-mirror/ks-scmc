@@ -24,3 +24,9 @@
 ## 4. Agent Handler Implementation
 
 - [ ] 4.1 Implement `UpdateStartCommand` in `server/agent/internal/container_handler.go`
+- [ ] 4.2 Update container config with new start command
+- [ ] 4.3 Save updated configuration to disk/DB
+- [ ] 4.4 Return success response with restart requirement notification
+
+## 5. Operation Logging
+

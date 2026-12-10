@@ -676,3 +676,8 @@ func UpdateProcList(containerId string, enable bool, add []ProcListEntry, del []
 func CleanWhiteList(containerId string) error {
 	fd, err := initKsimcPolicy()
 	if err != nil {
+		return err
+	}
+	_ = freeWhiteListToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_WL)
+	deinitKsimc(fd)
+	return nil

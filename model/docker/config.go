@@ -344,3 +344,27 @@ func getNonLoopBlockDeviceKeys() ([]string, error) {
 // 避免把「所有 loop」误设为根盘限速（额外盘 loop 由 applyExtraDiskBlkioLimits 单独写）。
 func isLoopBlockDevKey(devid string) bool {
 	parts := strings.Split(strings.TrimSpace(devid), ":")
+	if len(parts) != 2 {
+		return false
+	}
+	maj, err := strconv.ParseUint(parts[0], 10, 32)
+	if err != nil {
+		return false
+	}
+	return maj == 7
+}
+
+func SetContainerDiskLimit(key, containerID string, value string) error {
+	file, ok := setters[key]
+	if !ok {
+		log.Warnf("invalid key: %s", key)
+		return errors.New("invalid key: " + key)
+	}
+	log.Infof("SetContainerDiskLimit start key=%s containerID=%s value=%s", key, containerID, value)
+
+	var numValue int64
+	var err error
+	switch {
+	case key == "disk_rbw" || key == "disk_wbw":
+		var num float64
+		num, err = strconv.ParseFloat(value, 64)

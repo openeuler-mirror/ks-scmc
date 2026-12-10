@@ -279,3 +279,9 @@ func GetAuditLog() {
 			time.Sleep(2 * time.Second)
 			continue
 		}
+		if pfd[0].Revents&unix.POLLIN == 0 {
+			continue
+		}
+
+		buf, err := recvKsimcAuditPayload(fd)
+		if err != nil {

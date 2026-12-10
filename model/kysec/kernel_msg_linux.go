@@ -153,3 +153,9 @@ func initKsimcPolicy() (int, error) {
 		return -1, err
 	}
 	return fd, nil
+}
+
+func deinitKsimc(fd int) {
+	if fd >= 0 {
+		_ = unix.Close(fd)
+	}

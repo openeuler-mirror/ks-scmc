@@ -1855,3 +1855,26 @@ func (x *CreateBackupReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
+// Deprecated: Use CreateBackupReply.ProtoReflect.Descriptor instead.
+func (*CreateBackupReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{32}
+}
+
+type UpdateBackupRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId     int64  `protobuf:"varint,3,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Id         int64  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	BackupDesc string `protobuf:"bytes,2,opt,name=backup_desc,json=backupDesc,proto3" json:"backup_desc,omitempty"`
+}
+
+func (x *UpdateBackupRequest) Reset() {
+	*x = UpdateBackupRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[33]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}

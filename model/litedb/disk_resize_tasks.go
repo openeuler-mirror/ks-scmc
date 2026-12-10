@@ -129,3 +129,8 @@ func GetPendingDiskResizeTasks() ([]*DiskResizeTask, error) {
 		return nil, result.Error
 	}
 
+	return tasks, nil
+}
+
+// UpdateDiskResizeTaskStatus 更新任务状态
+func UpdateDiskResizeTaskStatus(taskID int64, status DiskResizeTaskStatus, errorMsg string) error {

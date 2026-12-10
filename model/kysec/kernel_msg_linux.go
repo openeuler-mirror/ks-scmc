@@ -635,3 +635,9 @@ func UpdateProcList(containerId string, enable bool, add []ProcListEntry, del []
 	fd, err := initKsimcPolicy()
 	if err != nil {
 		return err
+	}
+	defer deinitKsimc(fd)
+
+	if clear {
+		if err := freeProcListToKern(fd, []byte(containerId)); err != nil {
+			log.Warnf("free %v proc list err: %v", containerId, err)

@@ -1275,3 +1275,26 @@ func (x *AddAppEntryRequest) Reset() {
 	*x = AddAppEntryRequest{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_container_proto_msgTypes[21]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *AddAppEntryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddAppEntryRequest) ProtoMessage() {}
+
+func (x *AddAppEntryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[21]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+

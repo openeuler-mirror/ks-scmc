@@ -32,3 +32,9 @@ func UnaryInterceptor() grpc.UnaryServerInterceptor {
 			log.Warnf("Non-VIP access attempt, serverIP=%s, method=%s", serverIP, info.FullMethod)
 			return nil, status.Errorf(codes.PermissionDenied, "请通过VIP登录系统")
 		}
+		return handler(ctx, req)
+	}
+}
+
+// StreamInterceptor 流式版本
+func StreamInterceptor() grpc.StreamServerInterceptor {

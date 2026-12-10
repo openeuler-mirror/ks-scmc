@@ -517,3 +517,27 @@ func setContainerNetRbw(netRbw float64, containerPid string) error {
 	}
 	cmd := exec.Command("nsenter", tcArgs...)
 	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	if err := cmd.Run(); err != nil {
+		log.Infof("set container:%s netrbw err: %v", containerPid, err)
+		return err
+	}
+	return nil
+}
+// */
+
+func CompareMounts(src, dst []*pb.Mount) (map[string]*pb.Mount, bool) {
+	srcMap := make(map[string]*pb.Mount)
+	dstMap := make(map[string]*pb.Mount)
+	for _, v := range src {
+		if v != nil {
+			srcMap[v.Target] = v
+		}
+	}
+
+	for _, v := range dst {
+		if v != nil {
+			dstMap[v.Target] = v
+		}
+	}
+

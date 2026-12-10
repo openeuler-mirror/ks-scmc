@@ -250,3 +250,18 @@ func QueryUser(ctx context.Context, username string) (*UserInfo, error) {
 		return nil, err
 	}
 
+	var userInfo UserInfo
+	result := db.Where("username = ?", username).First(&userInfo)
+	if result.Error != nil {
+		log.Warn("QueryUser db error: ", result.Error)
+		return nil, result.Error
+	}
+
+	if result.RowsAffected == 0 {
+		return nil, nil
+	}
+	return &userInfo, nil
+}
+
+func QueryUserByID(id interface{}) (*UserInfo, error) {
+	db, err := getConn()

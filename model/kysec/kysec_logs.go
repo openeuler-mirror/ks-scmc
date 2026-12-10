@@ -50,3 +50,16 @@ func getAllIPs() ([]string, error) {
 			ip = ip.To4()
 			if ip == nil {
 				continue // 不是IPv4地址
+			}
+
+			ips = append(ips, ip.String())
+		}
+	}
+
+	if len(ips) == 0 {
+		return nil, fmt.Errorf("getAllIPs failed, no valid ip")
+	}
+	return ips, nil
+}
+
+/*

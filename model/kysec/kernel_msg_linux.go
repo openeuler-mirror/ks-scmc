@@ -584,3 +584,8 @@ func UpdateNprocProtection(containerId string, enable bool, addfilePath []string
 	if err := setStatusToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_NET, enable); err != nil {
 		log.Warnf("set %v white list status([%v]) err: %v", containerId, enable, err)
 	}
+
+	for _, delfile := range delfilePath {
+		filePath := strings.TrimSpace(delfile)
+		if err := setNProcAccess(fd, []byte(containerId), []byte(filePath), false); err != nil {
+			log.Warnf("del %v NProc file(%v) access err: %v", containerId, filePath, err)

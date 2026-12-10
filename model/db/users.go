@@ -442,3 +442,18 @@ func RemoveSession(userID interface{}, sessionKey, source string) error {
 	return nil
 }
 
+func QuerySession(userID interface{}, sessionKey string) (*UserSession, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var data UserSession
+	result := db.Where("user_id = ? AND session_key = ?", userID, sessionKey).First(&data)
+	if err := result.Error; err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return nil, nil
+		}
+		log.Warnf("QuerySession user_id=%v session_key=%v err=%v", userID, sessionKey, err)
+		return nil, translateError(err)
+	}

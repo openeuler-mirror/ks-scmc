@@ -434,3 +434,9 @@ func freeWhiteListToKern(fd int, id []byte, who int) error {
 		binary.Write(buf, localEndian, int32(0)) != nil ||
 		binary.Write(buf, localEndian, []byte{}) != nil {
 		log.Warnf("freeWhiteListToKern to []byte err")
+		return os.ErrInvalid
+	}
+
+	msgtype := setNlmsgType(NLMSG_COM_TYPE_REQUEST, who, NLMSG_ACTION_TYPE_FREE)
+
+	return sendKsimcPolicy(fd, buf.Bytes(), msgtype)

@@ -31,3 +31,8 @@ func (h *StatsHandler) HandleRPC(context.Context, stats.RPCStats)   {}
 func GetServerIP(ctx context.Context) string {
 	if localAddr, ok := ctx.Value(localAddrKey).(net.Addr); ok {
 		if host, _, err := net.SplitHostPort(localAddr.String()); err == nil {
+			return host
+		}
+	}
+	return ""
+}

@@ -220,3 +220,18 @@ func RemoveUsers(users []*UserInfo) error {
 	}
 
 	result := db.Delete(&users)
+	if result.Error != nil {
+		log.Warnf("db delete users err=%v", err)
+		return result.Error
+	}
+
+	return nil
+}
+
+func ListUser() ([]*UserInfo, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var users []*UserInfo

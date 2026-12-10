@@ -45,3 +45,9 @@
 
 ## 7. Testing
 
+- [ ] 7.1 Write unit test for `UpdateStartCommand` handler
+- [ ] 7.2 Write integration test for end-to-end flow
+- [ ] 7.3 Verify operation log entry format
+- [ ] 7.4 Test error handling (invalid container, network failure)
+- [ ] 7.5 Test restart flow applies new start command
+

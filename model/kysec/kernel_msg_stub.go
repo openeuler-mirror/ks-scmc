@@ -15,3 +15,8 @@ func GetAuditLog() {
 	if !atomic.CompareAndSwapUint32(&auditLogStarted, 0, 1) {
 		log.Warnf("GetAuditLog already started, ignore duplicate call")
 		return
+	}
+	log.Warnf("GetAuditLog: /dev/ksimc is only supported on linux, skipping")
+}
+
+func UpdateNprocProtection(containerId string, enable bool, addfilePath []string, delfilePath []string) error {

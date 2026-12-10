@@ -20,3 +20,9 @@ The system SHALL allow管理员修改已创建容器的启动命令。容器启�
 - **WHEN** 尝试修改已删除或不存在的容器的启动命令
 - **THEN** 系统返回错误消息 "容器不存在"
 - **AND** 不记录操作日志
+
+#### Scenario: View updated start command
+
+- **WHEN** 管理员在容器配置页面查看启动命令
+- **THEN** 系统显示最近一次修改后的启动命令值
+- **AND** 如果容器已重启，显示最新应用的命令

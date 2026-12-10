@@ -452,3 +452,8 @@ func freeProcListToKern(fd int, id []byte) error {
 	if binary.Write(buf, localEndian, realID) != nil ||
 		binary.Write(buf, localEndian, [WL_HASH_SIZE]byte{}) != nil ||
 		binary.Write(buf, localEndian, int32(0)) != nil ||
+		binary.Write(buf, localEndian, []byte{}) != nil {
+		log.Warnf("freeProcListToKern to []byte err")
+		return os.ErrInvalid
+	}
+	msgtype := setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_PL, NLMSG_ACTION_TYPE_FREE)

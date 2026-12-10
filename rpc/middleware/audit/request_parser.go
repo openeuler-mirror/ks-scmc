@@ -273,3 +273,24 @@ func (parser) UpdateImage(r *image.UpdateRequest) *db.RuntimeLog {
 
 	if r.Info != nil && r.Info.Name != "" {
 		if r.Info.Version != "" {
+			l.Target = fmt.Sprintf("%s:%s", r.Info.Name, r.Info.Version)
+		} else {
+			l.Target = r.Info.Name
+		}
+	} else {
+		l.Target = fmt.Sprintf("%v", r.ImageId)
+	}
+
+	return l
+}
+
+func (parser) RemoveImage(r *image.RemoveRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_REMOVE_IMAGE),
+		EventModule: int64(logging.EVENT_MODULE_IMAGE),
+		Target:      fmt.Sprintf("%v", r.ImageIds),
+	}
+}
+
+func (parser) ApproveImage(r *image.ApproveRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{

@@ -1692,3 +1692,27 @@ func (*KillAppEntryRequest) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{29}
 }
 
+func (x *KillAppEntryRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *KillAppEntryRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *KillAppEntryRequest) GetAppId() int64 {
+	if x != nil {
+		return x.AppId
+	}
+	return 0
+}
+
+type KillAppEntryReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache

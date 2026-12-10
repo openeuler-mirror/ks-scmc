@@ -589,3 +589,9 @@ func UpdateNprocProtection(containerId string, enable bool, addfilePath []string
 		filePath := strings.TrimSpace(delfile)
 		if err := setNProcAccess(fd, []byte(containerId), []byte(filePath), false); err != nil {
 			log.Warnf("del %v NProc file(%v) access err: %v", containerId, filePath, err)
+		}
+	}
+
+	return nil
+}
+

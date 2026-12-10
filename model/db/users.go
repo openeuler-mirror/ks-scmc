@@ -398,3 +398,18 @@ func CheckUserSession(userID, sessionKey string) (*UserSession, error) {
 
 func RemoveAllSessionsByUserID(userID interface{}) error {
 	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	result := db.Where("user_id = ?", userID).Delete(&UserSession{})
+	if result.Error != nil {
+		log.Warnf("RemoveAllSessionsByUserID user_id=%v error=%v", userID, result.Error)
+		return result.Error
+	}
+
+	if result.RowsAffected < 1 {
+		/* 没有记录不影响，打印告警日志即可 */
+		log.Warnf("RemoveAllSessionsByUserID user_id=%v affected rows=%d (no sessions found)", userID, result.RowsAffected)
+	}
+

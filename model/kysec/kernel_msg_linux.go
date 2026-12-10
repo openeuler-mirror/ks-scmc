@@ -90,3 +90,9 @@ func ksimcDevicePath() string {
 	return "/dev/ksimc"
 }
 
+func setNlmsgType(x, y, z int) uint16 {
+	return uint16(((x) << 12) | ((y) << 8) | ((z) << 4))
+}
+
+// 与 policy-tools 一致：PROCESS(WL)、NET 走 ioctl；FILE(AC)、PROCESS_PATH(PL) 走带帧 write。
+func policyPreferIoctl(msgType uint16) bool {

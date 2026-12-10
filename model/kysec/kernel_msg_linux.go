@@ -406,3 +406,8 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 	if padAfter > 0 {
 		padBytes := make([]byte, padAfter)
 		if binary.Write(buf, localEndian, padBytes) != nil {
+			log.Warnf("updateProcListToKern to []byte err")
+			return os.ErrInvalid
+		}
+	}
+

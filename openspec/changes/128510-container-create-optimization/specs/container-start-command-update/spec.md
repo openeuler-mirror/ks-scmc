@@ -9,3 +9,9 @@ The system SHALL allow管理员修改已创建容器的启动命令。容器启�
 #### Scenario: Update container start command successfully
 
 - **WHEN** 管理员在容器配置页面 edit start command field (e.g., changed from `do.sh` to `custom-start.sh`)
+- **AND** 点击"保存"按钮提交更新
+- **THEN** 系统返回成功消息 "修改成功，需重启容器后生效"
+- **AND** 操作日志记录中包含事件类型 `UPDATE_CONTAINER_START_COMMAND (207)`
+- **AND** 日志中记录变更前后的启动命令值
+- **AND** UI 显示"配置已修改"状态标识
+

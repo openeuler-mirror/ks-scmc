@@ -428,3 +428,17 @@ func RemoveSession(userID interface{}, sessionKey, source string) error {
 		result := db.Model(UserSession{}).Where("user_id = ?", userID).
 			Updates(map[string]interface{}{"session_key": "", "source": "", "expired_at": 0, "updated_at": now})
 	*/
+	result := db.Where("user_id = ? AND source = ?", userID, source).Delete(&UserSession{})
+	if result.Error != nil {
+		log.Warnf("RemoveSession user_id=%v error=%v", userID, result.Error)
+		return result.Error
+	}
+
+	if result.RowsAffected < 1 {
+		/* 没有记录不影响，打印告警日志即可 */
+		log.Warnf("RemoveSession user_id=%v session=%s affected rows=%d", userID, sessionKey, result.RowsAffected)
+	}
+
+	return nil
+}
+

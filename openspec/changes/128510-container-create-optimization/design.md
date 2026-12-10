@@ -55,3 +55,8 @@
 
 **Alternative considered**: 审计日志中间件自动捕获，但会丢失具体的启动命令变更详情。
 
+### 4. 无需修改数据库表结构
+
+**Decision**: 使用现有 `container` 表的 `cmd` 字段（或通过 `ContainerConfigs` 的 cmd 字段存储）。
+
+**Rationale**:

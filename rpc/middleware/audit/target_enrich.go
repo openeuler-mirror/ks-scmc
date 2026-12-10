@@ -59,3 +59,9 @@ func isContainerLifecycleAudit(logData *db.RuntimeLog) bool {
 	switch logData.EventType {
 	case int64(logging.EVENT_TYPE_START_CONTAINER),
 		int64(logging.EVENT_TYPE_STOP_CONTAINER),
+		int64(logging.EVENT_TYPE_REMOVE_CONTAINER),
+		int64(logging.EVENT_TYPE_RESTART_CONTAINER):
+		return true
+	default:
+		return false
+	}

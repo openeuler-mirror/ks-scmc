@@ -285,3 +285,9 @@ func GetAuditLog() {
 
 		buf, err := recvKsimcAuditPayload(fd)
 		if err != nil {
+			if errors.Is(err, io.EOF) {
+				log.Warnf("GetAuditLog: EOF on %s", path)
+				_ = unix.Close(fd)
+				fd = -1
+				time.Sleep(2 * time.Second)
+				continue

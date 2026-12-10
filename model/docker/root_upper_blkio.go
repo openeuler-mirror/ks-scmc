@@ -48,3 +48,9 @@ func BlkioDeviceKeyForUpperImageLoop(containerID string) (string, error) {
 		return "", err
 	}
 	rd := uint64(st.Rdev)
+	maj := (rd & 0x00000000000fff00) >> 8
+	maj |= (rd & 0xfffff00000000000) >> 32
+	min := (rd & 0x00000000000000ff)
+	min |= (rd & 0x00000000fff00000) >> 12
+	return fmt.Sprintf("%d:%d", maj, min), nil
+}

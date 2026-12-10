@@ -78,3 +78,8 @@ func CreateDiskResizeTask(task *DiskResizeTask) error {
 
 	// 创建新任务
 	result = tx.Create(task)
+	if result.Error != nil {
+		tx.Rollback()
+		log.Errorf("Failed to create disk resize task: %v", result.Error)
+		return result.Error
+	}

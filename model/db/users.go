@@ -413,3 +413,18 @@ func RemoveAllSessionsByUserID(userID interface{}) error {
 		log.Warnf("RemoveAllSessionsByUserID user_id=%v affected rows=%d (no sessions found)", userID, result.RowsAffected)
 	}
 
+	log.Infof("RemoveAllSessionsByUserID user_id=%v deleted all sessions, total rows=%d", userID, result.RowsAffected)
+	return nil
+}
+
+func RemoveSession(userID interface{}, sessionKey, source string) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	/*
+		now := time.Now().Unix()
+		result := db.Model(UserSession{}).Where("user_id = ?", userID).
+			Updates(map[string]interface{}{"session_key": "", "source": "", "expired_at": 0, "updated_at": now})
+	*/

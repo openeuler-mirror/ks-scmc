@@ -457,3 +457,9 @@ func freeProcListToKern(fd int, id []byte) error {
 		return os.ErrInvalid
 	}
 	msgtype := setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_PL, NLMSG_ACTION_TYPE_FREE)
+	return sendKsimcPolicy(fd, buf.Bytes(), msgtype)
+}
+
+func CleanProcList(containerId string) error {
+	fd, err := initKsimcPolicy()
+	if err != nil {

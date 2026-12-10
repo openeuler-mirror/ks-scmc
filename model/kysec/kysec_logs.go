@@ -63,3 +63,16 @@ func getAllIPs() ([]string, error) {
 }
 
 /*
+ * 获取本机 nodeid
+ */
+
+func getNodeInfos() (int64, string, string, error) {
+	ips, err := getAllIPs()
+	if err != nil {
+		return 0, "", "", err
+	}
+	nodes, err := db.ListNodes()
+	if err != nil {
+		return 0, "", "", err
+	}
+

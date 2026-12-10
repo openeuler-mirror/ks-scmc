@@ -1112,3 +1112,26 @@ func (x *AppEntry) ProtoReflect() protoreflect.Message {
 	}
 	return mi.MessageOf(x)
 }
+
+// Deprecated: Use AppEntry.ProtoReflect.Descriptor instead.
+func (*AppEntry) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *AppEntry) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *AppEntry) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *AppEntry) GetName() string {
+	if x != nil {
+		return x.Name

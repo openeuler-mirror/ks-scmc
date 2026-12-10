@@ -400,3 +400,9 @@ func updateProcListToKern(fd int, id, hash, path []byte, add bool) error {
 		log.Warnf("updateProcListToKern to []byte err")
 		return os.ErrInvalid
 	}
+
+	currentLen := WL_HASH_SIZE + 4 + 4 + len(path)
+	padAfter := (8 - (currentLen % 8)) % 8
+	if padAfter > 0 {
+		padBytes := make([]byte, padAfter)
+		if binary.Write(buf, localEndian, padBytes) != nil {

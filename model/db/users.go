@@ -205,3 +205,18 @@ func RemoveUser(ctx context.Context, userId int64) error {
 	if err != nil {
 		return err
 	}
+
+	if result := db.WithContext(ctx).Delete(&UserInfo{}, userId); result.Error != nil {
+		return result.Error
+	}
+
+	return nil
+}
+
+func RemoveUsers(users []*UserInfo) error {
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	result := db.Delete(&users)

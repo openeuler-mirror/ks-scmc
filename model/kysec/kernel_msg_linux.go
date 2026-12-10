@@ -50,3 +50,8 @@ func ksimcIOCPolicy() uint {
 	return ksimcIOC(_iocWrite, uintptr(ksimcIocMagic), 1, sz)
 }
 
+var auditLogStarted uint32
+var ksimcSendSeq uint32
+
+const (
+	NLMSG_COM_TYPE_REQUEST = 3

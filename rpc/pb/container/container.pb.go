@@ -21,3 +21,26 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+type BACKUP_STATUS int32
+
+const (
+	BACKUP_STATUS_ONGOING BACKUP_STATUS = 0 // 备份中
+	BACKUP_STATUS_SUCCEED BACKUP_STATUS = 1 // 成功
+	BACKUP_STATUS_FAILED  BACKUP_STATUS = 2 // 失败
+)
+
+// Enum value maps for BACKUP_STATUS.
+var (
+	BACKUP_STATUS_name = map[int32]string{
+		0: "ONGOING",
+		1: "SUCCEED",
+		2: "FAILED",
+	}
+	BACKUP_STATUS_value = map[string]int32{
+		"ONGOING": 0,
+		"SUCCEED": 1,
+		"FAILED":  2,
+	}
+)
+

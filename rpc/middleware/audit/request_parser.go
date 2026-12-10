@@ -40,3 +40,25 @@ func (p parser) Parse(v interface{}) *db.RuntimeLog {
 		return p.UpdateRole(m)
 	case *node.CreateRequest:
 		return p.CreateNode(m)
+	case *node.UpdateRequest:
+		return p.UpdateNode(m)
+	case *node.RemoveRequest:
+		return p.RemoveNode(m)
+	case *container.RemoveRequest:
+		return p.RemoveContainer(m)
+	case *container.RestartRequest:
+		return p.RestartContainer(m)
+	case *container.CreateRequest:
+		return p.CreateContainer(m)
+	case *container.StartRequest:
+		return p.StartContainer(m)
+	case *container.StopRequest:
+		return p.StopContainer(m)
+	case *image.RemoveRequest:
+		return p.RemoveImage(m)
+	case *image.ApproveRequest:
+		return p.ApproveImage(m)
+	case *image.UploadRequest:
+		return p.UploadImage(m)
+	case *image.UpdateRequest:
+		return p.UpdateImage(m)

@@ -231,3 +231,24 @@ func (parser) StopContainer(r *container.StopRequest) *db.RuntimeLog {
 	}
 	return &db.RuntimeLog{
 		EventType:   int64(logging.EVENT_TYPE_STOP_CONTAINER),
+		EventModule: int64(logging.EVENT_MODULE_CONTAINER),
+		Target:      target,
+	}
+}
+
+func (parser) RestartContainer(r *container.RestartRequest) *db.RuntimeLog {
+	target := ""
+	for _, id := range r.Ids {
+		target += fmt.Sprintf("%v;", id.ContainerIds)
+	}
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_RESTART_CONTAINER),
+		EventModule: int64(logging.EVENT_MODULE_CONTAINER),
+		Target:      target,
+	}
+}
+
+func (parser) UploadImage(r *image.UploadRequest) *db.RuntimeLog {
+	l := &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_UPLOAD_IMAGE),
+		EventModule: int64(logging.EVENT_MODULE_IMAGE),

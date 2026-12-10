@@ -111,3 +111,9 @@
 ### 部署
 
 1. 先更新 Controller 服务（包含新 RPC 方法）
+2. 登录 MySQL 确认 `containers` 表包含 `cmd` 字段
+3. 部署新的 GUI 版本
+
+### Rollback Strategy
+
+如需回滚：

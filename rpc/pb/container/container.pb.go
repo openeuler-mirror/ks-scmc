@@ -1600,3 +1600,26 @@ func (x *RunAppEntryRequest) GetNodeId() int64 {
 
 func (x *RunAppEntryRequest) GetContainerId() string {
 	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *RunAppEntryRequest) GetAppId() int64 {
+	if x != nil {
+		return x.AppId
+	}
+	return 0
+}
+
+type RunAppEntryReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *RunAppEntryReply) Reset() {
+	*x = RunAppEntryReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[28]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

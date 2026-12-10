@@ -1716,3 +1716,26 @@ func (x *KillAppEntryRequest) GetAppId() int64 {
 type KillAppEntryReply struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *KillAppEntryReply) Reset() {
+	*x = KillAppEntryReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[30]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *KillAppEntryReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*KillAppEntryReply) ProtoMessage() {}
+
+func (x *KillAppEntryReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[30]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

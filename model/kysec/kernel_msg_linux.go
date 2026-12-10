@@ -119,3 +119,8 @@ func ksimcIoctlPolicy(fd int, msgType uint16, payload []byte) error {
 
 func ksimcWriteFramed(fd int, payload []byte, msgType uint16) error {
 	if len(payload) == 0 || len(payload) > ksimcMsgMaxPayload {
+		return os.ErrInvalid
+	}
+	seq := atomic.AddUint32(&ksimcSendSeq, 1)
+	total := uint32(16 + len(payload))
+	buf := make([]byte, total)

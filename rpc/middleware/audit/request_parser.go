@@ -337,3 +337,24 @@ func (w *WrapperStream) RecvMsg(msg interface{}) error {
 	return err
 }
 
+func (w *WrapperStream) SendMsg(msg interface{}) error {
+	err := w.Ss.SendMsg(msg)
+	if w.msg == 0 {
+		ctx := context.WithValue(w.Ctx, "message", msg)
+		w.Ctx = ctx
+		w.msg++
+	}
+	return err
+}
+
+func (w *WrapperStream) SendHeader(md metadata.MD) error {
+	return w.Ss.SendHeader(md)
+}
+
+func (w *WrapperStream) SetHeader(md metadata.MD) error {
+	return w.Ss.SetHeader(md)
+}
+
+func (w *WrapperStream) SetTrailer(md metadata.MD) {
+	w.Ss.SetTrailer(md)
+}

@@ -1391,3 +1391,26 @@ func (x *UpdateAppEntryRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
+// Deprecated: Use UpdateAppEntryRequest.ProtoReflect.Descriptor instead.
+func (*UpdateAppEntryRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *UpdateAppEntryRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *UpdateAppEntryRequest) GetApp() *AppEntry {
+	if x != nil {
+		return x.App
+	}
+	return nil
+}
+
+type UpdateAppEntryReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields

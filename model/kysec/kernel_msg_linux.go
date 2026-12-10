@@ -670,3 +670,9 @@ func UpdateProcList(containerId string, enable bool, add []ProcListEntry, del []
 		}
 	}
 
+	return nil
+}
+
+func CleanWhiteList(containerId string) error {
+	fd, err := initKsimcPolicy()
+	if err != nil {

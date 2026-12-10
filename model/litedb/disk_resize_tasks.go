@@ -220,3 +220,8 @@ func HasPendingDiskResizeTask(containerID string) bool {
 	result := db.Model(&DiskResizeTask{}).
 		Where("container_id = ? AND status IN ?", containerID, []int{
 			int(DiskResizeTaskStatusPending),
+			int(DiskResizeTaskStatusRunning),
+		}).
+		Count(&count)
+
+	if result.Error != nil {

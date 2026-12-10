@@ -572,3 +572,9 @@ func UpdateNprocProtection(containerId string, enable bool, addfilePath []string
 	if err != nil {
 		return err
 	}
+	defer deinitKsimc(fd)
+
+	for _, addfile := range addfilePath {
+		filePath := strings.TrimSpace(addfile)
+		if err := setNProcAccess(fd, []byte(containerId), []byte(filePath), true); err != nil {
+			log.Warnf("add %v NProc file(%v) access err: %v", containerId, filePath, err)

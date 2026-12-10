@@ -354,3 +354,17 @@ func CreateSession(u *UserInfo, sessionKey, source string) (old *UserSession, er
 			}).Create(&sess).Error
 			if err != nil {
 				log.Warnf("db create session: %v", err)
+				return err
+			}
+		*/
+		log.Debugf("db create session %+v", sess)
+
+		return nil
+	})
+
+	return old, err
+}
+
+func CheckUserSession(userID, sessionKey string) (*UserSession, error) {
+	db, err := getConn()
+	if err != nil {

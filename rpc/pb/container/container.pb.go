@@ -207,3 +207,26 @@ type ContainerLimit struct {
 }
 
 func (x *ContainerLimit) Reset() {
+	*x = ContainerLimit{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[2]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerLimit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerLimit) ProtoMessage() {}
+
+func (x *ContainerLimit) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[2]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}

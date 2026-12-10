@@ -541,3 +541,28 @@ func CompareMounts(src, dst []*pb.Mount) (map[string]*pb.Mount, bool) {
 		}
 	}
 
+	if len(srcMap) != len(dstMap) {
+		return dstMap, false
+	}
+
+	// compare key
+	for k := range srcMap {
+		if _, ok := dstMap[k]; !ok {
+			return dstMap, false
+		}
+	}
+
+	//  compare value
+	for k, v := range srcMap {
+		m := dstMap[k]
+		if v != nil && m != nil {
+			if v.Source != m.Source || v.Target != m.Target || v.ReadOnly != m.ReadOnly || v.Type != m.Type {
+				return dstMap, false
+			}
+		} else if v != m { // nil -- !nil
+			return dstMap, false
+		}
+	}
+
+	return nil, true
+}

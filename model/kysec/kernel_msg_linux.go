@@ -337,3 +337,9 @@ func updateWhiteListToKern(fd int, id, hash, name []byte, add bool) error {
 	if name != nil {
 		namelen = int32(len(name))
 	}
+
+	pad := make([]byte, 4)
+
+	buf := new(bytes.Buffer)
+	if binary.Write(buf, localEndian, realID) != nil ||
+		binary.Write(buf, localEndian, realHash) != nil ||

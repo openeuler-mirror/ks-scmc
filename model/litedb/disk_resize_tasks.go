@@ -208,3 +208,9 @@ func DeleteCompletedTasksByContainer(containerID string) error {
 
 	return nil
 }
+
+// HasPendingDiskResizeTask 检查容器是否有待执行的磁盘调整任务
+func HasPendingDiskResizeTask(containerID string) bool {
+	db, err := getConn()
+	if err != nil {
+		return false

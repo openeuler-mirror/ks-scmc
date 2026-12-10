@@ -225,3 +225,9 @@ func HasPendingDiskResizeTask(containerID string) bool {
 		Count(&count)
 
 	if result.Error != nil {
+		log.Warnf("Failed to check disk resize task: container=%s err=%v", containerID, result.Error)
+		return false
+	}
+
+	return count > 0
+}

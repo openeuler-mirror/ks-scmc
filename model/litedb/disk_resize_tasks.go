@@ -174,3 +174,9 @@ func DeleteDiskResizeTask(taskID int64) error {
 	}
 
 	return nil
+}
+
+// DeleteDiskResizeTaskByContainerID 删除容器的所有磁盘调整任务
+func DeleteDiskResizeTaskByContainerID(containerID string) error {
+	db, err := getConn()
+	if err != nil {

@@ -509,3 +509,9 @@ func setFileAccessToKern(fd int, id, filePath []byte, add bool) error {
 func setNProcAccess(fd int, id, filePath []byte, add bool) error {
 	if id == nil || filePath == nil || len(id) > ID_MAX_SIZE {
 		return os.ErrInvalid
+	}
+
+	var realID [ID_MAX_SIZE]byte
+	copy(realID[:], id)
+	pad := make([]byte, 4)
+	buf := new(bytes.Buffer)

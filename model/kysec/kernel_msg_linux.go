@@ -101,3 +101,9 @@ func policyPreferIoctl(msgType uint16) bool {
 }
 
 func ksimcIoctlPolicy(fd int, msgType uint16, payload []byte) error {
+	if len(payload) == 0 || len(payload) > ksimcMsgMaxPayload {
+		return os.ErrInvalid
+	}
+	var iop ksimcIocPolicy
+	iop.MsgType = uint32(msgType)
+	iop.PayloadLen = uint32(len(payload))

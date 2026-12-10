@@ -265,3 +265,17 @@ func QueryUser(ctx context.Context, username string) (*UserInfo, error) {
 
 func QueryUserByID(id interface{}) (*UserInfo, error) {
 	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var userInfo UserInfo
+	result := db.First(&userInfo, id)
+	if result.Error != nil {
+		log.Warn("QueryUserByID db error: ", result.Error)
+		return nil, result.Error
+	}
+
+	log.Debugf("db query user: RowsAffected=%v", result.RowsAffected)
+	if result.RowsAffected == 0 {
+		return nil, nil

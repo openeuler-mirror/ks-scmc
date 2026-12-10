@@ -60,3 +60,9 @@ The system SHALL use `do.sh` as the default start command for newly created cont
 #### Scenario: Create container with custom command
 
 - **WHEN** 创建新容器时指定了自定义启动命令
+- **THEN** 容器的启动命令设置为指定的命令
+
+### Requirement: Agent-side start command update
+
+The agent service SHALL apply the updated start command to the container configuration when the update request is received.
+

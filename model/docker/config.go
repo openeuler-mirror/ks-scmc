@@ -196,3 +196,27 @@ func modifyMounts(dataBuf map[string]interface{}, mounts map[string]*pb.Mount) {
 				deleteKey = append(deleteKey, k)
 			} else {
 				// 替换value
+				if value, ok := v.(map[string]interface{}); ok {
+					value["RW"] = !mounts[k].ReadOnly
+					value["Source"] = mounts[k].Source
+					value["Type"] = mounts[k].Type
+					if spec, ok := value["Spec"].(map[string]interface{}); ok {
+						spec["ReadOnly"] = mounts[k].ReadOnly
+						spec["Source"] = mounts[k].Source
+						spec["Type"] = mounts[k].Type
+					}
+					data[k] = value
+				}
+			}
+		}
+
+		// 删除新数据内没有的key
+		for _, k := range deleteKey {
+			delete(data, k)
+		}
+
+		for k, v := range mounts {
+			// 新增
+			if _, ok := data[k]; !ok {
+				spec := make(map[string]interface{})
+				spec["ReadOnly"] = v.ReadOnly

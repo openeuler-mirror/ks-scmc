@@ -19,3 +19,8 @@
 - [ ] 3.3 Query node by ID and establish agent connection
 - [ ] 3.4 Forward request to agent's UpdateStartCommand
 - [ ] 3.5 Record operation log via `db.CreateRuntimeLog` after successful update
+- [ ] 3.6 Handle error cases (container not found, network errors, etc.)
+
+## 4. Agent Handler Implementation
+
+- [ ] 4.1 Implement `UpdateStartCommand` in `server/agent/internal/container_handler.go`

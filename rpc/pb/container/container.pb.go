@@ -1437,3 +1437,26 @@ func (x *UpdateAppEntryReply) ProtoReflect() protoreflect.Message {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
 			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateAppEntryReply.ProtoReflect.Descriptor instead.
+func (*UpdateAppEntryReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{24}
+}
+
+type RemoveAppEntryRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64   `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerId string  `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	AppIds      []int64 `protobuf:"varint,3,rep,packed,name=app_ids,json=appIds,proto3" json:"app_ids,omitempty"`
+}
+
+func (x *RemoveAppEntryRequest) Reset() {
+	*x = RemoveAppEntryRequest{}

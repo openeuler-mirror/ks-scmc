@@ -1623,3 +1623,26 @@ func (x *RunAppEntryReply) Reset() {
 	if protoimpl.UnsafeEnabled {
 		mi := &file_container_proto_msgTypes[28]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RunAppEntryReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAppEntryReply) ProtoMessage() {}
+
+func (x *RunAppEntryReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[28]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunAppEntryReply.ProtoReflect.Descriptor instead.

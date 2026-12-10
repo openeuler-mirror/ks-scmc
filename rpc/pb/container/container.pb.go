@@ -1576,3 +1576,27 @@ func (*RunAppEntryRequest) ProtoMessage() {}
 
 func (x *RunAppEntryRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[27]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunAppEntryRequest.ProtoReflect.Descriptor instead.
+func (*RunAppEntryRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *RunAppEntryRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *RunAppEntryRequest) GetContainerId() string {
+	if x != nil {

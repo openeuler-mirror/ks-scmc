@@ -77,3 +77,8 @@ The agent service SHALL apply the updated start command to the container configu
 - **WHEN** 启动命令更新完成
 - **THEN** Agent 返回响应，包含重启提示信息
 
+## MODIFIED Requirements
+
+None.
+
+## REMOVED Requirements

@@ -171,3 +171,28 @@ func modifyIPC(dataBuf map[string]interface{}, containerId string, baseIPCID str
 
 	ipcModeValue := "container:" + baseIPCID
 	if len(baseIPCID) == 0 {
+		ipcModeValue = "private"
+	}
+	_, hok := hostconfigDataBuf["IpcMode"].(string)
+	if hok {
+		hostconfigDataBuf["IpcMode"] = ipcModeValue
+	}
+	if err = writeConfigFile(hostconfigPath, hostconfigDataBuf); err != nil {
+		log.Warnf("update %s, err: %v", hostconfigPath, err)
+		return
+	}
+
+	return
+}
+
+func modifyMounts(dataBuf map[string]interface{}, mounts map[string]*pb.Mount) {
+	data, ok := dataBuf["MountPoints"].(map[string]interface{})
+	log.Debugf("old mounts:%+v, new mounts:%+v", data, mounts)
+	if ok {
+		var deleteKey []string
+		for k, v := range data {
+			// k不在新数据内
+			if _, ok := mounts[k]; !ok {
+				deleteKey = append(deleteKey, k)
+			} else {
+				// 替换value

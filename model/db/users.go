@@ -72,3 +72,18 @@ type UserSession struct {
 	CreatedAt  int64 `gorm:"autoCreateTime"`
 	UpdatedAt  int64 `gorm:"autoUpdateTime"`
 }
+
+type UserRoleInfo struct {
+	UserInfo
+	PermsJSON []*Perm `gorm:"serializer:json"`
+}
+
+func (UserRoleInfo) TableName() string {
+	return "user_infos"
+}
+
+type UserLoginFail struct {
+	ID        int64
+	UserID    int64
+	Source    string
+	FailCnt   int32

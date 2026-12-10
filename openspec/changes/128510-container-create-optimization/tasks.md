@@ -51,3 +51,8 @@
 - [ ] 7.4 Test error handling (invalid container, network failure)
 - [ ] 7.5 Test restart flow applies new start command
 
+## 8. Documentation
+
+- [ ] 8.1 Update API documentation with new `UpdateStartCommand` method
+- [ ] 8.2 Add user guide for modifying container start command
+- [ ] 8.3 Document the restart requirement in release notes

@@ -176,3 +176,18 @@ func UpdateLoginFailCount(userID int64, source string) error {
 
 func CreateUser(ctx context.Context, userInfo *UserInfo) error {
 	db, err := getConn()
+	if err != nil {
+		return err
+	}
+
+	if result := db.WithContext(ctx).Create(&userInfo); result.Error != nil {
+		return translateError(result.Error)
+	}
+
+	return nil
+}
+
+func UpdateUser(ctx context.Context, userInfo *UserInfo) error {
+	db, err := getConn()
+	if err != nil {
+		return err

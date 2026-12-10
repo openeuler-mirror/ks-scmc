@@ -63,3 +63,67 @@ func (KyConfig) GormDBDataType(db *gorm.DB, field *schema.Field) string {
 	}
 }
 
+// ContainerOutConfig 包含需要存储的容器配置
+type ContainerOutConfig struct {
+	ID            int64    `gorm:"primaryKey;not null"`
+	ContainerID   string   `gorm:"unique"`
+	ContainerName string   `gorm:"unique"`
+	Config        KyConfig `gorm:"column:config"` // 存储JSON的字段
+	CreatedAt     int64    `gorm:"autoCreateTime"`
+	UpdateAt      int64    `gorm:"autoUpdateTime"`
+}
+
+// 可选：设置表名
+func (ContainerOutConfig) TableName() string {
+	return "container_out_configs"
+}
+
+// 插入新的容器配置
+func CreateContainerOutConfig(data *ContainerOutConfig) error {
+	if data == nil {
+		return nil
+	}
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+	result := db.Create(data)
+	if result.Error != nil {
+		log.Warnf("db create ContainerOutConfig err: %v", result.Error)
+		return result.Error
+	}
+	return nil
+}
+
+// 根据容器ID查询配置
+func GetContainerOutConfig(containerID string) (*ContainerOutConfig, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var config ContainerOutConfig
+	result := db.Where("container_id = ?", containerID).First(&config)
+	if result.Error != nil {
+		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
+			return nil, nil
+		}
+		return nil, result.Error
+	}
+
+	return &config, nil
+}
+
+// 根据容器名查询配置
+func GetContainerOutConfigByName(containerName string) (*ContainerOutConfig, error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	var config ContainerOutConfig
+	result := db.Where("container_name = ?", containerName).First(&config)
+	if result.Error != nil {
+		return nil, result.Error
+	}
+

@@ -26,3 +26,9 @@ func BlkioDeviceKeyForUpperImageLoop(containerID string) (string, error) {
 	output, err := cmd.Output()
 	if err != nil {
 		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {
+			return "", nil
+		}
+		return "", err
+	}
+	out := strings.TrimSpace(string(output))
+	if out == "" {

@@ -25,3 +25,8 @@ func applyBlkioBpsPatch(containerID, fileBase string, patch map[string]int64) er
 	}
 	f, err := os.OpenFile(path, os.O_WRONLY, 0)
 	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	keys := make([]string, 0, len(patch))

@@ -47,3 +47,28 @@ func getDockerRootDir() (string, error) {
 	if err != nil {
 		log.Errorf("docker.Client err:%s", err)
 		return "", err
+	}
+
+	info, err := cli.Info(context.Background())
+	if err != nil {
+		log.Errorf("cli.Info err:%s", err)
+		return "", err
+	}
+
+	dockerRootDir = info.DockerRootDir
+	log.Infof("DockerRootDir:%v", dockerRootDir)
+	return dockerRootDir, nil
+}
+
+func parseConfigFile(fileName string) (map[string]interface{}, error) {
+	dataBuf := make(map[string]interface{})
+	buffer, err := readConfigFile(fileName)
+	if err != nil {
+		return dataBuf, err
+	}
+	if err = json.Unmarshal([]byte(buffer), &dataBuf); err != nil {
+		log.Errorf("Json解析失败！error info:%v, buffer:%+v", err, string(buffer))
+		return dataBuf, err
+	}
+
+	return dataBuf, nil

@@ -9,3 +9,8 @@ import (
 
 // contextKey 是私有类型，避免 key 冲突
 type contextKey string
+
+// LocalAddrKey 导出供外部使用（如拦截器），但一般不直接导出，而是通过函数访问
+const localAddrKey = contextKey("vip-local-addr")
+
+// StatsHandler 实现 stats.Handler，在连接建立时将本地地址注入 context

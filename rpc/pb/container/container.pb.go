@@ -1739,3 +1739,26 @@ func (x *KillAppEntryReply) ProtoReflect() protoreflect.Message {
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use KillAppEntryReply.ProtoReflect.Descriptor instead.
+func (*KillAppEntryReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{30}
+}
+
+type CreateBackupRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerId string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	BackupDesc  string `protobuf:"bytes,3,opt,name=backup_desc,json=backupDesc,proto3" json:"backup_desc,omitempty"`
+	BackupName  string `protobuf:"bytes,4,opt,name=backup_name,json=backupName,proto3" json:"backup_name,omitempty"`
+}
+

@@ -704,3 +704,9 @@ func UpdateFileAccess(containerId string, enable bool, addfilePath []string, del
 		if err := setFileAccessToKern(fd, []byte(containerId), []byte(filePath), false); err != nil {
 			log.Warnf("del %v file(%v) access err: %v", containerId, filePath, err)
 		}
+	}
+
+	return nil
+}
+
+func CleanFileAccess(containerId string) error {

@@ -35,3 +35,8 @@
 - [ ] 5.3 Verify log entry appears in runtime_logs table
 - [ ] 5.4 Test log audit trail with database query
 
+## 6. Frontend Implementation
+
+- [ ] 6.1 Add `UpdateStartCommand` call in `ks-scmc-gui/src/base/interface/container.cpp`
+- [ ] 6.2 Add start command edit field in configuration page
+- [ ] 6.3 Implement "修改成功，需重启容器后生效" toast notification

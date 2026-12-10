@@ -291,3 +291,9 @@ func GetAuditLog() {
 				fd = -1
 				time.Sleep(2 * time.Second)
 				continue
+			}
+			log.Warnf("GetAuditLog: recv: %v", err)
+			_ = unix.Close(fd)
+			fd = -1
+			time.Sleep(2 * time.Second)
+			continue

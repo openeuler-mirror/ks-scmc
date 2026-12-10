@@ -681,3 +681,9 @@ func CleanWhiteList(containerId string) error {
 	_ = freeWhiteListToKern(fd, []byte(containerId), NLMSG_FUNC_TYPE_WL)
 	deinitKsimc(fd)
 	return nil
+}
+
+func UpdateFileAccess(containerId string, enable bool, addfilePath []string, delfilePath []string) error {
+	fd, err := initKsimcPolicy()
+	if err != nil {
+		return err

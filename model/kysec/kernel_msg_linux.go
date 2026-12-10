@@ -228,3 +228,8 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 	if n != lim {
 		return nil, fmt.Errorf("ksimc: length mismatch %d/%d", n, length)
 	}
+	rem := lim - 16
+	if rem <= 0 {
+		return nil, nil
+	}
+	out := make([]byte, rem)

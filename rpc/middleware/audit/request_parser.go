@@ -167,3 +167,25 @@ func (parser) CreateNode(r *node.CreateRequest) *db.RuntimeLog {
 	return &db.RuntimeLog{
 		EventType:   int64(logging.EVENT_TYPE_CREATE_NODE),
 		EventModule: int64(logging.EVENT_MODULE_NODE),
+		Target:      r.Name,
+	}
+}
+
+func (parser) RemoveNode(r *node.RemoveRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_REMOVE_NODE),
+		EventModule: int64(logging.EVENT_MODULE_NODE),
+		Target:      fmt.Sprintf("%v", r.Ids),
+	}
+}
+
+func (parser) UpdateNode(r *node.UpdateRequest) *db.RuntimeLog {
+	return &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_UPDATE_NODE),
+		EventModule: int64(logging.EVENT_MODULE_NODE),
+		Target:      fmt.Sprintf("%v", r.NodeId),
+	}
+}
+
+func (parser) CreateContainer(r *container.CreateRequest) *db.RuntimeLog {
+	l := &db.RuntimeLog{

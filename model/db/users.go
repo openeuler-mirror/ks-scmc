@@ -294,3 +294,18 @@ func QueryUsers(ids []int64) ([]*UserInfo, error) {
 	if result.Error != nil {
 		log.Warn("QueryUsers db error: ", result.Error)
 		return nil, result.Error
+	}
+
+	return users, nil
+}
+
+func CreateSession(u *UserInfo, sessionKey, source string) (old *UserSession, err error) {
+	db, err := getConn()
+	if err != nil {
+		return nil, err
+	}
+
+	err = db.Transaction(func(tx *gorm.DB) error {
+		var o UserSession
+		if err := tx.Where("user_id = ? AND source = ?", u.ID, source).First(&o).Error; err != nil {
+			if err != gorm.ErrRecordNotFound {

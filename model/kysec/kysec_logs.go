@@ -168,3 +168,16 @@ func FetchKernelLogs() {
 
 			detail = detail + strings.TrimSpace(adtLog.Path) + " 操作结果:"
 			if adtLog.Result == 0 {
+				detail = detail + "放行"
+			} else if adtLog.Result == 1 {
+				detail = detail + "拒绝"
+			} else {
+				log.Warnf("FetchKernelLogs invalide Result value: %d", adtLog.Result)
+				continue
+			}
+		} else if adtLog.Type == 4 {
+			// 程序进程列表（PL）相关：按需求，告警内容固定为“对应容器被篡改”
+			evType = logging.EVENT_TYPE_WARN_ILLEGAL_CONTAINER
+			detail = "容器被篡改"
+			sub := strings.Trim(string(adtLog.Sub[:]), "\x00")
+			p := strings.TrimSpace(adtLog.Path)

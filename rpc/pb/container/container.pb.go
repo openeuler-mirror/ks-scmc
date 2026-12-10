@@ -903,3 +903,26 @@ func (x *ExportBackupRequest) GetDescription() string {
 type ExportBackupReply struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data       []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	ImgSize    int64  `protobuf:"varint,2,opt,name=img_size,json=imgSize,proto3" json:"img_size,omitempty"`
+	ImgName    string `protobuf:"bytes,3,opt,name=img_name,json=imgName,proto3" json:"img_name,omitempty"`
+	ImgVersion string `protobuf:"bytes,4,opt,name=img_version,json=imgVersion,proto3" json:"img_version,omitempty"`
+}
+
+func (x *ExportBackupReply) Reset() {
+	*x = ExportBackupReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[15]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ExportBackupReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExportBackupReply) ProtoMessage() {}
+

@@ -578,3 +578,27 @@ func (x *UnpauseRequest) GetNodeId() int64 {
 	if x != nil {
 		return x.NodeId
 	}
+	return 0
+}
+
+func (x *UnpauseRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+type UnpauseReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UnpauseReply) Reset() {
+	*x = UnpauseReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}

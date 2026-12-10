@@ -339,3 +339,18 @@ func CreateSession(u *UserInfo, sessionKey, source string) (old *UserSession, er
 			return translateError(err)
 		}
 
+		RemoveUserLoginFail(u.ID, source)
+		/*
+			u.FailCnt = 0
+			u.LockUntil = 0
+			if err := tx.Save(u).Error; err != nil {
+				log.Errorf("clear user=%v FailCnt/LockUntil: %v", u.ID, err)
+				return err
+			}
+
+			err := tx.Clauses(clause.OnConflict{
+				Columns:   []clause.Column{{Name: "user_id"}},
+				DoUpdates: clause.AssignmentColumns([]string{"session_key", "source", "expired_at"}),
+			}).Create(&sess).Error
+			if err != nil {
+				log.Warnf("db create session: %v", err)

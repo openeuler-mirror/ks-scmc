@@ -21,3 +21,8 @@ func isVIP(ip string) bool {
 
 // UnaryInterceptor 返回一元拦截器，验证请求是否通过 VIP 进入
 func UnaryInterceptor() grpc.UnaryServerInterceptor {
+	return func(ctx context.Context, req interface{}, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (interface{}, error) {
+		serverIP := GetServerIP(ctx)
+		if serverIP == "" {
+			log.Warnf("Unable to obtain server IP, skipping validation, method=%s", info.FullMethod)
+			return handler(ctx, req)

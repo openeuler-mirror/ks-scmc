@@ -37,3 +37,9 @@ func CleanWhiteList(containerId string) error {
 
 func UpdateFileAccess(containerId string, enable bool, addfilePath []string, delfilePath []string) error {
 	return fmt.Errorf("ksimc: linux only")
+}
+
+func CleanFileAccess(containerId string) error {
+	return fmt.Errorf("ksimc: linux only")
+}
+

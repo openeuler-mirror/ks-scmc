@@ -549,3 +549,9 @@ func setStatusToKern(fd int, id []byte, who int, enabled bool) error {
 	}
 
 	buf := new(bytes.Buffer)
+
+	var realID [ID_MAX_SIZE]byte
+	copy(realID[:], id)
+	var isOn int32
+	if enabled {
+		isOn = 1

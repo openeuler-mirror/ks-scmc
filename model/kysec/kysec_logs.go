@@ -24,3 +24,16 @@ func getAllIPs() ([]string, error) {
 		return nil, err
 	}
 
+	for _, iface := range ifaces {
+		if iface.Flags&net.FlagUp == 0 {
+			continue // 接口未激活
+		}
+
+		addrs, err := iface.Addrs()
+		if err != nil {
+			continue
+		}
+
+		for _, addr := range addrs {
+			var ip net.IP
+			switch v := addr.(type) {

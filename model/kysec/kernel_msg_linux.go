@@ -664,3 +664,9 @@ func UpdateProcList(containerId string, enable bool, add []ProcListEntry, del []
 		if err != nil {
 			log.Warnf("decode %v err: %v", e.HashHex, err)
 			continue
+		}
+		if err := updateProcListToKern(fd, []byte(containerId), decoded, []byte(e.Path), false); err != nil {
+			log.Warnf("del %v proc list ([%v] %v) err: %v", containerId, e.HashHex, e.Path, err)
+		}
+	}
+

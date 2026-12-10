@@ -44,3 +44,9 @@ func ksimcIOC(dir, typ, nr, size uintptr) uint {
 	return uint((dir << _iocDirShift) | (size << _iocSizeShift) | (typ << _iocTypeShift) | (nr << _iocNrShift))
 }
 
+func ksimcIOCPolicy() uint {
+	var z ksimcIocPolicy
+	sz := uintptr(unsafe.Sizeof(z))
+	return ksimcIOC(_iocWrite, uintptr(ksimcIocMagic), 1, sz)
+}
+

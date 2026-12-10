@@ -186,3 +186,8 @@ func DeleteDiskResizeTaskByContainerID(containerID string) error {
 	result := db.Where("container_id = ?", containerID).Delete(&DiskResizeTask{})
 	if result.Error != nil {
 		log.Errorf("Failed to delete disk resize tasks by container: container=%s err=%v", containerID, result.Error)
+		return result.Error
+	}
+
+	return nil
+}

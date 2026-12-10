@@ -687,3 +687,9 @@ func UpdateFileAccess(containerId string, enable bool, addfilePath []string, del
 	fd, err := initKsimcPolicy()
 	if err != nil {
 		return err
+	}
+	defer deinitKsimc(fd)
+
+	for _, filePath := range addfilePath {
+		if err := setFileAccessToKern(fd, []byte(containerId), []byte(filePath), true); err != nil {
+			log.Warnf("add %v file(%v) access err: %v", containerId, filePath, err)

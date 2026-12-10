@@ -73,3 +73,8 @@ var localEndian binary.ByteOrder = binary.LittleEndian
 func init() {
 	buf := [2]byte{}
 	*(*uint16)(unsafe.Pointer(&buf[0])) = uint16(0x1234)
+	switch buf {
+	case [2]byte{0x34, 0x12}:
+		localEndian = binary.LittleEndian
+	case [2]byte{0x12, 0x34}:
+		localEndian = binary.BigEndian

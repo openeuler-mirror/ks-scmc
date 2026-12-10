@@ -14,3 +14,8 @@
 
 ## 3. Controller Handler Implementation
 
+- [ ] 3.1 Implement `UpdateStartCommand` in `server/controller/internal/container_handler.go`
+- [ ] 3.2 Add input validation (node_id, container_id, cmd)
+- [ ] 3.3 Query node by ID and establish agent connection
+- [ ] 3.4 Forward request to agent's UpdateStartCommand
+- [ ] 3.5 Record operation log via `db.CreateRuntimeLog` after successful update

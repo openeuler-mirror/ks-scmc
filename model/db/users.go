@@ -131,3 +131,18 @@ func RemoveUserLoginFail(userID int64, source string) error {
 
 	if result.RowsAffected < 1 {
 		log.Infof("RemoveUserLocked user_id=%v source=%s affected rows=%d (no record deleted)",
+			userID, source, result.RowsAffected)
+	}
+
+	return nil
+}
+
+// 更新记录
+func UpdateLoginFailCount(userID int64, source string) error {
+	if userID <= 0 || source == "" {
+		return errors.New("userID或source不能为空")
+	}
+
+	db, err := getConn()
+	if err != nil {
+		return err

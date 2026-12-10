@@ -81,3 +81,9 @@ func resolveContainerTargetFromLists(lists []*container.ContainerIdList) string 
 			if n := names[cid]; n != "" {
 				parts = append(parts, n)
 			} else {
+				parts = append(parts, cid)
+			}
+		}
+	}
+	return strings.Join(parts, ";")
+}

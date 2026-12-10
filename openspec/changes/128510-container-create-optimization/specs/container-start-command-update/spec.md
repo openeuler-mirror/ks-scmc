@@ -66,3 +66,8 @@ The system SHALL use `do.sh` as the default start command for newly created cont
 
 The agent service SHALL apply the updated start command to the container configuration when the update request is received.
 
+#### Scenario: Agent updates container config
+
+- **WHEN** Controller 传入新的启动命令
+- **THEN** Agent 更新本地容器配置文件/元数据
+- **AND** 返回更新成功响应

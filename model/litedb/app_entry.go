@@ -26,3 +26,31 @@ func AddAppEntry(e *AppEntry) error {
 	}
 	if err := db.Create(&e).Error; err != nil {
 		log.Errorf("db create container configs %v", err)
+		return err
+	}
+	return nil
+}
+
+func RemoveAppEntry(ids []int64) error {
+	if len(ids) == 0 {
+		return nil
+	}
+
+	db, err := getConn()
+	if err != nil {
+		return err
+	}
+	if err := db.Where("id IN ?", ids).Delete(AppEntry{}).Error; err != nil {
+		log.Errorf("db remove app entries ids=%v err=%v", ids, err)
+		return err
+	}
+	return nil
+}
+
+func UpdateAppEntry(e *AppEntry) error {
+	if e == nil {
+		return nil
+	}
+
+	db, err := getConn()
+	if err != nil {

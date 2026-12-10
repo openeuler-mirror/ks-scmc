@@ -188,3 +188,8 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 	if err != nil {
 		if errors.Is(err, unix.EINTR) {
 			return recvKsimcAuditPayload(fd)
+		}
+		return nil, err
+	}
+	if n == 0 {
+		return nil, io.EOF

@@ -19,3 +19,24 @@ import (
 type parser struct{}
 
 func (p parser) Parse(v interface{}) *db.RuntimeLog {
+	switch m := v.(type) {
+	case *user.LoginRequest:
+		return p.Login(m)
+	case *user.LogoutRequest:
+		return p.Logout(m)
+	case *user.UpdatePasswordRequest:
+		return p.UpdatePassword(m)
+	case *user.CreateUserRequest:
+		return p.CreateUser(m)
+	case *user.RemoveUserRequest:
+		return p.RemoveUser(m)
+	case *user.UpdateUserRequest:
+		return p.UpdateUser(m)
+	case *user.CreateRoleRequest:
+		return p.CreateRole(m)
+	case *user.RemoveRoleRequest:
+		return p.RemoveRole(m)
+	case *user.UpdateRoleRequest:
+		return p.UpdateRole(m)
+	case *node.CreateRequest:
+		return p.CreateNode(m)

@@ -239,3 +239,9 @@ func recvKsimcAuditPayload(fd int) ([]byte, error) {
 
 func GetAuditLog() {
 	if !atomic.CompareAndSwapUint32(&auditLogStarted, 0, 1) {
+		log.Warnf("GetAuditLog already started, ignore duplicate call")
+		return
+	}
+
+	fd := -1
+	path := ksimcDevicePath()

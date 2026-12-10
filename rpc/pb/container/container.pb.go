@@ -114,3 +114,26 @@ func (*SetHostsRequest) Descriptor() ([]byte, []int) {
 }
 
 func (x *SetHostsRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *SetHostsRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *SetHostsRequest) GetContainerExtrahosts() []string {
+	if x != nil {
+		return x.ContainerExtrahosts
+	}
+	return nil
+}
+
+type SetQuotaRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache

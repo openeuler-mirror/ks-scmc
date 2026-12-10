@@ -117,3 +117,9 @@ func GetPendingDiskResizeTasks() ([]*DiskResizeTask, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	var tasks []*DiskResizeTask
+	result := db.Where("status IN ?", []int{
+		int(DiskResizeTaskStatusPending),
+		int(DiskResizeTaskStatusRunning),
+	}).

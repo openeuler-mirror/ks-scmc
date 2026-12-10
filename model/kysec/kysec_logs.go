@@ -142,3 +142,16 @@ func FetchKernelLogs() {
 				log.Warnf("FetchKernelLogs invalide Op value: %d", adtLog.Op)
 				continue
 			}
+
+			detail = detail + strings.TrimSpace(adtLog.Path) + " 操作结果:"
+			if adtLog.Result == 0 {
+				detail = detail + "放行"
+			} else if adtLog.Result == 1 {
+				detail = detail + "拒绝"
+			} else {
+				log.Warnf("FetchKernelLogs invalide Result value: %d", adtLog.Result)
+				continue
+			}
+		} else if adtLog.Type == 2 {
+			evType = logging.EVENT_TYPE_WARN_FILE_LIST
+			detail = detail + "文件保护:"

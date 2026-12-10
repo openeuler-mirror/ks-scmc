@@ -26,3 +26,8 @@ None
 - `common/tasks/` - 可能需要添加容器重启相关任务
 - `server/controller/controller.go` - 可能需要注册新的后台任务
 
+**API Changes:**
+- 新增 `UpdateContainerStartCommand` gRPC 方法
+- 前端需要修改 UI 以支持启动命令编辑和重启触发
+
+**Database:**

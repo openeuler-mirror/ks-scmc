@@ -184,3 +184,26 @@ func (x *SetQuotaRequest) GetNodeId() int64 {
 }
 
 func (x *SetQuotaRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *SetQuotaRequest) GetContainerLimit() *ContainerLimit {
+	if x != nil {
+		return x.ContainerLimit
+	}
+	return nil
+}
+
+type ContainerLimit struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NetRbw float64 `protobuf:"fixed64,1,opt,name=net_rbw,json=netRbw,proto3" json:"net_rbw,omitempty"`
+	NetWbw float64 `protobuf:"fixed64,2,opt,name=net_wbw,json=netWbw,proto3" json:"net_wbw,omitempty"`
+}
+
+func (x *ContainerLimit) Reset() {

@@ -207,3 +207,16 @@ func FetchKernelLogs() {
 		if strings.Trim(string(adtLog.Id[:]), "\x00") == "localhost" {
 			evModule = logging.EVENT_MODULE_NONE
 		} else {
+			evModule = logging.EVENT_MODULE_CONTAINER
+			containerId = strings.Trim(string(adtLog.Id[:]), "\x00")
+			cfgs, err := litedb.GetContainerConfig(containerId)
+			if err == nil {
+				containerName = cfgs.ContainerName
+			}
+		}
+
+		nodeinfo := fmt.Sprintf("%s(%s)", node_name, address)
+		warnLogs = append(warnLogs, &db.WarnLog{
+			EventType:     int64(evType),
+			EventModule:   int64(evModule),
+			NodeId:        int64(node_id),

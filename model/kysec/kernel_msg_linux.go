@@ -492,3 +492,9 @@ func setFileAccessToKern(fd int, id, filePath []byte, add bool) error {
 		padName := make([]byte, padAfterName)
 		if binary.Write(buf, localEndian, padName) != nil {
 			log.Warnf("setFileAccessToKern to []byte err")
+			return os.ErrInvalid
+		}
+	}
+
+	var msgtype uint16
+	if add {

@@ -360,3 +360,9 @@ func updateWhiteListToKern(fd int, id, hash, name []byte, add bool) error {
 		}
 	}
 
+	var msgtype uint16
+	if add {
+		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_WL, NLMSG_ACTION_TYPE_ADD)
+	} else {
+		msgtype = setNlmsgType(NLMSG_COM_TYPE_REQUEST, NLMSG_FUNC_TYPE_WL, NLMSG_ACTION_TYPE_DEL)
+	}

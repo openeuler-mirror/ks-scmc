@@ -331,3 +331,9 @@ func updateWhiteListToKern(fd int, id, hash, name []byte, add bool) error {
 
 	var realID [ID_MAX_SIZE]byte
 	copy(realID[:], id)
+	var realHash [WL_HASH_SIZE]byte
+	copy(realHash[:], hash)
+	var namelen int32
+	if name != nil {
+		namelen = int32(len(name))
+	}

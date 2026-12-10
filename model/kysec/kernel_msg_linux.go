@@ -297,3 +297,8 @@ func GetAuditLog() {
 			fd = -1
 			time.Sleep(2 * time.Second)
 			continue
+		}
+		if len(buf) == 0 {
+			continue
+		}
+

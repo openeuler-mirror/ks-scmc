@@ -146,3 +146,8 @@ func UpdateDiskResizeTaskStatus(taskID int64, status DiskResizeTaskStatus, error
 		updates["started_at"] = time.Now().Unix()
 	} else if status == DiskResizeTaskStatusCompleted || status == DiskResizeTaskStatusFailed {
 		updates["completed_at"] = time.Now().Unix()
+	}
+	if errorMsg != "" {
+		updates["error_message"] = errorMsg
+	}
+

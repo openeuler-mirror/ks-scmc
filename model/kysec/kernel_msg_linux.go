@@ -38,3 +38,9 @@ type ksimcIocPolicy struct {
 	MsgType    uint32
 	PayloadLen uint32
 	PayloadPtr uint64
+}
+
+func ksimcIOC(dir, typ, nr, size uintptr) uint {
+	return uint((dir << _iocDirShift) | (size << _iocSizeShift) | (typ << _iocTypeShift) | (nr << _iocNrShift))
+}
+

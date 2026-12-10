@@ -43,3 +43,9 @@ func StreamInterceptor() grpc.StreamServerInterceptor {
 		if serverIP == "" {
 			log.Warnf("Stream RPC: unable to obtain server IP, skipping validation, method=%s", info.FullMethod)
 		} else if !isVIP(serverIP) {
+			log.Warnf("Stream RPC: non-VIP access attempt, serverIP=%s, method=%s", serverIP, info.FullMethod)
+			return status.Errorf(codes.PermissionDenied, "请通过VIP登录系统")
+		}
+		return handler(srv, ss)
+	}
+}

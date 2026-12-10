@@ -252,3 +252,24 @@ func (parser) UploadImage(r *image.UploadRequest) *db.RuntimeLog {
 	l := &db.RuntimeLog{
 		EventType:   int64(logging.EVENT_TYPE_UPLOAD_IMAGE),
 		EventModule: int64(logging.EVENT_MODULE_IMAGE),
+	}
+
+	if r.Info != nil && r.Info.Name != "" {
+		if r.Info.Version != "" {
+			l.Target = fmt.Sprintf("%s:%s", r.Info.Name, r.Info.Version)
+		} else {
+			l.Target = r.Info.Name
+		}
+	}
+
+	return l
+}
+
+func (parser) UpdateImage(r *image.UpdateRequest) *db.RuntimeLog {
+	l := &db.RuntimeLog{
+		EventType:   int64(logging.EVENT_TYPE_UPDATE_IMAGE),
+		EventModule: int64(logging.EVENT_MODULE_IMAGE),
+	}
+
+	if r.Info != nil && r.Info.Name != "" {
+		if r.Info.Version != "" {

@@ -1135,3 +1135,27 @@ func (x *AppEntry) GetContainerId() string {
 func (x *AppEntry) GetName() string {
 	if x != nil {
 		return x.Name
+	}
+	return ""
+}
+
+func (x *AppEntry) GetExePath() string {
+	if x != nil {
+		return x.ExePath
+	}
+	return ""
+}
+
+func (x *AppEntry) GetIsGui() bool {
+	if x != nil {
+		return x.IsGui
+	}
+	return false
+}
+
+func (x *AppEntry) GetIsRunning() bool {
+	if x != nil {
+		return x.IsRunning
+	}
+	return false
+}

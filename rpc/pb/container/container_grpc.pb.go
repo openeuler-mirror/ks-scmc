@@ -249,3 +249,45 @@ func (x *containerLoadImageClient) Recv() (*LoadProgress, error) {
 	if err := x.ClientStream.RecvMsg(m); err != nil {
 		return nil, err
 	}
+	return m, nil
+}
+
+func (c *containerClient) SetContainerExtraHosts(ctx context.Context, in *SetHostsRequest, opts ...grpc.CallOption) (*SetHostsReply, error) {
+	out := new(SetHostsReply)
+	err := c.cc.Invoke(ctx, Container_SetContainerExtraHosts_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) SetContainerQuota(ctx context.Context, in *SetQuotaRequest, opts ...grpc.CallOption) (*SetQuotaReply, error) {
+	out := new(SetQuotaReply)
+	err := c.cc.Invoke(ctx, Container_SetContainerQuota_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) CreateBackup(ctx context.Context, in *CreateBackupRequest, opts ...grpc.CallOption) (*CreateBackupReply, error) {
+	out := new(CreateBackupReply)
+	err := c.cc.Invoke(ctx, Container_CreateBackup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) UpdateBackup(ctx context.Context, in *UpdateBackupRequest, opts ...grpc.CallOption) (*UpdateBackupReply, error) {
+	out := new(UpdateBackupReply)
+	err := c.cc.Invoke(ctx, Container_UpdateBackup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) ResumeBackup(ctx context.Context, in *ResumeBackupRequest, opts ...grpc.CallOption) (*ResumeBackupReply, error) {
+	out := new(ResumeBackupReply)
+	err := c.cc.Invoke(ctx, Container_ResumeBackup_FullMethodName, in, out, opts...)

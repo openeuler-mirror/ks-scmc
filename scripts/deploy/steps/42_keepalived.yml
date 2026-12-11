@@ -26,3 +26,9 @@
     dest: /etc/keepalived/scripts/check_service.sh
     owner: root
     group: root
+    mode: '0755'
+
+- name: KEEPALIVED 服务属性配置支持重启
+  shell: |
+    mkdir -p /etc/systemd/system/keepalived.service.d
+    cat > /etc/systemd/system/keepalived.service.d/restart.conf << EOF

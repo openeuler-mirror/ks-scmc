@@ -87,3 +87,8 @@
     src: "/tmp/ks-scmc-ssl-sync/{{ ansible_play_hosts_all[0] }}/etc/ks-scmc/ssl/public-key.pem"
     dest: "/etc/ks-scmc/ssl/public-key.pem"
     owner: root
+    group: root
+    mode: "0644"
+    remote_src: false
+- name: CONTROLLER 启动后台服务
+  service: name=ks-scmc-controller state=restarted enabled=true

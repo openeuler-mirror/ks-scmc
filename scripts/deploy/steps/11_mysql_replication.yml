@@ -49,3 +49,15 @@
     LOCAL_IO_OK=false
     LOCAL_SQL_OK=false
     REMOTE_IO_OK=false
+    REMOTE_SQL_OK=false
+
+    if echo "$LOCAL_STATUS" | grep -q "Slave_IO_Running: Yes"; then
+      LOCAL_IO_OK=true
+    fi
+    if echo "$LOCAL_STATUS" | grep -q "Slave_SQL_Running: Yes"; then
+      LOCAL_SQL_OK=true
+    fi
+    if echo "$REMOTE_STATUS" | grep -q "Slave_IO_Running: Yes"; then
+      REMOTE_IO_OK=true
+    fi
+    if echo "$REMOTE_STATUS" | grep -q "Slave_SQL_Running: Yes"; then

@@ -43,3 +43,48 @@ type securityClient struct {
 
 func NewSecurityClient(cc grpc.ClientConnInterface) SecurityClient {
 	return &securityClient{cc}
+}
+
+func (c *securityClient) ListProcProtection(ctx context.Context, in *ListProcProtectionRequest, opts ...grpc.CallOption) (*ListProcProtectionReply, error) {
+	out := new(ListProcProtectionReply)
+	err := c.cc.Invoke(ctx, Security_ListProcProtection_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *securityClient) UpdateProcProtection(ctx context.Context, in *UpdateProcProtectionRequest, opts ...grpc.CallOption) (*UpdateProcProtectionReply, error) {
+	out := new(UpdateProcProtectionReply)
+	err := c.cc.Invoke(ctx, Security_UpdateProcProtection_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *securityClient) ListFileProtection(ctx context.Context, in *ListFileProtectionRequest, opts ...grpc.CallOption) (*ListFileProtectionReply, error) {
+	out := new(ListFileProtectionReply)
+	err := c.cc.Invoke(ctx, Security_ListFileProtection_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *securityClient) UpdateFileProtection(ctx context.Context, in *UpdateFileProtectionRequest, opts ...grpc.CallOption) (*UpdateFileProtectionReply, error) {
+	out := new(UpdateFileProtectionReply)
+	err := c.cc.Invoke(ctx, Security_UpdateFileProtection_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SecurityServer is the server API for Security service.
+// All implementations must embed UnimplementedSecurityServer
+// for forward compatibility
+type SecurityServer interface {
+	// 进程保护
+	ListProcProtection(context.Context, *ListProcProtectionRequest) (*ListProcProtectionReply, error)
+	UpdateProcProtection(context.Context, *UpdateProcProtectionRequest) (*UpdateProcProtectionReply, error)

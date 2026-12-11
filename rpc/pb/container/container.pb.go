@@ -6358,3 +6358,26 @@ func (x *SyncAppEntryRequest) GetName() string {
 	return ""
 }
 
+func (x *SyncAppEntryRequest) GetVip() string {
+	if x != nil {
+		return x.Vip
+	}
+	return ""
+}
+
+type SyncAppEntryReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *SyncAppEntryReply) Reset() {
+	*x = SyncAppEntryReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[103]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SyncAppEntryReply) String() string {

@@ -94,3 +94,51 @@ func (c *systemClient) Dashboard(ctx context.Context, in *DashboardRequest, opts
 	if err != nil {
 		return nil, err
 	}
+	return out, nil
+}
+
+func (c *systemClient) SetSecuritySwitch(ctx context.Context, in *SetSecuritySwitchRequest, opts ...grpc.CallOption) (*SetSecuritySwitchReply, error) {
+	out := new(SetSecuritySwitchReply)
+	err := c.cc.Invoke(ctx, System_SetSecuritySwitch_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *systemClient) GetSecuritySwitch(ctx context.Context, in *GetSecuritySwitchRequest, opts ...grpc.CallOption) (*GetSecuritySwitchReply, error) {
+	out := new(GetSecuritySwitchReply)
+	err := c.cc.Invoke(ctx, System_GetSecuritySwitch_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SystemServer is the server API for System service.
+// All implementations must embed UnimplementedSystemServer
+// for forward compatibility
+type SystemServer interface {
+	// 测试服务连通性，无需登录
+	Ping(context.Context, *PingRequest) (*PingReply, error)
+	// 客户端订阅通知消息
+	Subscribe(*SubscribeRequest, System_SubscribeServer) error
+	Dashboard(context.Context, *DashboardRequest) (*DashboardReply, error)
+	SetSecuritySwitch(context.Context, *SetSecuritySwitchRequest) (*SetSecuritySwitchReply, error)
+	GetSecuritySwitch(context.Context, *GetSecuritySwitchRequest) (*GetSecuritySwitchReply, error)
+	mustEmbedUnimplementedSystemServer()
+}
+
+// UnimplementedSystemServer must be embedded to have forward compatible implementations.
+type UnimplementedSystemServer struct {
+}
+
+func (UnimplementedSystemServer) Ping(context.Context, *PingRequest) (*PingReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Ping not implemented")
+}
+func (UnimplementedSystemServer) Subscribe(*SubscribeRequest, System_SubscribeServer) error {
+	return status.Errorf(codes.Unimplemented, "method Subscribe not implemented")
+}
+func (UnimplementedSystemServer) Dashboard(context.Context, *DashboardRequest) (*DashboardReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Dashboard not implemented")
+}

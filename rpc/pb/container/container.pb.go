@@ -6126,3 +6126,26 @@ type ContainerFailInfo struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
+
+	NodeInfo      string `protobuf:"bytes,1,opt,name=node_info,json=nodeInfo,proto3" json:"node_info,omitempty"`
+	ContainerId   string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	ContainerName string `protobuf:"bytes,3,opt,name=container_name,json=containerName,proto3" json:"container_name,omitempty"`
+	FailReason    string `protobuf:"bytes,4,opt,name=fail_reason,json=failReason,proto3" json:"fail_reason,omitempty"`
+}
+
+func (x *ContainerFailInfo) Reset() {
+	*x = ContainerFailInfo{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[99]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerFailInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerFailInfo) ProtoMessage() {}
+
+func (x *ContainerFailInfo) ProtoReflect() protoreflect.Message {

@@ -4965,3 +4965,27 @@ func (x *MemoryStat) GetLimit() float64 {
 	}
 	return 0
 }
+
+func (x *MemoryStat) GetPercentage() float64 {
+	if x != nil {
+		return x.Percentage
+	}
+	return 0
+}
+
+type BlockStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Read  float64 `protobuf:"fixed64,1,opt,name=read,proto3" json:"read,omitempty"`
+	Write float64 `protobuf:"fixed64,2,opt,name=write,proto3" json:"write,omitempty"`
+}
+
+func (x *BlockStat) Reset() {
+	*x = BlockStat{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[86]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}

@@ -9,3 +9,9 @@ log() {
 err() {
   echo "[ERROR] $1" >&2
 }
+
+KYINFO_FILE="/etc/.kyinfo"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+if [[ ! -f "$KYINFO_FILE" ]]; then
+  err "Cannot Find $KYINFO_FILE."

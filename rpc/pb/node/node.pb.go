@@ -1709,3 +1709,71 @@ func (x *GetNetworkRuleRequest) Reset() {
 func (x *GetNetworkRuleRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
+
+func (*GetNetworkRuleRequest) ProtoMessage() {}
+
+func (x *GetNetworkRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[27]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNetworkRuleRequest.ProtoReflect.Descriptor instead.
+func (*GetNetworkRuleRequest) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *GetNetworkRuleRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+type GetNetworkRuleReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NetworkRule *security.NetworkRuleList `protobuf:"bytes,1,opt,name=network_rule,json=networkRule,proto3" json:"network_rule,omitempty"` // 网络访问规则
+}
+
+func (x *GetNetworkRuleReply) Reset() {
+	*x = GetNetworkRuleReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[28]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNetworkRuleReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNetworkRuleReply) ProtoMessage() {}
+
+func (x *GetNetworkRuleReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[28]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNetworkRuleReply.ProtoReflect.Descriptor instead.
+func (*GetNetworkRuleReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *GetNetworkRuleReply) GetNetworkRule() *security.NetworkRuleList {

@@ -1503,3 +1503,72 @@ func (x *Log) ProtoReflect() protoreflect.Message {
 		}
 		return ms
 	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Log.ProtoReflect.Descriptor instead.
+func (*Log) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *Log) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Log) GetLevel() int64 {
+	if x != nil {
+		return x.Level
+	}
+	return 0
+}
+
+func (x *Log) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *Log) GetNodeInfo() string {
+	if x != nil {
+		return x.NodeInfo
+	}
+	return ""
+}
+
+func (x *Log) GetContainerName() string {
+	if x != nil {
+		return x.ContainerName
+	}
+	return ""
+}
+
+func (x *Log) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *Log) GetEventType() string {
+	if x != nil {
+		return x.EventType
+	}
+	return ""
+}
+
+func (x *Log) GetEventStatus() int64 {
+	if x != nil {
+		return x.EventStatus
+	}
+	return 0
+}
+
+func (x *Log) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""

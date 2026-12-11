@@ -32,5 +32,6 @@ all:
       influxdb_password: root
     docker_dir: /var/lib/docker   # docker数据路径, 可自定义; 请确保所在分区有足够空间
     image_dir: /var/lib/ks-scmc/images/   # 请确保所在分区有足够空间
-    image_verify_pubkey: ''       # 镜像校验公钥文件（本地路径）
     script_dir: /etc/ks-scmc
+    rsync_username: rsync_user    # rsync同步用户名, 可自定义
+    rsync_password: rsync@2023    # rsync同步密码, 可自定义

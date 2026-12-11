@@ -444,3 +444,114 @@ func (x *Filter) GetFuzzy() bool {
 }
 
 type ListRuntimeRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	StartTime   int64   `protobuf:"varint,1,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	EndTime     int64   `protobuf:"varint,2,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	NodeId      int64   `protobuf:"varint,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	EventModule int64   `protobuf:"varint,5,opt,name=event_module,json=eventModule,proto3" json:"event_module,omitempty"`
+	Username    string  `protobuf:"bytes,6,opt,name=username,proto3" json:"username,omitempty"`                   // 用户筛选
+	PageSize    int64   `protobuf:"varint,21,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"` // 分页大小
+	PageNo      int64   `protobuf:"varint,22,opt,name=page_no,json=pageNo,proto3" json:"page_no,omitempty"`       // 分页页码
+	SortBy      string  `protobuf:"bytes,23,opt,name=sort_by,json=sortBy,proto3" json:"sort_by,omitempty"`        // 排序字段(暂不用)
+	SortDesc    bool    `protobuf:"varint,24,opt,name=sort_desc,json=sortDesc,proto3" json:"sort_desc,omitempty"` // 倒序排序
+	Filter      *Filter `protobuf:"bytes,25,opt,name=filter,proto3" json:"filter,omitempty"`                      // 字段匹配搜索
+}
+
+func (x *ListRuntimeRequest) Reset() {
+	*x = ListRuntimeRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[5]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListRuntimeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRuntimeRequest) ProtoMessage() {}
+
+func (x *ListRuntimeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[5]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRuntimeRequest.ProtoReflect.Descriptor instead.
+func (*ListRuntimeRequest) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ListRuntimeRequest) GetStartTime() int64 {
+	if x != nil {
+		return x.StartTime
+	}
+	return 0
+}
+
+func (x *ListRuntimeRequest) GetEndTime() int64 {
+	if x != nil {
+		return x.EndTime
+	}
+	return 0
+}
+
+func (x *ListRuntimeRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *ListRuntimeRequest) GetEventModule() int64 {
+	if x != nil {
+		return x.EventModule
+	}
+	return 0
+}
+
+func (x *ListRuntimeRequest) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *ListRuntimeRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRuntimeRequest) GetPageNo() int64 {
+	if x != nil {
+		return x.PageNo
+	}
+	return 0
+}
+
+func (x *ListRuntimeRequest) GetSortBy() string {
+	if x != nil {
+		return x.SortBy
+	}
+	return ""
+}
+
+func (x *ListRuntimeRequest) GetSortDesc() bool {
+	if x != nil {
+		return x.SortDesc
+	}
+	return false
+}
+

@@ -3271,3 +3271,26 @@ func (x *UpdateRequest) GetEnvs() []*EnvVar {
 	return nil
 }
 
+func (x *UpdateRequest) GetCmd() string {
+	if x != nil {
+		return x.Cmd
+	}
+	return ""
+}
+
+func (x *UpdateRequest) GetIpcname() string {
+	if x != nil {
+		return x.Ipcname
+	}
+	return ""
+}
+
+func (x *UpdateRequest) GetMiscConfig() *ContainerMiscConfig {
+	if x != nil {
+		return x.MiscConfig
+	}
+	return nil
+}
+
+func (x *UpdateRequest) GetDisks() []*ContainerDisk {
+	if x != nil {

@@ -40,3 +40,45 @@ const (
 	Container_ExportBackup_FullMethodName           = "/container.Container/ExportBackup"
 	Container_ListBackupImage_FullMethodName        = "/container.Container/ListBackupImage"
 	Container_InspectBackup_FullMethodName          = "/container.Container/InspectBackup"
+	Container_ListTemplate_FullMethodName           = "/container.Container/ListTemplate"
+	Container_CreateTemplate_FullMethodName         = "/container.Container/CreateTemplate"
+	Container_UpdateTemplate_FullMethodName         = "/container.Container/UpdateTemplate"
+	Container_InspectTemplate_FullMethodName        = "/container.Container/InspectTemplate"
+	Container_RemoveTemplate_FullMethodName         = "/container.Container/RemoveTemplate"
+	Container_ListAppEntry_FullMethodName           = "/container.Container/ListAppEntry"
+	Container_AddAppEntry_FullMethodName            = "/container.Container/AddAppEntry"
+	Container_UpdateAppEntry_FullMethodName         = "/container.Container/UpdateAppEntry"
+	Container_RemoveAppEntry_FullMethodName         = "/container.Container/RemoveAppEntry"
+	Container_RunAppEntry_FullMethodName            = "/container.Container/RunAppEntry"
+	Container_KillAppEntry_FullMethodName           = "/container.Container/KillAppEntry"
+	Container_MonitorHistory_FullMethodName         = "/container.Container/MonitorHistory"
+	Container_GetContainerStats_FullMethodName      = "/container.Container/GetContainerStats"
+	Container_UpdateContainerVersion_FullMethodName = "/container.Container/UpdateContainerVersion"
+	Container_SyncAppConfig_FullMethodName          = "/container.Container/SyncAppConfig"
+)
+
+// ContainerClient is the client API for Container service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type ContainerClient interface {
+	// 查询容器列表
+	List(ctx context.Context, in *ListRequest, opts ...grpc.CallOption) (*ListReply, error)
+	// 创建新容器
+	Create(ctx context.Context, in *CreateRequest, opts ...grpc.CallOption) (*CreateReply, error)
+	// 查看容器配置
+	Inspect(ctx context.Context, in *InspectRequest, opts ...grpc.CallOption) (*InspectReply, error)
+	// 开始运行容器
+	Start(ctx context.Context, in *StartRequest, opts ...grpc.CallOption) (*StartReply, error)
+	// 停止运行容器
+	Stop(ctx context.Context, in *StopRequest, opts ...grpc.CallOption) (*StopReply, error)
+	// 删除容器
+	Remove(ctx context.Context, in *RemoveRequest, opts ...grpc.CallOption) (*RemoveReply, error)
+	// 重启容器
+	Restart(ctx context.Context, in *RestartRequest, opts ...grpc.CallOption) (*RestartReply, error)
+	// 更新容器配置
+	Update(ctx context.Context, in *UpdateRequest, opts ...grpc.CallOption) (*UpdateReply, error)
+	// 暂停容器
+	Pause(ctx context.Context, in *PauseRequest, opts ...grpc.CallOption) (*PauseReply, error)
+	// 取消暂停容器
+	Unpause(ctx context.Context, in *UnpauseRequest, opts ...grpc.CallOption) (*UnpauseReply, error)
+	// 加载镜像 image load

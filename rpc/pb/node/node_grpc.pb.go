@@ -175,3 +175,47 @@ func (c *nodeClient) GetFileProtect(ctx context.Context, in *GetFileProtectReque
 		return nil, err
 	}
 	return out, nil
+}
+
+func (c *nodeClient) GetNetworkRule(ctx context.Context, in *GetNetworkRuleRequest, opts ...grpc.CallOption) (*GetNetworkRuleReply, error) {
+	out := new(GetNetworkRuleReply)
+	err := c.cc.Invoke(ctx, Node_GetNetworkRule_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) GetNetworkProcessWhiteList(ctx context.Context, in *GetNetworkProcessWhiteListRequest, opts ...grpc.CallOption) (*GetNetworkProcessWhiteListReply, error) {
+	out := new(GetNetworkProcessWhiteListReply)
+	err := c.cc.Invoke(ctx, Node_GetNetworkProcessWhiteList_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) GetNodeProcessWhiteList(ctx context.Context, in *GetProcessWhiteListRequest, opts ...grpc.CallOption) (*GetProcessWhiteListReply, error) {
+	out := new(GetProcessWhiteListReply)
+	err := c.cc.Invoke(ctx, Node_GetNodeProcessWhiteList_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) GetNodeSecurityConfig(ctx context.Context, in *GetNodeSecurityConfigRequest, opts ...grpc.CallOption) (*GetNodeSecurityConfigReply, error) {
+	out := new(GetNodeSecurityConfigReply)
+	err := c.cc.Invoke(ctx, Node_GetNodeSecurityConfig_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) GetNodeDefaultPort(ctx context.Context, in *GetNodeDefaultPortRequest, opts ...grpc.CallOption) (*GetNodeDefaultPortReply, error) {
+	out := new(GetNodeDefaultPortReply)
+	err := c.cc.Invoke(ctx, Node_GetNodeDefaultPort_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}

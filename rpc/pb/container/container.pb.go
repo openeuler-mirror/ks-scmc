@@ -3433,3 +3433,27 @@ func (x *RemoveReply) ProtoReflect() protoreflect.Message {
 func (*RemoveReply) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{61}
 }
+
+func (x *RemoveReply) GetOkIds() []string {
+	if x != nil {
+		return x.OkIds
+	}
+	return nil
+}
+
+func (x *RemoveReply) GetFailIds() []string {
+	if x != nil {
+		return x.FailIds
+	}
+	return nil
+}
+
+func (x *RemoveReply) GetFailInfos() []*ContainerFailInfo {
+	if x != nil {
+		return x.FailInfos
+	}
+	return nil
+}
+
+type StatusRequest struct {
+	state         protoimpl.MessageState

@@ -113,3 +113,31 @@ func (x *loggingSubscribeWarnClient) Recv() (*SubscribeWarnReply, error) {
 		return nil, err
 	}
 	return m, nil
+}
+
+func (c *loggingClient) SetLog(ctx context.Context, in *SetLogRequest, opts ...grpc.CallOption) (*SetLogReply, error) {
+	out := new(SetLogReply)
+	err := c.cc.Invoke(ctx, Logging_SetLog_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *loggingClient) GetLog(ctx context.Context, in *GetLogRequest, opts ...grpc.CallOption) (*GetLogReply, error) {
+	out := new(GetLogReply)
+	err := c.cc.Invoke(ctx, Logging_GetLog_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *loggingClient) ContainerWarnEvent(ctx context.Context, in *WarnLog, opts ...grpc.CallOption) (*WarnLogReply, error) {
+	out := new(WarnLogReply)
+	err := c.cc.Invoke(ctx, Logging_ContainerWarnEvent_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}

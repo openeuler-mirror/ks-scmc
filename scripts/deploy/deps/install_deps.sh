@@ -78,3 +78,8 @@ case "$OS_NAME" in
     ;;
 
   *)
+    err "Unsupported System Name: $OS_NAME."
+    err "Supported Names: KylinSec-Server-CYSR, KylinSec-Server-PG, KylinSec-PG-NS."
+    exit 1
+    ;;
+esac

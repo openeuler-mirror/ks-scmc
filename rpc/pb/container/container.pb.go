@@ -7472,3 +7472,26 @@ var file_container_proto_depIdxs = []int32{
 	97,  // 25: container.UpdateRequest.misc_config:type_name -> container.ContainerMiscConfig
 	96,  // 26: container.UpdateRequest.disks:type_name -> container.ContainerDisk
 	81,  // 27: container.RemoveRequest.ids:type_name -> container.ContainerIdList
+	100, // 28: container.RemoveReply.fail_infos:type_name -> container.ContainerFailInfo
+	90,  // 29: container.StatusReply.status:type_name -> container.ResourceStat
+	91,  // 30: container.MonitorHistoryReply.cpu_usage:type_name -> container.MonitorSample
+	91,  // 31: container.MonitorHistoryReply.memory_usage:type_name -> container.MonitorSample
+	91,  // 32: container.MonitorHistoryReply.disk_usage:type_name -> container.MonitorSample
+	91,  // 33: container.MonitorHistoryReply.net_rx:type_name -> container.MonitorSample
+	91,  // 34: container.MonitorHistoryReply.net_tx:type_name -> container.MonitorSample
+	93,  // 35: container.MonitorHistoryReply.rsc_limit:type_name -> container.ResourceLimit
+	98,  // 36: container.ListTemplateReply.data:type_name -> container.ContainerTemplate
+	98,  // 37: container.CreateTemplateRequest.data:type_name -> container.ContainerTemplate
+	98,  // 38: container.UpdateTemplateRequest.data:type_name -> container.ContainerTemplate
+	98,  // 39: container.InspectTemplateReply.data:type_name -> container.ContainerTemplate
+	80,  // 40: container.NodeContainer.info:type_name -> container.ContainerInfo
+	105, // 41: container.ContainerInfo.labels:type_name -> container.ContainerInfo.LabelsEntry
+	90,  // 42: container.ContainerInfo.resource_stat:type_name -> container.ResourceStat
+	85,  // 43: container.ResourceStat.cpu_stat:type_name -> container.CpuStat
+	86,  // 44: container.ResourceStat.mem_stat:type_name -> container.MemoryStat
+	88,  // 45: container.ResourceStat.disk_stat:type_name -> container.DiskStat
+	87,  // 46: container.ResourceStat.block_stat:type_name -> container.BlockStat
+	89,  // 47: container.ResourceStat.net_stat:type_name -> container.NetworkStats
+	107, // 48: container.SecurityConfig.proc_protection:type_name -> security.ProcProtection
+	107, // 49: container.SecurityConfig.nproc_protection:type_name -> security.ProcProtection
+	108, // 50: container.SecurityConfig.file_protection:type_name -> security.FileProtection

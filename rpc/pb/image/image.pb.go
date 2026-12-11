@@ -1131,3 +1131,33 @@ type SignInfo struct {
 func (x *SignInfo) Reset() {
 	*x = SignInfo{}
 	if protoimpl.UnsafeEnabled {
+		mi := &file_image_proto_msgTypes[19]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SignInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignInfo) ProtoMessage() {}
+
+func (x *SignInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_image_proto_msgTypes[19]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignInfo.ProtoReflect.Descriptor instead.
+func (*SignInfo) Descriptor() ([]byte, []int) {
+	return file_image_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SignInfo) GetSize() int64 {

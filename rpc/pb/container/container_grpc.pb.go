@@ -1252,3 +1252,45 @@ func _Container_RunAppEntry_Handler(srv interface{}, ctx context.Context, dec fu
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ContainerServer).RunAppEntry(ctx, req.(*RunAppEntryRequest))
 	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_KillAppEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(KillAppEntryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).KillAppEntry(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_KillAppEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).KillAppEntry(ctx, req.(*KillAppEntryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_MonitorHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MonitorHistoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).MonitorHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_MonitorHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).MonitorHistory(ctx, req.(*MonitorHistoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_GetContainerStats_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StatsRequest)
+	if err := dec(in); err != nil {

@@ -819,3 +819,72 @@ func (x *UpdateFileProtectRequest) GetNodeId() int64 {
 func (x *UpdateFileProtectRequest) GetSecurityConfig() *SecurityConfig {
 	if x != nil {
 		return x.SecurityConfig
+	}
+	return nil
+}
+
+type UpdateFileProtectReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateFileProtectReply) Reset() {
+	*x = UpdateFileProtectReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[14]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateFileProtectReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateFileProtectReply) ProtoMessage() {}
+
+func (x *UpdateFileProtectReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[14]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateFileProtectReply.ProtoReflect.Descriptor instead.
+func (*UpdateFileProtectReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{14}
+}
+
+type UpdateNetworkRuleRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64 `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	// int64 container_id = 2;
+	SecurityConfig *SecurityConfig `protobuf:"bytes,2,opt,name=security_config,json=securityConfig,proto3" json:"security_config,omitempty"` // 节点安全配置
+}
+
+func (x *UpdateNetworkRuleRequest) Reset() {
+	*x = UpdateNetworkRuleRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[15]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateNetworkRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateNetworkRuleRequest) ProtoMessage() {}
+
+func (x *UpdateNetworkRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[15]

@@ -544,3 +544,53 @@ message ResourceStat {
     string       id         = 1;
     string       state      = 2;
     CpuStat      cpu_stat   = 3;
+    MemoryStat   mem_stat   = 4;
+    DiskStat     disk_stat  = 5;
+    BlockStat    block_stat = 6;
+    NetworkStats net_stat   = 7;
+}
+
+message MonitorSample {
+    int64  timestamp = 1;
+    double value     = 2;
+}
+
+message NetworkConfig {
+    string interface     = 1;  // required
+    string container_id  = 2;  // required
+    string ip_address    = 3;  // required
+    int32  ip_prefix_len = 4;
+    string mac_address   = 5;
+    string gateway       = 6;
+    double net_rbw       = 7;
+    double net_wbw       = 8;
+}
+
+message ResourceLimit {
+    double cpu_limit         = 1;   // CPU使用核心数限制; NanoCPUs = cpus * 1e9
+    int64  cpu_prio          = 2;   // CPU优先级(0-5)
+    double memory_limit      = 11;  // 内存限制 单位MB
+    double memory_soft_limit = 12;  // 内存软限制 单位MB 数值低于memory_limit
+    double disk_limit        = 21;  // 磁盘使用限制 单位MB
+    int64  disk_prio         = 22;  // 磁盘优先级(0-5)
+    int64  disk_rbw          = 23;  // 磁盘读速率 单位 MB, 为 0 的时候表示不限制
+    int64  disk_wbw          = 24;  // 磁盘写速率 单位 MB, 为 0 的时候表示不限制
+}
+
+message SecurityConfig {
+    bool  disable_external_network = 1;  // 禁止访问外部网络
+    bool  disable_cmd_operation    = 2;  // 禁止命令行控制容器(启停控制)
+    int64 security_level_template  = 3;  // 安全等级模板
+    bool  network_access_controll  = 4;  // 一级模板的对外访问控制
+
+    security.ProcProtection  proc_protection  = 11;  // 进程保护
+    security.ProcProtection  nproc_protection = 12;  // 网络进程保护
+    security.FileProtection  file_protection  = 13;  // 文件防篡改保护
+    security.NetworkRuleList network_rule     = 14;  // 网络访问规则
+
+    // 镜像签名 metadata 中携带的关键二进制文件 hash（path -> md5 hex，不带前缀）。
+    // 上传镜像验签通过后落库；创建容器时下发给 agent，用于 NLMSG_FUNC_TYPE_PL 下发与重启还原。
+    map<string, string> image_binary_hashes = 15;
+}
+
+message ContainerConfigs {

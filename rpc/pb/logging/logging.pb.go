@@ -666,3 +666,115 @@ func (*ListWarnRequest) ProtoMessage() {}
 func (x *ListWarnRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_logging_proto_msgTypes[7]
 	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWarnRequest.ProtoReflect.Descriptor instead.
+func (*ListWarnRequest) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListWarnRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *ListWarnRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *ListWarnRequest) GetContainerName() string {
+	if x != nil {
+		return x.ContainerName
+	}
+	return ""
+}
+
+func (x *ListWarnRequest) GetEventModule() int64 {
+	if x != nil {
+		return x.EventModule
+	}
+	return 0
+}
+
+func (x *ListWarnRequest) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListWarnRequest) GetPageNo() int64 {
+	if x != nil {
+		return x.PageNo
+	}
+	return 0
+}
+
+func (x *ListWarnRequest) GetSortBy() string {
+	if x != nil {
+		return x.SortBy
+	}
+	return ""
+}
+
+func (x *ListWarnRequest) GetSortDesc() bool {
+	if x != nil {
+		return x.SortDesc
+	}
+	return false
+}
+
+type ListWarnReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Logs           []*WarnLog `protobuf:"bytes,1,rep,name=logs,proto3" json:"logs,omitempty"`
+	PageSize       int64      `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`                   // 页大小
+	PageNo         int64      `protobuf:"varint,3,opt,name=page_no,json=pageNo,proto3" json:"page_no,omitempty"`                         // 当前页
+	TotalPages     int64      `protobuf:"varint,4,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`             // 总页数
+	TotalWarnnings int64      `protobuf:"varint,5,opt,name=total_warnnings,json=totalWarnnings,proto3" json:"total_warnnings,omitempty"` // 告警总条数
+}
+
+func (x *ListWarnReply) Reset() {
+	*x = ListWarnReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListWarnReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWarnReply) ProtoMessage() {}
+
+func (x *ListWarnReply) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWarnReply.ProtoReflect.Descriptor instead.
+func (*ListWarnReply) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{8}

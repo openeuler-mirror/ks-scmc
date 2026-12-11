@@ -4,3 +4,8 @@
     path: /etc/keepalived/scripts
     state: directory
     owner: root
+    group: root
+    mode: '0755'
+
+- name: KEEPALIVED MONITOR 部署监控脚本
+  template:

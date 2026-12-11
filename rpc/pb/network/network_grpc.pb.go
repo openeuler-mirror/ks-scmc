@@ -348,3 +348,47 @@ func _Network_ModifyIPtables_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(NetworkServer).ModifyIPtables(ctx, req.(*ModifyIPtablesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Network_RemoveIPtables_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveIPtablesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NetworkServer).RemoveIPtables(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Network_RemoveIPtables_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NetworkServer).RemoveIPtables(ctx, req.(*RemoveIPtablesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Network_CreateNic_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateNicRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NetworkServer).CreateNic(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Network_CreateNic_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NetworkServer).CreateNic(ctx, req.(*CreateNicRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Network_RemoveNic_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveNicRequest)
+	if err := dec(in); err != nil {
+		return nil, err

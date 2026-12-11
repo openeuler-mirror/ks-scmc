@@ -1298,3 +1298,72 @@ func (x *DiskStat) GetUsed() uint64 {
 
 func (x *DiskStat) GetFree() uint64 {
 	if x != nil {
+		return x.Free
+	}
+	return 0
+}
+
+func (x *DiskStat) GetUsedPercentage() float64 {
+	if x != nil {
+		return x.UsedPercentage
+	}
+	return 0
+}
+
+type NodeStatus struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId        int64          `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	State         int64          `protobuf:"varint,2,opt,name=state,proto3" json:"state,omitempty"` // NodeState
+	ContainerStat *ContainerStat `protobuf:"bytes,3,opt,name=container_stat,json=containerStat,proto3" json:"container_stat,omitempty"`
+	CpuStat       *CpuStat       `protobuf:"bytes,4,opt,name=cpu_stat,json=cpuStat,proto3" json:"cpu_stat,omitempty"`
+	MemStat       *MemoryStat    `protobuf:"bytes,5,opt,name=mem_stat,json=memStat,proto3" json:"mem_stat,omitempty"`
+	DiskStat      *DiskStat      `protobuf:"bytes,6,opt,name=disk_stat,json=diskStat,proto3" json:"disk_stat,omitempty"`
+}
+
+func (x *NodeStatus) Reset() {
+	*x = NodeStatus{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[22]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *NodeStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeStatus) ProtoMessage() {}
+
+func (x *NodeStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[22]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeStatus.ProtoReflect.Descriptor instead.
+func (*NodeStatus) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *NodeStatus) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *NodeStatus) GetState() int64 {
+	if x != nil {
+		return x.State
+	}
+	return 0

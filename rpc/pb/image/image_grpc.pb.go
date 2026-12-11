@@ -297,3 +297,62 @@ func _Image_ListDB_Handler(srv interface{}, ctx context.Context, dec func(interf
 		FullMethod: Image_ListDB_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ImageServer).ListDB(ctx, req.(*ListDBRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Image_Upload_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(ImageServer).Upload(&imageUploadServer{stream})
+}
+
+type Image_UploadServer interface {
+	SendAndClose(*UploadReply) error
+	Recv() (*UploadRequest, error)
+	grpc.ServerStream
+}
+
+type imageUploadServer struct {
+	grpc.ServerStream
+}
+
+func (x *imageUploadServer) SendAndClose(m *UploadReply) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func (x *imageUploadServer) Recv() (*UploadRequest, error) {
+	m := new(UploadRequest)
+	if err := x.ServerStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func _Image_Update_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(ImageServer).Update(&imageUpdateServer{stream})
+}
+
+type Image_UpdateServer interface {
+	SendAndClose(*UpdateReply) error
+	Recv() (*UpdateRequest, error)
+	grpc.ServerStream
+}
+
+type imageUpdateServer struct {
+	grpc.ServerStream
+}
+
+func (x *imageUpdateServer) SendAndClose(m *UpdateReply) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func (x *imageUpdateServer) Recv() (*UpdateRequest, error) {
+	m := new(UpdateRequest)
+	if err := x.ServerStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func _Image_Download_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(DownloadRequest)

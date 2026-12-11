@@ -3178,3 +3178,26 @@ type UpdateRequest struct {
 	Mounts         []*Mount             `protobuf:"bytes,7,rep,name=mounts,proto3" json:"mounts,omitempty"` // 共享目录
 	Envs           []*EnvVar            `protobuf:"bytes,8,rep,name=envs,proto3" json:"envs,omitempty"`     // 环境变量
 	Cmd            string               `protobuf:"bytes,9,opt,name=cmd,proto3" json:"cmd,omitempty"`
+	Ipcname        string               `protobuf:"bytes,10,opt,name=ipcname,proto3" json:"ipcname,omitempty"`                         // IPC 基准名称
+	MiscConfig     *ContainerMiscConfig `protobuf:"bytes,11,opt,name=misc_config,json=miscConfig,proto3" json:"misc_config,omitempty"` // app 高可用
+	Disks          []*ContainerDisk     `protobuf:"bytes,12,rep,name=disks,proto3" json:"disks,omitempty"`                             // 额外挂载磁盘（离线操作）
+}
+
+func (x *UpdateRequest) Reset() {
+	*x = UpdateRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[58]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRequest) ProtoMessage() {}
+
+func (x *UpdateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[58]
+	if protoimpl.UnsafeEnabled && x != nil {

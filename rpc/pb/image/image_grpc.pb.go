@@ -118,3 +118,62 @@ func (c *imageClient) Update(ctx context.Context, opts ...grpc.CallOption) (Imag
 	x := &imageUpdateClient{stream}
 	return x, nil
 }
+
+type Image_UpdateClient interface {
+	Send(*UpdateRequest) error
+	CloseAndRecv() (*UpdateReply, error)
+	grpc.ClientStream
+}
+
+type imageUpdateClient struct {
+	grpc.ClientStream
+}
+
+func (x *imageUpdateClient) Send(m *UpdateRequest) error {
+	return x.ClientStream.SendMsg(m)
+}
+
+func (x *imageUpdateClient) CloseAndRecv() (*UpdateReply, error) {
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	m := new(UpdateReply)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func (c *imageClient) Download(ctx context.Context, in *DownloadRequest, opts ...grpc.CallOption) (Image_DownloadClient, error) {
+	stream, err := c.cc.NewStream(ctx, &Image_ServiceDesc.Streams[2], Image_Download_FullMethodName, opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &imageDownloadClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type Image_DownloadClient interface {
+	Recv() (*DownloadReply, error)
+	grpc.ClientStream
+}
+
+type imageDownloadClient struct {
+	grpc.ClientStream
+}
+
+func (x *imageDownloadClient) Recv() (*DownloadReply, error) {
+	m := new(DownloadReply)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func (c *imageClient) Approve(ctx context.Context, in *ApproveRequest, opts ...grpc.CallOption) (*ApproveReply, error) {

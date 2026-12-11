@@ -3085,3 +3085,26 @@ func (x *RestartReply) ProtoReflect() protoreflect.Message {
 		if ms.LoadMessageInfo() == nil {
 			ms.StoreMessageInfo(mi)
 		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestartReply.ProtoReflect.Descriptor instead.
+func (*RestartReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *RestartReply) GetOkIds() []string {
+	if x != nil {
+		return x.OkIds
+	}
+	return nil
+}
+
+func (x *RestartReply) GetFailInfos() []*ContainerFailInfo {
+	if x != nil {
+		return x.FailInfos
+	}
+	return nil
+}

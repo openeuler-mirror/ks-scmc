@@ -3,3 +3,8 @@
   replace:
     path: "{{ playbook_dir }}/hosts"
     regexp: '^(\s*ansible_password:\s*).*$'
+    replace: '\1""'
+
+- name: Clear install download password in hosts
+  replace:
+    path: "{{ playbook_dir }}/hosts"

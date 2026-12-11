@@ -58,3 +58,63 @@ func NewImageClient(cc grpc.ClientConnInterface) ImageClient {
 	return &imageClient{cc}
 }
 
+func (c *imageClient) List(ctx context.Context, in *ListRequest, opts ...grpc.CallOption) (*ListReply, error) {
+	out := new(ListReply)
+	err := c.cc.Invoke(ctx, Image_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *imageClient) ListDB(ctx context.Context, in *ListDBRequest, opts ...grpc.CallOption) (*ListDBReply, error) {
+	out := new(ListDBReply)
+	err := c.cc.Invoke(ctx, Image_ListDB_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *imageClient) Upload(ctx context.Context, opts ...grpc.CallOption) (Image_UploadClient, error) {
+	stream, err := c.cc.NewStream(ctx, &Image_ServiceDesc.Streams[0], Image_Upload_FullMethodName, opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &imageUploadClient{stream}
+	return x, nil
+}
+
+type Image_UploadClient interface {
+	Send(*UploadRequest) error
+	CloseAndRecv() (*UploadReply, error)
+	grpc.ClientStream
+}
+
+type imageUploadClient struct {
+	grpc.ClientStream
+}
+
+func (x *imageUploadClient) Send(m *UploadRequest) error {
+	return x.ClientStream.SendMsg(m)
+}
+
+func (x *imageUploadClient) CloseAndRecv() (*UploadReply, error) {
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	m := new(UploadReply)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func (c *imageClient) Update(ctx context.Context, opts ...grpc.CallOption) (Image_UpdateClient, error) {
+	stream, err := c.cc.NewStream(ctx, &Image_ServiceDesc.Streams[1], Image_Update_FullMethodName, opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &imageUpdateClient{stream}
+	return x, nil
+}

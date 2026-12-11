@@ -3666,3 +3666,26 @@ func (x *MonitorHistoryReply) ProtoReflect() protoreflect.Message {
 		return ms
 	}
 	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MonitorHistoryReply.ProtoReflect.Descriptor instead.
+func (*MonitorHistoryReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *MonitorHistoryReply) GetCpuUsage() []*MonitorSample {
+	if x != nil {
+		return x.CpuUsage
+	}
+	return nil
+}
+
+func (x *MonitorHistoryReply) GetMemoryUsage() []*MonitorSample {
+	if x != nil {
+		return x.MemoryUsage
+	}
+	return nil
+}
+
+func (x *MonitorHistoryReply) GetDiskUsage() []*MonitorSample {
+	if x != nil {

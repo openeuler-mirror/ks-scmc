@@ -5963,3 +5963,27 @@ func (x *ContainerTemplate) ProtoReflect() protoreflect.Message {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
 			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerTemplate.ProtoReflect.Descriptor instead.
+func (*ContainerTemplate) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{97}
+}
+
+func (x *ContainerTemplate) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *ContainerTemplate) GetConf() *ContainerConfigs {
+	if x != nil {
+		return x.Conf
+	}
+	return nil
+}

@@ -6242,3 +6242,26 @@ func (x *UpdateContainerVersionRequest) GetNodeId() int64 {
 	}
 	return 0
 }
+
+func (x *UpdateContainerVersionRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *UpdateContainerVersionRequest) GetImgName() string {
+	if x != nil {
+		return x.ImgName
+	}
+	return ""
+}
+
+func (x *UpdateContainerVersionRequest) GetImgVersion() string {
+	if x != nil {
+		return x.ImgVersion
+	}
+	return ""
+}
+
+type UpdateContainerVersionReply struct {

@@ -30,3 +30,19 @@
     mode: '0600'
     backup: yes
     content: |
+      {{ rsync_username }}:{{ rsync_password }}
+- name: IMAGE 配置rsyncd(高可用)
+  copy:
+    dest: /etc/rsyncd.conf
+    owner: root
+    group: root
+    mode: '0644'
+    backup: yes
+    content: |
+      [scmc-images]
+      path        = {{ image_dir }}
+      list        = false
+      uid         = root
+      gid         = root
+      read only   = false
+      auth users  = {{ rsync_username }}

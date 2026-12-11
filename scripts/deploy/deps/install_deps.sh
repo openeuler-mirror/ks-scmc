@@ -26,3 +26,9 @@ OS_NAME="$(
       sub(/^[[:space:]]*name[[:space:]]*[:=][[:space:]]*/, "", line)
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
       gsub(/^"|"$/, "", line)
+      print line
+    }
+  ' "$KYINFO_FILE" | tr -d "\r" | tail -n 1
+)"
+if [[ -z "$OS_NAME" ]]; then
+  err "Cannot Parse Name From $KYINFO_FILE."

@@ -982,3 +982,33 @@ func (x *ImageDBInfo) GetVerifyStatus() int32 {
 	}
 	return 0
 }
+
+func (x *ImageDBInfo) GetApprovalStatus() int32 {
+	if x != nil {
+		return x.ApprovalStatus
+	}
+	return 0
+}
+
+func (x *ImageDBInfo) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+func (x *ImageDBInfo) GetCreateAt() int64 {
+	if x != nil {
+		return x.CreateAt
+	}
+	return 0
+}
+
+func (x *ImageDBInfo) GetUpdateAt() int64 {
+	if x != nil {
+		return x.UpdateAt
+	}
+	return 0
+}
+
+func (x *ImageDBInfo) GetRejectReason() string {

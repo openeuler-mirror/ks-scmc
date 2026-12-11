@@ -5940,3 +5940,26 @@ type ContainerTemplate struct {
 	Id     int64             `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Conf   *ContainerConfigs `protobuf:"bytes,2,opt,name=conf,proto3" json:"conf,omitempty"`
 	NodeId int64             `protobuf:"varint,3,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+}
+
+func (x *ContainerTemplate) Reset() {
+	*x = ContainerTemplate{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[97]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerTemplate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerTemplate) ProtoMessage() {}
+
+func (x *ContainerTemplate) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[97]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)

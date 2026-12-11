@@ -197,3 +197,52 @@ message UpdateAppEntryReply {}
 message RemoveAppEntryRequest {
     int64          node_id      = 1;
     string         container_id = 2;
+    repeated int64 app_ids      = 3;
+}
+
+message RemoveAppEntryReply {}
+
+message RunAppEntryRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+    int64  app_id       = 3;
+}
+
+message RunAppEntryReply {}
+
+message KillAppEntryRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+    int64  app_id       = 3;
+}
+
+message KillAppEntryReply {}
+
+message CreateBackupRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+    string backup_desc  = 3;
+    string backup_name  = 4;
+}
+
+message CreateBackupReply {}
+
+message UpdateBackupRequest {
+    int64  node_id     = 3;
+    int64  id          = 1;
+    string backup_desc = 2;
+}
+
+message UpdateBackupReply {}
+
+message ResumeBackupRequest {
+    // for client
+    int64  node_id      = 1;
+    string container_id = 2;
+    int64  backup_id    = 3;
+
+    // for agent service
+    string         image_ref       = 11;  // deprecated
+    SecurityConfig security_config = 12;  // deprecated
+}
+

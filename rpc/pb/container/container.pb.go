@@ -4292,3 +4292,26 @@ func (x *Port) GetType() string {
 		return x.Type
 	}
 	return ""
+}
+
+type MountPoint struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Type        string `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
+	Name        string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Source      string `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
+	Destination string `protobuf:"bytes,4,opt,name=destination,proto3" json:"destination,omitempty"`
+	Driver      string `protobuf:"bytes,5,opt,name=driver,proto3" json:"driver,omitempty"`
+	Mode        string `protobuf:"bytes,6,opt,name=mode,proto3" json:"mode,omitempty"`
+	Rw          bool   `protobuf:"varint,7,opt,name=rw,proto3" json:"rw,omitempty"`
+	Propagation string `protobuf:"bytes,8,opt,name=propagation,proto3" json:"propagation,omitempty"`
+}
+
+func (x *MountPoint) Reset() {
+	*x = MountPoint{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[77]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)

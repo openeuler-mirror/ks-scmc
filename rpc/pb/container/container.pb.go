@@ -6381,3 +6381,27 @@ func (x *SyncAppEntryReply) Reset() {
 }
 
 func (x *SyncAppEntryReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SyncAppEntryReply) ProtoMessage() {}
+
+func (x *SyncAppEntryReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[103]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SyncAppEntryReply.ProtoReflect.Descriptor instead.
+func (*SyncAppEntryReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{103}
+}
+
+var File_container_proto protoreflect.FileDescriptor
+

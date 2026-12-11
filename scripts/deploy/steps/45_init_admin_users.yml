@@ -8,3 +8,8 @@
     BIN="ks-scmc-user"
 
     cd {{ script_dir }}
+    # 创建三权角色
+    ${BIN} -s ${SERVER_ADDR} -c create_role "$(cat create_sysadm_r.json)"
+    ${BIN} -s ${SERVER_ADDR} -c create_role "$(cat create_secadm_r.json)"
+    ${BIN} -s ${SERVER_ADDR} -c create_role "$(cat create_audadm_r.json)"
+    ${BIN} -s ${SERVER_ADDR} -c create_role "$(cat create_stdadm_r.json)"

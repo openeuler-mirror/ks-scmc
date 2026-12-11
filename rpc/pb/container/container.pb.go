@@ -5755,3 +5755,26 @@ func (x *ContainerConfigs) GetRestartPolicy() *RestartPolicy {
 	if x != nil {
 		return x.RestartPolicy
 	}
+	return nil
+}
+
+func (x *ContainerConfigs) GetResourceLimit() *ResourceLimit {
+	if x != nil {
+		return x.ResourceLimit
+	}
+	return nil
+}
+
+func (x *ContainerConfigs) GetMiscConfig() *ContainerMiscConfig {
+	if x != nil {
+		return x.MiscConfig
+	}
+	return nil
+}
+
+func (x *ContainerConfigs) GetDisks() []*ContainerDisk {
+	if x != nil {
+		return x.Disks
+	}
+	return nil
+}

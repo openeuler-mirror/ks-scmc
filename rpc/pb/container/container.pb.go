@@ -5546,3 +5546,26 @@ func (x *SecurityConfig) ProtoReflect() protoreflect.Message {
 	}
 	return mi.MessageOf(x)
 }
+
+// Deprecated: Use SecurityConfig.ProtoReflect.Descriptor instead.
+func (*SecurityConfig) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{93}
+}
+
+func (x *SecurityConfig) GetDisableExternalNetwork() bool {
+	if x != nil {
+		return x.DisableExternalNetwork
+	}
+	return false
+}
+
+func (x *SecurityConfig) GetDisableCmdOperation() bool {
+	if x != nil {
+		return x.DisableCmdOperation
+	}
+	return false
+}
+
+func (x *SecurityConfig) GetSecurityLevelTemplate() int64 {
+	if x != nil {
+		return x.SecurityLevelTemplate

@@ -416,3 +416,63 @@ func _Image_AgentSync_Handler(srv interface{}, ctx context.Context, dec func(int
 	if err := dec(in); err != nil {
 		return nil, err
 	}
+	if interceptor == nil {
+		return srv.(ImageServer).AgentSync(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Image_AgentSync_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ImageServer).AgentSync(ctx, req.(*AgentSyncRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Image_ServiceDesc is the grpc.ServiceDesc for Image service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Image_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "image.Image",
+	HandlerType: (*ImageServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "List",
+			Handler:    _Image_List_Handler,
+		},
+		{
+			MethodName: "ListDB",
+			Handler:    _Image_ListDB_Handler,
+		},
+		{
+			MethodName: "Approve",
+			Handler:    _Image_Approve_Handler,
+		},
+		{
+			MethodName: "Remove",
+			Handler:    _Image_Remove_Handler,
+		},
+		{
+			MethodName: "AgentSync",
+			Handler:    _Image_AgentSync_Handler,
+		},
+	},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Upload",
+			Handler:       _Image_Upload_Handler,
+			ClientStreams: true,
+		},
+		{
+			StreamName:    "Update",
+			Handler:       _Image_Update_Handler,
+			ClientStreams: true,
+		},
+		{
+			StreamName:    "Download",
+			Handler:       _Image_Download_Handler,
+			ServerStreams: true,
+		},
+	},
+	Metadata: "image.proto",
+}

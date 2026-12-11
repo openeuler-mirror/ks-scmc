@@ -177,3 +177,63 @@ func (x *imageDownloadClient) Recv() (*DownloadReply, error) {
 }
 
 func (c *imageClient) Approve(ctx context.Context, in *ApproveRequest, opts ...grpc.CallOption) (*ApproveReply, error) {
+	out := new(ApproveReply)
+	err := c.cc.Invoke(ctx, Image_Approve_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *imageClient) Remove(ctx context.Context, in *RemoveRequest, opts ...grpc.CallOption) (*RemoveReply, error) {
+	out := new(RemoveReply)
+	err := c.cc.Invoke(ctx, Image_Remove_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *imageClient) AgentSync(ctx context.Context, in *AgentSyncRequest, opts ...grpc.CallOption) (*AgentSyncReply, error) {
+	out := new(AgentSyncReply)
+	err := c.cc.Invoke(ctx, Image_AgentSync_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ImageServer is the server API for Image service.
+// All implementations must embed UnimplementedImageServer
+// for forward compatibility
+type ImageServer interface {
+	// 查询可用镜像列表
+	List(context.Context, *ListRequest) (*ListReply, error)
+	// 查询所有镜像列表
+	ListDB(context.Context, *ListDBRequest) (*ListDBReply, error)
+	// 上传镜像
+	Upload(Image_UploadServer) error
+	// 更新已上传镜像
+	Update(Image_UpdateServer) error
+	// 下载镜像文件
+	Download(*DownloadRequest, Image_DownloadServer) error
+	// 镜像审批
+	Approve(context.Context, *ApproveRequest) (*ApproveReply, error)
+	// 删除已有镜像
+	Remove(context.Context, *RemoveRequest) (*RemoveReply, error)
+	AgentSync(context.Context, *AgentSyncRequest) (*AgentSyncReply, error)
+	mustEmbedUnimplementedImageServer()
+}
+
+// UnimplementedImageServer must be embedded to have forward compatible implementations.
+type UnimplementedImageServer struct {
+}
+
+func (UnimplementedImageServer) List(context.Context, *ListRequest) (*ListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedImageServer) ListDB(context.Context, *ListDBRequest) (*ListDBReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDB not implemented")
+}
+func (UnimplementedImageServer) Upload(Image_UploadServer) error {
+	return status.Errorf(codes.Unimplemented, "method Upload not implemented")

@@ -5406,3 +5406,27 @@ type ResourceLimit struct {
 
 	CpuLimit        float64 `protobuf:"fixed64,1,opt,name=cpu_limit,json=cpuLimit,proto3" json:"cpu_limit,omitempty"`                         // CPU使用核心数限制; NanoCPUs = cpus * 1e9
 	CpuPrio         int64   `protobuf:"varint,2,opt,name=cpu_prio,json=cpuPrio,proto3" json:"cpu_prio,omitempty"`                             // CPU优先级(0-5)
+	MemoryLimit     float64 `protobuf:"fixed64,11,opt,name=memory_limit,json=memoryLimit,proto3" json:"memory_limit,omitempty"`               // 内存限制 单位MB
+	MemorySoftLimit float64 `protobuf:"fixed64,12,opt,name=memory_soft_limit,json=memorySoftLimit,proto3" json:"memory_soft_limit,omitempty"` // 内存软限制 单位MB 数值低于memory_limit
+	DiskLimit       float64 `protobuf:"fixed64,21,opt,name=disk_limit,json=diskLimit,proto3" json:"disk_limit,omitempty"`                     // 磁盘使用限制 单位MB
+	DiskPrio        int64   `protobuf:"varint,22,opt,name=disk_prio,json=diskPrio,proto3" json:"disk_prio,omitempty"`                         // 磁盘优先级(0-5)
+	DiskRbw         int64   `protobuf:"varint,23,opt,name=disk_rbw,json=diskRbw,proto3" json:"disk_rbw,omitempty"`                            // 磁盘读速率 单位 MB, 为 0 的时候表示不限制
+	DiskWbw         int64   `protobuf:"varint,24,opt,name=disk_wbw,json=diskWbw,proto3" json:"disk_wbw,omitempty"`                            // 磁盘写速率 单位 MB, 为 0 的时候表示不限制
+}
+
+func (x *ResourceLimit) Reset() {
+	*x = ResourceLimit{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[92]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ResourceLimit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceLimit) ProtoMessage() {}
+
+func (x *ResourceLimit) ProtoReflect() protoreflect.Message {

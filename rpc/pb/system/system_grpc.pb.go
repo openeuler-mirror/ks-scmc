@@ -46,3 +46,51 @@ type systemClient struct {
 func NewSystemClient(cc grpc.ClientConnInterface) SystemClient {
 	return &systemClient{cc}
 }
+
+func (c *systemClient) Ping(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*PingReply, error) {
+	out := new(PingReply)
+	err := c.cc.Invoke(ctx, System_Ping_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *systemClient) Subscribe(ctx context.Context, in *SubscribeRequest, opts ...grpc.CallOption) (System_SubscribeClient, error) {
+	stream, err := c.cc.NewStream(ctx, &System_ServiceDesc.Streams[0], System_Subscribe_FullMethodName, opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &systemSubscribeClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type System_SubscribeClient interface {
+	Recv() (*SubscribeReply, error)
+	grpc.ClientStream
+}
+
+type systemSubscribeClient struct {
+	grpc.ClientStream
+}
+
+func (x *systemSubscribeClient) Recv() (*SubscribeReply, error) {
+	m := new(SubscribeReply)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func (c *systemClient) Dashboard(ctx context.Context, in *DashboardRequest, opts ...grpc.CallOption) (*DashboardReply, error) {
+	out := new(DashboardReply)
+	err := c.cc.Invoke(ctx, System_Dashboard_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}

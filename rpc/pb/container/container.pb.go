@@ -3642,3 +3642,27 @@ type MonitorHistoryReply struct {
 }
 
 func (x *MonitorHistoryReply) Reset() {
+	*x = MonitorHistoryReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[65]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *MonitorHistoryReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MonitorHistoryReply) ProtoMessage() {}
+
+func (x *MonitorHistoryReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[65]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)

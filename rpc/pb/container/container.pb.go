@@ -3248,3 +3248,26 @@ func (x *UpdateRequest) GetNetworks() []*NetworkConfig {
 		return x.Networks
 	}
 	return nil
+}
+
+func (x *UpdateRequest) GetSecurityConfig() *SecurityConfig {
+	if x != nil {
+		return x.SecurityConfig
+	}
+	return nil
+}
+
+func (x *UpdateRequest) GetMounts() []*Mount {
+	if x != nil {
+		return x.Mounts
+	}
+	return nil
+}
+
+func (x *UpdateRequest) GetEnvs() []*EnvVar {
+	if x != nil {
+		return x.Envs
+	}
+	return nil
+}
+

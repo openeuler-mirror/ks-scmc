@@ -173,3 +173,47 @@ type NetworkServer interface {
 	CreateNic(context.Context, *CreateNicRequest) (*CreateNicReply, error)
 	RemoveNic(context.Context, *RemoveNicRequest) (*RemoveNicReply, error)
 	UpdateNic(context.Context, *UpdateNicRequest) (*UpdateNicReply, error)
+	mustEmbedUnimplementedNetworkServer()
+}
+
+// UnimplementedNetworkServer must be embedded to have forward compatible implementations.
+type UnimplementedNetworkServer struct {
+}
+
+func (UnimplementedNetworkServer) List(context.Context, *ListRequest) (*ListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedNetworkServer) Connect(context.Context, *ConnectRequest) (*ConnectReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Connect not implemented")
+}
+func (UnimplementedNetworkServer) Disconnect(context.Context, *DisconnectRequest) (*DisconnectReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Disconnect not implemented")
+}
+func (UnimplementedNetworkServer) ListIPtables(context.Context, *ListIPtablesRequest) (*ListIPtablesReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListIPtables not implemented")
+}
+func (UnimplementedNetworkServer) EnableIPtables(context.Context, *EnableIPtablesRequest) (*EnableIPtablesReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EnableIPtables not implemented")
+}
+func (UnimplementedNetworkServer) CreateIPtables(context.Context, *CreateIPtablesRequest) (*CreateIPtablesReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateIPtables not implemented")
+}
+func (UnimplementedNetworkServer) ModifyIPtables(context.Context, *ModifyIPtablesRequest) (*ModifyIPtablesReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ModifyIPtables not implemented")
+}
+func (UnimplementedNetworkServer) RemoveIPtables(context.Context, *RemoveIPtablesRequest) (*RemoveIPtablesReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveIPtables not implemented")
+}
+func (UnimplementedNetworkServer) CreateNic(context.Context, *CreateNicRequest) (*CreateNicReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateNic not implemented")
+}
+func (UnimplementedNetworkServer) RemoveNic(context.Context, *RemoveNicRequest) (*RemoveNicReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveNic not implemented")
+}
+func (UnimplementedNetworkServer) UpdateNic(context.Context, *UpdateNicRequest) (*UpdateNicReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateNic not implemented")
+}
+func (UnimplementedNetworkServer) mustEmbedUnimplementedNetworkServer() {}
+
+// UnsafeNetworkServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to NetworkServer will

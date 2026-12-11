@@ -2324,3 +2324,72 @@ type UpdateNetworkProcessWhiteListRequest struct {
 	SecurityConfig *SecurityConfig `protobuf:"bytes,2,opt,name=security_config,json=securityConfig,proto3" json:"security_config,omitempty"`
 }
 
+func (x *UpdateNetworkProcessWhiteListRequest) Reset() {
+	*x = UpdateNetworkProcessWhiteListRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[40]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateNetworkProcessWhiteListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateNetworkProcessWhiteListRequest) ProtoMessage() {}
+
+func (x *UpdateNetworkProcessWhiteListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[40]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateNetworkProcessWhiteListRequest.ProtoReflect.Descriptor instead.
+func (*UpdateNetworkProcessWhiteListRequest) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *UpdateNetworkProcessWhiteListRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *UpdateNetworkProcessWhiteListRequest) GetSecurityConfig() *SecurityConfig {
+	if x != nil {
+		return x.SecurityConfig
+	}
+	return nil
+}
+
+type UpdateNetworkProcessWhiteListReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	ProcessNames []string `protobuf:"bytes,1,rep,name=process_names,json=processNames,proto3" json:"process_names,omitempty"`
+}
+
+func (x *UpdateNetworkProcessWhiteListReply) Reset() {
+	*x = UpdateNetworkProcessWhiteListReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[41]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateNetworkProcessWhiteListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateNetworkProcessWhiteListReply) ProtoMessage() {}
+

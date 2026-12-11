@@ -5801,3 +5801,26 @@ func (x *ContainerConfigs) GetHostname() string {
 }
 
 // 容器额外挂载磁盘配置
+type ContainerDisk struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// 磁盘名（用于展示与持久化标识），例如：disk1 / disk2
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// 容器内挂载点，例如：/data
+	MountPoint string `protobuf:"bytes,2,opt,name=mount_point,json=mountPoint,proto3" json:"mount_point,omitempty"`
+	// 磁盘容量限制，单位 MB
+	SizeMb float64 `protobuf:"fixed64,3,opt,name=size_mb,json=sizeMb,proto3" json:"size_mb,omitempty"`
+	// 该数据盘读速率上限，单位 MB/s，0 表示不单独限制（与根分区 ResourceLimit 无关）
+	DiskRbw int64 `protobuf:"varint,4,opt,name=disk_rbw,json=diskRbw,proto3" json:"disk_rbw,omitempty"`
+	// 该数据盘写速率上限，单位 MB/s，0 表示不单独限制
+	DiskWbw int64 `protobuf:"varint,5,opt,name=disk_wbw,json=diskWbw,proto3" json:"disk_wbw,omitempty"`
+}
+
+func (x *ContainerDisk) Reset() {
+	*x = ContainerDisk{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[95]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)

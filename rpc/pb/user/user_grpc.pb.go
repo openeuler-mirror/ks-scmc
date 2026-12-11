@@ -180,3 +180,49 @@ type UserServer interface {
 	// 查询用户列表
 	ListUser(context.Context, *ListUserRequest) (*ListUserReply, error)
 	// 创建新用户
+	CreateUser(context.Context, *CreateUserRequest) (*CreateUserReply, error)
+	// 更新用户信息
+	UpdateUser(context.Context, *UpdateUserRequest) (*UpdateUserReply, error)
+	// 删除用户
+	RemoveUser(context.Context, *RemoveUserRequest) (*RemoveUserReply, error)
+	// 查询角色列表
+	ListRole(context.Context, *ListRoleRequest) (*ListRoleReply, error)
+	// 创建新角色
+	CreateRole(context.Context, *CreateRoleRequest) (*CreateRoleReply, error)
+	// 更新角色信息
+	UpdateRole(context.Context, *UpdateRoleRequest) (*UpdateRoleReply, error)
+	// 删除角色
+	RemoveRole(context.Context, *RemoveRoleRequest) (*RemoveRoleReply, error)
+	mustEmbedUnimplementedUserServer()
+}
+
+// UnimplementedUserServer must be embedded to have forward compatible implementations.
+type UnimplementedUserServer struct {
+}
+
+func (UnimplementedUserServer) Login(context.Context, *LoginRequest) (*LoginReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Login not implemented")
+}
+func (UnimplementedUserServer) Logout(context.Context, *LogoutRequest) (*LogoutReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Logout not implemented")
+}
+func (UnimplementedUserServer) UpdatePassword(context.Context, *UpdatePasswordRequest) (*UpdatePasswordReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdatePassword not implemented")
+}
+func (UnimplementedUserServer) ListUser(context.Context, *ListUserRequest) (*ListUserReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListUser not implemented")
+}
+func (UnimplementedUserServer) CreateUser(context.Context, *CreateUserRequest) (*CreateUserReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateUser not implemented")
+}
+func (UnimplementedUserServer) UpdateUser(context.Context, *UpdateUserRequest) (*UpdateUserReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateUser not implemented")
+}
+func (UnimplementedUserServer) RemoveUser(context.Context, *RemoveUserRequest) (*RemoveUserReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveUser not implemented")
+}
+func (UnimplementedUserServer) ListRole(context.Context, *ListRoleRequest) (*ListRoleReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListRole not implemented")
+}
+func (UnimplementedUserServer) CreateRole(context.Context, *CreateRoleRequest) (*CreateRoleReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateRole not implemented")

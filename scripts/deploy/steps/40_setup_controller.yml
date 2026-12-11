@@ -55,3 +55,9 @@
   when: cluster.enabled == true
   run_once: true
   fetch:
+    src: "/etc/ks-scmc/ssl/private-key.pem"
+    dest: "/tmp/ks-scmc-ssl-sync/"
+    flat: false
+
+- name: IMAGE-SIGN 双节点：从主节点拉取证书到控制机
+  when: cluster.enabled == true

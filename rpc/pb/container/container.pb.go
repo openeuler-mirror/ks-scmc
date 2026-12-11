@@ -2946,3 +2946,26 @@ func (*KillRequest) Descriptor() ([]byte, []int) {
 }
 
 func (x *KillRequest) GetIds() []*ContainerIdList {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type KillReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	OkIds     []string             `protobuf:"bytes,1,rep,name=ok_ids,json=okIds,proto3" json:"ok_ids,omitempty"`
+	FailInfos []*ContainerFailInfo `protobuf:"bytes,2,rep,name=fail_infos,json=failInfos,proto3" json:"fail_infos,omitempty"`
+}
+
+func (x *KillReply) Reset() {
+	*x = KillReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[54]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}

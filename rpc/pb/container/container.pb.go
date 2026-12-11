@@ -2412,3 +2412,26 @@ func (x *ListRequest) ProtoReflect() protoreflect.Message {
 		}
 		return ms
 	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRequest.ProtoReflect.Descriptor instead.
+func (*ListRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *ListRequest) GetNodeIds() []int64 {
+	if x != nil {
+		return x.NodeIds
+	}
+	return nil
+}
+
+func (x *ListRequest) GetListAll() bool {
+	if x != nil {
+		return x.ListAll
+	}
+	return false
+}
+
+type ListReply struct {

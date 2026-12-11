@@ -92,3 +92,51 @@ func (UnimplementedIpcBaseServer) List(context.Context, *IpcListRequest) (*IpcLi
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedIpcBaseServer) Create(context.Context, *IpcCreateRequest) (*IpcCreateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+}
+func (UnimplementedIpcBaseServer) Remove(context.Context, *IpcRemoveRequest) (*IpcRemoveReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Remove not implemented")
+}
+func (UnimplementedIpcBaseServer) mustEmbedUnimplementedIpcBaseServer() {}
+
+// UnsafeIpcBaseServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to IpcBaseServer will
+// result in compilation errors.
+type UnsafeIpcBaseServer interface {
+	mustEmbedUnimplementedIpcBaseServer()
+}
+
+func RegisterIpcBaseServer(s grpc.ServiceRegistrar, srv IpcBaseServer) {
+	s.RegisterService(&IpcBase_ServiceDesc, srv)
+}
+
+func _IpcBase_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IpcListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IpcBaseServer).List(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IpcBase_List_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IpcBaseServer).List(ctx, req.(*IpcListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IpcBase_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IpcCreateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IpcBaseServer).Create(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IpcBase_Create_FullMethodName,
+	}

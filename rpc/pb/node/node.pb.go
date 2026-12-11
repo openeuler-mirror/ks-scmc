@@ -3077,3 +3077,72 @@ var file_node_proto_depIdxs = []int32{
 	12, // 27: node.Node.Update:input_type -> node.UpdateRequest
 	7,  // 28: node.Node.Status:input_type -> node.StatusRequest
 	9,  // 29: node.Node.Usage:input_type -> node.UsageRequest
+	14, // 30: node.Node.UpdateFileProtect:input_type -> node.UpdateFileProtectRequest
+	16, // 31: node.Node.UpdateNetworkRule:input_type -> node.UpdateNetworkRuleRequest
+	41, // 32: node.Node.UpdateNetworkProcessWhiteList:input_type -> node.UpdateNetworkProcessWhiteListRequest
+	35, // 33: node.Node.UpdateProcessWhiteList:input_type -> node.UpdateProcessWhiteListRequest
+	26, // 34: node.Node.GetFileProtect:input_type -> node.GetFileProtectRequest
+	28, // 35: node.Node.GetNetworkRule:input_type -> node.GetNetworkRuleRequest
+	43, // 36: node.Node.GetNetworkProcessWhiteList:input_type -> node.GetNetworkProcessWhiteListRequest
+	37, // 37: node.Node.GetNodeProcessWhiteList:input_type -> node.GetProcessWhiteListRequest
+	30, // 38: node.Node.GetNodeSecurityConfig:input_type -> node.GetNodeSecurityConfigRequest
+	33, // 39: node.Node.GetNodeDefaultPort:input_type -> node.GetNodeDefaultPortRequest
+	39, // 40: node.Node.GetNodeDefaultProcessWhiteList:input_type -> node.GetNodeDefaultProcessWhiteListRequest
+	45, // 41: node.Node.GetNodeDefaultNetProWhiteList:input_type -> node.GetNodeDefaultNetProWhiteListRequest
+	2,  // 42: node.Node.List:output_type -> node.ListReply
+	4,  // 43: node.Node.Create:output_type -> node.CreateReply
+	6,  // 44: node.Node.Remove:output_type -> node.RemoveReply
+	13, // 45: node.Node.Update:output_type -> node.UpdateReply
+	8,  // 46: node.Node.Status:output_type -> node.StatusReply
+	11, // 47: node.Node.Usage:output_type -> node.UsageReply
+	15, // 48: node.Node.UpdateFileProtect:output_type -> node.UpdateFileProtectReply
+	17, // 49: node.Node.UpdateNetworkRule:output_type -> node.UpdateNetworkRuleReply
+	42, // 50: node.Node.UpdateNetworkProcessWhiteList:output_type -> node.UpdateNetworkProcessWhiteListReply
+	36, // 51: node.Node.UpdateProcessWhiteList:output_type -> node.UpdateProcessWhiteListReply
+	27, // 52: node.Node.GetFileProtect:output_type -> node.GetFileProtectReply
+	29, // 53: node.Node.GetNetworkRule:output_type -> node.GetNetworkRuleReply
+	44, // 54: node.Node.GetNetworkProcessWhiteList:output_type -> node.GetNetworkProcessWhiteListReply
+	38, // 55: node.Node.GetNodeProcessWhiteList:output_type -> node.GetProcessWhiteListReply
+	31, // 56: node.Node.GetNodeSecurityConfig:output_type -> node.GetNodeSecurityConfigReply
+	34, // 57: node.Node.GetNodeDefaultPort:output_type -> node.GetNodeDefaultPortReply
+	40, // 58: node.Node.GetNodeDefaultProcessWhiteList:output_type -> node.GetNodeDefaultProcessWhiteListReply
+	46, // 59: node.Node.GetNodeDefaultNetProWhiteList:output_type -> node.GetNodeDefaultNetProWhiteListReply
+	42, // [42:60] is the sub-list for method output_type
+	24, // [24:42] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
+}
+
+func init() { file_node_proto_init() }
+func file_node_proto_init() {
+	if File_node_proto != nil {
+		return
+	}
+	if !protoimpl.UnsafeEnabled {
+		file_node_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ListRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_node_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ListReply); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_node_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*CreateRequest); i {

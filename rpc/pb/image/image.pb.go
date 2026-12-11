@@ -1400,3 +1400,33 @@ var file_image_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_image_proto_goTypes = []interface{}{
 	(*ListRequest)(nil),      // 0: image.ListRequest
 	(*ListReply)(nil),        // 1: image.ListReply
+	(*ListDBRequest)(nil),    // 2: image.ListDBRequest
+	(*ListDBReply)(nil),      // 3: image.ListDBReply
+	(*UploadRequest)(nil),    // 4: image.UploadRequest
+	(*UploadReply)(nil),      // 5: image.UploadReply
+	(*UpdateRequest)(nil),    // 6: image.UpdateRequest
+	(*UpdateReply)(nil),      // 7: image.UpdateReply
+	(*DownloadRequest)(nil),  // 8: image.DownloadRequest
+	(*DownloadReply)(nil),    // 9: image.DownloadReply
+	(*ApproveRequest)(nil),   // 10: image.ApproveRequest
+	(*ApproveReply)(nil),     // 11: image.ApproveReply
+	(*RemoveRequest)(nil),    // 12: image.RemoveRequest
+	(*RemoveReply)(nil),      // 13: image.RemoveReply
+	(*AgentSyncRequest)(nil), // 14: image.AgentSyncRequest
+	(*AgentSyncReply)(nil),   // 15: image.AgentSyncReply
+	(*ImageInfo)(nil),        // 16: image.ImageInfo
+	(*ImageDBInfo)(nil),      // 17: image.ImageDBInfo
+	(*UploadInfo)(nil),       // 18: image.UploadInfo
+	(*SignInfo)(nil),         // 19: image.SignInfo
+	(*LoadInfo)(nil),         // 20: image.LoadInfo
+}
+var file_image_proto_depIdxs = []int32{
+	16, // 0: image.ListReply.images:type_name -> image.ImageInfo
+	17, // 1: image.ListDBReply.images:type_name -> image.ImageDBInfo
+	18, // 2: image.UploadRequest.info:type_name -> image.UploadInfo
+	18, // 3: image.UpdateRequest.info:type_name -> image.UploadInfo
+	18, // 4: image.DownloadReply.info:type_name -> image.UploadInfo
+	20, // 5: image.AgentSyncRequest.to_load:type_name -> image.LoadInfo
+	0,  // 6: image.Image.List:input_type -> image.ListRequest
+	2,  // 7: image.Image.ListDB:input_type -> image.ListDBRequest
+	4,  // 8: image.Image.Upload:input_type -> image.UploadRequest

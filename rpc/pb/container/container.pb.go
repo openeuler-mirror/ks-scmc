@@ -4594,3 +4594,26 @@ func (x *ContainerInfo) GetActiveApps() int64 {
 	if x != nil {
 		return x.ActiveApps
 	}
+	return 0
+}
+
+func (x *ContainerInfo) GetAppScriptPresent() int32 {
+	if x != nil {
+		return x.AppScriptPresent
+	}
+	return 0
+}
+
+func (x *ContainerInfo) GetResourceStat() *ResourceStat {
+	if x != nil {
+		return x.ResourceStat
+	}
+	return nil
+}
+
+type ContainerIdList struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId       int64    `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`

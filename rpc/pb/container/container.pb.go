@@ -5197,3 +5197,27 @@ func (x *ResourceStat) GetId() string {
 		return x.Id
 	}
 	return ""
+}
+
+func (x *ResourceStat) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ResourceStat) GetCpuStat() *CpuStat {
+	if x != nil {
+		return x.CpuStat
+	}
+	return nil
+}
+
+func (x *ResourceStat) GetMemStat() *MemoryStat {
+	if x != nil {
+		return x.MemStat
+	}
+	return nil
+}
+
+func (x *ResourceStat) GetDiskStat() *DiskStat {

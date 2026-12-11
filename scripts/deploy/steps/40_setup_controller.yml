@@ -82,3 +82,8 @@
 - name: IMAGE-SIGN 双节点：同步证书/公钥到另一节点
   when:
     - cluster.enabled == true
+    - inventory_hostname != (ansible_play_hosts_all | first)
+  copy:
+    src: "/tmp/ks-scmc-ssl-sync/{{ ansible_play_hosts_all[0] }}/etc/ks-scmc/ssl/public-key.pem"
+    dest: "/etc/ks-scmc/ssl/public-key.pem"
+    owner: root

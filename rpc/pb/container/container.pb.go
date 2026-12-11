@@ -5778,3 +5778,26 @@ func (x *ContainerConfigs) GetDisks() []*ContainerDisk {
 	}
 	return nil
 }
+
+func (x *ContainerConfigs) GetSecurityConfig() *SecurityConfig {
+	if x != nil {
+		return x.SecurityConfig
+	}
+	return nil
+}
+
+func (x *ContainerConfigs) GetIpcname() string {
+	if x != nil {
+		return x.Ipcname
+	}
+	return ""
+}
+
+func (x *ContainerConfigs) GetHostname() string {
+	if x != nil {
+		return x.Hostname
+	}
+	return ""
+}
+
+// 容器额外挂载磁盘配置

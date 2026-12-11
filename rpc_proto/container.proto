@@ -97,3 +97,53 @@ message SetQuotaReply {}
 
 message SetHostsReply {}
 
+message LoadRequest {
+    string tar_path = 1;
+    int64  node_id  = 2;
+}
+
+message LoadProgress {
+    oneof update {
+        float      percent = 1;  // 进度百分比 (0~100)
+        string     message = 2;  // 状态消息
+        LoadResult result  = 3;  // 最终结果
+    }
+}
+
+message LoadResult {
+    bool   success = 1;
+    string detail  = 2;
+}
+
+message UnpauseRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+}
+
+message UnpauseReply {}
+
+message PauseRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+}
+
+message StatsRequest {
+    string host_id = 1;  // 主机唯一标识
+}
+
+message StatsReply {
+    string stats_data = 1;
+}
+
+message PauseReply {}
+
+message ExportBackupRequest {
+    int64  node_id     = 1;
+    int64  backup_id   = 2;
+    bool   is_download = 3;  // 是否下载到本地
+    string img_name    = 4;
+    string img_version = 5;  // 镜像版本
+    string description = 6;  // 新镜像描述信息
+}
+
+message ExportBackupReply {

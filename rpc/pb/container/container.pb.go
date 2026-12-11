@@ -7356,3 +7356,26 @@ var file_container_proto_goTypes = []interface{}{
 	(*ListAppEntryReply)(nil),             // 21: container.ListAppEntryReply
 	(*AddAppEntryRequest)(nil),            // 22: container.AddAppEntryRequest
 	(*AddAppEntryReply)(nil),              // 23: container.AddAppEntryReply
+	(*UpdateAppEntryRequest)(nil),         // 24: container.UpdateAppEntryRequest
+	(*UpdateAppEntryReply)(nil),           // 25: container.UpdateAppEntryReply
+	(*RemoveAppEntryRequest)(nil),         // 26: container.RemoveAppEntryRequest
+	(*RemoveAppEntryReply)(nil),           // 27: container.RemoveAppEntryReply
+	(*RunAppEntryRequest)(nil),            // 28: container.RunAppEntryRequest
+	(*RunAppEntryReply)(nil),              // 29: container.RunAppEntryReply
+	(*KillAppEntryRequest)(nil),           // 30: container.KillAppEntryRequest
+	(*KillAppEntryReply)(nil),             // 31: container.KillAppEntryReply
+	(*CreateBackupRequest)(nil),           // 32: container.CreateBackupRequest
+	(*CreateBackupReply)(nil),             // 33: container.CreateBackupReply
+	(*UpdateBackupRequest)(nil),           // 34: container.UpdateBackupRequest
+	(*UpdateBackupReply)(nil),             // 35: container.UpdateBackupReply
+	(*ResumeBackupRequest)(nil),           // 36: container.ResumeBackupRequest
+	(*ResumeBackupReply)(nil),             // 37: container.ResumeBackupReply
+	(*RemoveBackupRequest)(nil),           // 38: container.RemoveBackupRequest
+	(*RemoveBackupReply)(nil),             // 39: container.RemoveBackupReply
+	(*ListBackupRequest)(nil),             // 40: container.ListBackupRequest
+	(*ListBackupReply)(nil),               // 41: container.ListBackupReply
+	(*ListBackupImageRequest)(nil),        // 42: container.ListBackupImageRequest
+	(*ListBackupImageReply)(nil),          // 43: container.ListBackupImageReply
+	(*ListRequest)(nil),                   // 44: container.ListRequest
+	(*ListReply)(nil),                     // 45: container.ListReply
+	(*CreateRequest)(nil),                 // 46: container.CreateRequest

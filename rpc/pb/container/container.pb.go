@@ -5221,3 +5221,26 @@ func (x *ResourceStat) GetMemStat() *MemoryStat {
 }
 
 func (x *ResourceStat) GetDiskStat() *DiskStat {
+	if x != nil {
+		return x.DiskStat
+	}
+	return nil
+}
+
+func (x *ResourceStat) GetBlockStat() *BlockStat {
+	if x != nil {
+		return x.BlockStat
+	}
+	return nil
+}
+
+func (x *ResourceStat) GetNetStat() *NetworkStats {
+	if x != nil {
+		return x.NetStat
+	}
+	return nil
+}
+
+type MonitorSample struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache

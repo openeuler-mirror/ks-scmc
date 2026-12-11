@@ -3224,3 +3224,27 @@ func (x *UpdateRequest) GetNodeId() int64 {
 
 func (x *UpdateRequest) GetContainerId() string {
 	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *UpdateRequest) GetResourceLimit() *ResourceLimit {
+	if x != nil {
+		return x.ResourceLimit
+	}
+	return nil
+}
+
+func (x *UpdateRequest) GetRestartPolicy() *RestartPolicy {
+	if x != nil {
+		return x.RestartPolicy
+	}
+	return nil
+}
+
+func (x *UpdateRequest) GetNetworks() []*NetworkConfig {
+	if x != nil {
+		return x.Networks
+	}
+	return nil

@@ -2393,3 +2393,71 @@ func (x *UpdateNetworkProcessWhiteListReply) String() string {
 
 func (*UpdateNetworkProcessWhiteListReply) ProtoMessage() {}
 
+func (x *UpdateNetworkProcessWhiteListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[41]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateNetworkProcessWhiteListReply.ProtoReflect.Descriptor instead.
+func (*UpdateNetworkProcessWhiteListReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *UpdateNetworkProcessWhiteListReply) GetProcessNames() []string {
+	if x != nil {
+		return x.ProcessNames
+	}
+	return nil
+}
+
+type GetNetworkProcessWhiteListRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64 `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+}
+
+func (x *GetNetworkProcessWhiteListRequest) Reset() {
+	*x = GetNetworkProcessWhiteListRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[42]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNetworkProcessWhiteListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNetworkProcessWhiteListRequest) ProtoMessage() {}
+
+func (x *GetNetworkProcessWhiteListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[42]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNetworkProcessWhiteListRequest.ProtoReflect.Descriptor instead.
+func (*GetNetworkProcessWhiteListRequest) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *GetNetworkProcessWhiteListRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}

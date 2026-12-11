@@ -4362,3 +4362,26 @@ func (x *MountPoint) GetSource() string {
 	return ""
 }
 
+func (x *MountPoint) GetDestination() string {
+	if x != nil {
+		return x.Destination
+	}
+	return ""
+}
+
+func (x *MountPoint) GetDriver() string {
+	if x != nil {
+		return x.Driver
+	}
+	return ""
+}
+
+func (x *MountPoint) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *MountPoint) GetRw() bool {
+	if x != nil {

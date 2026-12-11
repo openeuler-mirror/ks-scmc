@@ -500,3 +500,44 @@ func (c *containerClient) SyncAppConfig(ctx context.Context, in *SyncAppEntryReq
 	return out, nil
 }
 
+// ContainerServer is the server API for Container service.
+// All implementations must embed UnimplementedContainerServer
+// for forward compatibility
+type ContainerServer interface {
+	// 查询容器列表
+	List(context.Context, *ListRequest) (*ListReply, error)
+	// 创建新容器
+	Create(context.Context, *CreateRequest) (*CreateReply, error)
+	// 查看容器配置
+	Inspect(context.Context, *InspectRequest) (*InspectReply, error)
+	// 开始运行容器
+	Start(context.Context, *StartRequest) (*StartReply, error)
+	// 停止运行容器
+	Stop(context.Context, *StopRequest) (*StopReply, error)
+	// 删除容器
+	Remove(context.Context, *RemoveRequest) (*RemoveReply, error)
+	// 重启容器
+	Restart(context.Context, *RestartRequest) (*RestartReply, error)
+	// 更新容器配置
+	Update(context.Context, *UpdateRequest) (*UpdateReply, error)
+	// 暂停容器
+	Pause(context.Context, *PauseRequest) (*PauseReply, error)
+	// 取消暂停容器
+	Unpause(context.Context, *UnpauseRequest) (*UnpauseReply, error)
+	// 加载镜像 image load
+	LoadImage(*LoadRequest, Container_LoadImageServer) error
+	// 设置容器/etc/hosts
+	SetContainerExtraHosts(context.Context, *SetHostsRequest) (*SetHostsReply, error)
+	// 设置容器限制
+	SetContainerQuota(context.Context, *SetQuotaRequest) (*SetQuotaReply, error)
+	// 容器备份客户端接口
+	CreateBackup(context.Context, *CreateBackupRequest) (*CreateBackupReply, error)
+	UpdateBackup(context.Context, *UpdateBackupRequest) (*UpdateBackupReply, error)
+	ResumeBackup(context.Context, *ResumeBackupRequest) (*ResumeBackupReply, error)
+	RemoveBackup(context.Context, *RemoveBackupRequest) (*RemoveBackupReply, error)
+	ListBackup(context.Context, *ListBackupRequest) (*ListBackupReply, error)
+	ExportBackup(*ExportBackupRequest, Container_ExportBackupServer) error
+	ListBackupImage(context.Context, *ListBackupImageRequest) (*ListBackupImageReply, error)
+	InspectBackup(context.Context, *InspectBackupRequest) (*InspectBackupReply, error)
+	// 查询容器模板列表
+	ListTemplate(context.Context, *ListTemplateRequest) (*ListTemplateReply, error)

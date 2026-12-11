@@ -5731,3 +5731,27 @@ func (x *ContainerConfigs) GetCmd() string {
 }
 
 func (x *ContainerConfigs) GetMounts() []*Mount {
+	if x != nil {
+		return x.Mounts
+	}
+	return nil
+}
+
+func (x *ContainerConfigs) GetNetworks() []*NetworkConfig {
+	if x != nil {
+		return x.Networks
+	}
+	return nil
+}
+
+func (x *ContainerConfigs) GetEnvs() []*EnvVar {
+	if x != nil {
+		return x.Envs
+	}
+	return nil
+}
+
+func (x *ContainerConfigs) GetRestartPolicy() *RestartPolicy {
+	if x != nil {
+		return x.RestartPolicy
+	}

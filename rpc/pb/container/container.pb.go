@@ -5569,3 +5569,26 @@ func (x *SecurityConfig) GetDisableCmdOperation() bool {
 func (x *SecurityConfig) GetSecurityLevelTemplate() int64 {
 	if x != nil {
 		return x.SecurityLevelTemplate
+	}
+	return 0
+}
+
+func (x *SecurityConfig) GetNetworkAccessControll() bool {
+	if x != nil {
+		return x.NetworkAccessControll
+	}
+	return false
+}
+
+func (x *SecurityConfig) GetProcProtection() *security.ProcProtection {
+	if x != nil {
+		return x.ProcProtection
+	}
+	return nil
+}
+
+func (x *SecurityConfig) GetNprocProtection() *security.ProcProtection {
+	if x != nil {
+		return x.NprocProtection
+	}
+	return nil

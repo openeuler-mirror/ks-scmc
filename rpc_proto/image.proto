@@ -45,3 +45,49 @@ message UploadRequest {
 }
 
 message UploadReply {
+    int64 image_id = 1;  // in db
+}
+
+// 签名已内置于镜像文件中，由后端根据是否开启校验对镜像内签名验签，不再单独传 sign
+message UpdateRequest {
+    reserved 3;
+    reserved "sign";
+    int64      image_id   = 1;
+    UploadInfo info       = 2;
+    bytes      chunk_data = 4;
+}
+
+message UpdateReply {}
+
+message DownloadRequest {
+    int64 image_id = 1;
+}
+
+message DownloadReply {
+    UploadInfo info       = 1;
+    bytes      chunk_data = 2;
+}
+
+message ApproveRequest {
+    int64  image_id      = 1;
+    bool   approve       = 2;
+    string reject_reason = 3;
+}
+
+message ApproveReply {}
+
+message RemoveRequest {
+    repeated int64 image_ids = 1;
+}
+
+message RemoveReply {
+    repeated string ok_ids = 1;
+}
+
+message AgentSyncRequest {
+    repeated string   to_remove = 1;  // 需要删除的镜像
+    repeated string   to_pull   = 2;  // 需要从镜像服务器同步的镜像
+    repeated LoadInfo to_load   = 3;
+    string            uuid      = 4;
+}
+

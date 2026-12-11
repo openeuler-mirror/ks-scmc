@@ -6149,3 +6149,26 @@ func (x *ContainerFailInfo) String() string {
 func (*ContainerFailInfo) ProtoMessage() {}
 
 func (x *ContainerFailInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[99]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerFailInfo.ProtoReflect.Descriptor instead.
+func (*ContainerFailInfo) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *ContainerFailInfo) GetNodeInfo() string {
+	if x != nil {
+		return x.NodeInfo
+	}
+	return ""
+}
+

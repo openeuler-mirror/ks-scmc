@@ -8819,3 +8819,26 @@ func file_container_proto_init() {
 			switch v := v.(*SyncAppEntryRequest); i {
 			case 0:
 				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_container_proto_msgTypes[103].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*SyncAppEntryReply); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+	}
+	file_container_proto_msgTypes[6].OneofWrappers = []interface{}{
+		(*LoadProgress_Percent)(nil),

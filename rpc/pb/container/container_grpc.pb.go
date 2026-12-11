@@ -625,3 +625,45 @@ func (UnimplementedContainerServer) ListBackup(context.Context, *ListBackupReque
 	return nil, status.Errorf(codes.Unimplemented, "method ListBackup not implemented")
 }
 func (UnimplementedContainerServer) ExportBackup(*ExportBackupRequest, Container_ExportBackupServer) error {
+	return status.Errorf(codes.Unimplemented, "method ExportBackup not implemented")
+}
+func (UnimplementedContainerServer) ListBackupImage(context.Context, *ListBackupImageRequest) (*ListBackupImageReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListBackupImage not implemented")
+}
+func (UnimplementedContainerServer) InspectBackup(context.Context, *InspectBackupRequest) (*InspectBackupReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method InspectBackup not implemented")
+}
+func (UnimplementedContainerServer) ListTemplate(context.Context, *ListTemplateRequest) (*ListTemplateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListTemplate not implemented")
+}
+func (UnimplementedContainerServer) CreateTemplate(context.Context, *CreateTemplateRequest) (*CreateTemplateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateTemplate not implemented")
+}
+func (UnimplementedContainerServer) UpdateTemplate(context.Context, *UpdateTemplateRequest) (*UpdateTemplateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateTemplate not implemented")
+}
+func (UnimplementedContainerServer) InspectTemplate(context.Context, *InspectTemplateRequest) (*InspectTemplateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method InspectTemplate not implemented")
+}
+func (UnimplementedContainerServer) RemoveTemplate(context.Context, *RemoveTemplateRequest) (*RemoveTemplateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveTemplate not implemented")
+}
+func (UnimplementedContainerServer) ListAppEntry(context.Context, *ListAppEntryRequest) (*ListAppEntryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListAppEntry not implemented")
+}
+func (UnimplementedContainerServer) AddAppEntry(context.Context, *AddAppEntryRequest) (*AddAppEntryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddAppEntry not implemented")
+}
+func (UnimplementedContainerServer) UpdateAppEntry(context.Context, *UpdateAppEntryRequest) (*UpdateAppEntryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateAppEntry not implemented")
+}
+func (UnimplementedContainerServer) RemoveAppEntry(context.Context, *RemoveAppEntryRequest) (*RemoveAppEntryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveAppEntry not implemented")
+}
+func (UnimplementedContainerServer) RunAppEntry(context.Context, *RunAppEntryRequest) (*RunAppEntryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RunAppEntry not implemented")
+}
+func (UnimplementedContainerServer) KillAppEntry(context.Context, *KillAppEntryRequest) (*KillAppEntryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method KillAppEntry not implemented")
+}
+func (UnimplementedContainerServer) MonitorHistory(context.Context, *MonitorHistoryRequest) (*MonitorHistoryReply, error) {

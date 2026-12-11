@@ -2119,3 +2119,72 @@ func (x *UpdateProcessWhiteListReply) ProtoReflect() protoreflect.Message {
 		}
 		return ms
 	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateProcessWhiteListReply.ProtoReflect.Descriptor instead.
+func (*UpdateProcessWhiteListReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{35}
+}
+
+type GetProcessWhiteListRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64 `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+}
+
+func (x *GetProcessWhiteListRequest) Reset() {
+	*x = GetProcessWhiteListRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[36]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetProcessWhiteListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetProcessWhiteListRequest) ProtoMessage() {}
+
+func (x *GetProcessWhiteListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[36]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetProcessWhiteListRequest.ProtoReflect.Descriptor instead.
+func (*GetProcessWhiteListRequest) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *GetProcessWhiteListRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+type GetProcessWhiteListReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	ProcProtection *security.ProcProtection `protobuf:"bytes,1,opt,name=proc_protection,json=procProtection,proto3" json:"proc_protection,omitempty"` // 进程保护
+}
+
+func (x *GetProcessWhiteListReply) Reset() {
+	*x = GetProcessWhiteListReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[37]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)

@@ -4408,3 +4408,27 @@ type NodeContainer struct {
 }
 
 func (x *NodeContainer) Reset() {
+	*x = NodeContainer{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[78]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *NodeContainer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeContainer) ProtoMessage() {}
+
+func (x *NodeContainer) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[78]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)

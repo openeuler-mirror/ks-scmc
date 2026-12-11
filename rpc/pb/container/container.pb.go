@@ -6056,3 +6056,27 @@ func (x *ContainerBackup) GetNodeId() int64 {
 	if x != nil {
 		return x.NodeId
 	}
+	return 0
+}
+
+func (x *ContainerBackup) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *ContainerBackup) GetUuid() string {
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
+}
+
+func (x *ContainerBackup) GetBackupName() string {
+	if x != nil {
+		return x.BackupName
+	}
+	return ""
+}
+

@@ -4617,3 +4617,26 @@ type ContainerIdList struct {
 	unknownFields protoimpl.UnknownFields
 
 	NodeId       int64    `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerIds []string `protobuf:"bytes,2,rep,name=container_ids,json=containerIds,proto3" json:"container_ids,omitempty"`
+}
+
+func (x *ContainerIdList) Reset() {
+	*x = ContainerIdList{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[80]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerIdList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerIdList) ProtoMessage() {}
+
+func (x *ContainerIdList) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[80]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

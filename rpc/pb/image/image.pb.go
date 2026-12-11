@@ -445,3 +445,33 @@ func (*DownloadRequest) Descriptor() ([]byte, []int) {
 }
 
 func (x *DownloadRequest) GetImageId() int64 {
+	if x != nil {
+		return x.ImageId
+	}
+	return 0
+}
+
+type DownloadReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Info      *UploadInfo `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	ChunkData []byte      `protobuf:"bytes,2,opt,name=chunk_data,json=chunkData,proto3" json:"chunk_data,omitempty"`
+}
+
+func (x *DownloadReply) Reset() {
+	*x = DownloadReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_image_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DownloadReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadReply) ProtoMessage() {}
+

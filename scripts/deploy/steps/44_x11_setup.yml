@@ -1,0 +1,6 @@
+---
+- name: X11 检查 localuser.sh 是否存在
+  stat:
+    path: /etc/X11/xinit/xinitrc.d/localuser.sh
+  register: localuser_sh_stat
+

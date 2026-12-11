@@ -2134,3 +2134,26 @@ func (*RemoveBackupRequest) Descriptor() ([]byte, []int) {
 }
 
 func (x *RemoveBackupRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *RemoveBackupRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *RemoveBackupRequest) GetImageRef() string {
+	if x != nil {
+		return x.ImageRef
+	}
+	return ""
+}
+
+type RemoveBackupReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache

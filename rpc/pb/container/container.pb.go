@@ -5871,3 +5871,26 @@ func (x *ContainerDisk) GetSizeMb() float64 {
 	return 0
 }
 
+func (x *ContainerDisk) GetDiskRbw() int64 {
+	if x != nil {
+		return x.DiskRbw
+	}
+	return 0
+}
+
+func (x *ContainerDisk) GetDiskWbw() int64 {
+	if x != nil {
+		return x.DiskWbw
+	}
+	return 0
+}
+
+type ContainerMiscConfig struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	AppRun bool `protobuf:"varint,1,opt,name=app_run,json=appRun,proto3" json:"app_run,omitempty"` // 是否开启 app 的高可用
+}
+
+func (x *ContainerMiscConfig) Reset() {

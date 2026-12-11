@@ -662,3 +662,47 @@ func _Node_GetNodeDefaultNetProWhiteList_Handler(srv interface{}, ctx context.Co
 		FullMethod: Node_GetNodeDefaultNetProWhiteList_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NodeServer).GetNodeDefaultNetProWhiteList(ctx, req.(*GetNodeDefaultNetProWhiteListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Node_ServiceDesc is the grpc.ServiceDesc for Node service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Node_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "node.Node",
+	HandlerType: (*NodeServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "List",
+			Handler:    _Node_List_Handler,
+		},
+		{
+			MethodName: "Create",
+			Handler:    _Node_Create_Handler,
+		},
+		{
+			MethodName: "Remove",
+			Handler:    _Node_Remove_Handler,
+		},
+		{
+			MethodName: "Update",
+			Handler:    _Node_Update_Handler,
+		},
+		{
+			MethodName: "Status",
+			Handler:    _Node_Status_Handler,
+		},
+		{
+			MethodName: "Usage",
+			Handler:    _Node_Usage_Handler,
+		},
+		{
+			MethodName: "UpdateFileProtect",
+			Handler:    _Node_UpdateFileProtect_Handler,
+		},
+		{
+			MethodName: "UpdateNetworkRule",
+			Handler:    _Node_UpdateNetworkRule_Handler,
+		},

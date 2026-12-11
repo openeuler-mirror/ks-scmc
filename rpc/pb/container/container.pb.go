@@ -5337,3 +5337,26 @@ func (x *NetworkConfig) ProtoReflect() protoreflect.Message {
 	}
 	return mi.MessageOf(x)
 }
+
+// Deprecated: Use NetworkConfig.ProtoReflect.Descriptor instead.
+func (*NetworkConfig) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{91}
+}
+
+func (x *NetworkConfig) GetInterface() string {
+	if x != nil {
+		return x.Interface
+	}
+	return ""
+}
+
+func (x *NetworkConfig) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *NetworkConfig) GetIpAddress() string {
+	if x != nil {
+		return x.IpAddress

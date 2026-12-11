@@ -1024,3 +1024,72 @@ func (x *NodeInfo) GetAddress() string {
 
 func (x *NodeInfo) GetComment() string {
 	if x != nil {
+		return x.Comment
+	}
+	return ""
+}
+
+func (x *NodeInfo) GetUnreadWarn() int64 {
+	if x != nil {
+		return x.UnreadWarn
+	}
+	return 0
+}
+
+func (x *NodeInfo) GetStatus() *NodeStatus {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
+func (x *NodeInfo) GetRscLimit() *ResourceLimit {
+	if x != nil {
+		return x.RscLimit
+	}
+	return nil
+}
+
+type ContainerStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Total   int64 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
+	Running int64 `protobuf:"varint,2,opt,name=running,proto3" json:"running,omitempty"`
+}
+
+func (x *ContainerStat) Reset() {
+	*x = ContainerStat{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[18]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerStat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerStat) ProtoMessage() {}
+
+func (x *ContainerStat) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[18]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerStat.ProtoReflect.Descriptor instead.
+func (*ContainerStat) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ContainerStat) GetTotal() int64 {
+	if x != nil {

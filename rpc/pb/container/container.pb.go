@@ -2482,3 +2482,26 @@ func (x *ListReply) GetContainers() []*NodeContainer {
 	return nil
 }
 
+func (x *ListReply) GetFailNodes() []string {
+	if x != nil {
+		return x.FailNodes
+	}
+	return nil
+}
+
+type CreateRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId  int64             `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Configs *ContainerConfigs `protobuf:"bytes,2,opt,name=configs,proto3" json:"configs,omitempty"`
+}
+
+func (x *CreateRequest) Reset() {
+	*x = CreateRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[45]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}

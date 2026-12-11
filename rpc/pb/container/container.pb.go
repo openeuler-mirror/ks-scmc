@@ -5894,3 +5894,26 @@ type ContainerMiscConfig struct {
 }
 
 func (x *ContainerMiscConfig) Reset() {
+	*x = ContainerMiscConfig{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[96]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerMiscConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerMiscConfig) ProtoMessage() {}
+
+func (x *ContainerMiscConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[96]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}

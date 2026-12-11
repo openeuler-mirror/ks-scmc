@@ -61,3 +61,16 @@
       REMOTE_IO_OK=true
     fi
     if echo "$REMOTE_STATUS" | grep -q "Slave_SQL_Running: Yes"; then
+      REMOTE_SQL_OK=true
+    fi
+
+    if [ "$LOCAL_IO_OK" = "true" ] && [ "$LOCAL_SQL_OK" = "true" ] && [ "$REMOTE_IO_OK" = "true" ] && [ "$REMOTE_SQL_OK" = "true" ]; then
+      echo "REPLICATION_READY"
+    else
+      echo "REPLICATION_WAITING"
+    fi
+  register: replication_status
+  until: replication_status.stdout.find('REPLICATION_READY') != -1
+  retries: 30
+  delay: 1
+  failed_when: false

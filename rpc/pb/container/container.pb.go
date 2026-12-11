@@ -7379,3 +7379,27 @@ var file_container_proto_goTypes = []interface{}{
 	(*ListRequest)(nil),                   // 44: container.ListRequest
 	(*ListReply)(nil),                     // 45: container.ListReply
 	(*CreateRequest)(nil),                 // 46: container.CreateRequest
+	(*CreateReply)(nil),                   // 47: container.CreateReply
+	(*InspectRequest)(nil),                // 48: container.InspectRequest
+	(*InspectReply)(nil),                  // 49: container.InspectReply
+	(*StartRequest)(nil),                  // 50: container.StartRequest
+	(*StartReply)(nil),                    // 51: container.StartReply
+	(*StopRequest)(nil),                   // 52: container.StopRequest
+	(*StopReply)(nil),                     // 53: container.StopReply
+	(*KillRequest)(nil),                   // 54: container.KillRequest
+	(*KillReply)(nil),                     // 55: container.KillReply
+	(*RestartRequest)(nil),                // 56: container.RestartRequest
+	(*RestartReply)(nil),                  // 57: container.RestartReply
+	(*EnvVar)(nil),                        // 58: container.EnvVar
+	(*UpdateRequest)(nil),                 // 59: container.UpdateRequest
+	(*UpdateReply)(nil),                   // 60: container.UpdateReply
+	(*RemoveRequest)(nil),                 // 61: container.RemoveRequest
+	(*RemoveReply)(nil),                   // 62: container.RemoveReply
+	(*StatusRequest)(nil),                 // 63: container.StatusRequest
+	(*StatusReply)(nil),                   // 64: container.StatusReply
+	(*MonitorHistoryRequest)(nil),         // 65: container.MonitorHistoryRequest
+	(*MonitorHistoryReply)(nil),           // 66: container.MonitorHistoryReply
+	(*ListTemplateRequest)(nil),           // 67: container.ListTemplateRequest
+	(*ListTemplateReply)(nil),             // 68: container.ListTemplateReply
+	(*CreateTemplateRequest)(nil),         // 69: container.CreateTemplateRequest
+	(*CreateTemplateReply)(nil),           // 70: container.CreateTemplateReply

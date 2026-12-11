@@ -88,3 +88,47 @@ type SecurityServer interface {
 	// 进程保护
 	ListProcProtection(context.Context, *ListProcProtectionRequest) (*ListProcProtectionReply, error)
 	UpdateProcProtection(context.Context, *UpdateProcProtectionRequest) (*UpdateProcProtectionReply, error)
+	// 文件保护
+	ListFileProtection(context.Context, *ListFileProtectionRequest) (*ListFileProtectionReply, error)
+	UpdateFileProtection(context.Context, *UpdateFileProtectionRequest) (*UpdateFileProtectionReply, error)
+	mustEmbedUnimplementedSecurityServer()
+}
+
+// UnimplementedSecurityServer must be embedded to have forward compatible implementations.
+type UnimplementedSecurityServer struct {
+}
+
+func (UnimplementedSecurityServer) ListProcProtection(context.Context, *ListProcProtectionRequest) (*ListProcProtectionReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListProcProtection not implemented")
+}
+func (UnimplementedSecurityServer) UpdateProcProtection(context.Context, *UpdateProcProtectionRequest) (*UpdateProcProtectionReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateProcProtection not implemented")
+}
+func (UnimplementedSecurityServer) ListFileProtection(context.Context, *ListFileProtectionRequest) (*ListFileProtectionReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListFileProtection not implemented")
+}
+func (UnimplementedSecurityServer) UpdateFileProtection(context.Context, *UpdateFileProtectionRequest) (*UpdateFileProtectionReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateFileProtection not implemented")
+}
+func (UnimplementedSecurityServer) mustEmbedUnimplementedSecurityServer() {}
+
+// UnsafeSecurityServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SecurityServer will
+// result in compilation errors.
+type UnsafeSecurityServer interface {
+	mustEmbedUnimplementedSecurityServer()
+}
+
+func RegisterSecurityServer(s grpc.ServiceRegistrar, srv SecurityServer) {
+	s.RegisterService(&Security_ServiceDesc, srv)
+}
+
+func _Security_ListProcProtection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListProcProtectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SecurityServer).ListProcProtection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{

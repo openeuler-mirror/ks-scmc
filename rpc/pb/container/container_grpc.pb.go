@@ -583,3 +583,45 @@ func (UnimplementedContainerServer) Start(context.Context, *StartRequest) (*Star
 	return nil, status.Errorf(codes.Unimplemented, "method Start not implemented")
 }
 func (UnimplementedContainerServer) Stop(context.Context, *StopRequest) (*StopReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Stop not implemented")
+}
+func (UnimplementedContainerServer) Remove(context.Context, *RemoveRequest) (*RemoveReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Remove not implemented")
+}
+func (UnimplementedContainerServer) Restart(context.Context, *RestartRequest) (*RestartReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Restart not implemented")
+}
+func (UnimplementedContainerServer) Update(context.Context, *UpdateRequest) (*UpdateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+}
+func (UnimplementedContainerServer) Pause(context.Context, *PauseRequest) (*PauseReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Pause not implemented")
+}
+func (UnimplementedContainerServer) Unpause(context.Context, *UnpauseRequest) (*UnpauseReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Unpause not implemented")
+}
+func (UnimplementedContainerServer) LoadImage(*LoadRequest, Container_LoadImageServer) error {
+	return status.Errorf(codes.Unimplemented, "method LoadImage not implemented")
+}
+func (UnimplementedContainerServer) SetContainerExtraHosts(context.Context, *SetHostsRequest) (*SetHostsReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetContainerExtraHosts not implemented")
+}
+func (UnimplementedContainerServer) SetContainerQuota(context.Context, *SetQuotaRequest) (*SetQuotaReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetContainerQuota not implemented")
+}
+func (UnimplementedContainerServer) CreateBackup(context.Context, *CreateBackupRequest) (*CreateBackupReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateBackup not implemented")
+}
+func (UnimplementedContainerServer) UpdateBackup(context.Context, *UpdateBackupRequest) (*UpdateBackupReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateBackup not implemented")
+}
+func (UnimplementedContainerServer) ResumeBackup(context.Context, *ResumeBackupRequest) (*ResumeBackupReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResumeBackup not implemented")
+}
+func (UnimplementedContainerServer) RemoveBackup(context.Context, *RemoveBackupRequest) (*RemoveBackupReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveBackup not implemented")
+}
+func (UnimplementedContainerServer) ListBackup(context.Context, *ListBackupRequest) (*ListBackupReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListBackup not implemented")
+}
+func (UnimplementedContainerServer) ExportBackup(*ExportBackupRequest, Container_ExportBackupServer) error {

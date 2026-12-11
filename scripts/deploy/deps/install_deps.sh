@@ -83,3 +83,9 @@ case "$OS_NAME" in
     exit 1
     ;;
 esac
+
+log "Dependency Installation Completed."
+log "Running Verification Commands."
+python3 --version
+python3 -m pip --version
+ansible --version

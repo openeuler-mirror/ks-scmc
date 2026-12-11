@@ -142,3 +142,52 @@ func (UnimplementedSystemServer) Subscribe(*SubscribeRequest, System_SubscribeSe
 func (UnimplementedSystemServer) Dashboard(context.Context, *DashboardRequest) (*DashboardReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Dashboard not implemented")
 }
+func (UnimplementedSystemServer) SetSecuritySwitch(context.Context, *SetSecuritySwitchRequest) (*SetSecuritySwitchReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetSecuritySwitch not implemented")
+}
+func (UnimplementedSystemServer) GetSecuritySwitch(context.Context, *GetSecuritySwitchRequest) (*GetSecuritySwitchReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSecuritySwitch not implemented")
+}
+func (UnimplementedSystemServer) mustEmbedUnimplementedSystemServer() {}
+
+// UnsafeSystemServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to SystemServer will
+// result in compilation errors.
+type UnsafeSystemServer interface {
+	mustEmbedUnimplementedSystemServer()
+}
+
+func RegisterSystemServer(s grpc.ServiceRegistrar, srv SystemServer) {
+	s.RegisterService(&System_ServiceDesc, srv)
+}
+
+func _System_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SystemServer).Ping(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: System_Ping_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SystemServer).Ping(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _System_Subscribe_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(SubscribeRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(SystemServer).Subscribe(m, &systemSubscribeServer{stream})
+}
+
+type System_SubscribeServer interface {
+	Send(*SubscribeReply) error
+	grpc.ServerStream
+}

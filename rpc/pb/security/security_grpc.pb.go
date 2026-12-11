@@ -177,3 +177,48 @@ func _Security_ListFileProtection_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Security_UpdateFileProtection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateFileProtectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SecurityServer).UpdateFileProtection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Security_UpdateFileProtection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SecurityServer).UpdateFileProtection(ctx, req.(*UpdateFileProtectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Security_ServiceDesc is the grpc.ServiceDesc for Security service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Security_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "security.Security",
+	HandlerType: (*SecurityServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListProcProtection",
+			Handler:    _Security_ListProcProtection_Handler,
+		},
+		{
+			MethodName: "UpdateProcProtection",
+			Handler:    _Security_UpdateProcProtection_Handler,
+		},
+		{
+			MethodName: "ListFileProtection",
+			Handler:    _Security_ListFileProtection_Handler,
+		},
+		{
+			MethodName: "UpdateFileProtection",
+			Handler:    _Security_UpdateFileProtection_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "security.proto",
+}

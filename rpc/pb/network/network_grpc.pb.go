@@ -85,3 +85,47 @@ func (c *networkClient) Disconnect(ctx context.Context, in *DisconnectRequest, o
 	return out, nil
 }
 
+func (c *networkClient) ListIPtables(ctx context.Context, in *ListIPtablesRequest, opts ...grpc.CallOption) (*ListIPtablesReply, error) {
+	out := new(ListIPtablesReply)
+	err := c.cc.Invoke(ctx, Network_ListIPtables_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) EnableIPtables(ctx context.Context, in *EnableIPtablesRequest, opts ...grpc.CallOption) (*EnableIPtablesReply, error) {
+	out := new(EnableIPtablesReply)
+	err := c.cc.Invoke(ctx, Network_EnableIPtables_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) CreateIPtables(ctx context.Context, in *CreateIPtablesRequest, opts ...grpc.CallOption) (*CreateIPtablesReply, error) {
+	out := new(CreateIPtablesReply)
+	err := c.cc.Invoke(ctx, Network_CreateIPtables_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) ModifyIPtables(ctx context.Context, in *ModifyIPtablesRequest, opts ...grpc.CallOption) (*ModifyIPtablesReply, error) {
+	out := new(ModifyIPtablesReply)
+	err := c.cc.Invoke(ctx, Network_ModifyIPtables_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) RemoveIPtables(ctx context.Context, in *RemoveIPtablesRequest, opts ...grpc.CallOption) (*RemoveIPtablesReply, error) {
+	out := new(RemoveIPtablesReply)
+	err := c.cc.Invoke(ctx, Network_RemoveIPtables_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}

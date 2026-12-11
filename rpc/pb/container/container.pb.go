@@ -6265,3 +6265,26 @@ func (x *UpdateContainerVersionRequest) GetImgVersion() string {
 }
 
 type UpdateContainerVersionReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateContainerVersionReply) Reset() {
+	*x = UpdateContainerVersionReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[101]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateContainerVersionReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateContainerVersionReply) ProtoMessage() {}
+
+func (x *UpdateContainerVersionReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[101]
+	if protoimpl.UnsafeEnabled && x != nil {

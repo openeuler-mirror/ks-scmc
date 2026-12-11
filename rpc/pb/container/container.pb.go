@@ -6010,3 +6010,26 @@ type ContainerBackup struct {
 	ImageId     string `protobuf:"bytes,8,opt,name=image_id,json=imageId,proto3" json:"image_id,omitempty"`        // 备份镜像id
 	ImageSize   int64  `protobuf:"varint,9,opt,name=image_size,json=imageSize,proto3" json:"image_size,omitempty"` // 备份镜像大小
 	Status      int64  `protobuf:"varint,10,opt,name=status,proto3" json:"status,omitempty"`                       // 参考 BACKUP_STATUS 定义
+	CreatedAt   int64  `protobuf:"varint,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+}
+
+func (x *ContainerBackup) Reset() {
+	*x = ContainerBackup{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[98]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerBackup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerBackup) ProtoMessage() {}
+
+func (x *ContainerBackup) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[98]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

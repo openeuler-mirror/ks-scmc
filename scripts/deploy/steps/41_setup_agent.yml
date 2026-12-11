@@ -103,6 +103,8 @@
     cat > /usr/lib/systemd/system/cadvisor.service << 'EOF'
     [Unit]
     Description=cAdvisor
+    After=influxdb.service
+    Wants=influxdb.service
 
     [Service]
     EnvironmentFile=/etc/sysconfig/cadvisor
@@ -158,6 +160,7 @@
     state: restarted
     enabled: true
   loop:
+     - ks-scmc-kmod   # 内核模块（run 包内 rpm 安装；需先于 authz/agent）
      - ks-scmc-authz  # 容器启停控制依赖 authz插件
      - ks-scmc-agent
      - docker

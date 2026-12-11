@@ -778,3 +778,114 @@ func (x *ListWarnReply) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ListWarnReply.ProtoReflect.Descriptor instead.
 func (*ListWarnReply) Descriptor() ([]byte, []int) {
 	return file_logging_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListWarnReply) GetLogs() []*WarnLog {
+	if x != nil {
+		return x.Logs
+	}
+	return nil
+}
+
+func (x *ListWarnReply) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListWarnReply) GetPageNo() int64 {
+	if x != nil {
+		return x.PageNo
+	}
+	return 0
+}
+
+func (x *ListWarnReply) GetTotalPages() int64 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+func (x *ListWarnReply) GetTotalWarnnings() int64 {
+	if x != nil {
+		return x.TotalWarnnings
+	}
+	return 0
+}
+
+type ReadWarnRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Ids []int64 `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
+}
+
+func (x *ReadWarnRequest) Reset() {
+	*x = ReadWarnRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ReadWarnRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadWarnRequest) ProtoMessage() {}
+
+func (x *ReadWarnRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[9]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadWarnRequest.ProtoReflect.Descriptor instead.
+func (*ReadWarnRequest) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ReadWarnRequest) GetIds() []int64 {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ReadWarnReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *ReadWarnReply) Reset() {
+	*x = ReadWarnReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[10]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ReadWarnReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadWarnReply) ProtoMessage() {}
+
+func (x *ReadWarnReply) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[10]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)

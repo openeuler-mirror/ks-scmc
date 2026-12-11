@@ -4873,3 +4873,26 @@ type CpuStat struct {
 
 func (x *CpuStat) Reset() {
 	*x = CpuStat{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[84]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CpuStat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CpuStat) ProtoMessage() {}
+
+func (x *CpuStat) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[84]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)

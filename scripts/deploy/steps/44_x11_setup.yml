@@ -4,3 +4,8 @@
     path: /etc/X11/xinit/xinitrc.d/localuser.sh
   register: localuser_sh_stat
 
+- name: X11 检查 xhost 配置行是否已存在
+  command: grep -q "xhost +si:localuser:root" /etc/X11/xinit/xinitrc.d/localuser.sh
+  register: xhost_line_check
+  failed_when: false
+  changed_when: false

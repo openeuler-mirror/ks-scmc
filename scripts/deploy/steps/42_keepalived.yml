@@ -43,3 +43,9 @@
     mkdir -p /etc/systemd/system/keepalived.service.d
     cat > /etc/systemd/system/keepalived.service.d/00-unit-after-mysqld.conf << EOF
     [Unit]
+    After=mysqld.service
+    EOF
+    systemctl daemon-reload
+
+- name: KEEPALIVED 启用虚拟IP(高可用)
+  service: name=keepalived state=restarted enabled=true

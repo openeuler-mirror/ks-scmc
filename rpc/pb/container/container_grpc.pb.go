@@ -667,3 +667,45 @@ func (UnimplementedContainerServer) KillAppEntry(context.Context, *KillAppEntryR
 	return nil, status.Errorf(codes.Unimplemented, "method KillAppEntry not implemented")
 }
 func (UnimplementedContainerServer) MonitorHistory(context.Context, *MonitorHistoryRequest) (*MonitorHistoryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MonitorHistory not implemented")
+}
+func (UnimplementedContainerServer) GetContainerStats(context.Context, *StatsRequest) (*StatsReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetContainerStats not implemented")
+}
+func (UnimplementedContainerServer) UpdateContainerVersion(context.Context, *UpdateContainerVersionRequest) (*UpdateContainerVersionReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateContainerVersion not implemented")
+}
+func (UnimplementedContainerServer) SyncAppConfig(context.Context, *SyncAppEntryRequest) (*SyncAppEntryReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SyncAppConfig not implemented")
+}
+func (UnimplementedContainerServer) mustEmbedUnimplementedContainerServer() {}
+
+// UnsafeContainerServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to ContainerServer will
+// result in compilation errors.
+type UnsafeContainerServer interface {
+	mustEmbedUnimplementedContainerServer()
+}
+
+func RegisterContainerServer(s grpc.ServiceRegistrar, srv ContainerServer) {
+	s.RegisterService(&Container_ServiceDesc, srv)
+}
+
+func _Container_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).List(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_List_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).List(ctx, req.(*ListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+

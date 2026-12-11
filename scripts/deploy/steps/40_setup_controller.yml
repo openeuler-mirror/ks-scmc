@@ -40,3 +40,8 @@
 
 - name: IMAGE-SIGN 单节点：生成私钥和证书（仅首次）
   when:
+    - cluster.enabled == false
+    - (image_sign_files.results[0].stat.exists | default(false)) == false or (image_sign_files.results[1].stat.exists | default(false)) == false
+  command: ks-scmc-sign  genkey
+
+- name: IMAGE-SIGN 双节点：生成私钥和证书（仅首次，仅在主节点）

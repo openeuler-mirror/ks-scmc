@@ -42,3 +42,47 @@ const (
 // NodeClient is the client API for Node service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type NodeClient interface {
+	// 查询节点列表
+	List(ctx context.Context, in *ListRequest, opts ...grpc.CallOption) (*ListReply, error)
+	// 添加新节点
+	Create(ctx context.Context, in *CreateRequest, opts ...grpc.CallOption) (*CreateReply, error)
+	// 删除已有节点
+	Remove(ctx context.Context, in *RemoveRequest, opts ...grpc.CallOption) (*RemoveReply, error)
+	// 更新节点配置
+	Update(ctx context.Context, in *UpdateRequest, opts ...grpc.CallOption) (*UpdateReply, error)
+	// 获取节点状态
+	Status(ctx context.Context, in *StatusRequest, opts ...grpc.CallOption) (*StatusReply, error)
+	// 获取CPU MEM DISK使用情况
+	Usage(ctx context.Context, in *UsageRequest, opts ...grpc.CallOption) (*UsageReply, error)
+	// 安全配置
+	UpdateFileProtect(ctx context.Context, in *UpdateFileProtectRequest, opts ...grpc.CallOption) (*UpdateFileProtectReply, error)
+	UpdateNetworkRule(ctx context.Context, in *UpdateNetworkRuleRequest, opts ...grpc.CallOption) (*UpdateNetworkRuleReply, error)
+	UpdateNetworkProcessWhiteList(ctx context.Context, in *UpdateNetworkProcessWhiteListRequest, opts ...grpc.CallOption) (*UpdateNetworkProcessWhiteListReply, error)
+	UpdateProcessWhiteList(ctx context.Context, in *UpdateProcessWhiteListRequest, opts ...grpc.CallOption) (*UpdateProcessWhiteListReply, error)
+	GetFileProtect(ctx context.Context, in *GetFileProtectRequest, opts ...grpc.CallOption) (*GetFileProtectReply, error)
+	GetNetworkRule(ctx context.Context, in *GetNetworkRuleRequest, opts ...grpc.CallOption) (*GetNetworkRuleReply, error)
+	GetNetworkProcessWhiteList(ctx context.Context, in *GetNetworkProcessWhiteListRequest, opts ...grpc.CallOption) (*GetNetworkProcessWhiteListReply, error)
+	GetNodeProcessWhiteList(ctx context.Context, in *GetProcessWhiteListRequest, opts ...grpc.CallOption) (*GetProcessWhiteListReply, error)
+	GetNodeSecurityConfig(ctx context.Context, in *GetNodeSecurityConfigRequest, opts ...grpc.CallOption) (*GetNodeSecurityConfigReply, error)
+	GetNodeDefaultPort(ctx context.Context, in *GetNodeDefaultPortRequest, opts ...grpc.CallOption) (*GetNodeDefaultPortReply, error)
+	GetNodeDefaultProcessWhiteList(ctx context.Context, in *GetNodeDefaultProcessWhiteListRequest, opts ...grpc.CallOption) (*GetNodeDefaultProcessWhiteListReply, error)
+	GetNodeDefaultNetProWhiteList(ctx context.Context, in *GetNodeDefaultNetProWhiteListRequest, opts ...grpc.CallOption) (*GetNodeDefaultNetProWhiteListReply, error)
+}
+
+type nodeClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewNodeClient(cc grpc.ClientConnInterface) NodeClient {
+	return &nodeClient{cc}
+}
+
+func (c *nodeClient) List(ctx context.Context, in *ListRequest, opts ...grpc.CallOption) (*ListReply, error) {
+	out := new(ListReply)
+	err := c.cc.Invoke(ctx, Node_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}

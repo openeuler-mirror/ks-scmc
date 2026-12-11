@@ -2366,3 +2366,26 @@ func (x *ListBackupImageReply) ProtoReflect() protoreflect.Message {
 	}
 	return mi.MessageOf(x)
 }
+
+// Deprecated: Use ListBackupImageReply.ProtoReflect.Descriptor instead.
+func (*ListBackupImageReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *ListBackupImageReply) GetImages() []string {
+	if x != nil {
+		return x.Images
+	}
+	return nil
+}
+
+type ListRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeIds []int64 `protobuf:"varint,1,rep,packed,name=node_ids,json=nodeIds,proto3" json:"node_ids,omitempty"`
+	ListAll bool    `protobuf:"varint,2,opt,name=list_all,json=listAll,proto3" json:"list_all,omitempty"`
+}
+
+func (x *ListRequest) Reset() {

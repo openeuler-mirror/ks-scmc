@@ -5708,3 +5708,26 @@ func (x *ContainerConfigs) GetDesc() string {
 	}
 	return ""
 }
+
+func (x *ContainerConfigs) GetImage() string {
+	if x != nil {
+		return x.Image
+	}
+	return ""
+}
+
+func (x *ContainerConfigs) GetEnableGraphic() bool {
+	if x != nil {
+		return x.EnableGraphic
+	}
+	return false
+}
+
+func (x *ContainerConfigs) GetCmd() string {
+	if x != nil {
+		return x.Cmd
+	}
+	return ""
+}
+
+func (x *ContainerConfigs) GetMounts() []*Mount {

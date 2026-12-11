@@ -3364,3 +3364,26 @@ func (*RemoveRequest) ProtoMessage() {}
 func (x *RemoveRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[60]
 	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveRequest.ProtoReflect.Descriptor instead.
+func (*RemoveRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *RemoveRequest) GetIds() []*ContainerIdList {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *RemoveRequest) GetRemoveVolumes() bool {
+	if x != nil {

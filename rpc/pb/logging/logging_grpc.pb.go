@@ -170,3 +170,32 @@ type UnimplementedLoggingServer struct {
 func (UnimplementedLoggingServer) ListRuntime(context.Context, *ListRuntimeRequest) (*ListRuntimeReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListRuntime not implemented")
 }
+func (UnimplementedLoggingServer) ListWarn(context.Context, *ListWarnRequest) (*ListWarnReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListWarn not implemented")
+}
+func (UnimplementedLoggingServer) ReadWarn(context.Context, *ReadWarnRequest) (*ReadWarnReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReadWarn not implemented")
+}
+func (UnimplementedLoggingServer) SubscribeWarn(*SubscribeWarnRequest, Logging_SubscribeWarnServer) error {
+	return status.Errorf(codes.Unimplemented, "method SubscribeWarn not implemented")
+}
+func (UnimplementedLoggingServer) SetLog(context.Context, *SetLogRequest) (*SetLogReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetLog not implemented")
+}
+func (UnimplementedLoggingServer) GetLog(context.Context, *GetLogRequest) (*GetLogReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetLog not implemented")
+}
+func (UnimplementedLoggingServer) ContainerWarnEvent(context.Context, *WarnLog) (*WarnLogReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ContainerWarnEvent not implemented")
+}
+func (UnimplementedLoggingServer) mustEmbedUnimplementedLoggingServer() {}
+
+// UnsafeLoggingServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to LoggingServer will
+// result in compilation errors.
+type UnsafeLoggingServer interface {
+	mustEmbedUnimplementedLoggingServer()
+}
+
+func RegisterLoggingServer(s grpc.ServiceRegistrar, srv LoggingServer) {
+	s.RegisterService(&Logging_ServiceDesc, srv)

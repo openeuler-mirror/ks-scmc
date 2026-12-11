@@ -11,3 +11,15 @@
   shell: |
     MYSQLD=$(whereis -b mysqld | awk '{print $NF}')
     if ! ${MYSQLD} --verbose --help | grep "replica-parallel-workers"; then
+      echo "unknown vairable replica-parallel-workers"
+      sed -i '/^replica-parallel-workers/d' /etc/my-kylin.cnf
+    fi
+- name: MYSQL 重启服务(高可用)
+  service: name=mysqld state=restarted
+- name: MYSQL 权限配置(高可用)
+  shell: |
+    set -e
+    mysql -S /var/lib/mysql/mysql.sock -uroot -p'{{ mysql.root_password }}' << EOF
+    CREATE USER 'replacation'@'{{ other_host }}' IDENTIFIED BY 'replacation.2023';
+    GRANT REPLICATION SLAVE ON *.* TO replacation@'{{ other_host }}';
+    FLUSH PRIVILEGES;

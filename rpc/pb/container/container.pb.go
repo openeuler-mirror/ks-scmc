@@ -3921,3 +3921,26 @@ type CreateTemplateReply struct {
 }
 
 func (x *CreateTemplateReply) Reset() {
+	*x = CreateTemplateReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[69]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CreateTemplateReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTemplateReply) ProtoMessage() {}
+
+func (x *CreateTemplateReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[69]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}

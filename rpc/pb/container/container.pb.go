@@ -1971,3 +1971,26 @@ type ResumeBackupRequest struct {
 	ContainerId string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
 	BackupId    int64  `protobuf:"varint,3,opt,name=backup_id,json=backupId,proto3" json:"backup_id,omitempty"`
 	// for agent service
+	ImageRef       string          `protobuf:"bytes,11,opt,name=image_ref,json=imageRef,proto3" json:"image_ref,omitempty"`                   // deprecated
+	SecurityConfig *SecurityConfig `protobuf:"bytes,12,opt,name=security_config,json=securityConfig,proto3" json:"security_config,omitempty"` // deprecated
+}
+
+func (x *ResumeBackupRequest) Reset() {
+	*x = ResumeBackupRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[35]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ResumeBackupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResumeBackupRequest) ProtoMessage() {}
+
+func (x *ResumeBackupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[35]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

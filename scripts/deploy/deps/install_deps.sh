@@ -32,3 +32,9 @@ OS_NAME="$(
 )"
 if [[ -z "$OS_NAME" ]]; then
   err "Cannot Parse Name From $KYINFO_FILE."
+  err "Please Check File Content, Expected Formats Like 'name=xxx' Or 'name : xxx'."
+  exit 1
+fi
+
+TARGET_DIR="$SCRIPT_DIR/$OS_NAME"
+if [[ ! -d "$TARGET_DIR" ]]; then

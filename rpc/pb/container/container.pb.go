@@ -2992,3 +2992,27 @@ func (x *KillReply) ProtoReflect() protoreflect.Message {
 func (*KillReply) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{54}
 }
+
+func (x *KillReply) GetOkIds() []string {
+	if x != nil {
+		return x.OkIds
+	}
+	return nil
+}
+
+func (x *KillReply) GetFailInfos() []*ContainerFailInfo {
+	if x != nil {
+		return x.FailInfos
+	}
+	return nil
+}
+
+type RestartRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Ids []*ContainerIdList `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+}
+
+func (x *RestartRequest) Reset() {

@@ -3294,3 +3294,26 @@ func (x *UpdateRequest) GetMiscConfig() *ContainerMiscConfig {
 
 func (x *UpdateRequest) GetDisks() []*ContainerDisk {
 	if x != nil {
+		return x.Disks
+	}
+	return nil
+}
+
+type UpdateReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateReply) Reset() {
+	*x = UpdateReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[59]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}

@@ -3596,3 +3596,26 @@ func (*MonitorHistoryRequest) Descriptor() ([]byte, []int) {
 func (x *MonitorHistoryRequest) GetNodeId() int64 {
 	if x != nil {
 		return x.NodeId
+	}
+	return 0
+}
+
+func (x *MonitorHistoryRequest) GetStartTime() int64 {
+	if x != nil {
+		return x.StartTime
+	}
+	return 0
+}
+
+func (x *MonitorHistoryRequest) GetEndTime() int64 {
+	if x != nil {
+		return x.EndTime
+	}
+	return 0
+}
+
+func (x *MonitorHistoryRequest) GetInterval() uint32 {
+	if x != nil {
+		return x.Interval
+	}
+	return 0

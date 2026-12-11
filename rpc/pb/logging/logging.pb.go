@@ -889,3 +889,114 @@ func (x *ReadWarnReply) ProtoReflect() protoreflect.Message {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
 			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadWarnReply.ProtoReflect.Descriptor instead.
+func (*ReadWarnReply) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{10}
+}
+
+type SubscribeWarnRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *SubscribeWarnRequest) Reset() {
+	*x = SubscribeWarnRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[11]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SubscribeWarnRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscribeWarnRequest) ProtoMessage() {}
+
+func (x *SubscribeWarnRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[11]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscribeWarnRequest.ProtoReflect.Descriptor instead.
+func (*SubscribeWarnRequest) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{11}
+}
+
+type SubscribeWarnReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Logs []*WarnLog `protobuf:"bytes,1,rep,name=logs,proto3" json:"logs,omitempty"`
+}
+
+func (x *SubscribeWarnReply) Reset() {
+	*x = SubscribeWarnReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[12]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SubscribeWarnReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscribeWarnReply) ProtoMessage() {}
+
+func (x *SubscribeWarnReply) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[12]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscribeWarnReply.ProtoReflect.Descriptor instead.
+func (*SubscribeWarnReply) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *SubscribeWarnReply) GetLogs() []*WarnLog {
+	if x != nil {
+		return x.Logs
+	}
+	return nil
+}
+
+type RuntimeLog struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id          int64  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	EventType   int64  `protobuf:"varint,2,opt,name=event_type,json=eventType,proto3" json:"event_type,omitempty"`
+	EventModule int64  `protobuf:"varint,3,opt,name=event_module,json=eventModule,proto3" json:"event_module,omitempty"`
+	NodeId      int64  `protobuf:"varint,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	NodeInfo    string `protobuf:"bytes,5,opt,name=node_info,json=nodeInfo,proto3" json:"node_info,omitempty"`
+	UserId      int64  `protobuf:"varint,6,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"` // 操作用户
+	Username    string `protobuf:"bytes,7,opt,name=username,proto3" json:"username,omitempty"`            // 操作用户
+	Target      string `protobuf:"bytes,8,opt,name=target,proto3" json:"target,omitempty"`                // 操作对象
+	Detail      string `protobuf:"bytes,9,opt,name=detail,proto3" json:"detail,omitempty"`
+	StatusCode  int64  `protobuf:"varint,10,opt,name=status_code,json=statusCode,proto3" json:"status_code,omitempty"` // 错误码

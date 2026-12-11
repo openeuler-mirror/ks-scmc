@@ -416,3 +416,45 @@ func (c *containerClient) ListAppEntry(ctx context.Context, in *ListAppEntryRequ
 	if err != nil {
 		return nil, err
 	}
+	return out, nil
+}
+
+func (c *containerClient) AddAppEntry(ctx context.Context, in *AddAppEntryRequest, opts ...grpc.CallOption) (*AddAppEntryReply, error) {
+	out := new(AddAppEntryReply)
+	err := c.cc.Invoke(ctx, Container_AddAppEntry_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) UpdateAppEntry(ctx context.Context, in *UpdateAppEntryRequest, opts ...grpc.CallOption) (*UpdateAppEntryReply, error) {
+	out := new(UpdateAppEntryReply)
+	err := c.cc.Invoke(ctx, Container_UpdateAppEntry_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) RemoveAppEntry(ctx context.Context, in *RemoveAppEntryRequest, opts ...grpc.CallOption) (*RemoveAppEntryReply, error) {
+	out := new(RemoveAppEntryReply)
+	err := c.cc.Invoke(ctx, Container_RemoveAppEntry_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) RunAppEntry(ctx context.Context, in *RunAppEntryRequest, opts ...grpc.CallOption) (*RunAppEntryReply, error) {
+	out := new(RunAppEntryReply)
+	err := c.cc.Invoke(ctx, Container_RunAppEntry_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) KillAppEntry(ctx context.Context, in *KillAppEntryRequest, opts ...grpc.CallOption) (*KillAppEntryReply, error) {
+	out := new(KillAppEntryReply)
+	err := c.cc.Invoke(ctx, Container_KillAppEntry_FullMethodName, in, out, opts...)

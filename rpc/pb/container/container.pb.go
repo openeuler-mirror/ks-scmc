@@ -5151,3 +5151,26 @@ type ResourceStat struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
+	Id        string        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	State     string        `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	CpuStat   *CpuStat      `protobuf:"bytes,3,opt,name=cpu_stat,json=cpuStat,proto3" json:"cpu_stat,omitempty"`
+	MemStat   *MemoryStat   `protobuf:"bytes,4,opt,name=mem_stat,json=memStat,proto3" json:"mem_stat,omitempty"`
+	DiskStat  *DiskStat     `protobuf:"bytes,5,opt,name=disk_stat,json=diskStat,proto3" json:"disk_stat,omitempty"`
+	BlockStat *BlockStat    `protobuf:"bytes,6,opt,name=block_stat,json=blockStat,proto3" json:"block_stat,omitempty"`
+	NetStat   *NetworkStats `protobuf:"bytes,7,opt,name=net_stat,json=netStat,proto3" json:"net_stat,omitempty"`
+}
+
+func (x *ResourceStat) Reset() {
+	*x = ResourceStat{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[89]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ResourceStat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceStat) ProtoMessage() {}

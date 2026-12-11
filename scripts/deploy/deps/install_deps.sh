@@ -49,3 +49,9 @@ cd "$TARGET_DIR"
 case "$OS_NAME" in
   KylinSec-Server-CYSR)
     log "Installing Python3 Pip RPM."
+    rpm -Uvh --replacepkgs ./rpms/python3-pip-20.2.2-6.kb1.ky3_4.noarch.rpm
+
+    log "Installing Offline Python Dependencies."
+    /usr/bin/pip3 install --no-index --find-links=. ./*.whl ./*.tar.gz
+    ;;
+

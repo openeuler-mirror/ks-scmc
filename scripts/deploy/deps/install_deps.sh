@@ -15,3 +15,9 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 if [[ ! -f "$KYINFO_FILE" ]]; then
   err "Cannot Find $KYINFO_FILE."
+  exit 1
+fi
+
+OS_NAME="$(
+  awk '
+    BEGIN { IGNORECASE=1 }

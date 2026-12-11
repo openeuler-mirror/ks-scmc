@@ -4339,3 +4339,26 @@ func (x *MountPoint) ProtoReflect() protoreflect.Message {
 // Deprecated: Use MountPoint.ProtoReflect.Descriptor instead.
 func (*MountPoint) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *MountPoint) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *MountPoint) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MountPoint) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+

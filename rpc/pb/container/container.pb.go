@@ -7495,3 +7495,27 @@ var file_container_proto_depIdxs = []int32{
 	107, // 48: container.SecurityConfig.proc_protection:type_name -> security.ProcProtection
 	107, // 49: container.SecurityConfig.nproc_protection:type_name -> security.ProcProtection
 	108, // 50: container.SecurityConfig.file_protection:type_name -> security.FileProtection
+	109, // 51: container.SecurityConfig.network_rule:type_name -> security.NetworkRuleList
+	106, // 52: container.SecurityConfig.image_binary_hashes:type_name -> container.SecurityConfig.ImageBinaryHashesEntry
+	82,  // 53: container.ContainerConfigs.mounts:type_name -> container.Mount
+	92,  // 54: container.ContainerConfigs.networks:type_name -> container.NetworkConfig
+	58,  // 55: container.ContainerConfigs.envs:type_name -> container.EnvVar
+	83,  // 56: container.ContainerConfigs.restart_policy:type_name -> container.RestartPolicy
+	93,  // 57: container.ContainerConfigs.resource_limit:type_name -> container.ResourceLimit
+	97,  // 58: container.ContainerConfigs.misc_config:type_name -> container.ContainerMiscConfig
+	96,  // 59: container.ContainerConfigs.disks:type_name -> container.ContainerDisk
+	94,  // 60: container.ContainerConfigs.security_config:type_name -> container.SecurityConfig
+	95,  // 61: container.ContainerTemplate.conf:type_name -> container.ContainerConfigs
+	44,  // 62: container.Container.List:input_type -> container.ListRequest
+	46,  // 63: container.Container.Create:input_type -> container.CreateRequest
+	48,  // 64: container.Container.Inspect:input_type -> container.InspectRequest
+	50,  // 65: container.Container.Start:input_type -> container.StartRequest
+	52,  // 66: container.Container.Stop:input_type -> container.StopRequest
+	61,  // 67: container.Container.Remove:input_type -> container.RemoveRequest
+	56,  // 68: container.Container.Restart:input_type -> container.RestartRequest
+	59,  // 69: container.Container.Update:input_type -> container.UpdateRequest
+	11,  // 70: container.Container.Pause:input_type -> container.PauseRequest
+	9,   // 71: container.Container.Unpause:input_type -> container.UnpauseRequest
+	6,   // 72: container.Container.LoadImage:input_type -> container.LoadRequest
+	1,   // 73: container.Container.SetContainerExtraHosts:input_type -> container.SetHostsRequest
+	2,   // 74: container.Container.SetContainerQuota:input_type -> container.SetQuotaRequest

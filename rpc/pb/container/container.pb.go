@@ -4153,3 +4153,26 @@ func (x *InspectTemplateRequest) String() string {
 func (*InspectTemplateRequest) ProtoMessage() {}
 
 func (x *InspectTemplateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[74]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InspectTemplateRequest.ProtoReflect.Descriptor instead.
+func (*InspectTemplateRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *InspectTemplateRequest) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+

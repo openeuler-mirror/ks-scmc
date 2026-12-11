@@ -1,0 +1,6 @@
+---
+- name: KEEPALIVED MONITOR 创建脚本目录
+  file:
+    path: /etc/keepalived/scripts
+    state: directory
+    owner: root

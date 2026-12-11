@@ -1640,3 +1640,72 @@ func (x *GetFileProtectRequest) GetNodeId() int64 {
 		return x.NodeId
 	}
 	return 0
+}
+
+type GetFileProtectReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	FileProtection *security.FileProtection `protobuf:"bytes,13,opt,name=file_protection,json=fileProtection,proto3" json:"file_protection,omitempty"` // 文件防篡改保护
+}
+
+func (x *GetFileProtectReply) Reset() {
+	*x = GetFileProtectReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[26]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetFileProtectReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFileProtectReply) ProtoMessage() {}
+
+func (x *GetFileProtectReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[26]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFileProtectReply.ProtoReflect.Descriptor instead.
+func (*GetFileProtectReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *GetFileProtectReply) GetFileProtection() *security.FileProtection {
+	if x != nil {
+		return x.FileProtection
+	}
+	return nil
+}
+
+type GetNetworkRuleRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64 `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+}
+
+func (x *GetNetworkRuleRequest) Reset() {
+	*x = GetNetworkRuleRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[27]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNetworkRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}

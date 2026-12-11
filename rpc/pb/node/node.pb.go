@@ -2461,3 +2461,72 @@ func (x *GetNetworkProcessWhiteListRequest) GetNodeId() int64 {
 	if x != nil {
 		return x.NodeId
 	}
+	return 0
+}
+
+type GetNetworkProcessWhiteListReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NprocProtection *security.ProcProtection `protobuf:"bytes,1,opt,name=nproc_protection,json=nprocProtection,proto3" json:"nproc_protection,omitempty"` // 网络进程保护
+}
+
+func (x *GetNetworkProcessWhiteListReply) Reset() {
+	*x = GetNetworkProcessWhiteListReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[43]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNetworkProcessWhiteListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNetworkProcessWhiteListReply) ProtoMessage() {}
+
+func (x *GetNetworkProcessWhiteListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[43]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNetworkProcessWhiteListReply.ProtoReflect.Descriptor instead.
+func (*GetNetworkProcessWhiteListReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *GetNetworkProcessWhiteListReply) GetNprocProtection() *security.ProcProtection {
+	if x != nil {
+		return x.NprocProtection
+	}
+	return nil
+}
+
+type GetNodeDefaultNetProWhiteListRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64 `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+}
+
+func (x *GetNodeDefaultNetProWhiteListRequest) Reset() {
+	*x = GetNodeDefaultNetProWhiteListRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[44]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNodeDefaultNetProWhiteListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)

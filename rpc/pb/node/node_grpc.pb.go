@@ -308,3 +308,47 @@ func (UnimplementedNodeServer) UpdateProcessWhiteList(context.Context, *UpdatePr
 }
 func (UnimplementedNodeServer) GetFileProtect(context.Context, *GetFileProtectRequest) (*GetFileProtectReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetFileProtect not implemented")
+}
+func (UnimplementedNodeServer) GetNetworkRule(context.Context, *GetNetworkRuleRequest) (*GetNetworkRuleReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNetworkRule not implemented")
+}
+func (UnimplementedNodeServer) GetNetworkProcessWhiteList(context.Context, *GetNetworkProcessWhiteListRequest) (*GetNetworkProcessWhiteListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNetworkProcessWhiteList not implemented")
+}
+func (UnimplementedNodeServer) GetNodeProcessWhiteList(context.Context, *GetProcessWhiteListRequest) (*GetProcessWhiteListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNodeProcessWhiteList not implemented")
+}
+func (UnimplementedNodeServer) GetNodeSecurityConfig(context.Context, *GetNodeSecurityConfigRequest) (*GetNodeSecurityConfigReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNodeSecurityConfig not implemented")
+}
+func (UnimplementedNodeServer) GetNodeDefaultPort(context.Context, *GetNodeDefaultPortRequest) (*GetNodeDefaultPortReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNodeDefaultPort not implemented")
+}
+func (UnimplementedNodeServer) GetNodeDefaultProcessWhiteList(context.Context, *GetNodeDefaultProcessWhiteListRequest) (*GetNodeDefaultProcessWhiteListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNodeDefaultProcessWhiteList not implemented")
+}
+func (UnimplementedNodeServer) GetNodeDefaultNetProWhiteList(context.Context, *GetNodeDefaultNetProWhiteListRequest) (*GetNodeDefaultNetProWhiteListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNodeDefaultNetProWhiteList not implemented")
+}
+func (UnimplementedNodeServer) mustEmbedUnimplementedNodeServer() {}
+
+// UnsafeNodeServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to NodeServer will
+// result in compilation errors.
+type UnsafeNodeServer interface {
+	mustEmbedUnimplementedNodeServer()
+}
+
+func RegisterNodeServer(s grpc.ServiceRegistrar, srv NodeServer) {
+	s.RegisterService(&Node_ServiceDesc, srv)
+}
+
+func _Node_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NodeServer).List(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{

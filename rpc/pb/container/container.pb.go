@@ -6288,3 +6288,27 @@ func (*UpdateContainerVersionReply) ProtoMessage() {}
 func (x *UpdateContainerVersionReply) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[101]
 	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateContainerVersionReply.ProtoReflect.Descriptor instead.
+func (*UpdateContainerVersionReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{101}
+}
+
+type SyncAppEntryRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	AppRun bool   `protobuf:"varint,1,opt,name=app_run,json=appRun,proto3" json:"app_run,omitempty"` // 是否开启了容器app 高可用
+	Name   string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`                    // 容器名称
+	Vip    string `protobuf:"bytes,3,opt,name=vip,proto3" json:"vip,omitempty"`                      // VIP 地址
+}
+

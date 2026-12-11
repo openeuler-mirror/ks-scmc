@@ -219,3 +219,47 @@ func (c *nodeClient) GetNodeDefaultPort(ctx context.Context, in *GetNodeDefaultP
 	if err != nil {
 		return nil, err
 	}
+	return out, nil
+}
+
+func (c *nodeClient) GetNodeDefaultProcessWhiteList(ctx context.Context, in *GetNodeDefaultProcessWhiteListRequest, opts ...grpc.CallOption) (*GetNodeDefaultProcessWhiteListReply, error) {
+	out := new(GetNodeDefaultProcessWhiteListReply)
+	err := c.cc.Invoke(ctx, Node_GetNodeDefaultProcessWhiteList_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) GetNodeDefaultNetProWhiteList(ctx context.Context, in *GetNodeDefaultNetProWhiteListRequest, opts ...grpc.CallOption) (*GetNodeDefaultNetProWhiteListReply, error) {
+	out := new(GetNodeDefaultNetProWhiteListReply)
+	err := c.cc.Invoke(ctx, Node_GetNodeDefaultNetProWhiteList_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// NodeServer is the server API for Node service.
+// All implementations must embed UnimplementedNodeServer
+// for forward compatibility
+type NodeServer interface {
+	// 查询节点列表
+	List(context.Context, *ListRequest) (*ListReply, error)
+	// 添加新节点
+	Create(context.Context, *CreateRequest) (*CreateReply, error)
+	// 删除已有节点
+	Remove(context.Context, *RemoveRequest) (*RemoveReply, error)
+	// 更新节点配置
+	Update(context.Context, *UpdateRequest) (*UpdateReply, error)
+	// 获取节点状态
+	Status(context.Context, *StatusRequest) (*StatusReply, error)
+	// 获取CPU MEM DISK使用情况
+	Usage(context.Context, *UsageRequest) (*UsageReply, error)
+	// 安全配置
+	UpdateFileProtect(context.Context, *UpdateFileProtectRequest) (*UpdateFileProtectReply, error)
+	UpdateNetworkRule(context.Context, *UpdateNetworkRuleRequest) (*UpdateNetworkRuleReply, error)
+	UpdateNetworkProcessWhiteList(context.Context, *UpdateNetworkProcessWhiteListRequest) (*UpdateNetworkProcessWhiteListReply, error)
+	UpdateProcessWhiteList(context.Context, *UpdateProcessWhiteListRequest) (*UpdateProcessWhiteListReply, error)
+	GetFileProtect(context.Context, *GetFileProtectRequest) (*GetFileProtectReply, error)
+	GetNetworkRule(context.Context, *GetNetworkRuleRequest) (*GetNetworkRuleReply, error)

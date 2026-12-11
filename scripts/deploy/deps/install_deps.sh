@@ -44,3 +44,8 @@ fi
 
 log "Detected System Name: $OS_NAME."
 log "Entering Dependency Directory: $TARGET_DIR."
+cd "$TARGET_DIR"
+
+case "$OS_NAME" in
+  KylinSec-Server-CYSR)
+    log "Installing Python3 Pip RPM."

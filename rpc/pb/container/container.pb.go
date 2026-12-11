@@ -3851,3 +3851,26 @@ func (x *ListTemplateReply) GetTotalRows() int64 {
 	return 0
 }
 
+func (x *ListTemplateReply) GetTotalPages() int64 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+func (x *ListTemplateReply) GetData() []*ContainerTemplate {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type CreateTemplateRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data *ContainerTemplate `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+}
+
+func (x *CreateTemplateRequest) Reset() {

@@ -3944,3 +3944,26 @@ func (x *CreateTemplateReply) ProtoReflect() protoreflect.Message {
 		}
 		return ms
 	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTemplateReply.ProtoReflect.Descriptor instead.
+func (*CreateTemplateReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *CreateTemplateReply) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type UpdateTemplateRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data *ContainerTemplate `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
+}
+

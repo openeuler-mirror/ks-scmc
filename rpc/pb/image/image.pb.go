@@ -1102,3 +1102,32 @@ func (x *UploadInfo) GetChecksum() string {
 	if x != nil {
 		return x.Checksum
 	}
+	return ""
+}
+
+func (x *UploadInfo) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *UploadInfo) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+type SignInfo struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Size      int64  `protobuf:"varint,1,opt,name=size,proto3" json:"size,omitempty"`
+	ChunkData []byte `protobuf:"bytes,2,opt,name=chunk_data,json=chunkData,proto3" json:"chunk_data,omitempty"`
+}
+
+func (x *SignInfo) Reset() {
+	*x = SignInfo{}
+	if protoimpl.UnsafeEnabled {

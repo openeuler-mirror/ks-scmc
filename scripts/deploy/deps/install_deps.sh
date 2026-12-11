@@ -55,3 +55,9 @@ case "$OS_NAME" in
     /usr/bin/pip3 install --no-index --find-links=. ./*.whl ./*.tar.gz
     ;;
 
+  KylinSec-Server-PG)
+    log "Installing Specified Pip Wheel."
+    python3 -m pip install pip-21.3.1-py3-none-any.whl
+
+    log "Installing Python Dependencies With Trusted Hosts."
+    python3 -m pip install * --trusted-host pypi.org --trusted-host files.pythonhosted.org

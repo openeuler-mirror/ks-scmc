@@ -45,3 +45,50 @@ func NewIpcBaseClient(cc grpc.ClientConnInterface) IpcBaseClient {
 }
 
 func (c *ipcBaseClient) List(ctx context.Context, in *IpcListRequest, opts ...grpc.CallOption) (*IpcListReply, error) {
+	out := new(IpcListReply)
+	err := c.cc.Invoke(ctx, IpcBase_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *ipcBaseClient) Create(ctx context.Context, in *IpcCreateRequest, opts ...grpc.CallOption) (*IpcCreateReply, error) {
+	out := new(IpcCreateReply)
+	err := c.cc.Invoke(ctx, IpcBase_Create_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *ipcBaseClient) Remove(ctx context.Context, in *IpcRemoveRequest, opts ...grpc.CallOption) (*IpcRemoveReply, error) {
+	out := new(IpcRemoveReply)
+	err := c.cc.Invoke(ctx, IpcBase_Remove_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// IpcBaseServer is the server API for IpcBase service.
+// All implementations must embed UnimplementedIpcBaseServer
+// for forward compatibility
+type IpcBaseServer interface {
+	// 查询 IPC 容器
+	List(context.Context, *IpcListRequest) (*IpcListReply, error)
+	// 创建 IPC 容器
+	Create(context.Context, *IpcCreateRequest) (*IpcCreateReply, error)
+	// 移除 IPC 容器
+	Remove(context.Context, *IpcRemoveRequest) (*IpcRemoveReply, error)
+	mustEmbedUnimplementedIpcBaseServer()
+}
+
+// UnimplementedIpcBaseServer must be embedded to have forward compatible implementations.
+type UnimplementedIpcBaseServer struct {
+}
+
+func (UnimplementedIpcBaseServer) List(context.Context, *IpcListRequest) (*IpcListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedIpcBaseServer) Create(context.Context, *IpcCreateRequest) (*IpcCreateReply, error) {

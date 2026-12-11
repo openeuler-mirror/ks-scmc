@@ -62,3 +62,19 @@
   shell: |
     rsync -auvz --password-file=/etc/rsync.password {{ rsync_username }}@{{ other_host }}::scmc-images {{ image_dir }}
     rsync -auvz --password-file=/etc/rsync.password {{ image_dir }} {{ rsync_username }}@{{ other_host }}::scmc-images
+- name: IMAGE 配置lsyncd(高可用)
+  copy:
+    dest: /etc/lsyncd.conf
+    owner: root
+    group: root
+    mode: '0644'
+    backup: yes
+    content: |
+      settings {
+        logfile = "/var/log/lsyncd/lsyncd.log",
+        statusFile = "/var/log/lsyncd/lsyncd.stat",
+        statusInterval = 15,
+        maxProcesses = 5,
+        insist = true,
+      }
+

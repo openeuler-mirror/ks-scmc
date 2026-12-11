@@ -129,3 +129,47 @@ func (c *networkClient) RemoveIPtables(ctx context.Context, in *RemoveIPtablesRe
 	}
 	return out, nil
 }
+
+func (c *networkClient) CreateNic(ctx context.Context, in *CreateNicRequest, opts ...grpc.CallOption) (*CreateNicReply, error) {
+	out := new(CreateNicReply)
+	err := c.cc.Invoke(ctx, Network_CreateNic_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) RemoveNic(ctx context.Context, in *RemoveNicRequest, opts ...grpc.CallOption) (*RemoveNicReply, error) {
+	out := new(RemoveNicReply)
+	err := c.cc.Invoke(ctx, Network_RemoveNic_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) UpdateNic(ctx context.Context, in *UpdateNicRequest, opts ...grpc.CallOption) (*UpdateNicReply, error) {
+	out := new(UpdateNicReply)
+	err := c.cc.Invoke(ctx, Network_UpdateNic_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// NetworkServer is the server API for Network service.
+// All implementations must embed UnimplementedNetworkServer
+// for forward compatibility
+type NetworkServer interface {
+	List(context.Context, *ListRequest) (*ListReply, error)
+	Connect(context.Context, *ConnectRequest) (*ConnectReply, error)
+	Disconnect(context.Context, *DisconnectRequest) (*DisconnectReply, error)
+	ListIPtables(context.Context, *ListIPtablesRequest) (*ListIPtablesReply, error)
+	EnableIPtables(context.Context, *EnableIPtablesRequest) (*EnableIPtablesReply, error)
+	CreateIPtables(context.Context, *CreateIPtablesRequest) (*CreateIPtablesReply, error)
+	ModifyIPtables(context.Context, *ModifyIPtablesRequest) (*ModifyIPtablesReply, error)
+	RemoveIPtables(context.Context, *RemoveIPtablesRequest) (*RemoveIPtablesReply, error)
+	// not implemented
+	CreateNic(context.Context, *CreateNicRequest) (*CreateNicReply, error)
+	RemoveNic(context.Context, *RemoveNicRequest) (*RemoveNicReply, error)
+	UpdateNic(context.Context, *UpdateNicRequest) (*UpdateNicReply, error)

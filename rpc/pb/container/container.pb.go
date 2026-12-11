@@ -5499,3 +5499,26 @@ func (x *ResourceLimit) GetDiskWbw() int64 {
 	if x != nil {
 		return x.DiskWbw
 	}
+	return 0
+}
+
+type SecurityConfig struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	DisableExternalNetwork bool                      `protobuf:"varint,1,opt,name=disable_external_network,json=disableExternalNetwork,proto3" json:"disable_external_network,omitempty"` // 禁止访问外部网络
+	DisableCmdOperation    bool                      `protobuf:"varint,2,opt,name=disable_cmd_operation,json=disableCmdOperation,proto3" json:"disable_cmd_operation,omitempty"`          // 禁止命令行控制容器(启停控制)
+	SecurityLevelTemplate  int64                     `protobuf:"varint,3,opt,name=security_level_template,json=securityLevelTemplate,proto3" json:"security_level_template,omitempty"`    // 安全等级模板
+	NetworkAccessControll  bool                      `protobuf:"varint,4,opt,name=network_access_controll,json=networkAccessControll,proto3" json:"network_access_controll,omitempty"`    // 一级模板的对外访问控制
+	ProcProtection         *security.ProcProtection  `protobuf:"bytes,11,opt,name=proc_protection,json=procProtection,proto3" json:"proc_protection,omitempty"`                           // 进程保护
+	NprocProtection        *security.ProcProtection  `protobuf:"bytes,12,opt,name=nproc_protection,json=nprocProtection,proto3" json:"nproc_protection,omitempty"`                        // 网络进程保护
+	FileProtection         *security.FileProtection  `protobuf:"bytes,13,opt,name=file_protection,json=fileProtection,proto3" json:"file_protection,omitempty"`                           // 文件防篡改保护
+	NetworkRule            *security.NetworkRuleList `protobuf:"bytes,14,opt,name=network_rule,json=networkRule,proto3" json:"network_rule,omitempty"`                                    // 网络访问规则
+	// 镜像签名 metadata 中携带的关键二进制文件 hash（path -> md5 hex，不带前缀）。
+	// 上传镜像验签通过后落库；创建容器时下发给 agent，用于 NLMSG_FUNC_TYPE_PL 下发与重启还原。
+	ImageBinaryHashes map[string]string `protobuf:"bytes,15,rep,name=image_binary_hashes,json=imageBinaryHashes,proto3" json:"image_binary_hashes,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+}
+
+func (x *SecurityConfig) Reset() {
+	*x = SecurityConfig{}

@@ -594,3 +594,52 @@ message SecurityConfig {
 }
 
 message ContainerConfigs {
+    string container_id   = 1;  // 展示用
+    string uuid           = 2;  // 内部使用 labels[KS_SCMC_UUID]
+    string name           = 3;  // 容器名 必填 不支持中文字符
+    string status         = 4;
+    string desc           = 5;  // 描述信息 支持中文 对应LABELS[KS_SCMC_DESC]
+    string image          = 6;  // 必填 镜像
+    bool   enable_graphic = 7;  // 开启图形化 对应LABELS[KS_SCMC_GRAPHIC]
+    string cmd            = 8;
+    // hostname
+    // domain_name
+    // user
+    // working_dir
+    // entrypoint
+
+    repeated Mount         mounts         = 21;  // 共享目录
+    repeated NetworkConfig networks       = 22;  // 网络信息
+    repeated EnvVar        envs           = 23;  // 环境变量
+    RestartPolicy          restart_policy = 24;  // 重启策略(高可用)
+    ResourceLimit          resource_limit = 25;
+    ContainerMiscConfig    misc_config    = 26;  // 其他配置选项
+
+    // 额外挂载磁盘（用于容器内部数据盘等场景）
+    // 注意：创建/修改磁盘要求容器离线（由后端校验）
+    repeated ContainerDisk disks = 27;
+
+    SecurityConfig security_config = 31;  // 安全配置
+    string         ipcname         = 32;  // IPC基准名称
+    string         hostname        = 33;  // 容器主机名称，可以为空
+}
+
+// 容器额外挂载磁盘配置
+message ContainerDisk {
+    // 磁盘名（用于展示与持久化标识），例如：disk1 / disk2
+    string name = 1;
+    // 容器内挂载点，例如：/data
+    string mount_point = 2;
+    // 磁盘容量限制，单位 MB
+    double size_mb = 3;
+    // 该数据盘读速率上限，单位 MB/s，0 表示不单独限制（与根分区 ResourceLimit 无关）
+    int64 disk_rbw = 4;
+    // 该数据盘写速率上限，单位 MB/s，0 表示不单独限制
+    int64 disk_wbw = 5;
+}
+
+message ContainerMiscConfig {
+    bool app_run = 1;  // 是否开启 app 的高可用
+}
+
+message ContainerTemplate {

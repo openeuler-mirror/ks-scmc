@@ -38,3 +38,9 @@ fi
 
 TARGET_DIR="$SCRIPT_DIR/$OS_NAME"
 if [[ ! -d "$TARGET_DIR" ]]; then
+  err "Cannot Find Dependency Directory: $TARGET_DIR."
+  exit 1
+fi
+
+log "Detected System Name: $OS_NAME."
+log "Entering Dependency Directory: $TARGET_DIR."

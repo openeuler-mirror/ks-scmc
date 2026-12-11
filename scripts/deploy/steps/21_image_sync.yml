@@ -46,3 +46,19 @@
       gid         = root
       read only   = false
       auth users  = {{ rsync_username }}
+      secrets file = /etc/rsyncd.secrets
+- name: IMAGE 启动rsyncd(高可用)
+  service: name=rsyncd state=restarted enabled=true
+- name: IMAGE 创建rsync客户端密码文件(高可用)
+  copy:
+    dest: /etc/rsync.password
+    owner: root
+    group: root
+    mode: '0600'
+    backup: yes
+    content: |
+      {{ rsync_password }}
+- name: IMAGE 初始化rsync(高可用)
+  shell: |
+    rsync -auvz --password-file=/etc/rsync.password {{ rsync_username }}@{{ other_host }}::scmc-images {{ image_dir }}
+    rsync -auvz --password-file=/etc/rsync.password {{ image_dir }} {{ rsync_username }}@{{ other_host }}::scmc-images

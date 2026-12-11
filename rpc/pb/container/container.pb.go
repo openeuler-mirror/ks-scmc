@@ -6080,3 +6080,26 @@ func (x *ContainerBackup) GetBackupName() string {
 	return ""
 }
 
+func (x *ContainerBackup) GetBackupDesc() string {
+	if x != nil {
+		return x.BackupDesc
+	}
+	return ""
+}
+
+func (x *ContainerBackup) GetImageRef() string {
+	if x != nil {
+		return x.ImageRef
+	}
+	return ""
+}
+
+func (x *ContainerBackup) GetImageId() string {
+	if x != nil {
+		return x.ImageId
+	}
+	return ""
+}
+
+func (x *ContainerBackup) GetImageSize() int64 {
+	if x != nil {

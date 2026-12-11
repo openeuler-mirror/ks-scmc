@@ -21,3 +21,8 @@
     mode: '0755'
 
 - name: KEEPALIVED 部署服务检测脚本
+  template:
+    src: template/check_service.sh.j2
+    dest: /etc/keepalived/scripts/check_service.sh
+    owner: root
+    group: root

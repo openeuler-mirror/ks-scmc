@@ -2273,3 +2273,26 @@ func (*ListBackupReply) ProtoMessage() {}
 func (x *ListBackupReply) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[40]
 	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBackupReply.ProtoReflect.Descriptor instead.
+func (*ListBackupReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *ListBackupReply) GetData() []*ContainerBackup {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ListBackupImageRequest struct {
+	state         protoimpl.MessageState

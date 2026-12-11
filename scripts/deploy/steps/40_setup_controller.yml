@@ -71,3 +71,8 @@
   when:
     - cluster.enabled == true
     - inventory_hostname != (ansible_play_hosts_all | first)
+  copy:
+    src: "/tmp/ks-scmc-ssl-sync/{{ ansible_play_hosts_all[0] }}/etc/ks-scmc/ssl/private-key.pem"
+    dest: "/etc/ks-scmc/ssl/private-key.pem"
+    owner: root
+    group: root

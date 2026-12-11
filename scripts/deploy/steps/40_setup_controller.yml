@@ -76,3 +76,9 @@
     dest: "/etc/ks-scmc/ssl/private-key.pem"
     owner: root
     group: root
+    mode: "0600"
+    remote_src: false
+
+- name: IMAGE-SIGN 双节点：同步证书/公钥到另一节点
+  when:
+    - cluster.enabled == true

@@ -2180,3 +2180,26 @@ func (x *RemoveBackupReply) ProtoReflect() protoreflect.Message {
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveBackupReply.ProtoReflect.Descriptor instead.
+func (*RemoveBackupReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{38}
+}
+
+type ListBackupRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerId string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+}
+
+func (x *ListBackupRequest) Reset() {
+	*x = ListBackupRequest{}

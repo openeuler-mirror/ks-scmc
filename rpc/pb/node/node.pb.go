@@ -3009,3 +3009,71 @@ var file_node_proto_goTypes = []interface{}{
 	(*UsageReply)(nil),                            // 11: node.UsageReply
 	(*UpdateRequest)(nil),                         // 12: node.UpdateRequest
 	(*UpdateReply)(nil),                           // 13: node.UpdateReply
+	(*UpdateFileProtectRequest)(nil),              // 14: node.UpdateFileProtectRequest
+	(*UpdateFileProtectReply)(nil),                // 15: node.UpdateFileProtectReply
+	(*UpdateNetworkRuleRequest)(nil),              // 16: node.UpdateNetworkRuleRequest
+	(*UpdateNetworkRuleReply)(nil),                // 17: node.UpdateNetworkRuleReply
+	(*NodeInfo)(nil),                              // 18: node.NodeInfo
+	(*ContainerStat)(nil),                         // 19: node.ContainerStat
+	(*CpuStat)(nil),                               // 20: node.CpuStat
+	(*MemoryStat)(nil),                            // 21: node.MemoryStat
+	(*DiskStat)(nil),                              // 22: node.DiskStat
+	(*NodeStatus)(nil),                            // 23: node.NodeStatus
+	(*ResourceLimit)(nil),                         // 24: node.ResourceLimit
+	(*Log)(nil),                                   // 25: node.Log
+	(*GetFileProtectRequest)(nil),                 // 26: node.GetFileProtectRequest
+	(*GetFileProtectReply)(nil),                   // 27: node.GetFileProtectReply
+	(*GetNetworkRuleRequest)(nil),                 // 28: node.GetNetworkRuleRequest
+	(*GetNetworkRuleReply)(nil),                   // 29: node.GetNetworkRuleReply
+	(*GetNodeSecurityConfigRequest)(nil),          // 30: node.GetNodeSecurityConfigRequest
+	(*GetNodeSecurityConfigReply)(nil),            // 31: node.GetNodeSecurityConfigReply
+	(*PortStatus)(nil),                            // 32: node.PortStatus
+	(*GetNodeDefaultPortRequest)(nil),             // 33: node.GetNodeDefaultPortRequest
+	(*GetNodeDefaultPortReply)(nil),               // 34: node.GetNodeDefaultPortReply
+	(*UpdateProcessWhiteListRequest)(nil),         // 35: node.UpdateProcessWhiteListRequest
+	(*UpdateProcessWhiteListReply)(nil),           // 36: node.UpdateProcessWhiteListReply
+	(*GetProcessWhiteListRequest)(nil),            // 37: node.GetProcessWhiteListRequest
+	(*GetProcessWhiteListReply)(nil),              // 38: node.GetProcessWhiteListReply
+	(*GetNodeDefaultProcessWhiteListRequest)(nil), // 39: node.GetNodeDefaultProcessWhiteListRequest
+	(*GetNodeDefaultProcessWhiteListReply)(nil),   // 40: node.GetNodeDefaultProcessWhiteListReply
+	(*UpdateNetworkProcessWhiteListRequest)(nil),  // 41: node.UpdateNetworkProcessWhiteListRequest
+	(*UpdateNetworkProcessWhiteListReply)(nil),    // 42: node.UpdateNetworkProcessWhiteListReply
+	(*GetNetworkProcessWhiteListRequest)(nil),     // 43: node.GetNetworkProcessWhiteListRequest
+	(*GetNetworkProcessWhiteListReply)(nil),       // 44: node.GetNetworkProcessWhiteListReply
+	(*GetNodeDefaultNetProWhiteListRequest)(nil),  // 45: node.GetNodeDefaultNetProWhiteListRequest
+	(*GetNodeDefaultNetProWhiteListReply)(nil),    // 46: node.GetNodeDefaultNetProWhiteListReply
+	(*security.ProcProtection)(nil),               // 47: security.ProcProtection
+	(*security.FileProtection)(nil),               // 48: security.FileProtection
+	(*security.NetworkRuleList)(nil),              // 49: security.NetworkRuleList
+}
+var file_node_proto_depIdxs = []int32{
+	18, // 0: node.ListReply.nodes:type_name -> node.NodeInfo
+	23, // 1: node.StatusReply.status_list:type_name -> node.NodeStatus
+	47, // 2: node.SecurityConfig.proc_protection:type_name -> security.ProcProtection
+	47, // 3: node.SecurityConfig.nproc_protection:type_name -> security.ProcProtection
+	48, // 4: node.SecurityConfig.file_protection:type_name -> security.FileProtection
+	49, // 5: node.SecurityConfig.network_rule:type_name -> security.NetworkRuleList
+	23, // 6: node.UsageReply.status:type_name -> node.NodeStatus
+	24, // 7: node.UpdateRequest.rsc_limit:type_name -> node.ResourceLimit
+	10, // 8: node.UpdateFileProtectRequest.security_config:type_name -> node.SecurityConfig
+	10, // 9: node.UpdateNetworkRuleRequest.security_config:type_name -> node.SecurityConfig
+	23, // 10: node.NodeInfo.status:type_name -> node.NodeStatus
+	24, // 11: node.NodeInfo.rsc_limit:type_name -> node.ResourceLimit
+	19, // 12: node.NodeStatus.container_stat:type_name -> node.ContainerStat
+	20, // 13: node.NodeStatus.cpu_stat:type_name -> node.CpuStat
+	21, // 14: node.NodeStatus.mem_stat:type_name -> node.MemoryStat
+	22, // 15: node.NodeStatus.disk_stat:type_name -> node.DiskStat
+	48, // 16: node.GetFileProtectReply.file_protection:type_name -> security.FileProtection
+	49, // 17: node.GetNetworkRuleReply.network_rule:type_name -> security.NetworkRuleList
+	10, // 18: node.GetNodeSecurityConfigReply.security_config:type_name -> node.SecurityConfig
+	32, // 19: node.GetNodeDefaultPortReply.blocked_ports:type_name -> node.PortStatus
+	10, // 20: node.UpdateProcessWhiteListRequest.security_config:type_name -> node.SecurityConfig
+	47, // 21: node.GetProcessWhiteListReply.proc_protection:type_name -> security.ProcProtection
+	10, // 22: node.UpdateNetworkProcessWhiteListRequest.security_config:type_name -> node.SecurityConfig
+	47, // 23: node.GetNetworkProcessWhiteListReply.nproc_protection:type_name -> security.ProcProtection
+	1,  // 24: node.Node.List:input_type -> node.ListRequest
+	3,  // 25: node.Node.Create:input_type -> node.CreateRequest
+	5,  // 26: node.Node.Remove:input_type -> node.RemoveRequest
+	12, // 27: node.Node.Update:input_type -> node.UpdateRequest
+	7,  // 28: node.Node.Status:input_type -> node.StatusRequest
+	9,  // 29: node.Node.Usage:input_type -> node.UsageRequest

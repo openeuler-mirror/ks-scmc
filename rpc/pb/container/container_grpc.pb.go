@@ -1210,3 +1210,45 @@ func _Container_UpdateAppEntry_Handler(srv interface{}, ctx context.Context, dec
 		return srv.(ContainerServer).UpdateAppEntry(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_UpdateAppEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).UpdateAppEntry(ctx, req.(*UpdateAppEntryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_RemoveAppEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveAppEntryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).RemoveAppEntry(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_RemoveAppEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).RemoveAppEntry(ctx, req.(*RemoveAppEntryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_RunAppEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RunAppEntryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).RunAppEntry(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_RunAppEntry_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).RunAppEntry(ctx, req.(*RunAppEntryRequest))
+	}

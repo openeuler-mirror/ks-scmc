@@ -5128,3 +5128,26 @@ func (x *NetworkStats) ProtoReflect() protoreflect.Message {
 }
 
 // Deprecated: Use NetworkStats.ProtoReflect.Descriptor instead.
+func (*NetworkStats) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{88}
+}
+
+func (x *NetworkStats) GetRx() float64 {
+	if x != nil {
+		return x.Rx
+	}
+	return 0
+}
+
+func (x *NetworkStats) GetTx() float64 {
+	if x != nil {
+		return x.Tx
+	}
+	return 0
+}
+
+type ResourceStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+

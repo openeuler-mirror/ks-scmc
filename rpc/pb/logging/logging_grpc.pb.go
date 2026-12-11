@@ -342,3 +342,32 @@ var Logging_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Logging_ListRuntime_Handler,
 		},
 		{
+			MethodName: "ListWarn",
+			Handler:    _Logging_ListWarn_Handler,
+		},
+		{
+			MethodName: "ReadWarn",
+			Handler:    _Logging_ReadWarn_Handler,
+		},
+		{
+			MethodName: "SetLog",
+			Handler:    _Logging_SetLog_Handler,
+		},
+		{
+			MethodName: "GetLog",
+			Handler:    _Logging_GetLog_Handler,
+		},
+		{
+			MethodName: "ContainerWarnEvent",
+			Handler:    _Logging_ContainerWarnEvent_Handler,
+		},
+	},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "SubscribeWarn",
+			Handler:       _Logging_SubscribeWarn_Handler,
+			ServerStreams: true,
+		},
+	},
+	Metadata: "logging.proto",
+}

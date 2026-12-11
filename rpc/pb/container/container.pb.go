@@ -3062,3 +3062,26 @@ type RestartReply struct {
 	OkIds     []string             `protobuf:"bytes,1,rep,name=ok_ids,json=okIds,proto3" json:"ok_ids,omitempty"`
 	FailInfos []*ContainerFailInfo `protobuf:"bytes,2,rep,name=fail_infos,json=failInfos,proto3" json:"fail_infos,omitempty"`
 }
+
+func (x *RestartReply) Reset() {
+	*x = RestartReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[56]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RestartReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestartReply) ProtoMessage() {}
+
+func (x *RestartReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[56]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}

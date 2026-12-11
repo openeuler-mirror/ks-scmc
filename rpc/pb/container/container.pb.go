@@ -5592,3 +5592,26 @@ func (x *SecurityConfig) GetNprocProtection() *security.ProcProtection {
 		return x.NprocProtection
 	}
 	return nil
+}
+
+func (x *SecurityConfig) GetFileProtection() *security.FileProtection {
+	if x != nil {
+		return x.FileProtection
+	}
+	return nil
+}
+
+func (x *SecurityConfig) GetNetworkRule() *security.NetworkRuleList {
+	if x != nil {
+		return x.NetworkRule
+	}
+	return nil
+}
+
+func (x *SecurityConfig) GetImageBinaryHashes() map[string]string {
+	if x != nil {
+		return x.ImageBinaryHashes
+	}
+	return nil
+}
+

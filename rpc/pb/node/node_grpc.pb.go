@@ -263,3 +263,48 @@ type NodeServer interface {
 	UpdateProcessWhiteList(context.Context, *UpdateProcessWhiteListRequest) (*UpdateProcessWhiteListReply, error)
 	GetFileProtect(context.Context, *GetFileProtectRequest) (*GetFileProtectReply, error)
 	GetNetworkRule(context.Context, *GetNetworkRuleRequest) (*GetNetworkRuleReply, error)
+	GetNetworkProcessWhiteList(context.Context, *GetNetworkProcessWhiteListRequest) (*GetNetworkProcessWhiteListReply, error)
+	GetNodeProcessWhiteList(context.Context, *GetProcessWhiteListRequest) (*GetProcessWhiteListReply, error)
+	GetNodeSecurityConfig(context.Context, *GetNodeSecurityConfigRequest) (*GetNodeSecurityConfigReply, error)
+	GetNodeDefaultPort(context.Context, *GetNodeDefaultPortRequest) (*GetNodeDefaultPortReply, error)
+	GetNodeDefaultProcessWhiteList(context.Context, *GetNodeDefaultProcessWhiteListRequest) (*GetNodeDefaultProcessWhiteListReply, error)
+	GetNodeDefaultNetProWhiteList(context.Context, *GetNodeDefaultNetProWhiteListRequest) (*GetNodeDefaultNetProWhiteListReply, error)
+	mustEmbedUnimplementedNodeServer()
+}
+
+// UnimplementedNodeServer must be embedded to have forward compatible implementations.
+type UnimplementedNodeServer struct {
+}
+
+func (UnimplementedNodeServer) List(context.Context, *ListRequest) (*ListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedNodeServer) Create(context.Context, *CreateRequest) (*CreateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+}
+func (UnimplementedNodeServer) Remove(context.Context, *RemoveRequest) (*RemoveReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Remove not implemented")
+}
+func (UnimplementedNodeServer) Update(context.Context, *UpdateRequest) (*UpdateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+}
+func (UnimplementedNodeServer) Status(context.Context, *StatusRequest) (*StatusReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Status not implemented")
+}
+func (UnimplementedNodeServer) Usage(context.Context, *UsageRequest) (*UsageReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Usage not implemented")
+}
+func (UnimplementedNodeServer) UpdateFileProtect(context.Context, *UpdateFileProtectRequest) (*UpdateFileProtectReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateFileProtect not implemented")
+}
+func (UnimplementedNodeServer) UpdateNetworkRule(context.Context, *UpdateNetworkRuleRequest) (*UpdateNetworkRuleReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateNetworkRule not implemented")
+}
+func (UnimplementedNodeServer) UpdateNetworkProcessWhiteList(context.Context, *UpdateNetworkProcessWhiteListRequest) (*UpdateNetworkProcessWhiteListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateNetworkProcessWhiteList not implemented")
+}
+func (UnimplementedNodeServer) UpdateProcessWhiteList(context.Context, *UpdateProcessWhiteListRequest) (*UpdateProcessWhiteListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateProcessWhiteList not implemented")
+}
+func (UnimplementedNodeServer) GetFileProtect(context.Context, *GetFileProtectRequest) (*GetFileProtectReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetFileProtect not implemented")

@@ -876,3 +876,45 @@ func _Container_LoadImage_Handler(srv interface{}, stream grpc.ServerStream) err
 	if err := stream.RecvMsg(m); err != nil {
 		return err
 	}
+	return srv.(ContainerServer).LoadImage(m, &containerLoadImageServer{stream})
+}
+
+type Container_LoadImageServer interface {
+	Send(*LoadProgress) error
+	grpc.ServerStream
+}
+
+type containerLoadImageServer struct {
+	grpc.ServerStream
+}
+
+func (x *containerLoadImageServer) Send(m *LoadProgress) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func _Container_SetContainerExtraHosts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetHostsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).SetContainerExtraHosts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_SetContainerExtraHosts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).SetContainerExtraHosts(ctx, req.(*SetHostsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_SetContainerQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetQuotaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).SetContainerQuota(ctx, in)
+	}

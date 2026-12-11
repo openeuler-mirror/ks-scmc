@@ -3549,3 +3549,27 @@ func (x *StatusReply) GetStatus() []*ResourceStat {
 	return nil
 }
 
+type MonitorHistoryRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	StartTime   int64  `protobuf:"varint,2,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`      // 起始时间 UNIX时间戳
+	EndTime     int64  `protobuf:"varint,3,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`            // 结束时间 UNIX时间戳
+	Interval    uint32 `protobuf:"varint,4,opt,name=interval,proto3" json:"interval,omitempty"`                         // 取样间隔 单位分钟
+	ContainerId string `protobuf:"bytes,5,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"` // 容器名 空表示取节点总和信息
+}
+
+func (x *MonitorHistoryRequest) Reset() {
+	*x = MonitorHistoryRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[64]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *MonitorHistoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}

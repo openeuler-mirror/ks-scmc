@@ -1378,3 +1378,44 @@ var Container_ServiceDesc = grpc.ServiceDesc{
 		},
 		{
 			MethodName: "Restart",
+			Handler:    _Container_Restart_Handler,
+		},
+		{
+			MethodName: "Update",
+			Handler:    _Container_Update_Handler,
+		},
+		{
+			MethodName: "Pause",
+			Handler:    _Container_Pause_Handler,
+		},
+		{
+			MethodName: "Unpause",
+			Handler:    _Container_Unpause_Handler,
+		},
+		{
+			MethodName: "SetContainerExtraHosts",
+			Handler:    _Container_SetContainerExtraHosts_Handler,
+		},
+		{
+			MethodName: "SetContainerQuota",
+			Handler:    _Container_SetContainerQuota_Handler,
+		},
+		{
+			MethodName: "CreateBackup",
+			Handler:    _Container_CreateBackup_Handler,
+		},
+		{
+			MethodName: "UpdateBackup",
+			Handler:    _Container_UpdateBackup_Handler,
+		},
+		{
+			MethodName: "ResumeBackup",
+			Handler:    _Container_ResumeBackup_Handler,
+		},
+		{
+			MethodName: "RemoveBackup",
+			Handler:    _Container_RemoveBackup_Handler,
+		},
+		{
+			MethodName: "ListBackup",
+			Handler:    _Container_ListBackup_Handler,

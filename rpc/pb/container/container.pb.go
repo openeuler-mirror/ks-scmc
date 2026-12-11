@@ -2064,3 +2064,26 @@ func (x *ResumeBackupReply) String() string {
 }
 
 func (*ResumeBackupReply) ProtoMessage() {}
+
+func (x *ResumeBackupReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[36]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResumeBackupReply.ProtoReflect.Descriptor instead.
+func (*ResumeBackupReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ResumeBackupReply) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""

@@ -5012,3 +5012,26 @@ func (x *BlockStat) ProtoReflect() protoreflect.Message {
 // Deprecated: Use BlockStat.ProtoReflect.Descriptor instead.
 func (*BlockStat) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *BlockStat) GetRead() float64 {
+	if x != nil {
+		return x.Read
+	}
+	return 0
+}
+
+func (x *BlockStat) GetWrite() float64 {
+	if x != nil {
+		return x.Write
+	}
+	return 0
+}
+
+type DiskStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Used  float64 `protobuf:"fixed64,1,opt,name=used,proto3" json:"used,omitempty"`
+	Limit float64 `protobuf:"fixed64,2,opt,name=limit,proto3" json:"limit,omitempty"`

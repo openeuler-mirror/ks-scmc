@@ -1112,3 +1112,114 @@ func (x *RuntimeLog) GetError() string {
 		return x.Error
 	}
 	return ""
+}
+
+func (x *RuntimeLog) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+func (x *RuntimeLog) GetUpdatedAt() int64 {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return 0
+}
+
+type WarnLog struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id            int64  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	EventType     int64  `protobuf:"varint,2,opt,name=event_type,json=eventType,proto3" json:"event_type,omitempty"`
+	EventModule   int64  `protobuf:"varint,3,opt,name=event_module,json=eventModule,proto3" json:"event_module,omitempty"`
+	NodeId        int64  `protobuf:"varint,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	NodeInfo      string `protobuf:"bytes,5,opt,name=node_info,json=nodeInfo,proto3" json:"node_info,omitempty"`
+	ContainerId   string `protobuf:"bytes,6,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	ContainerName string `protobuf:"bytes,7,opt,name=container_name,json=containerName,proto3" json:"container_name,omitempty"`
+	Detail        string `protobuf:"bytes,8,opt,name=detail,proto3" json:"detail,omitempty"`
+	HaveRead      bool   `protobuf:"varint,9,opt,name=have_read,json=haveRead,proto3" json:"have_read,omitempty"` // 是否已读
+	CreatedAt     int64  `protobuf:"varint,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     int64  `protobuf:"varint,22,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+}
+
+func (x *WarnLog) Reset() {
+	*x = WarnLog{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[14]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *WarnLog) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WarnLog) ProtoMessage() {}
+
+func (x *WarnLog) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[14]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WarnLog.ProtoReflect.Descriptor instead.
+func (*WarnLog) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *WarnLog) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *WarnLog) GetEventType() int64 {
+	if x != nil {
+		return x.EventType
+	}
+	return 0
+}
+
+func (x *WarnLog) GetEventModule() int64 {
+	if x != nil {
+		return x.EventModule
+	}
+	return 0
+}
+
+func (x *WarnLog) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *WarnLog) GetNodeInfo() string {
+	if x != nil {
+		return x.NodeInfo
+	}
+	return ""
+}
+
+func (x *WarnLog) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *WarnLog) GetContainerName() string {
+	if x != nil {
+		return x.ContainerName

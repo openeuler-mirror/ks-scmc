@@ -1777,3 +1777,72 @@ func (*GetNetworkRuleReply) Descriptor() ([]byte, []int) {
 }
 
 func (x *GetNetworkRuleReply) GetNetworkRule() *security.NetworkRuleList {
+	if x != nil {
+		return x.NetworkRule
+	}
+	return nil
+}
+
+type GetNodeSecurityConfigRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId int64 `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+}
+
+func (x *GetNodeSecurityConfigRequest) Reset() {
+	*x = GetNodeSecurityConfigRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[29]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNodeSecurityConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNodeSecurityConfigRequest) ProtoMessage() {}
+
+func (x *GetNodeSecurityConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[29]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNodeSecurityConfigRequest.ProtoReflect.Descriptor instead.
+func (*GetNodeSecurityConfigRequest) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *GetNodeSecurityConfigRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+type GetNodeSecurityConfigReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	SecurityConfig *SecurityConfig `protobuf:"bytes,1,opt,name=security_config,json=securityConfig,proto3" json:"security_config,omitempty"` // 节点安全配置
+}
+
+func (x *GetNodeSecurityConfigReply) Reset() {
+	*x = GetNodeSecurityConfigReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[30]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}

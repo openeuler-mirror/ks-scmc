@@ -7519,3 +7519,26 @@ var file_container_proto_depIdxs = []int32{
 	6,   // 72: container.Container.LoadImage:input_type -> container.LoadRequest
 	1,   // 73: container.Container.SetContainerExtraHosts:input_type -> container.SetHostsRequest
 	2,   // 74: container.Container.SetContainerQuota:input_type -> container.SetQuotaRequest
+	32,  // 75: container.Container.CreateBackup:input_type -> container.CreateBackupRequest
+	34,  // 76: container.Container.UpdateBackup:input_type -> container.UpdateBackupRequest
+	36,  // 77: container.Container.ResumeBackup:input_type -> container.ResumeBackupRequest
+	38,  // 78: container.Container.RemoveBackup:input_type -> container.RemoveBackupRequest
+	40,  // 79: container.Container.ListBackup:input_type -> container.ListBackupRequest
+	15,  // 80: container.Container.ExportBackup:input_type -> container.ExportBackupRequest
+	42,  // 81: container.Container.ListBackupImage:input_type -> container.ListBackupImageRequest
+	17,  // 82: container.Container.InspectBackup:input_type -> container.InspectBackupRequest
+	67,  // 83: container.Container.ListTemplate:input_type -> container.ListTemplateRequest
+	69,  // 84: container.Container.CreateTemplate:input_type -> container.CreateTemplateRequest
+	71,  // 85: container.Container.UpdateTemplate:input_type -> container.UpdateTemplateRequest
+	75,  // 86: container.Container.InspectTemplate:input_type -> container.InspectTemplateRequest
+	73,  // 87: container.Container.RemoveTemplate:input_type -> container.RemoveTemplateRequest
+	20,  // 88: container.Container.ListAppEntry:input_type -> container.ListAppEntryRequest
+	22,  // 89: container.Container.AddAppEntry:input_type -> container.AddAppEntryRequest
+	24,  // 90: container.Container.UpdateAppEntry:input_type -> container.UpdateAppEntryRequest
+	26,  // 91: container.Container.RemoveAppEntry:input_type -> container.RemoveAppEntryRequest
+	28,  // 92: container.Container.RunAppEntry:input_type -> container.RunAppEntryRequest
+	30,  // 93: container.Container.KillAppEntry:input_type -> container.KillAppEntryRequest
+	65,  // 94: container.Container.MonitorHistory:input_type -> container.MonitorHistoryRequest
+	12,  // 95: container.Container.GetContainerStats:input_type -> container.StatsRequest
+	101, // 96: container.Container.UpdateContainerVersion:input_type -> container.UpdateContainerVersionRequest
+	103, // 97: container.Container.SyncAppConfig:input_type -> container.SyncAppEntryRequest

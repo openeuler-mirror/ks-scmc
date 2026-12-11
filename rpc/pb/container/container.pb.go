@@ -5824,3 +5824,26 @@ func (x *ContainerDisk) Reset() {
 		mi := &file_container_proto_msgTypes[95]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerDisk) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerDisk) ProtoMessage() {}
+
+func (x *ContainerDisk) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[95]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerDisk.ProtoReflect.Descriptor instead.
+func (*ContainerDisk) Descriptor() ([]byte, []int) {

@@ -141,3 +141,32 @@ func (c *loggingClient) ContainerWarnEvent(ctx context.Context, in *WarnLog, opt
 	}
 	return out, nil
 }
+
+// LoggingServer is the server API for Logging service.
+// All implementations must embed UnimplementedLoggingServer
+// for forward compatibility
+type LoggingServer interface {
+	// 查询审计事件日志列表
+	ListRuntime(context.Context, *ListRuntimeRequest) (*ListRuntimeReply, error)
+	// 查询告警事件列表
+	ListWarn(context.Context, *ListWarnRequest) (*ListWarnReply, error)
+	// 设置告警事件已读
+	ReadWarn(context.Context, *ReadWarnRequest) (*ReadWarnReply, error)
+	// 实时订阅告警日志
+	SubscribeWarn(*SubscribeWarnRequest, Logging_SubscribeWarnServer) error
+	// 设置日志配置
+	SetLog(context.Context, *SetLogRequest) (*SetLogReply, error)
+	// 获取日志配置
+	GetLog(context.Context, *GetLogRequest) (*GetLogReply, error)
+	// 容器告警日志, 备机发往主机
+	ContainerWarnEvent(context.Context, *WarnLog) (*WarnLogReply, error)
+	mustEmbedUnimplementedLoggingServer()
+}
+
+// UnimplementedLoggingServer must be embedded to have forward compatible implementations.
+type UnimplementedLoggingServer struct {
+}
+
+func (UnimplementedLoggingServer) ListRuntime(context.Context, *ListRuntimeRequest) (*ListRuntimeReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListRuntime not implemented")
+}

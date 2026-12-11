@@ -1419,3 +1419,45 @@ var Container_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListBackup",
 			Handler:    _Container_ListBackup_Handler,
+		},
+		{
+			MethodName: "ListBackupImage",
+			Handler:    _Container_ListBackupImage_Handler,
+		},
+		{
+			MethodName: "InspectBackup",
+			Handler:    _Container_InspectBackup_Handler,
+		},
+		{
+			MethodName: "ListTemplate",
+			Handler:    _Container_ListTemplate_Handler,
+		},
+		{
+			MethodName: "CreateTemplate",
+			Handler:    _Container_CreateTemplate_Handler,
+		},
+		{
+			MethodName: "UpdateTemplate",
+			Handler:    _Container_UpdateTemplate_Handler,
+		},
+		{
+			MethodName: "InspectTemplate",
+			Handler:    _Container_InspectTemplate_Handler,
+		},
+		{
+			MethodName: "RemoveTemplate",
+			Handler:    _Container_RemoveTemplate_Handler,
+		},
+		{
+			MethodName: "ListAppEntry",
+			Handler:    _Container_ListAppEntry_Handler,
+		},
+		{
+			MethodName: "AddAppEntry",
+			Handler:    _Container_AddAppEntry_Handler,
+		},
+		{
+			MethodName: "UpdateAppEntry",
+			Handler:    _Container_UpdateAppEntry_Handler,
+		},
+		{

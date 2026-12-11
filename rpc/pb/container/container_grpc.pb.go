@@ -82,3 +82,44 @@ type ContainerClient interface {
 	// 取消暂停容器
 	Unpause(ctx context.Context, in *UnpauseRequest, opts ...grpc.CallOption) (*UnpauseReply, error)
 	// 加载镜像 image load
+	LoadImage(ctx context.Context, in *LoadRequest, opts ...grpc.CallOption) (Container_LoadImageClient, error)
+	// 设置容器/etc/hosts
+	SetContainerExtraHosts(ctx context.Context, in *SetHostsRequest, opts ...grpc.CallOption) (*SetHostsReply, error)
+	// 设置容器限制
+	SetContainerQuota(ctx context.Context, in *SetQuotaRequest, opts ...grpc.CallOption) (*SetQuotaReply, error)
+	// 容器备份客户端接口
+	CreateBackup(ctx context.Context, in *CreateBackupRequest, opts ...grpc.CallOption) (*CreateBackupReply, error)
+	UpdateBackup(ctx context.Context, in *UpdateBackupRequest, opts ...grpc.CallOption) (*UpdateBackupReply, error)
+	ResumeBackup(ctx context.Context, in *ResumeBackupRequest, opts ...grpc.CallOption) (*ResumeBackupReply, error)
+	RemoveBackup(ctx context.Context, in *RemoveBackupRequest, opts ...grpc.CallOption) (*RemoveBackupReply, error)
+	ListBackup(ctx context.Context, in *ListBackupRequest, opts ...grpc.CallOption) (*ListBackupReply, error)
+	ExportBackup(ctx context.Context, in *ExportBackupRequest, opts ...grpc.CallOption) (Container_ExportBackupClient, error)
+	ListBackupImage(ctx context.Context, in *ListBackupImageRequest, opts ...grpc.CallOption) (*ListBackupImageReply, error)
+	InspectBackup(ctx context.Context, in *InspectBackupRequest, opts ...grpc.CallOption) (*InspectBackupReply, error)
+	// 查询容器模板列表
+	ListTemplate(ctx context.Context, in *ListTemplateRequest, opts ...grpc.CallOption) (*ListTemplateReply, error)
+	// 创建容器模板
+	CreateTemplate(ctx context.Context, in *CreateTemplateRequest, opts ...grpc.CallOption) (*CreateTemplateReply, error)
+	// 更新容器模板
+	UpdateTemplate(ctx context.Context, in *UpdateTemplateRequest, opts ...grpc.CallOption) (*UpdateTemplateReply, error)
+	// 查询单个容器模板详情
+	InspectTemplate(ctx context.Context, in *InspectTemplateRequest, opts ...grpc.CallOption) (*InspectTemplateReply, error)
+	// 删除容器模板
+	RemoveTemplate(ctx context.Context, in *RemoveTemplateRequest, opts ...grpc.CallOption) (*RemoveTemplateReply, error)
+	// 容器多应用入口功能
+	ListAppEntry(ctx context.Context, in *ListAppEntryRequest, opts ...grpc.CallOption) (*ListAppEntryReply, error)
+	AddAppEntry(ctx context.Context, in *AddAppEntryRequest, opts ...grpc.CallOption) (*AddAppEntryReply, error)
+	UpdateAppEntry(ctx context.Context, in *UpdateAppEntryRequest, opts ...grpc.CallOption) (*UpdateAppEntryReply, error)
+	RemoveAppEntry(ctx context.Context, in *RemoveAppEntryRequest, opts ...grpc.CallOption) (*RemoveAppEntryReply, error)
+	RunAppEntry(ctx context.Context, in *RunAppEntryRequest, opts ...grpc.CallOption) (*RunAppEntryReply, error)
+	KillAppEntry(ctx context.Context, in *KillAppEntryRequest, opts ...grpc.CallOption) (*KillAppEntryReply, error)
+	// 监控历史数据查询
+	MonitorHistory(ctx context.Context, in *MonitorHistoryRequest, opts ...grpc.CallOption) (*MonitorHistoryReply, error)
+	// 容器状态数据查询
+	GetContainerStats(ctx context.Context, in *StatsRequest, opts ...grpc.CallOption) (*StatsReply, error)
+	UpdateContainerVersion(ctx context.Context, in *UpdateContainerVersionRequest, opts ...grpc.CallOption) (*UpdateContainerVersionReply, error)
+	// app 高可用设置
+	SyncAppConfig(ctx context.Context, in *SyncAppEntryRequest, opts ...grpc.CallOption) (*SyncAppEntryReply, error)
+}
+
+type containerClient struct {

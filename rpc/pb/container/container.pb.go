@@ -3689,3 +3689,26 @@ func (x *MonitorHistoryReply) GetMemoryUsage() []*MonitorSample {
 
 func (x *MonitorHistoryReply) GetDiskUsage() []*MonitorSample {
 	if x != nil {
+		return x.DiskUsage
+	}
+	return nil
+}
+
+func (x *MonitorHistoryReply) GetNetRx() []*MonitorSample {
+	if x != nil {
+		return x.NetRx
+	}
+	return nil
+}
+
+func (x *MonitorHistoryReply) GetNetTx() []*MonitorSample {
+	if x != nil {
+		return x.NetTx
+	}
+	return nil
+}
+
+func (x *MonitorHistoryReply) GetRscLimit() *ResourceLimit {
+	if x != nil {
+		return x.RscLimit
+	}

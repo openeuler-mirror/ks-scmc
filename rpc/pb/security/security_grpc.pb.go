@@ -132,3 +132,48 @@ func _Security_ListProcProtection_Handler(srv interface{}, ctx context.Context, 
 		return srv.(SecurityServer).ListProcProtection(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Security_ListProcProtection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SecurityServer).ListProcProtection(ctx, req.(*ListProcProtectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Security_UpdateProcProtection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateProcProtectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SecurityServer).UpdateProcProtection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Security_UpdateProcProtection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SecurityServer).UpdateProcProtection(ctx, req.(*UpdateProcProtectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Security_ListFileProtection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFileProtectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SecurityServer).ListFileProtection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Security_ListFileProtection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SecurityServer).ListFileProtection(ctx, req.(*ListFileProtectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+

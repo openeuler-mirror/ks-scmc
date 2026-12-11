@@ -3201,3 +3201,26 @@ func (*UpdateRequest) ProtoMessage() {}
 func (x *UpdateRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[58]
 	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateRequest.ProtoReflect.Descriptor instead.
+func (*UpdateRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *UpdateRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *UpdateRequest) GetContainerId() string {
+	if x != nil {

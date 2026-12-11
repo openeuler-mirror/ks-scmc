@@ -7449,3 +7449,26 @@ var file_container_proto_depIdxs = []int32{
 	99,  // 2: container.InspectBackupReply.backup:type_name -> container.ContainerBackup
 	19,  // 3: container.ListAppEntryReply.apps:type_name -> container.AppEntry
 	19,  // 4: container.AddAppEntryRequest.app:type_name -> container.AppEntry
+	19,  // 5: container.UpdateAppEntryRequest.app:type_name -> container.AppEntry
+	94,  // 6: container.ResumeBackupRequest.security_config:type_name -> container.SecurityConfig
+	99,  // 7: container.ListBackupReply.data:type_name -> container.ContainerBackup
+	79,  // 8: container.ListReply.containers:type_name -> container.NodeContainer
+	95,  // 9: container.CreateRequest.configs:type_name -> container.ContainerConfigs
+	95,  // 10: container.InspectReply.configs:type_name -> container.ContainerConfigs
+	81,  // 11: container.StartRequest.ids:type_name -> container.ContainerIdList
+	100, // 12: container.StartReply.fail_infos:type_name -> container.ContainerFailInfo
+	81,  // 13: container.StopRequest.ids:type_name -> container.ContainerIdList
+	100, // 14: container.StopReply.fail_infos:type_name -> container.ContainerFailInfo
+	81,  // 15: container.KillRequest.ids:type_name -> container.ContainerIdList
+	100, // 16: container.KillReply.fail_infos:type_name -> container.ContainerFailInfo
+	81,  // 17: container.RestartRequest.ids:type_name -> container.ContainerIdList
+	100, // 18: container.RestartReply.fail_infos:type_name -> container.ContainerFailInfo
+	93,  // 19: container.UpdateRequest.resource_limit:type_name -> container.ResourceLimit
+	83,  // 20: container.UpdateRequest.restart_policy:type_name -> container.RestartPolicy
+	92,  // 21: container.UpdateRequest.networks:type_name -> container.NetworkConfig
+	94,  // 22: container.UpdateRequest.security_config:type_name -> container.SecurityConfig
+	82,  // 23: container.UpdateRequest.mounts:type_name -> container.Mount
+	58,  // 24: container.UpdateRequest.envs:type_name -> container.EnvVar
+	97,  // 25: container.UpdateRequest.misc_config:type_name -> container.ContainerMiscConfig
+	96,  // 26: container.UpdateRequest.disks:type_name -> container.ContainerDisk
+	81,  // 27: container.RemoveRequest.ids:type_name -> container.ContainerIdList

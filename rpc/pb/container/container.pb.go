@@ -5476,3 +5476,26 @@ func (x *ResourceLimit) GetMemorySoftLimit() float64 {
 
 func (x *ResourceLimit) GetDiskLimit() float64 {
 	if x != nil {
+		return x.DiskLimit
+	}
+	return 0
+}
+
+func (x *ResourceLimit) GetDiskPrio() int64 {
+	if x != nil {
+		return x.DiskPrio
+	}
+	return 0
+}
+
+func (x *ResourceLimit) GetDiskRbw() int64 {
+	if x != nil {
+		return x.DiskRbw
+	}
+	return 0
+}
+
+func (x *ResourceLimit) GetDiskWbw() int64 {
+	if x != nil {
+		return x.DiskWbw
+	}

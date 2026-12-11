@@ -1093,3 +1093,71 @@ func (*ContainerStat) Descriptor() ([]byte, []int) {
 
 func (x *ContainerStat) GetTotal() int64 {
 	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ContainerStat) GetRunning() int64 {
+	if x != nil {
+		return x.Running
+	}
+	return 0
+}
+
+type CpuStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Total          float64 `protobuf:"fixed64,1,opt,name=total,proto3" json:"total,omitempty"`
+	Used           float64 `protobuf:"fixed64,2,opt,name=used,proto3" json:"used,omitempty"`
+	UsedPercentage float64 `protobuf:"fixed64,3,opt,name=used_percentage,json=usedPercentage,proto3" json:"used_percentage,omitempty"`
+}
+
+func (x *CpuStat) Reset() {
+	*x = CpuStat{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[19]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CpuStat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CpuStat) ProtoMessage() {}
+
+func (x *CpuStat) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[19]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CpuStat.ProtoReflect.Descriptor instead.
+func (*CpuStat) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *CpuStat) GetTotal() float64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *CpuStat) GetUsed() float64 {
+	if x != nil {
+		return x.Used
+	}
+	return 0
+}
+

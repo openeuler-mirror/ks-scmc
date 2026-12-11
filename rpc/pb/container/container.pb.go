@@ -3619,3 +3619,26 @@ func (x *MonitorHistoryRequest) GetInterval() uint32 {
 		return x.Interval
 	}
 	return 0
+}
+
+func (x *MonitorHistoryRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+type MonitorHistoryReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	CpuUsage    []*MonitorSample `protobuf:"bytes,1,rep,name=cpu_usage,json=cpuUsage,proto3" json:"cpu_usage,omitempty"`
+	MemoryUsage []*MonitorSample `protobuf:"bytes,2,rep,name=memory_usage,json=memoryUsage,proto3" json:"memory_usage,omitempty"`
+	DiskUsage   []*MonitorSample `protobuf:"bytes,3,rep,name=disk_usage,json=diskUsage,proto3" json:"disk_usage,omitempty"`
+	NetRx       []*MonitorSample `protobuf:"bytes,4,rep,name=net_rx,json=netRx,proto3" json:"net_rx,omitempty"`
+	NetTx       []*MonitorSample `protobuf:"bytes,5,rep,name=net_tx,json=netTx,proto3" json:"net_tx,omitempty"`
+	RscLimit    *ResourceLimit   `protobuf:"bytes,11,opt,name=rsc_limit,json=rscLimit,proto3" json:"rsc_limit,omitempty"` // 资源使用限制
+}
+
+func (x *MonitorHistoryReply) Reset() {

@@ -744,3 +744,33 @@ func (*AgentSyncRequest) Descriptor() ([]byte, []int) {
 	return file_image_proto_rawDescGZIP(), []int{14}
 }
 
+func (x *AgentSyncRequest) GetToRemove() []string {
+	if x != nil {
+		return x.ToRemove
+	}
+	return nil
+}
+
+func (x *AgentSyncRequest) GetToPull() []string {
+	if x != nil {
+		return x.ToPull
+	}
+	return nil
+}
+
+func (x *AgentSyncRequest) GetToLoad() []*LoadInfo {
+	if x != nil {
+		return x.ToLoad
+	}
+	return nil
+}
+
+func (x *AgentSyncRequest) GetUuid() string {
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
+}
+
+type AgentSyncReply struct {
+	state         protoimpl.MessageState

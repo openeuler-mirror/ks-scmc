@@ -66,3 +66,9 @@ case "$OS_NAME" in
   KylinSec-PG-NS)
     log "Installing RPM Dependencies."
     rpm -Uvh --replacepkgs ./ansible-python/*.rpm
+
+    if [[ ! -d "./deps" ]]; then
+      err "Cannot Find Nested Deps Directory: $TARGET_DIR/deps."
+      exit 1
+    fi
+

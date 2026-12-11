@@ -5244,3 +5244,26 @@ func (x *ResourceStat) GetNetStat() *NetworkStats {
 type MonitorSample struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Timestamp int64   `protobuf:"varint,1,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	Value     float64 `protobuf:"fixed64,2,opt,name=value,proto3" json:"value,omitempty"`
+}
+
+func (x *MonitorSample) Reset() {
+	*x = MonitorSample{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[90]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *MonitorSample) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MonitorSample) ProtoMessage() {}
+
+func (x *MonitorSample) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[90]

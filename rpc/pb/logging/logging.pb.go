@@ -109,3 +109,115 @@ const (
 	EVENT_TYPE_UPDATE_PASSWORD        EVENT_TYPE = 409
 	EVENT_TYPE_WARN_RESOURCE_USAGE    EVENT_TYPE = 1001
 	EVENT_TYPE_WARN_NODE_OFFLINE      EVENT_TYPE = 1002
+	EVENT_TYPE_WARN_ILLEGAL_CONTAINER EVENT_TYPE = 1003
+	EVENT_TYPE_WARN_NODE_ABNORMAL     EVENT_TYPE = 1004
+	EVENT_TYPE_WARN_PROCESS_LIST      EVENT_TYPE = 1101
+	EVENT_TYPE_WARN_FILE_LIST         EVENT_TYPE = 1102
+)
+
+// Enum value maps for EVENT_TYPE.
+var (
+	EVENT_TYPE_name = map[int32]string{
+		0:    "TYPE_NONE",
+		101:  "CREATE_NODE",
+		102:  "UPDATE_NODE",
+		103:  "REMOVE_NODE",
+		201:  "CREATE_CONTAINER",
+		202:  "START_CONTAINER",
+		203:  "STOP_CONTAINER",
+		204:  "REMOVE_CONTAINER",
+		205:  "RESTART_CONTAINER",
+		206:  "UPDATE_CONTAINER",
+		301:  "UPLOAD_IMAGE",
+		302:  "DOWNLOAD_IMAGE",
+		303:  "APPROVE_IMAGE",
+		304:  "UPDATE_IMAGE",
+		305:  "REMOVE_IMAGE",
+		401:  "USER_LOGIN",
+		402:  "USER_LOGOUT",
+		403:  "CREATE_USER",
+		404:  "UPDATE_USER",
+		405:  "REMOVE_USER",
+		406:  "CREATE_ROLE",
+		407:  "UPDATE_ROLE",
+		408:  "REMOVE_ROLE",
+		409:  "UPDATE_PASSWORD",
+		1001: "WARN_RESOURCE_USAGE",
+		1002: "WARN_NODE_OFFLINE",
+		1003: "WARN_ILLEGAL_CONTAINER",
+		1004: "WARN_NODE_ABNORMAL",
+		1101: "WARN_PROCESS_LIST",
+		1102: "WARN_FILE_LIST",
+	}
+	EVENT_TYPE_value = map[string]int32{
+		"TYPE_NONE":              0,
+		"CREATE_NODE":            101,
+		"UPDATE_NODE":            102,
+		"REMOVE_NODE":            103,
+		"CREATE_CONTAINER":       201,
+		"START_CONTAINER":        202,
+		"STOP_CONTAINER":         203,
+		"REMOVE_CONTAINER":       204,
+		"RESTART_CONTAINER":      205,
+		"UPDATE_CONTAINER":       206,
+		"UPLOAD_IMAGE":           301,
+		"DOWNLOAD_IMAGE":         302,
+		"APPROVE_IMAGE":          303,
+		"UPDATE_IMAGE":           304,
+		"REMOVE_IMAGE":           305,
+		"USER_LOGIN":             401,
+		"USER_LOGOUT":            402,
+		"CREATE_USER":            403,
+		"UPDATE_USER":            404,
+		"REMOVE_USER":            405,
+		"CREATE_ROLE":            406,
+		"UPDATE_ROLE":            407,
+		"REMOVE_ROLE":            408,
+		"UPDATE_PASSWORD":        409,
+		"WARN_RESOURCE_USAGE":    1001,
+		"WARN_NODE_OFFLINE":      1002,
+		"WARN_ILLEGAL_CONTAINER": 1003,
+		"WARN_NODE_ABNORMAL":     1004,
+		"WARN_PROCESS_LIST":      1101,
+		"WARN_FILE_LIST":         1102,
+	}
+)
+
+func (x EVENT_TYPE) Enum() *EVENT_TYPE {
+	p := new(EVENT_TYPE)
+	*p = x
+	return p
+}
+
+func (x EVENT_TYPE) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EVENT_TYPE) Descriptor() protoreflect.EnumDescriptor {
+	return file_logging_proto_enumTypes[1].Descriptor()
+}
+
+func (EVENT_TYPE) Type() protoreflect.EnumType {
+	return &file_logging_proto_enumTypes[1]
+}
+
+func (x EVENT_TYPE) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EVENT_TYPE.Descriptor instead.
+func (EVENT_TYPE) EnumDescriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{1}
+}
+
+type GetLogRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *GetLogRequest) Reset() {
+	*x = GetLogRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[0]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

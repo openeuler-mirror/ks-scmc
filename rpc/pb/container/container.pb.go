@@ -7426,3 +7426,26 @@ var file_container_proto_goTypes = []interface{}{
 	(*MonitorSample)(nil),                 // 91: container.MonitorSample
 	(*NetworkConfig)(nil),                 // 92: container.NetworkConfig
 	(*ResourceLimit)(nil),                 // 93: container.ResourceLimit
+	(*SecurityConfig)(nil),                // 94: container.SecurityConfig
+	(*ContainerConfigs)(nil),              // 95: container.ContainerConfigs
+	(*ContainerDisk)(nil),                 // 96: container.ContainerDisk
+	(*ContainerMiscConfig)(nil),           // 97: container.ContainerMiscConfig
+	(*ContainerTemplate)(nil),             // 98: container.ContainerTemplate
+	(*ContainerBackup)(nil),               // 99: container.ContainerBackup
+	(*ContainerFailInfo)(nil),             // 100: container.ContainerFailInfo
+	(*UpdateContainerVersionRequest)(nil), // 101: container.UpdateContainerVersionRequest
+	(*UpdateContainerVersionReply)(nil),   // 102: container.UpdateContainerVersionReply
+	(*SyncAppEntryRequest)(nil),           // 103: container.SyncAppEntryRequest
+	(*SyncAppEntryReply)(nil),             // 104: container.SyncAppEntryReply
+	nil,                                   // 105: container.ContainerInfo.LabelsEntry
+	nil,                                   // 106: container.SecurityConfig.ImageBinaryHashesEntry
+	(*security.ProcProtection)(nil),       // 107: security.ProcProtection
+	(*security.FileProtection)(nil),       // 108: security.FileProtection
+	(*security.NetworkRuleList)(nil),      // 109: security.NetworkRuleList
+}
+var file_container_proto_depIdxs = []int32{
+	3,   // 0: container.SetQuotaRequest.container_limit:type_name -> container.ContainerLimit
+	8,   // 1: container.LoadProgress.result:type_name -> container.LoadResult
+	99,  // 2: container.InspectBackupReply.backup:type_name -> container.ContainerBackup
+	19,  // 3: container.ListAppEntryReply.apps:type_name -> container.AppEntry
+	19,  // 4: container.AddAppEntryRequest.app:type_name -> container.AppEntry

@@ -4548,3 +4548,26 @@ func (x *ContainerInfo) GetCommand() string {
 	return ""
 }
 
+func (x *ContainerInfo) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ContainerInfo) GetCreated() int64 {
+	if x != nil {
+		return x.Created
+	}
+	return 0
+}
+
+func (x *ContainerInfo) GetSizeRw() int64 {
+	if x != nil {
+		return x.SizeRw
+	}
+	return 0
+}
+
+func (x *ContainerInfo) GetSizeRootFs() int64 {
+	if x != nil {

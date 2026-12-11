@@ -9,3 +9,9 @@
     dest: /etc/keepalived/keepalived.conf
     owner: root
     group: root
+    mode: '0644'
+    backup: true
+
+- name: KEEPALIVED 创建脚本目录
+  file:
+    path: /etc/keepalived/scripts

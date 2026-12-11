@@ -20,3 +20,13 @@
     - include_tasks: steps/20_image_registry.yml
       tags: image
     - include_tasks: steps/21_image_sync.yml
+      when: cluster.enabled == true
+      tags: image
+    - include_tasks: steps/40_setup_controller.yml
+      tags: controller
+    - include_tasks: steps/41_setup_agent.yml
+      tags: agent
+    - include_tasks: steps/42_keepalived.yml
+      when: cluster.enabled == true
+      tags: vip
+    - include_tasks: steps/43_keepalived_monitor.yml

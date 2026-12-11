@@ -2530,3 +2530,71 @@ func (x *GetNodeDefaultNetProWhiteListRequest) Reset() {
 
 func (x *GetNodeDefaultNetProWhiteListRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNodeDefaultNetProWhiteListRequest) ProtoMessage() {}
+
+func (x *GetNodeDefaultNetProWhiteListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[44]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNodeDefaultNetProWhiteListRequest.ProtoReflect.Descriptor instead.
+func (*GetNodeDefaultNetProWhiteListRequest) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *GetNodeDefaultNetProWhiteListRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+type GetNodeDefaultNetProWhiteListReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	ProcessNames []string `protobuf:"bytes,1,rep,name=process_names,json=processNames,proto3" json:"process_names,omitempty"`
+}
+
+func (x *GetNodeDefaultNetProWhiteListReply) Reset() {
+	*x = GetNodeDefaultNetProWhiteListReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[45]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNodeDefaultNetProWhiteListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNodeDefaultNetProWhiteListReply) ProtoMessage() {}
+
+func (x *GetNodeDefaultNetProWhiteListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[45]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNodeDefaultNetProWhiteListReply.ProtoReflect.Descriptor instead.
+func (*GetNodeDefaultNetProWhiteListReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{45}
+}
+

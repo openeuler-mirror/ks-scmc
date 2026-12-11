@@ -3828,3 +3828,26 @@ func (x *ListTemplateReply) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ListTemplateReply.ProtoReflect.Descriptor instead.
 func (*ListTemplateReply) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *ListTemplateReply) GetPerPage() int64 {
+	if x != nil {
+		return x.PerPage
+	}
+	return 0
+}
+
+func (x *ListTemplateReply) GetCurPage() int64 {
+	if x != nil {
+		return x.CurPage
+	}
+	return 0
+}
+
+func (x *ListTemplateReply) GetTotalRows() int64 {
+	if x != nil {
+		return x.TotalRows
+	}
+	return 0
+}
+

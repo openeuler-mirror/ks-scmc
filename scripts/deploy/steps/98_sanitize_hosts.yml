@@ -1,0 +1,5 @@
+---
+- name: Clear ansible password in hosts
+  replace:
+    path: "{{ playbook_dir }}/hosts"
+    regexp: '^(\s*ansible_password:\s*).*$'

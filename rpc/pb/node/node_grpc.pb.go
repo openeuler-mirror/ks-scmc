@@ -706,3 +706,47 @@ var Node_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "UpdateNetworkRule",
 			Handler:    _Node_UpdateNetworkRule_Handler,
 		},
+		{
+			MethodName: "UpdateNetworkProcessWhiteList",
+			Handler:    _Node_UpdateNetworkProcessWhiteList_Handler,
+		},
+		{
+			MethodName: "UpdateProcessWhiteList",
+			Handler:    _Node_UpdateProcessWhiteList_Handler,
+		},
+		{
+			MethodName: "GetFileProtect",
+			Handler:    _Node_GetFileProtect_Handler,
+		},
+		{
+			MethodName: "GetNetworkRule",
+			Handler:    _Node_GetNetworkRule_Handler,
+		},
+		{
+			MethodName: "GetNetworkProcessWhiteList",
+			Handler:    _Node_GetNetworkProcessWhiteList_Handler,
+		},
+		{
+			MethodName: "GetNodeProcessWhiteList",
+			Handler:    _Node_GetNodeProcessWhiteList_Handler,
+		},
+		{
+			MethodName: "GetNodeSecurityConfig",
+			Handler:    _Node_GetNodeSecurityConfig_Handler,
+		},
+		{
+			MethodName: "GetNodeDefaultPort",
+			Handler:    _Node_GetNodeDefaultPort_Handler,
+		},
+		{
+			MethodName: "GetNodeDefaultProcessWhiteList",
+			Handler:    _Node_GetNodeDefaultProcessWhiteList_Handler,
+		},
+		{
+			MethodName: "GetNodeDefaultNetProWhiteList",
+			Handler:    _Node_GetNodeDefaultNetProWhiteList_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "node.proto",
+}

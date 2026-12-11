@@ -84,3 +84,32 @@ func (c *loggingClient) ReadWarn(ctx context.Context, in *ReadWarnRequest, opts 
 }
 
 func (c *loggingClient) SubscribeWarn(ctx context.Context, in *SubscribeWarnRequest, opts ...grpc.CallOption) (Logging_SubscribeWarnClient, error) {
+	stream, err := c.cc.NewStream(ctx, &Logging_ServiceDesc.Streams[0], Logging_SubscribeWarn_FullMethodName, opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &loggingSubscribeWarnClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type Logging_SubscribeWarnClient interface {
+	Recv() (*SubscribeWarnReply, error)
+	grpc.ClientStream
+}
+
+type loggingSubscribeWarnClient struct {
+	grpc.ClientStream
+}
+
+func (x *loggingSubscribeWarnClient) Recv() (*SubscribeWarnReply, error) {
+	m := new(SubscribeWarnReply)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil

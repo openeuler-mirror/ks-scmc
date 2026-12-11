@@ -956,3 +956,71 @@ func (*UpdateNetworkRuleReply) Descriptor() ([]byte, []int) {
 }
 
 type NodeInfo struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id         int64          `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name       string         `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Address    string         `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
+	Comment    string         `protobuf:"bytes,4,opt,name=comment,proto3" json:"comment,omitempty"`
+	UnreadWarn int64          `protobuf:"varint,5,opt,name=unread_warn,json=unreadWarn,proto3" json:"unread_warn,omitempty"`
+	Status     *NodeStatus    `protobuf:"bytes,21,opt,name=status,proto3" json:"status,omitempty"`
+	RscLimit   *ResourceLimit `protobuf:"bytes,22,opt,name=rsc_limit,json=rscLimit,proto3" json:"rsc_limit,omitempty"` // 节点资源限制配置
+}
+
+func (x *NodeInfo) Reset() {
+	*x = NodeInfo{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[17]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *NodeInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NodeInfo) ProtoMessage() {}
+
+func (x *NodeInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[17]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeInfo.ProtoReflect.Descriptor instead.
+func (*NodeInfo) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *NodeInfo) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *NodeInfo) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *NodeInfo) GetAddress() string {
+	if x != nil {
+		return x.Address
+	}
+	return ""
+}
+
+func (x *NodeInfo) GetComment() string {
+	if x != nil {

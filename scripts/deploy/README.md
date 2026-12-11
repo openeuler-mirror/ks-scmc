@@ -17,3 +17,23 @@
 
 ```bash
 cd deps
+chmod +x install_deps.sh
+./install_deps.sh
+```
+
+脚本会自动读取 `/etc/.kyinfo` 的 `name`，进入 `deps/{name}` 并执行对应依赖安装命令。
+
+如果脚本执行报错，请按提示检查：
+
+- `/etc/.kyinfo` 是否存在且包含 `name` 字段
+- `deps` 目录下是否存在与 `name` 同名的子目录
+
+### 0.2 安装完成后自检（建议执行）
+
+```bash
+python3 --version
+python3 -m pip --version
+ansible --version
+```
+
+## 1 更新配置文件 `hosts`

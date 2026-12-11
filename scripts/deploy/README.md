@@ -114,3 +114,23 @@ ansible-playbook deploy.yml --skip-tags "install"
 
 - 每台主机下的 `ansible_password`
 - `vars.install` 下的 `password`（下载安装包用的密码；仅匹配键名为 `password` 的行，**不会**误改 `ansible_password` 等）
+- `vars.mysql` 下的 `root_password`、`scmc_password`
+- `vars.influxdb` 下的 `influxdb_password`
+- `vars` 下的 `rsync_password`
+
+**说明**：
+
+- **不会**生成 `hosts.bak` 备份文件，清理为就地覆盖；若需留存密码请自行在运行 playbook 前备份 `hosts`。
+- 若本次**不希望**执行清理（例如仍需保留明文用于重复调试），可加：`--skip-tags "sanitize"`。
+- 清理后再次执行部署前，须在 `hosts` 中重新填入上述密码字段。
+
+### 节约时间的技巧
+
+有时候一部分配置已经完成，比如已经依赖包已经安装，而且数据库也配好了。可以通过 `--skip-tags` 选项来跳过这两个步骤
+
+```shell
+ansible-playbook deploy.yml --skip-tags "install,mysql"
+```
+
+可跳过的步骤如下:
+

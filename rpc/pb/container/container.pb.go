@@ -5081,3 +5081,27 @@ func (x *DiskStat) GetLimit() float64 {
 	if x != nil {
 		return x.Limit
 	}
+	return 0
+}
+
+func (x *DiskStat) GetTotal() float64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+type NetworkStats struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Rx float64 `protobuf:"fixed64,1,opt,name=rx,proto3" json:"rx,omitempty"`
+	Tx float64 `protobuf:"fixed64,2,opt,name=tx,proto3" json:"tx,omitempty"`
+}
+
+func (x *NetworkStats) Reset() {
+	*x = NetworkStats{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[88]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

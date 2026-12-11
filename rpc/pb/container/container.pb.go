@@ -4455,3 +4455,26 @@ func (x *NodeContainer) GetNodeAddress() string {
 
 func (x *NodeContainer) GetInfo() *ContainerInfo {
 	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+type ContainerInfo struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id               string            `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name             string            `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Image            string            `protobuf:"bytes,3,opt,name=image,proto3" json:"image,omitempty"`
+	ImageId          string            `protobuf:"bytes,4,opt,name=image_id,json=imageId,proto3" json:"image_id,omitempty"`
+	Command          string            `protobuf:"bytes,5,opt,name=command,proto3" json:"command,omitempty"`
+	State            string            `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"` // "created", "running", "paused", "restarting", "removing", "exited", or "dead"
+	Created          int64             `protobuf:"varint,7,opt,name=created,proto3" json:"created,omitempty"`
+	SizeRw           int64             `protobuf:"varint,8,opt,name=size_rw,json=sizeRw,proto3" json:"size_rw,omitempty"`
+	SizeRootFs       int64             `protobuf:"varint,9,opt,name=size_root_fs,json=sizeRootFs,proto3" json:"size_root_fs,omitempty"`
+	Labels           map[string]string `protobuf:"bytes,10,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+	Started          int64             `protobuf:"varint,11,opt,name=started,proto3" json:"started,omitempty"`                         // 上次开机时间
+	ActiveApps       int64             `protobuf:"varint,12,opt,name=active_apps,json=activeApps,proto3" json:"active_apps,omitempty"` // 容器活跃的 app 数
+	AppScriptPresent int32             `protobuf:"varint,13,opt,name=app_script_present,json=appScriptPresent,proto3" json:"app_script_present,omitempty"`

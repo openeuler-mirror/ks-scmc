@@ -21,3 +21,8 @@ fi
 OS_NAME="$(
   awk '
     BEGIN { IGNORECASE=1 }
+    /^[[:space:]]*name[[:space:]]*[:=]/ {
+      line=$0
+      sub(/^[[:space:]]*name[[:space:]]*[:=][[:space:]]*/, "", line)
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+      gsub(/^"|"$/, "", line)

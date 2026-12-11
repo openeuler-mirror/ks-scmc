@@ -7588,3 +7588,27 @@ var file_container_proto_depIdxs = []int32{
 func init() { file_container_proto_init() }
 func file_container_proto_init() {
 	if File_container_proto != nil {
+		return
+	}
+	if !protoimpl.UnsafeEnabled {
+		file_container_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*SetHostsRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_container_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*SetQuotaRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:

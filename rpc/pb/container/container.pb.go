@@ -4432,3 +4432,26 @@ func (x *NodeContainer) ProtoReflect() protoreflect.Message {
 		return ms
 	}
 	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NodeContainer.ProtoReflect.Descriptor instead.
+func (*NodeContainer) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *NodeContainer) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *NodeContainer) GetNodeAddress() string {
+	if x != nil {
+		return x.NodeAddress
+	}
+	return ""
+}
+
+func (x *NodeContainer) GetInfo() *ContainerInfo {
+	if x != nil {

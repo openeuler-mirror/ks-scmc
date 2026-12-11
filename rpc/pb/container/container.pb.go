@@ -5917,3 +5917,26 @@ func (x *ContainerMiscConfig) ProtoReflect() protoreflect.Message {
 		}
 		return ms
 	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerMiscConfig.ProtoReflect.Descriptor instead.
+func (*ContainerMiscConfig) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{96}
+}
+
+func (x *ContainerMiscConfig) GetAppRun() bool {
+	if x != nil {
+		return x.AppRun
+	}
+	return false
+}
+
+type ContainerTemplate struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id     int64             `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Conf   *ContainerConfigs `protobuf:"bytes,2,opt,name=conf,proto3" json:"conf,omitempty"`
+	NodeId int64             `protobuf:"varint,3,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`

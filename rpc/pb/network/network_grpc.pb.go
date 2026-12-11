@@ -42,3 +42,46 @@ type NetworkClient interface {
 	ListIPtables(ctx context.Context, in *ListIPtablesRequest, opts ...grpc.CallOption) (*ListIPtablesReply, error)
 	EnableIPtables(ctx context.Context, in *EnableIPtablesRequest, opts ...grpc.CallOption) (*EnableIPtablesReply, error)
 	CreateIPtables(ctx context.Context, in *CreateIPtablesRequest, opts ...grpc.CallOption) (*CreateIPtablesReply, error)
+	ModifyIPtables(ctx context.Context, in *ModifyIPtablesRequest, opts ...grpc.CallOption) (*ModifyIPtablesReply, error)
+	RemoveIPtables(ctx context.Context, in *RemoveIPtablesRequest, opts ...grpc.CallOption) (*RemoveIPtablesReply, error)
+	// not implemented
+	CreateNic(ctx context.Context, in *CreateNicRequest, opts ...grpc.CallOption) (*CreateNicReply, error)
+	RemoveNic(ctx context.Context, in *RemoveNicRequest, opts ...grpc.CallOption) (*RemoveNicReply, error)
+	UpdateNic(ctx context.Context, in *UpdateNicRequest, opts ...grpc.CallOption) (*UpdateNicReply, error)
+}
+
+type networkClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewNetworkClient(cc grpc.ClientConnInterface) NetworkClient {
+	return &networkClient{cc}
+}
+
+func (c *networkClient) List(ctx context.Context, in *ListRequest, opts ...grpc.CallOption) (*ListReply, error) {
+	out := new(ListReply)
+	err := c.cc.Invoke(ctx, Network_List_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) Connect(ctx context.Context, in *ConnectRequest, opts ...grpc.CallOption) (*ConnectReply, error) {
+	out := new(ConnectReply)
+	err := c.cc.Invoke(ctx, Network_Connect_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *networkClient) Disconnect(ctx context.Context, in *DisconnectRequest, opts ...grpc.CallOption) (*DisconnectReply, error) {
+	out := new(DisconnectReply)
+	err := c.cc.Invoke(ctx, Network_Disconnect_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+

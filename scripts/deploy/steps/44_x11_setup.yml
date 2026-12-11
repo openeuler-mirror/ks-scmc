@@ -9,3 +9,8 @@
   register: xhost_line_check
   failed_when: false
   changed_when: false
+  when: localuser_sh_stat.stat.exists | default(false)
+
+- name: X11 添加 xhost 配置（仅当文件存在且行不存在时添加）
+  lineinfile:
+    path: /etc/X11/xinit/xinitrc.d/localuser.sh

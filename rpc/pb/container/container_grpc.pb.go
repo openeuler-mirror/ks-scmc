@@ -1043,3 +1043,45 @@ func _Container_ListBackupImage_Handler(srv interface{}, ctx context.Context, de
 	in := new(ListBackupImageRequest)
 	if err := dec(in); err != nil {
 		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).ListBackupImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_ListBackupImage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).ListBackupImage(ctx, req.(*ListBackupImageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_InspectBackup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InspectBackupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).InspectBackup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_InspectBackup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).InspectBackup(ctx, req.(*InspectBackupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_ListTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).ListTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,

@@ -4571,3 +4571,26 @@ func (x *ContainerInfo) GetSizeRw() int64 {
 
 func (x *ContainerInfo) GetSizeRootFs() int64 {
 	if x != nil {
+		return x.SizeRootFs
+	}
+	return 0
+}
+
+func (x *ContainerInfo) GetLabels() map[string]string {
+	if x != nil {
+		return x.Labels
+	}
+	return nil
+}
+
+func (x *ContainerInfo) GetStarted() int64 {
+	if x != nil {
+		return x.Started
+	}
+	return 0
+}
+
+func (x *ContainerInfo) GetActiveApps() int64 {
+	if x != nil {
+		return x.ActiveApps
+	}

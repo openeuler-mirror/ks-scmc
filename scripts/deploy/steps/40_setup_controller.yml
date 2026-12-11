@@ -19,3 +19,8 @@
 # 生成镜像签名私钥/证书（使用 ks-scmc-sign），并在双节点时同步到另一节点
 # 说明：
 # - ks-scmc-sign 会从 /etc/ks-scmc/server.toml 读取默认输出路径：
+#   - controller.image-sign-key（私钥）
+#   - controller.image-signer（证书/公钥）
+# - 默认值固定为 /etc/ks-scmc/ssl/{private-key.pem,public-key.pem}
+- name: IMAGE-SIGN 确保 ssl 目录存在
+  file:

@@ -27,3 +27,31 @@ const (
 	Logging_GetLog_FullMethodName             = "/logging.Logging/GetLog"
 	Logging_ContainerWarnEvent_FullMethodName = "/logging.Logging/ContainerWarnEvent"
 )
+
+// LoggingClient is the client API for Logging service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type LoggingClient interface {
+	// 查询审计事件日志列表
+	ListRuntime(ctx context.Context, in *ListRuntimeRequest, opts ...grpc.CallOption) (*ListRuntimeReply, error)
+	// 查询告警事件列表
+	ListWarn(ctx context.Context, in *ListWarnRequest, opts ...grpc.CallOption) (*ListWarnReply, error)
+	// 设置告警事件已读
+	ReadWarn(ctx context.Context, in *ReadWarnRequest, opts ...grpc.CallOption) (*ReadWarnReply, error)
+	// 实时订阅告警日志
+	SubscribeWarn(ctx context.Context, in *SubscribeWarnRequest, opts ...grpc.CallOption) (Logging_SubscribeWarnClient, error)
+	// 设置日志配置
+	SetLog(ctx context.Context, in *SetLogRequest, opts ...grpc.CallOption) (*SetLogReply, error)
+	// 获取日志配置
+	GetLog(ctx context.Context, in *GetLogRequest, opts ...grpc.CallOption) (*GetLogReply, error)
+	// 容器告警日志, 备机发往主机
+	ContainerWarnEvent(ctx context.Context, in *WarnLog, opts ...grpc.CallOption) (*WarnLogReply, error)
+}
+
+type loggingClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewLoggingClient(cc grpc.ClientConnInterface) LoggingClient {
+	return &loggingClient{cc}
+}

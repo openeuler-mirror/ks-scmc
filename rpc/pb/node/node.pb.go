@@ -1230,3 +1230,71 @@ func (x *MemoryStat) GetFree() uint64 {
 		return x.Free
 	}
 	return 0
+}
+
+func (x *MemoryStat) GetUsedPercentage() float64 {
+	if x != nil {
+		return x.UsedPercentage
+	}
+	return 0
+}
+
+type DiskStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Total          uint64  `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"` // 单位MB
+	Used           uint64  `protobuf:"varint,2,opt,name=used,proto3" json:"used,omitempty"`   // 单位MB
+	Free           uint64  `protobuf:"varint,3,opt,name=free,proto3" json:"free,omitempty"`   // 单位MB
+	UsedPercentage float64 `protobuf:"fixed64,4,opt,name=used_percentage,json=usedPercentage,proto3" json:"used_percentage,omitempty"`
+}
+
+func (x *DiskStat) Reset() {
+	*x = DiskStat{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[21]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *DiskStat) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DiskStat) ProtoMessage() {}
+
+func (x *DiskStat) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[21]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DiskStat.ProtoReflect.Descriptor instead.
+func (*DiskStat) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *DiskStat) GetTotal() uint64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *DiskStat) GetUsed() uint64 {
+	if x != nil {
+		return x.Used
+	}
+	return 0
+}
+
+func (x *DiskStat) GetFree() uint64 {
+	if x != nil {

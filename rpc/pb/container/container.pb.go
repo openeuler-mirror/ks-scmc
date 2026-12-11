@@ -3758,3 +3758,27 @@ func (*ListTemplateRequest) Descriptor() ([]byte, []int) {
 	return file_container_proto_rawDescGZIP(), []int{66}
 }
 
+func (x *ListTemplateRequest) GetPerPage() int64 {
+	if x != nil {
+		return x.PerPage
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetNextPage() int64 {
+	if x != nil {
+		return x.NextPage
+	}
+	return 0
+}
+
+func (x *ListTemplateRequest) GetSort() string {
+	if x != nil {
+		return x.Sort
+	}
+	return ""
+}
+
+func (x *ListTemplateRequest) GetLikeSearch() string {
+	if x != nil {
+		return x.LikeSearch

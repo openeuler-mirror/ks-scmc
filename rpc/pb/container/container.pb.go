@@ -3712,3 +3712,26 @@ func (x *MonitorHistoryReply) GetRscLimit() *ResourceLimit {
 	if x != nil {
 		return x.RscLimit
 	}
+	return nil
+}
+
+type ListTemplateRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	PerPage    int64  `protobuf:"varint,1,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	NextPage   int64  `protobuf:"varint,2,opt,name=next_page,json=nextPage,proto3" json:"next_page,omitempty"`
+	Sort       string `protobuf:"bytes,3,opt,name=sort,proto3" json:"sort,omitempty"`
+	LikeSearch string `protobuf:"bytes,4,opt,name=like_search,json=likeSearch,proto3" json:"like_search,omitempty"`
+}
+
+func (x *ListTemplateRequest) Reset() {
+	*x = ListTemplateRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[66]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+

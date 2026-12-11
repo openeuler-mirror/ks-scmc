@@ -26,3 +26,8 @@
     backup: true
 
 - name: KEEPALIVED MONITOR 创建日志文件
+  file:
+    path: /var/log/keepalived_monitor.log
+    state: touch
+    owner: root
+    group: root

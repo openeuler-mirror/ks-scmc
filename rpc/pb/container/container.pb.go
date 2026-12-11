@@ -5383,3 +5383,26 @@ func (x *NetworkConfig) GetGateway() string {
 		return x.Gateway
 	}
 	return ""
+}
+
+func (x *NetworkConfig) GetNetRbw() float64 {
+	if x != nil {
+		return x.NetRbw
+	}
+	return 0
+}
+
+func (x *NetworkConfig) GetNetWbw() float64 {
+	if x != nil {
+		return x.NetWbw
+	}
+	return 0
+}
+
+type ResourceLimit struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	CpuLimit        float64 `protobuf:"fixed64,1,opt,name=cpu_limit,json=cpuLimit,proto3" json:"cpu_limit,omitempty"`                         // CPU使用核心数限制; NanoCPUs = cpus * 1e9
+	CpuPrio         int64   `protobuf:"varint,2,opt,name=cpu_prio,json=cpuPrio,proto3" json:"cpu_prio,omitempty"`                             // CPU优先级(0-5)

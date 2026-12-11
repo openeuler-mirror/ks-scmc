@@ -134,3 +134,22 @@ ansible-playbook deploy.yml --skip-tags "install,mysql"
 
 可跳过的步骤如下:
 
+- install: 安装包
+- mysql: 数据库配置
+- image: 镜像服务配置
+- vip: 虚拟IP配置
+- sanitize: 部署结束后清理 `hosts` 中的敏感密码（默认会执行；跳过则保留明文）
+
+## 3 注意事项
+
+### 3.1 需要执行自动安装重启步骤，需要在服务器之外的机器运行
+
+自动安装重启过程会重启服务器，因此 `ansible-playbook` 命令要在服务器之外的机器上运行
+
+如果是在服务器上运行 `ansible-playbook`, 下载安装包、执行安装、替换默认内核、重启这些步骤都需要手动执行
+
+### 3.2 部署步骤一直卡在重启服务器，实际服务器已完成重启
+
+按 `Ctrl-C` 中止等待
+
+再执行命令 `ansible-playbook deploy.yml --skip-tags "install"` 跳过安装环节继续剩下的流程

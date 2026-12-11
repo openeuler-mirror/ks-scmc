@@ -541,3 +541,45 @@ type ContainerServer interface {
 	InspectBackup(context.Context, *InspectBackupRequest) (*InspectBackupReply, error)
 	// 查询容器模板列表
 	ListTemplate(context.Context, *ListTemplateRequest) (*ListTemplateReply, error)
+	// 创建容器模板
+	CreateTemplate(context.Context, *CreateTemplateRequest) (*CreateTemplateReply, error)
+	// 更新容器模板
+	UpdateTemplate(context.Context, *UpdateTemplateRequest) (*UpdateTemplateReply, error)
+	// 查询单个容器模板详情
+	InspectTemplate(context.Context, *InspectTemplateRequest) (*InspectTemplateReply, error)
+	// 删除容器模板
+	RemoveTemplate(context.Context, *RemoveTemplateRequest) (*RemoveTemplateReply, error)
+	// 容器多应用入口功能
+	ListAppEntry(context.Context, *ListAppEntryRequest) (*ListAppEntryReply, error)
+	AddAppEntry(context.Context, *AddAppEntryRequest) (*AddAppEntryReply, error)
+	UpdateAppEntry(context.Context, *UpdateAppEntryRequest) (*UpdateAppEntryReply, error)
+	RemoveAppEntry(context.Context, *RemoveAppEntryRequest) (*RemoveAppEntryReply, error)
+	RunAppEntry(context.Context, *RunAppEntryRequest) (*RunAppEntryReply, error)
+	KillAppEntry(context.Context, *KillAppEntryRequest) (*KillAppEntryReply, error)
+	// 监控历史数据查询
+	MonitorHistory(context.Context, *MonitorHistoryRequest) (*MonitorHistoryReply, error)
+	// 容器状态数据查询
+	GetContainerStats(context.Context, *StatsRequest) (*StatsReply, error)
+	UpdateContainerVersion(context.Context, *UpdateContainerVersionRequest) (*UpdateContainerVersionReply, error)
+	// app 高可用设置
+	SyncAppConfig(context.Context, *SyncAppEntryRequest) (*SyncAppEntryReply, error)
+	mustEmbedUnimplementedContainerServer()
+}
+
+// UnimplementedContainerServer must be embedded to have forward compatible implementations.
+type UnimplementedContainerServer struct {
+}
+
+func (UnimplementedContainerServer) List(context.Context, *ListRequest) (*ListReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+}
+func (UnimplementedContainerServer) Create(context.Context, *CreateRequest) (*CreateReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+}
+func (UnimplementedContainerServer) Inspect(context.Context, *InspectRequest) (*InspectReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Inspect not implemented")
+}
+func (UnimplementedContainerServer) Start(context.Context, *StartRequest) (*StartReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Start not implemented")
+}
+func (UnimplementedContainerServer) Stop(context.Context, *StopRequest) (*StopReply, error) {

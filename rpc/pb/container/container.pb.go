@@ -8842,3 +8842,26 @@ func file_container_proto_init() {
 	}
 	file_container_proto_msgTypes[6].OneofWrappers = []interface{}{
 		(*LoadProgress_Percent)(nil),
+		(*LoadProgress_Message)(nil),
+		(*LoadProgress_Result)(nil),
+	}
+	type x struct{}
+	out := protoimpl.TypeBuilder{
+		File: protoimpl.DescBuilder{
+			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
+			RawDescriptor: file_container_proto_rawDesc,
+			NumEnums:      1,
+			NumMessages:   106,
+			NumExtensions: 0,
+			NumServices:   1,
+		},
+		GoTypes:           file_container_proto_goTypes,
+		DependencyIndexes: file_container_proto_depIdxs,
+		EnumInfos:         file_container_proto_enumTypes,
+		MessageInfos:      file_container_proto_msgTypes,
+	}.Build()
+	File_container_proto = out.File
+	file_container_proto_rawDesc = nil
+	file_container_proto_goTypes = nil
+	file_container_proto_depIdxs = nil
+}

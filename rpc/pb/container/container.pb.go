@@ -6103,3 +6103,26 @@ func (x *ContainerBackup) GetImageId() string {
 
 func (x *ContainerBackup) GetImageSize() int64 {
 	if x != nil {
+		return x.ImageSize
+	}
+	return 0
+}
+
+func (x *ContainerBackup) GetStatus() int64 {
+	if x != nil {
+		return x.Status
+	}
+	return 0
+}
+
+func (x *ContainerBackup) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+type ContainerFailInfo struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields

@@ -228,3 +228,31 @@ func _Logging_ListWarn_Handler(srv interface{}, ctx context.Context, dec func(in
 		return srv.(LoggingServer).ListWarn(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Logging_ListWarn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LoggingServer).ListWarn(ctx, req.(*ListWarnRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Logging_ReadWarn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadWarnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LoggingServer).ReadWarn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Logging_ReadWarn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LoggingServer).ReadWarn(ctx, req.(*ReadWarnRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Logging_SubscribeWarn_Handler(srv interface{}, stream grpc.ServerStream) error {

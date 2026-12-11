@@ -239,3 +239,51 @@ func _System_SetSecuritySwitch_Handler(srv interface{}, ctx context.Context, dec
 func _System_GetSecuritySwitch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetSecuritySwitchRequest)
 	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SystemServer).GetSecuritySwitch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: System_GetSecuritySwitch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SystemServer).GetSecuritySwitch(ctx, req.(*GetSecuritySwitchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// System_ServiceDesc is the grpc.ServiceDesc for System service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var System_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "sys.System",
+	HandlerType: (*SystemServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "Ping",
+			Handler:    _System_Ping_Handler,
+		},
+		{
+			MethodName: "Dashboard",
+			Handler:    _System_Dashboard_Handler,
+		},
+		{
+			MethodName: "SetSecuritySwitch",
+			Handler:    _System_SetSecuritySwitch_Handler,
+		},
+		{
+			MethodName: "GetSecuritySwitch",
+			Handler:    _System_GetSecuritySwitch_Handler,
+		},
+	},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "Subscribe",
+			Handler:       _System_Subscribe_Handler,
+			ServerStreams: true,
+		},
+	},
+	Metadata: "system.proto",
+}

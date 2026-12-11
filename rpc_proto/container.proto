@@ -296,3 +296,53 @@ message CreateReply {
     repeated string warnings     = 2;
 }
 
+message InspectRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+}
+
+message InspectReply {
+    ContainerConfigs configs = 1;
+}
+
+message StartRequest {
+    repeated ContainerIdList ids = 1;
+}
+
+message StartReply {
+    repeated string            ok_ids     = 1;
+    repeated ContainerFailInfo fail_infos = 2;
+}
+
+message StopRequest {
+    repeated ContainerIdList ids = 1;
+}
+
+message StopReply {
+    repeated string            ok_ids     = 1;
+    repeated ContainerFailInfo fail_infos = 2;
+}
+
+message KillRequest {
+    repeated ContainerIdList ids = 1;
+}
+
+message KillReply {
+    repeated string            ok_ids     = 1;
+    repeated ContainerFailInfo fail_infos = 2;
+}
+
+message RestartRequest {
+    repeated ContainerIdList ids = 1;
+}
+
+message RestartReply {
+    repeated string            ok_ids     = 1;
+    repeated ContainerFailInfo fail_infos = 2;
+}
+
+message EnvVar {
+    string key   = 1;  // 环境变量名
+    string value = 2;  // 环境变量值
+}
+

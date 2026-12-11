@@ -173,3 +173,22 @@ gpg --full-generate-key
 ```shell
 gpg --output public-key.txt --export C5885179647A3BA4
 ```
+
+导出私钥
+
+```shell
+gpg --output private-key.txt --export-secret-keys C5885179647A3BA4
+```
+
+导入密钥
+
+```shell
+gpg --import private-key.txt
+```
+
+对文件签名
+
+```shell
+# -u 指定密钥ID
+gpg -u C5885179647A3BA4 --detach-sign [被签名文件]
+```

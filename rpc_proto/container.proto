@@ -445,3 +445,52 @@ message InspectTemplateReply {
 
 /***** DATA TYPES *****/
 
+message Port {
+    string ip           = 1;
+    uint32 private_port = 2;
+    uint32 public_port  = 3;
+    string type         = 4;
+}
+
+message MountPoint {
+    string type        = 1;
+    string name        = 2;
+    string source      = 3;
+    string destination = 4;
+    string driver      = 5;
+    string mode        = 6;
+    bool   rw          = 7;
+    string propagation = 8;
+}
+
+message NodeContainer {
+    int64         node_id      = 1;
+    string        node_address = 2;
+    ContainerInfo info         = 10;
+}
+
+message ContainerInfo {
+    string              id            = 1;
+    string              name          = 2;
+    string              image         = 3;
+    string              image_id      = 4;
+    string              command       = 5;
+    string              state         = 6;  // "created", "running", "paused", "restarting", "removing", "exited", or "dead"
+    int64               created       = 7;
+    int64               size_rw       = 8;
+    int64               size_root_fs  = 9;
+    map<string, string> labels        = 10;
+    int64               started       = 11;  // 上次开机时间
+    int64               active_apps   = 12;  // 容器活跃的 app 数
+    int32               app_script_present = 13;
+    ResourceStat        resource_stat = 101;
+}
+
+message ContainerIdList {
+    int64           node_id       = 1;
+    repeated string container_ids = 2;
+}
+
+message Mount {
+    string type        = 1;  // "bind" "volume" "tmpfs" "npipe"
+    string source      = 2;

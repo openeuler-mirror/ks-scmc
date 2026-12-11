@@ -19,6 +19,9 @@ service Logging {
     rpc SetLog(SetLogRequest) returns (SetLogReply) {}
     // 获取日志配置
     rpc GetLog(GetLogRequest) returns (GetLogReply) {}
+
+    // 容器告警日志, 备机发往主机
+    rpc ContainerWarnEvent(WarnLog) returns (WarnLogReply) {}
 }
 
 message GetLogRequest {}
@@ -166,3 +169,5 @@ message WarnLog {
     int64  created_at     = 21;
     int64  updated_at     = 22;
 }
+
+message WarnLogReply {}

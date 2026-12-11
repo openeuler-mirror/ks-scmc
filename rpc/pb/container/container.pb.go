@@ -3573,3 +3573,26 @@ func (x *MonitorHistoryRequest) Reset() {
 func (x *MonitorHistoryRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
+
+func (*MonitorHistoryRequest) ProtoMessage() {}
+
+func (x *MonitorHistoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[64]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MonitorHistoryRequest.ProtoReflect.Descriptor instead.
+func (*MonitorHistoryRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *MonitorHistoryRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId

@@ -2876,3 +2876,27 @@ func (*StopReply) ProtoMessage() {}
 
 func (x *StopReply) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[52]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StopReply.ProtoReflect.Descriptor instead.
+func (*StopReply) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *StopReply) GetOkIds() []string {
+	if x != nil {
+		return x.OkIds
+	}
+	return nil
+}
+
+func (x *StopReply) GetFailInfos() []*ContainerFailInfo {
+	if x != nil {

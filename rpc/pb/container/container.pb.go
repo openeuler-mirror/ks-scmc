@@ -5267,3 +5267,26 @@ func (*MonitorSample) ProtoMessage() {}
 
 func (x *MonitorSample) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[90]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MonitorSample.ProtoReflect.Descriptor instead.
+func (*MonitorSample) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{90}
+}
+
+func (x *MonitorSample) GetTimestamp() int64 {
+	if x != nil {
+		return x.Timestamp
+	}
+	return 0
+}
+
+func (x *MonitorSample) GetValue() float64 {

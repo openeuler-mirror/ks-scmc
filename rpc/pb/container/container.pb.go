@@ -7542,3 +7542,26 @@ var file_container_proto_depIdxs = []int32{
 	12,  // 95: container.Container.GetContainerStats:input_type -> container.StatsRequest
 	101, // 96: container.Container.UpdateContainerVersion:input_type -> container.UpdateContainerVersionRequest
 	103, // 97: container.Container.SyncAppConfig:input_type -> container.SyncAppEntryRequest
+	45,  // 98: container.Container.List:output_type -> container.ListReply
+	47,  // 99: container.Container.Create:output_type -> container.CreateReply
+	49,  // 100: container.Container.Inspect:output_type -> container.InspectReply
+	51,  // 101: container.Container.Start:output_type -> container.StartReply
+	53,  // 102: container.Container.Stop:output_type -> container.StopReply
+	62,  // 103: container.Container.Remove:output_type -> container.RemoveReply
+	57,  // 104: container.Container.Restart:output_type -> container.RestartReply
+	60,  // 105: container.Container.Update:output_type -> container.UpdateReply
+	14,  // 106: container.Container.Pause:output_type -> container.PauseReply
+	10,  // 107: container.Container.Unpause:output_type -> container.UnpauseReply
+	7,   // 108: container.Container.LoadImage:output_type -> container.LoadProgress
+	5,   // 109: container.Container.SetContainerExtraHosts:output_type -> container.SetHostsReply
+	4,   // 110: container.Container.SetContainerQuota:output_type -> container.SetQuotaReply
+	33,  // 111: container.Container.CreateBackup:output_type -> container.CreateBackupReply
+	35,  // 112: container.Container.UpdateBackup:output_type -> container.UpdateBackupReply
+	37,  // 113: container.Container.ResumeBackup:output_type -> container.ResumeBackupReply
+	39,  // 114: container.Container.RemoveBackup:output_type -> container.RemoveBackupReply
+	41,  // 115: container.Container.ListBackup:output_type -> container.ListBackupReply
+	16,  // 116: container.Container.ExportBackup:output_type -> container.ExportBackupReply
+	43,  // 117: container.Container.ListBackupImage:output_type -> container.ListBackupImageReply
+	18,  // 118: container.Container.InspectBackup:output_type -> container.InspectBackupReply
+	68,  // 119: container.Container.ListTemplate:output_type -> container.ListTemplateReply
+	70,  // 120: container.Container.CreateTemplate:output_type -> container.CreateTemplateReply

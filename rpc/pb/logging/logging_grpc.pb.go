@@ -55,3 +55,32 @@ type loggingClient struct {
 func NewLoggingClient(cc grpc.ClientConnInterface) LoggingClient {
 	return &loggingClient{cc}
 }
+
+func (c *loggingClient) ListRuntime(ctx context.Context, in *ListRuntimeRequest, opts ...grpc.CallOption) (*ListRuntimeReply, error) {
+	out := new(ListRuntimeReply)
+	err := c.cc.Invoke(ctx, Logging_ListRuntime_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *loggingClient) ListWarn(ctx context.Context, in *ListWarnRequest, opts ...grpc.CallOption) (*ListWarnReply, error) {
+	out := new(ListWarnReply)
+	err := c.cc.Invoke(ctx, Logging_ListWarn_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *loggingClient) ReadWarn(ctx context.Context, in *ReadWarnRequest, opts ...grpc.CallOption) (*ReadWarnReply, error) {
+	out := new(ReadWarnReply)
+	err := c.cc.Invoke(ctx, Logging_ReadWarn_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *loggingClient) SubscribeWarn(ctx context.Context, in *SubscribeWarnRequest, opts ...grpc.CallOption) (Logging_SubscribeWarnClient, error) {

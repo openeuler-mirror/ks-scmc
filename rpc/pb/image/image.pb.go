@@ -565,3 +565,33 @@ func (x *ApproveRequest) GetApprove() bool {
 func (x *ApproveRequest) GetRejectReason() string {
 	if x != nil {
 		return x.RejectReason
+	}
+	return ""
+}
+
+type ApproveReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *ApproveReply) Reset() {
+	*x = ApproveReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_image_proto_msgTypes[11]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ApproveReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApproveReply) ProtoMessage() {}
+
+func (x *ApproveReply) ProtoReflect() protoreflect.Message {
+	mi := &file_image_proto_msgTypes[11]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

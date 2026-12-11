@@ -774,3 +774,32 @@ func (x *AgentSyncRequest) GetUuid() string {
 
 type AgentSyncReply struct {
 	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *AgentSyncReply) Reset() {
+	*x = AgentSyncReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_image_proto_msgTypes[15]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *AgentSyncReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentSyncReply) ProtoMessage() {}
+
+func (x *AgentSyncReply) ProtoReflect() protoreflect.Message {
+	mi := &file_image_proto_msgTypes[15]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)

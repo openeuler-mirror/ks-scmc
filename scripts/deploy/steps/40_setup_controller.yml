@@ -66,3 +66,8 @@
     src: "/etc/ks-scmc/ssl/public-key.pem"
     dest: "/tmp/ks-scmc-ssl-sync/"
     flat: false
+
+- name: IMAGE-SIGN 双节点：同步私钥到另一节点
+  when:
+    - cluster.enabled == true
+    - inventory_hostname != (ansible_play_hosts_all | first)

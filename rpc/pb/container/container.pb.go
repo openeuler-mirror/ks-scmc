@@ -6335,3 +6335,26 @@ func (x *SyncAppEntryRequest) ProtoReflect() protoreflect.Message {
 			ms.StoreMessageInfo(mi)
 		}
 		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SyncAppEntryRequest.ProtoReflect.Descriptor instead.
+func (*SyncAppEntryRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{102}
+}
+
+func (x *SyncAppEntryRequest) GetAppRun() bool {
+	if x != nil {
+		return x.AppRun
+	}
+	return false
+}
+
+func (x *SyncAppEntryRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+

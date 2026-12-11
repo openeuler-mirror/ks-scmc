@@ -147,3 +147,33 @@ func (x *ListDBRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
+// Deprecated: Use ListDBRequest.ProtoReflect.Descriptor instead.
+func (*ListDBRequest) Descriptor() ([]byte, []int) {
+	return file_image_proto_rawDescGZIP(), []int{2}
+}
+
+type ListDBReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Images []*ImageDBInfo `protobuf:"bytes,1,rep,name=images,proto3" json:"images,omitempty"`
+}
+
+func (x *ListDBReply) Reset() {
+	*x = ListDBReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_image_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListDBReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDBReply) ProtoMessage() {}
+
+func (x *ListDBReply) ProtoReflect() protoreflect.Message {
+	mi := &file_image_proto_msgTypes[3]

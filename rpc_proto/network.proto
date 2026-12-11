@@ -54,3 +54,59 @@ message CreateNicRequest {
     int64  node_id = 1;
     string name    = 2;
     string parent  = 3;  // 物理网卡
+    string subnet  = 4;  // 网段
+    string gateway = 5;  // 网关
+}
+
+message CreateNicReply {}
+
+message RemoveNicRequest {
+    int64  node_id = 1;
+    string name    = 2;
+}
+
+message RemoveNicReply {}
+
+message UpdateNicRequest {
+    int64  node_id = 1;
+    string name    = 2;
+    string parent  = 3;  // 物理网卡
+    string subnet  = 4;  // 网段
+    string gateway = 5;  // 网关
+}
+
+message UpdateNicReply {}
+
+message ListIPtablesRequest {
+    int64  node_id      = 1;  // require
+    string container_id = 2;  // for container require
+}
+
+message ListIPtablesReply {
+    repeated ChianRule chain_rules = 1;
+}
+
+message EnableIPtablesRequest {
+    int64  node_id      = 1;  // require
+    string container_id = 2;  // for container require
+    bool   enable       = 3;
+}
+
+message EnableIPtablesReply {}
+
+message CreateIPtablesRequest {
+    int64    node_id      = 1;  // require
+    string   container_id = 2;  // for container require
+    string   chain        = 3;
+    RuleInfo rule         = 4;  // require
+}
+
+message CreateIPtablesReply {}
+
+message ModifyIPtablesRequest {
+    int64    node_id      = 1;  // require
+    string   container_id = 2;  // for container require
+    string   old_chain    = 3;
+    string   new_chain    = 4;
+    RuleInfo old_rule     = 5;  // require
+    RuleInfo new_rule     = 6;  // require

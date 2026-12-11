@@ -3735,3 +3735,26 @@ func (x *ListTemplateRequest) Reset() {
 	}
 }
 
+func (x *ListTemplateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTemplateRequest) ProtoMessage() {}
+
+func (x *ListTemplateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[66]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTemplateRequest.ProtoReflect.Descriptor instead.
+func (*ListTemplateRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{66}
+}
+

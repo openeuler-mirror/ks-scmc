@@ -50,3 +50,8 @@
     - (image_sign_files.results[0].stat.exists | default(false)) == false or (image_sign_files.results[1].stat.exists | default(false)) == false
   run_once: true
   command: ks-scmc-sign genkey
+
+- name: IMAGE-SIGN 双节点：从主节点拉取私钥到控制机
+  when: cluster.enabled == true
+  run_once: true
+  fetch:

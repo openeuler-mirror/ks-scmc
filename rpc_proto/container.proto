@@ -147,3 +147,53 @@ message ExportBackupRequest {
 }
 
 message ExportBackupReply {
+    bytes  data        = 1;
+    int64  img_size    = 2;
+    string img_name    = 3;
+    string img_version = 4;
+}
+
+message InspectBackupRequest {
+    int64 node_id   = 1;
+    int64 backup_id = 2;
+}
+
+message InspectBackupReply {
+    ContainerBackup backup = 1;
+}
+
+message AppEntry {
+    int64  id           = 1;
+    string container_id = 2;
+    string name         = 3;
+    string exe_path     = 4;  // 应用程序路径
+    bool   is_gui       = 5;  // 是否是图形程序
+    bool   is_running   = 6;  // 应用是否正在运行
+}
+
+message ListAppEntryRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+}
+
+message ListAppEntryReply {
+    repeated AppEntry apps = 1;
+}
+
+message AddAppEntryRequest {
+    int64    node_id = 1;
+    AppEntry app     = 2;
+}
+
+message AddAppEntryReply {}
+
+message UpdateAppEntryRequest {
+    int64    node_id = 1;
+    AppEntry app     = 2;
+}
+
+message UpdateAppEntryReply {}
+
+message RemoveAppEntryRequest {
+    int64          node_id      = 1;
+    string         container_id = 2;

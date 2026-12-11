@@ -2296,3 +2296,26 @@ func (x *ListBackupReply) GetData() []*ContainerBackup {
 
 type ListBackupImageRequest struct {
 	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *ListBackupImageRequest) Reset() {
+	*x = ListBackupImageRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[41]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListBackupImageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBackupImageRequest) ProtoMessage() {}
+
+func (x *ListBackupImageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[41]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

@@ -256,3 +256,32 @@ func _Logging_ReadWarn_Handler(srv interface{}, ctx context.Context, dec func(in
 }
 
 func _Logging_SubscribeWarn_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(SubscribeWarnRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(LoggingServer).SubscribeWarn(m, &loggingSubscribeWarnServer{stream})
+}
+
+type Logging_SubscribeWarnServer interface {
+	Send(*SubscribeWarnReply) error
+	grpc.ServerStream
+}
+
+type loggingSubscribeWarnServer struct {
+	grpc.ServerStream
+}
+
+func (x *loggingSubscribeWarnServer) Send(m *SubscribeWarnReply) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func _Logging_SetLog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetLogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LoggingServer).SetLog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{

@@ -3782,3 +3782,26 @@ func (x *ListTemplateRequest) GetSort() string {
 func (x *ListTemplateRequest) GetLikeSearch() string {
 	if x != nil {
 		return x.LikeSearch
+	}
+	return ""
+}
+
+type ListTemplateReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	PerPage    int64                `protobuf:"varint,1,opt,name=per_page,json=perPage,proto3" json:"per_page,omitempty"`
+	CurPage    int64                `protobuf:"varint,2,opt,name=cur_page,json=curPage,proto3" json:"cur_page,omitempty"`
+	TotalRows  int64                `protobuf:"varint,3,opt,name=total_rows,json=totalRows,proto3" json:"total_rows,omitempty"`
+	TotalPages int64                `protobuf:"varint,4,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"`
+	Data       []*ContainerTemplate `protobuf:"bytes,5,rep,name=data,proto3" json:"data,omitempty"`
+}
+
+func (x *ListTemplateReply) Reset() {
+	*x = ListTemplateReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[67]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}

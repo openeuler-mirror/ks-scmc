@@ -2737,3 +2737,26 @@ func (x *StartRequest) ProtoReflect() protoreflect.Message {
 }
 
 // Deprecated: Use StartRequest.ProtoReflect.Descriptor instead.
+func (*StartRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *StartRequest) GetIds() []*ContainerIdList {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StartReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	OkIds     []string             `protobuf:"bytes,1,rep,name=ok_ids,json=okIds,proto3" json:"ok_ids,omitempty"`
+	FailInfos []*ContainerFailInfo `protobuf:"bytes,2,rep,name=fail_infos,json=failInfos,proto3" json:"fail_infos,omitempty"`
+}
+
+func (x *StartReply) Reset() {
+	*x = StartReply{}
+	if protoimpl.UnsafeEnabled {

@@ -494,3 +494,53 @@ message ContainerIdList {
 message Mount {
     string type        = 1;  // "bind" "volume" "tmpfs" "npipe"
     string source      = 2;
+    string target      = 3;
+    bool   read_only   = 4;
+    string consistency = 5;  // "consistent" "cached" "delegated" "default"
+
+    // bind_options
+    // volume_options
+    // tmpfs_options
+}
+
+message RestartPolicy {
+    string name      = 1;
+    int32  max_retry = 2;
+}
+
+message DeviceMapping {
+    string path_on_host       = 1;
+    string path_in_container  = 2;
+    string cgroup_permissions = 3;
+}
+
+message CpuStat {
+    double core_used = 1;
+}
+
+message MemoryStat {
+    double used       = 1;
+    double limit      = 2;
+    double percentage = 3;
+}
+
+message BlockStat {
+    double read  = 1;
+    double write = 2;
+}
+
+message DiskStat {
+    double used  = 1;
+    double limit = 2;
+    double total = 3;
+}
+
+message NetworkStats {
+    double rx = 1;
+    double tx = 2;
+}
+
+message ResourceStat {
+    string       id         = 1;
+    string       state      = 2;
+    CpuStat      cpu_stat   = 3;

@@ -32,3 +32,9 @@
   shell: |
     mkdir -p /etc/systemd/system/keepalived.service.d
     cat > /etc/systemd/system/keepalived.service.d/restart.conf << EOF
+    [Service]
+    Restart=on-failure
+    RestartSec=5s
+    EOF
+    systemctl daemon-reload
+

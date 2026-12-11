@@ -76,3 +76,22 @@ vars:
     delete: false
     default_kernel: ''
     dest: /root/ks-scmc-packages.run
+  mysql:
+    root_password: kylin.2023
+    scmc_password: kylin@2023
+  docker_dir: /var/lib/docker
+  image_dir: /var/lib/ks-scmc/images
+  script_dir: /etc/ks-scmc
+```
+
+1. 集群高可用配置项 `cluster`
+  - 开关 `enabled`: true 进行双节点高可用集群配置
+  - 虚拟IP即网卡 `virtual_ip` `virtual_ip_nic`: 开启集群时必须配置
+2. 安装包配置项 `install`
+  - 下载链接 `download_url`: 不为空会自动下载
+    - 下载链接需要认证信息时可补充 `username` `password`
+  - `default_kernel`: 替换默认内核版本
+  - `delete`: 安装完成后自动删除安装包文件开关
+  - `dest`: 安装包文件位置
+3. 数据库配置项 `mysql`
+  - `root_password`: 数据库root用户密码

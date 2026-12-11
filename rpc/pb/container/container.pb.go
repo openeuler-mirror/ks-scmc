@@ -6033,3 +6033,26 @@ func (x *ContainerBackup) ProtoReflect() protoreflect.Message {
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerBackup.ProtoReflect.Descriptor instead.
+func (*ContainerBackup) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{98}
+}
+
+func (x *ContainerBackup) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *ContainerBackup) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}

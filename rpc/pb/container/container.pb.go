@@ -3387,3 +3387,26 @@ func (x *RemoveRequest) GetIds() []*ContainerIdList {
 
 func (x *RemoveRequest) GetRemoveVolumes() bool {
 	if x != nil {
+		return x.RemoveVolumes
+	}
+	return false
+}
+
+type RemoveReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	OkIds     []string             `protobuf:"bytes,1,rep,name=ok_ids,json=okIds,proto3" json:"ok_ids,omitempty"`
+	FailIds   []string             `protobuf:"bytes,2,rep,name=fail_ids,json=failIds,proto3" json:"fail_ids,omitempty"`
+	FailInfos []*ContainerFailInfo `protobuf:"bytes,3,rep,name=fail_infos,json=failInfos,proto3" json:"fail_infos,omitempty"`
+}
+
+func (x *RemoveReply) Reset() {
+	*x = RemoveReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[61]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}

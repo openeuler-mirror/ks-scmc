@@ -2017,3 +2017,27 @@ func (x *ResumeBackupRequest) GetNodeId() int64 {
 func (x *ResumeBackupRequest) GetContainerId() string {
 	if x != nil {
 		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *ResumeBackupRequest) GetBackupId() int64 {
+	if x != nil {
+		return x.BackupId
+	}
+	return 0
+}
+
+func (x *ResumeBackupRequest) GetImageRef() string {
+	if x != nil {
+		return x.ImageRef
+	}
+	return ""
+}
+
+func (x *ResumeBackupRequest) GetSecurityConfig() *SecurityConfig {
+	if x != nil {
+		return x.SecurityConfig
+	}
+	return nil
+}

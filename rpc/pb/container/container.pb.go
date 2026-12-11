@@ -2621,3 +2621,26 @@ func (x *InspectRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
+func (*InspectRequest) ProtoMessage() {}
+
+func (x *InspectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[47]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InspectRequest.ProtoReflect.Descriptor instead.
+func (*InspectRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *InspectRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}

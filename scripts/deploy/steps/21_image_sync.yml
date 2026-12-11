@@ -78,3 +78,19 @@
         insist = true,
       }
 
+      sync {
+        default.rsync,
+        delay = 5,
+        source = "{{ image_dir }}",
+        target = "{{ rsync_username }}@{{ other_host }}::scmc-images",
+        exclude = '.*',
+
+        rsync = {
+          archive = true,
+          compress = true,
+          update = true,
+          password_file = "/etc/rsync.password",
+        }
+      }
+- name: IMAGE 启动lsyncd(高可用)
+  service: name=lsyncd state=restarted enabled=true

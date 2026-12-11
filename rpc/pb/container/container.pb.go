@@ -4849,3 +4849,27 @@ func (x *DeviceMapping) GetPathOnHost() string {
 	return ""
 }
 
+func (x *DeviceMapping) GetPathInContainer() string {
+	if x != nil {
+		return x.PathInContainer
+	}
+	return ""
+}
+
+func (x *DeviceMapping) GetCgroupPermissions() string {
+	if x != nil {
+		return x.CgroupPermissions
+	}
+	return ""
+}
+
+type CpuStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	CoreUsed float64 `protobuf:"fixed64,1,opt,name=core_used,json=coreUsed,proto3" json:"core_used,omitempty"`
+}
+
+func (x *CpuStat) Reset() {
+	*x = CpuStat{}

@@ -6312,3 +6312,26 @@ type SyncAppEntryRequest struct {
 	Vip    string `protobuf:"bytes,3,opt,name=vip,proto3" json:"vip,omitempty"`                      // VIP 地址
 }
 
+func (x *SyncAppEntryRequest) Reset() {
+	*x = SyncAppEntryRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[102]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SyncAppEntryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SyncAppEntryRequest) ProtoMessage() {}
+
+func (x *SyncAppEntryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[102]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms

@@ -435,3 +435,47 @@ var Network_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "List",
 			Handler:    _Network_List_Handler,
 		},
+		{
+			MethodName: "Connect",
+			Handler:    _Network_Connect_Handler,
+		},
+		{
+			MethodName: "Disconnect",
+			Handler:    _Network_Disconnect_Handler,
+		},
+		{
+			MethodName: "ListIPtables",
+			Handler:    _Network_ListIPtables_Handler,
+		},
+		{
+			MethodName: "EnableIPtables",
+			Handler:    _Network_EnableIPtables_Handler,
+		},
+		{
+			MethodName: "CreateIPtables",
+			Handler:    _Network_CreateIPtables_Handler,
+		},
+		{
+			MethodName: "ModifyIPtables",
+			Handler:    _Network_ModifyIPtables_Handler,
+		},
+		{
+			MethodName: "RemoveIPtables",
+			Handler:    _Network_RemoveIPtables_Handler,
+		},
+		{
+			MethodName: "CreateNic",
+			Handler:    _Network_CreateNic_Handler,
+		},
+		{
+			MethodName: "RemoveNic",
+			Handler:    _Network_RemoveNic_Handler,
+		},
+		{
+			MethodName: "UpdateNic",
+			Handler:    _Network_UpdateNic_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "network.proto",
+}

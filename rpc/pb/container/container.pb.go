@@ -7333,3 +7333,26 @@ var file_container_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_container_proto_msgTypes = make([]protoimpl.MessageInfo, 106)
 var file_container_proto_goTypes = []interface{}{
 	(BACKUP_STATUS)(0),                    // 0: container.BACKUP_STATUS
+	(*SetHostsRequest)(nil),               // 1: container.SetHostsRequest
+	(*SetQuotaRequest)(nil),               // 2: container.SetQuotaRequest
+	(*ContainerLimit)(nil),                // 3: container.ContainerLimit
+	(*SetQuotaReply)(nil),                 // 4: container.SetQuotaReply
+	(*SetHostsReply)(nil),                 // 5: container.SetHostsReply
+	(*LoadRequest)(nil),                   // 6: container.LoadRequest
+	(*LoadProgress)(nil),                  // 7: container.LoadProgress
+	(*LoadResult)(nil),                    // 8: container.LoadResult
+	(*UnpauseRequest)(nil),                // 9: container.UnpauseRequest
+	(*UnpauseReply)(nil),                  // 10: container.UnpauseReply
+	(*PauseRequest)(nil),                  // 11: container.PauseRequest
+	(*StatsRequest)(nil),                  // 12: container.StatsRequest
+	(*StatsReply)(nil),                    // 13: container.StatsReply
+	(*PauseReply)(nil),                    // 14: container.PauseReply
+	(*ExportBackupRequest)(nil),           // 15: container.ExportBackupRequest
+	(*ExportBackupReply)(nil),             // 16: container.ExportBackupReply
+	(*InspectBackupRequest)(nil),          // 17: container.InspectBackupRequest
+	(*InspectBackupReply)(nil),            // 18: container.InspectBackupReply
+	(*AppEntry)(nil),                      // 19: container.AppEntry
+	(*ListAppEntryRequest)(nil),           // 20: container.ListAppEntryRequest
+	(*ListAppEntryReply)(nil),             // 21: container.ListAppEntryReply
+	(*AddAppEntryRequest)(nil),            // 22: container.AddAppEntryRequest
+	(*AddAppEntryReply)(nil),              // 23: container.AddAppEntryReply

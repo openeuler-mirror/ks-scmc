@@ -5847,3 +5847,27 @@ func (x *ContainerDisk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContainerDisk.ProtoReflect.Descriptor instead.
 func (*ContainerDisk) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{95}
+}
+
+func (x *ContainerDisk) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ContainerDisk) GetMountPoint() string {
+	if x != nil {
+		return x.MountPoint
+	}
+	return ""
+}
+
+func (x *ContainerDisk) GetSizeMb() float64 {
+	if x != nil {
+		return x.SizeMb
+	}
+	return 0
+}
+

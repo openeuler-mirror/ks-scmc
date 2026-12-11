@@ -24,3 +24,8 @@
 # - 默认值固定为 /etc/ks-scmc/ssl/{private-key.pem,public-key.pem}
 - name: IMAGE-SIGN 确保 ssl 目录存在
   file:
+    path: "/etc/ks-scmc/ssl"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"

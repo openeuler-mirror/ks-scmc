@@ -4385,3 +4385,26 @@ func (x *MountPoint) GetMode() string {
 
 func (x *MountPoint) GetRw() bool {
 	if x != nil {
+		return x.Rw
+	}
+	return false
+}
+
+func (x *MountPoint) GetPropagation() string {
+	if x != nil {
+		return x.Propagation
+	}
+	return ""
+}
+
+type NodeContainer struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64          `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	NodeAddress string         `protobuf:"bytes,2,opt,name=node_address,json=nodeAddress,proto3" json:"node_address,omitempty"`
+	Info        *ContainerInfo `protobuf:"bytes,10,opt,name=info,proto3" json:"info,omitempty"`
+}
+
+func (x *NodeContainer) Reset() {

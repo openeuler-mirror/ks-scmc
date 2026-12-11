@@ -6196,3 +6196,26 @@ func (x *ContainerFailInfo) GetFailReason() string {
 type UpdateContainerVersionRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerId string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	ImgName     string `protobuf:"bytes,3,opt,name=img_name,json=imgName,proto3" json:"img_name,omitempty"`
+	ImgVersion  string `protobuf:"bytes,4,opt,name=img_version,json=imgVersion,proto3" json:"img_version,omitempty"`
+}
+
+func (x *UpdateContainerVersionRequest) Reset() {
+	*x = UpdateContainerVersionRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[100]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateContainerVersionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateContainerVersionRequest) ProtoMessage() {}
+

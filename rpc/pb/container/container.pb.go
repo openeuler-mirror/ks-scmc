@@ -7403,3 +7403,26 @@ var file_container_proto_goTypes = []interface{}{
 	(*ListTemplateReply)(nil),             // 68: container.ListTemplateReply
 	(*CreateTemplateRequest)(nil),         // 69: container.CreateTemplateRequest
 	(*CreateTemplateReply)(nil),           // 70: container.CreateTemplateReply
+	(*UpdateTemplateRequest)(nil),         // 71: container.UpdateTemplateRequest
+	(*UpdateTemplateReply)(nil),           // 72: container.UpdateTemplateReply
+	(*RemoveTemplateRequest)(nil),         // 73: container.RemoveTemplateRequest
+	(*RemoveTemplateReply)(nil),           // 74: container.RemoveTemplateReply
+	(*InspectTemplateRequest)(nil),        // 75: container.InspectTemplateRequest
+	(*InspectTemplateReply)(nil),          // 76: container.InspectTemplateReply
+	(*Port)(nil),                          // 77: container.Port
+	(*MountPoint)(nil),                    // 78: container.MountPoint
+	(*NodeContainer)(nil),                 // 79: container.NodeContainer
+	(*ContainerInfo)(nil),                 // 80: container.ContainerInfo
+	(*ContainerIdList)(nil),               // 81: container.ContainerIdList
+	(*Mount)(nil),                         // 82: container.Mount
+	(*RestartPolicy)(nil),                 // 83: container.RestartPolicy
+	(*DeviceMapping)(nil),                 // 84: container.DeviceMapping
+	(*CpuStat)(nil),                       // 85: container.CpuStat
+	(*MemoryStat)(nil),                    // 86: container.MemoryStat
+	(*BlockStat)(nil),                     // 87: container.BlockStat
+	(*DiskStat)(nil),                      // 88: container.DiskStat
+	(*NetworkStats)(nil),                  // 89: container.NetworkStats
+	(*ResourceStat)(nil),                  // 90: container.ResourceStat
+	(*MonitorSample)(nil),                 // 91: container.MonitorSample
+	(*NetworkConfig)(nil),                 // 92: container.NetworkConfig
+	(*ResourceLimit)(nil),                 // 93: container.ResourceLimit

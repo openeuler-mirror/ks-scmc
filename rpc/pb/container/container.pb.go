@@ -2250,3 +2250,26 @@ func (x *ListBackupRequest) GetContainerId() string {
 type ListBackupReply struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data []*ContainerBackup `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+}
+
+func (x *ListBackupReply) Reset() {
+	*x = ListBackupReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[40]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListBackupReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBackupReply) ProtoMessage() {}
+
+func (x *ListBackupReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[40]
+	if protoimpl.UnsafeEnabled && x != nil {

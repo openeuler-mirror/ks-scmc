@@ -374,3 +374,45 @@ func (c *containerClient) ListTemplate(ctx context.Context, in *ListTemplateRequ
 	return out, nil
 }
 
+func (c *containerClient) CreateTemplate(ctx context.Context, in *CreateTemplateRequest, opts ...grpc.CallOption) (*CreateTemplateReply, error) {
+	out := new(CreateTemplateReply)
+	err := c.cc.Invoke(ctx, Container_CreateTemplate_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) UpdateTemplate(ctx context.Context, in *UpdateTemplateRequest, opts ...grpc.CallOption) (*UpdateTemplateReply, error) {
+	out := new(UpdateTemplateReply)
+	err := c.cc.Invoke(ctx, Container_UpdateTemplate_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) InspectTemplate(ctx context.Context, in *InspectTemplateRequest, opts ...grpc.CallOption) (*InspectTemplateReply, error) {
+	out := new(InspectTemplateReply)
+	err := c.cc.Invoke(ctx, Container_InspectTemplate_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) RemoveTemplate(ctx context.Context, in *RemoveTemplateRequest, opts ...grpc.CallOption) (*RemoveTemplateReply, error) {
+	out := new(RemoveTemplateReply)
+	err := c.cc.Invoke(ctx, Container_RemoveTemplate_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) ListAppEntry(ctx context.Context, in *ListAppEntryRequest, opts ...grpc.CallOption) (*ListAppEntryReply, error) {
+	out := new(ListAppEntryReply)
+	err := c.cc.Invoke(ctx, Container_ListAppEntry_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}

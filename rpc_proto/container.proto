@@ -48,3 +48,52 @@ service Container {
 
     // 查询容器模板列表
     rpc ListTemplate(ListTemplateRequest) returns (ListTemplateReply) {}
+    // 创建容器模板
+    rpc CreateTemplate(CreateTemplateRequest) returns (CreateTemplateReply) {}
+    // 更新容器模板
+    rpc UpdateTemplate(UpdateTemplateRequest) returns (UpdateTemplateReply) {}
+    // 查询单个容器模板详情
+    rpc InspectTemplate(InspectTemplateRequest) returns (InspectTemplateReply) {}
+    // 删除容器模板
+    rpc RemoveTemplate(RemoveTemplateRequest) returns (RemoveTemplateReply) {}
+
+    // 容器多应用入口功能
+    rpc ListAppEntry(ListAppEntryRequest) returns (ListAppEntryReply) {}
+    rpc AddAppEntry(AddAppEntryRequest) returns (AddAppEntryReply) {}
+    rpc UpdateAppEntry(UpdateAppEntryRequest) returns (UpdateAppEntryReply) {}
+    rpc RemoveAppEntry(RemoveAppEntryRequest) returns (RemoveAppEntryReply) {}
+    rpc RunAppEntry(RunAppEntryRequest) returns (RunAppEntryReply) {}
+    rpc KillAppEntry(KillAppEntryRequest) returns (KillAppEntryReply) {}
+
+    // 监控历史数据查询
+    rpc MonitorHistory(MonitorHistoryRequest) returns (MonitorHistoryReply) {}
+
+    // 容器状态数据查询
+    rpc GetContainerStats(StatsRequest) returns (StatsReply) {}
+    rpc UpdateContainerVersion(UpdateContainerVersionRequest) returns (UpdateContainerVersionReply) {}
+
+    // app 高可用设置
+    rpc SyncAppConfig(SyncAppEntryRequest) returns (SyncAppEntryReply) {}
+}
+
+message SetHostsRequest {
+    int64           node_id              = 1;
+    string          container_id         = 2;
+    repeated string container_extrahosts = 3;
+}
+
+message SetQuotaRequest {
+    int64          node_id         = 1;
+    string         container_id    = 2;
+    ContainerLimit container_limit = 3;
+}
+
+message ContainerLimit {
+    double net_rbw = 1;
+    double net_wbw = 2;
+}
+
+message SetQuotaReply {}
+
+message SetHostsReply {}
+

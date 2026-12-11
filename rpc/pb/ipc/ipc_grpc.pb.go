@@ -140,3 +140,50 @@ func _IpcBase_Create_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: IpcBase_Create_FullMethodName,
 	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IpcBaseServer).Create(ctx, req.(*IpcCreateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IpcBase_Remove_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IpcRemoveRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IpcBaseServer).Remove(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IpcBase_Remove_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IpcBaseServer).Remove(ctx, req.(*IpcRemoveRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// IpcBase_ServiceDesc is the grpc.ServiceDesc for IpcBase service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var IpcBase_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "ipcbase.IpcBase",
+	HandlerType: (*IpcBaseServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "List",
+			Handler:    _IpcBase_List_Handler,
+		},
+		{
+			MethodName: "Create",
+			Handler:    _IpcBase_Create_Handler,
+		},
+		{
+			MethodName: "Remove",
+			Handler:    _IpcBase_Remove_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "ipc.proto",
+}

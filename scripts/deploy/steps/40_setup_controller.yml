@@ -29,3 +29,9 @@
     owner: root
     group: root
     mode: "0755"
+
+- name: IMAGE-SIGN 检查私钥/证书是否已存在
+  stat:
+    path: "{{ item }}"
+  loop:
+    - "/etc/ks-scmc/ssl/private-key.pem"

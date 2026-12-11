@@ -91,3 +91,50 @@ message AgentSyncRequest {
     string            uuid      = 4;
 }
 
+message AgentSyncReply {}
+
+/***** DATA TYPES *****/
+
+message ImageInfo {
+    string name     = 1;  // repo + tag
+    string repo     = 2;
+    string tag      = 3;
+    string digest   = 4;
+    int64  size     = 5;  // unit: bytes
+    string image_id = 6;
+}
+
+message ImageDBInfo {
+    int64  id              = 1;
+    string name            = 2;
+    string version         = 3;
+    string description     = 4;
+    int32  verify_status   = 5;  // 0:验签失败 1:异常 2:验签成功
+    int32  approval_status = 6;  // 0:待审批 1:审批拒绝 2:审批通过
+    int64  size            = 7;  // unit: bytes
+    int64  create_at       = 21;
+    int64  update_at       = 22;
+    string reject_reason   = 23;
+    string node_name       = 24;
+    int32  load_status     = 25;
+}
+
+message UploadInfo {
+    string name        = 1;
+    string version     = 2;
+    string type        = 3;
+    string checksum    = 4;
+    string description = 5;
+    int64  size        = 6;
+}
+
+message SignInfo {
+    int64 size       = 1;
+    bytes chunk_data = 2;
+}
+
+message LoadInfo {
+    string image_id = 1;
+    string path     = 2;
+    string tag      = 3;
+}

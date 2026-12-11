@@ -5987,3 +5987,26 @@ func (x *ContainerTemplate) GetConf() *ContainerConfigs {
 	}
 	return nil
 }
+
+func (x *ContainerTemplate) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+type ContainerBackup struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id          int64  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	NodeId      int64  `protobuf:"varint,2,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerId string `protobuf:"bytes,3,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	Uuid        string `protobuf:"bytes,4,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	BackupName  string `protobuf:"bytes,5,opt,name=backup_name,json=backupName,proto3" json:"backup_name,omitempty"`
+	BackupDesc  string `protobuf:"bytes,6,opt,name=backup_desc,json=backupDesc,proto3" json:"backup_desc,omitempty"`
+	ImageRef    string `protobuf:"bytes,7,opt,name=image_ref,json=imageRef,proto3" json:"image_ref,omitempty"`     // 备份镜像
+	ImageId     string `protobuf:"bytes,8,opt,name=image_id,json=imageId,proto3" json:"image_id,omitempty"`        // 备份镜像id
+	ImageSize   int64  `protobuf:"varint,9,opt,name=image_size,json=imageSize,proto3" json:"image_size,omitempty"` // 备份镜像大小
+	Status      int64  `protobuf:"varint,10,opt,name=status,proto3" json:"status,omitempty"`                       // 参考 BACKUP_STATUS 定义

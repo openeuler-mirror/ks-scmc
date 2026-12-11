@@ -545,3 +545,72 @@ func (x *SecurityConfig) Reset() {
 		ms.StoreMessageInfo(mi)
 	}
 }
+
+func (x *SecurityConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SecurityConfig) ProtoMessage() {}
+
+func (x *SecurityConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[9]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SecurityConfig.ProtoReflect.Descriptor instead.
+func (*SecurityConfig) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *SecurityConfig) GetDisableExternalNetwork() bool {
+	if x != nil {
+		return x.DisableExternalNetwork
+	}
+	return false
+}
+
+func (x *SecurityConfig) GetDisableCmdOperation() bool {
+	if x != nil {
+		return x.DisableCmdOperation
+	}
+	return false
+}
+
+func (x *SecurityConfig) GetProcProtection() *security.ProcProtection {
+	if x != nil {
+		return x.ProcProtection
+	}
+	return nil
+}
+
+func (x *SecurityConfig) GetNprocProtection() *security.ProcProtection {
+	if x != nil {
+		return x.NprocProtection
+	}
+	return nil
+}
+
+func (x *SecurityConfig) GetFileProtection() *security.FileProtection {
+	if x != nil {
+		return x.FileProtection
+	}
+	return nil
+}
+
+func (x *SecurityConfig) GetNetworkRule() *security.NetworkRuleList {
+	if x != nil {
+		return x.NetworkRule
+	}
+	return nil
+}
+
+type UsageReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache

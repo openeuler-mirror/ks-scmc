@@ -8,3 +8,8 @@
 - name: Clear install download password in hosts
   replace:
     path: "{{ playbook_dir }}/hosts"
+    regexp: '^(\s*password:\s*).*$'
+    replace: '\1""'
+
+- name: Clear mysql root password in hosts
+  replace:

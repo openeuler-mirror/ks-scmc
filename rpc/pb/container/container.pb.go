@@ -2041,3 +2041,26 @@ func (x *ResumeBackupRequest) GetSecurityConfig() *SecurityConfig {
 	}
 	return nil
 }
+
+type ResumeBackupReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	ContainerId string `protobuf:"bytes,1,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"` // 生成新容器id
+}
+
+func (x *ResumeBackupReply) Reset() {
+	*x = ResumeBackupReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[36]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ResumeBackupReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResumeBackupReply) ProtoMessage() {}

@@ -5639,3 +5639,26 @@ type ContainerConfigs struct {
 	Disks          []*ContainerDisk `protobuf:"bytes,27,rep,name=disks,proto3" json:"disks,omitempty"`
 	SecurityConfig *SecurityConfig  `protobuf:"bytes,31,opt,name=security_config,json=securityConfig,proto3" json:"security_config,omitempty"` // 安全配置
 	Ipcname        string           `protobuf:"bytes,32,opt,name=ipcname,proto3" json:"ipcname,omitempty"`                                     // IPC基准名称
+	Hostname       string           `protobuf:"bytes,33,opt,name=hostname,proto3" json:"hostname,omitempty"`                                   // 容器主机名称，可以为空
+}
+
+func (x *ContainerConfigs) Reset() {
+	*x = ContainerConfigs{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[94]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerConfigs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerConfigs) ProtoMessage() {}
+
+func (x *ContainerConfigs) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[94]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

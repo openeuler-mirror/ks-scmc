@@ -458,3 +458,45 @@ func (c *containerClient) RunAppEntry(ctx context.Context, in *RunAppEntryReques
 func (c *containerClient) KillAppEntry(ctx context.Context, in *KillAppEntryRequest, opts ...grpc.CallOption) (*KillAppEntryReply, error) {
 	out := new(KillAppEntryReply)
 	err := c.cc.Invoke(ctx, Container_KillAppEntry_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) MonitorHistory(ctx context.Context, in *MonitorHistoryRequest, opts ...grpc.CallOption) (*MonitorHistoryReply, error) {
+	out := new(MonitorHistoryReply)
+	err := c.cc.Invoke(ctx, Container_MonitorHistory_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) GetContainerStats(ctx context.Context, in *StatsRequest, opts ...grpc.CallOption) (*StatsReply, error) {
+	out := new(StatsReply)
+	err := c.cc.Invoke(ctx, Container_GetContainerStats_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) UpdateContainerVersion(ctx context.Context, in *UpdateContainerVersionRequest, opts ...grpc.CallOption) (*UpdateContainerVersionReply, error) {
+	out := new(UpdateContainerVersionReply)
+	err := c.cc.Invoke(ctx, Container_UpdateContainerVersion_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) SyncAppConfig(ctx context.Context, in *SyncAppEntryRequest, opts ...grpc.CallOption) (*SyncAppEntryReply, error) {
+	out := new(SyncAppEntryReply)
+	err := c.cc.Invoke(ctx, Container_SyncAppConfig_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+

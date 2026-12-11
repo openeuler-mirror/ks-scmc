@@ -332,3 +332,45 @@ func (c *containerClient) ExportBackup(ctx context.Context, in *ExportBackupRequ
 
 type Container_ExportBackupClient interface {
 	Recv() (*ExportBackupReply, error)
+	grpc.ClientStream
+}
+
+type containerExportBackupClient struct {
+	grpc.ClientStream
+}
+
+func (x *containerExportBackupClient) Recv() (*ExportBackupReply, error) {
+	m := new(ExportBackupReply)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func (c *containerClient) ListBackupImage(ctx context.Context, in *ListBackupImageRequest, opts ...grpc.CallOption) (*ListBackupImageReply, error) {
+	out := new(ListBackupImageReply)
+	err := c.cc.Invoke(ctx, Container_ListBackupImage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) InspectBackup(ctx context.Context, in *InspectBackupRequest, opts ...grpc.CallOption) (*InspectBackupReply, error) {
+	out := new(InspectBackupReply)
+	err := c.cc.Invoke(ctx, Container_InspectBackup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) ListTemplate(ctx context.Context, in *ListTemplateRequest, opts ...grpc.CallOption) (*ListTemplateReply, error) {
+	out := new(ListTemplateReply)
+	err := c.cc.Invoke(ctx, Container_ListTemplate_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+

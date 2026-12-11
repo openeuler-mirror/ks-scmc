@@ -1000,3 +1000,115 @@ type RuntimeLog struct {
 	Target      string `protobuf:"bytes,8,opt,name=target,proto3" json:"target,omitempty"`                // 操作对象
 	Detail      string `protobuf:"bytes,9,opt,name=detail,proto3" json:"detail,omitempty"`
 	StatusCode  int64  `protobuf:"varint,10,opt,name=status_code,json=statusCode,proto3" json:"status_code,omitempty"` // 错误码
+	Error       string `protobuf:"bytes,11,opt,name=error,proto3" json:"error,omitempty"`                              // 错误消息
+	CreatedAt   int64  `protobuf:"varint,21,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt   int64  `protobuf:"varint,22,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+}
+
+func (x *RuntimeLog) Reset() {
+	*x = RuntimeLog{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[13]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RuntimeLog) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RuntimeLog) ProtoMessage() {}
+
+func (x *RuntimeLog) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[13]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RuntimeLog.ProtoReflect.Descriptor instead.
+func (*RuntimeLog) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *RuntimeLog) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *RuntimeLog) GetEventType() int64 {
+	if x != nil {
+		return x.EventType
+	}
+	return 0
+}
+
+func (x *RuntimeLog) GetEventModule() int64 {
+	if x != nil {
+		return x.EventModule
+	}
+	return 0
+}
+
+func (x *RuntimeLog) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *RuntimeLog) GetNodeInfo() string {
+	if x != nil {
+		return x.NodeInfo
+	}
+	return ""
+}
+
+func (x *RuntimeLog) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *RuntimeLog) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *RuntimeLog) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
+func (x *RuntimeLog) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+func (x *RuntimeLog) GetStatusCode() int64 {
+	if x != nil {
+		return x.StatusCode
+	}
+	return 0
+}
+
+func (x *RuntimeLog) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""

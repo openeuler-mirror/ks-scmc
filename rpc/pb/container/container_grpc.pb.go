@@ -1461,3 +1461,45 @@ var Container_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Container_UpdateAppEntry_Handler,
 		},
 		{
+			MethodName: "RemoveAppEntry",
+			Handler:    _Container_RemoveAppEntry_Handler,
+		},
+		{
+			MethodName: "RunAppEntry",
+			Handler:    _Container_RunAppEntry_Handler,
+		},
+		{
+			MethodName: "KillAppEntry",
+			Handler:    _Container_KillAppEntry_Handler,
+		},
+		{
+			MethodName: "MonitorHistory",
+			Handler:    _Container_MonitorHistory_Handler,
+		},
+		{
+			MethodName: "GetContainerStats",
+			Handler:    _Container_GetContainerStats_Handler,
+		},
+		{
+			MethodName: "UpdateContainerVersion",
+			Handler:    _Container_UpdateContainerVersion_Handler,
+		},
+		{
+			MethodName: "SyncAppConfig",
+			Handler:    _Container_SyncAppConfig_Handler,
+		},
+	},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "LoadImage",
+			Handler:       _Container_LoadImage_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "ExportBackup",
+			Handler:       _Container_ExportBackup_Handler,
+			ServerStreams: true,
+		},
+	},
+	Metadata: "container.proto",
+}

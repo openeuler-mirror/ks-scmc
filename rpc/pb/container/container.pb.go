@@ -1994,3 +1994,26 @@ func (x *ResumeBackupRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_container_proto_msgTypes[35]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResumeBackupRequest.ProtoReflect.Descriptor instead.
+func (*ResumeBackupRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *ResumeBackupRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *ResumeBackupRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId

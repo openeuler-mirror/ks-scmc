@@ -4130,3 +4130,26 @@ func (*RemoveTemplateReply) Descriptor() ([]byte, []int) {
 }
 
 type InspectTemplateRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+}
+
+func (x *InspectTemplateRequest) Reset() {
+	*x = InspectTemplateRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[74]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *InspectTemplateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InspectTemplateRequest) ProtoMessage() {}
+
+func (x *InspectTemplateRequest) ProtoReflect() protoreflect.Message {

@@ -4246,3 +4246,26 @@ func (x *Port) Reset() {
 func (x *Port) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
+
+func (*Port) ProtoMessage() {}
+
+func (x *Port) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[76]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Port.ProtoReflect.Descriptor instead.
+func (*Port) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *Port) GetIp() string {
+	if x != nil {
+		return x.Ip

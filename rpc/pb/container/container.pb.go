@@ -3039,3 +3039,26 @@ func (x *RestartRequest) ProtoReflect() protoreflect.Message {
 		}
 		return ms
 	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestartRequest.ProtoReflect.Descriptor instead.
+func (*RestartRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *RestartRequest) GetIds() []*ContainerIdList {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type RestartReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	OkIds     []string             `protobuf:"bytes,1,rep,name=ok_ids,json=okIds,proto3" json:"ok_ids,omitempty"`
+	FailInfos []*ContainerFailInfo `protobuf:"bytes,2,rep,name=fail_infos,json=failInfos,proto3" json:"fail_infos,omitempty"`
+}

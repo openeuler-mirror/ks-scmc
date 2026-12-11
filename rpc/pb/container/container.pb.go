@@ -5453,3 +5453,26 @@ func (x *ResourceLimit) GetCpuLimit() float64 {
 	return 0
 }
 
+func (x *ResourceLimit) GetCpuPrio() int64 {
+	if x != nil {
+		return x.CpuPrio
+	}
+	return 0
+}
+
+func (x *ResourceLimit) GetMemoryLimit() float64 {
+	if x != nil {
+		return x.MemoryLimit
+	}
+	return 0
+}
+
+func (x *ResourceLimit) GetMemorySoftLimit() float64 {
+	if x != nil {
+		return x.MemorySoftLimit
+	}
+	return 0
+}
+
+func (x *ResourceLimit) GetDiskLimit() float64 {
+	if x != nil {

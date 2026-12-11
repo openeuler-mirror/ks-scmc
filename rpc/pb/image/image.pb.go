@@ -1430,3 +1430,33 @@ var file_image_proto_depIdxs = []int32{
 	0,  // 6: image.Image.List:input_type -> image.ListRequest
 	2,  // 7: image.Image.ListDB:input_type -> image.ListDBRequest
 	4,  // 8: image.Image.Upload:input_type -> image.UploadRequest
+	6,  // 9: image.Image.Update:input_type -> image.UpdateRequest
+	8,  // 10: image.Image.Download:input_type -> image.DownloadRequest
+	10, // 11: image.Image.Approve:input_type -> image.ApproveRequest
+	12, // 12: image.Image.Remove:input_type -> image.RemoveRequest
+	14, // 13: image.Image.AgentSync:input_type -> image.AgentSyncRequest
+	1,  // 14: image.Image.List:output_type -> image.ListReply
+	3,  // 15: image.Image.ListDB:output_type -> image.ListDBReply
+	5,  // 16: image.Image.Upload:output_type -> image.UploadReply
+	7,  // 17: image.Image.Update:output_type -> image.UpdateReply
+	9,  // 18: image.Image.Download:output_type -> image.DownloadReply
+	11, // 19: image.Image.Approve:output_type -> image.ApproveReply
+	13, // 20: image.Image.Remove:output_type -> image.RemoveReply
+	15, // 21: image.Image.AgentSync:output_type -> image.AgentSyncReply
+	14, // [14:22] is the sub-list for method output_type
+	6,  // [6:14] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
+}
+
+func init() { file_image_proto_init() }
+func file_image_proto_init() {
+	if File_image_proto != nil {
+		return
+	}
+	if !protoimpl.UnsafeEnabled {
+		file_image_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ListRequest); i {
+			case 0:
+				return &v.state

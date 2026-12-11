@@ -1336,3 +1336,45 @@ func _Container_SyncAppConfig_Handler(srv interface{}, ctx context.Context, dec 
 		return srv.(ContainerServer).SyncAppConfig(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_SyncAppConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).SyncAppConfig(ctx, req.(*SyncAppEntryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Container_ServiceDesc is the grpc.ServiceDesc for Container service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Container_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "container.Container",
+	HandlerType: (*ContainerServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "List",
+			Handler:    _Container_List_Handler,
+		},
+		{
+			MethodName: "Create",
+			Handler:    _Container_Create_Handler,
+		},
+		{
+			MethodName: "Inspect",
+			Handler:    _Container_Inspect_Handler,
+		},
+		{
+			MethodName: "Start",
+			Handler:    _Container_Start_Handler,
+		},
+		{
+			MethodName: "Stop",
+			Handler:    _Container_Stop_Handler,
+		},
+		{
+			MethodName: "Remove",
+			Handler:    _Container_Remove_Handler,
+		},
+		{
+			MethodName: "Restart",

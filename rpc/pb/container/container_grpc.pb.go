@@ -1001,3 +1001,45 @@ func _Container_RemoveBackup_Handler(srv interface{}, ctx context.Context, dec f
 }
 
 func _Container_ListBackup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBackupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContainerServer).ListBackup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Container_ListBackup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContainerServer).ListBackup(ctx, req.(*ListBackupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Container_ExportBackup_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(ExportBackupRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(ContainerServer).ExportBackup(m, &containerExportBackupServer{stream})
+}
+
+type Container_ExportBackupServer interface {
+	Send(*ExportBackupReply) error
+	grpc.ServerStream
+}
+
+type containerExportBackupServer struct {
+	grpc.ServerStream
+}
+
+func (x *containerExportBackupServer) Send(m *ExportBackupReply) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func _Container_ListBackupImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBackupImageRequest)
+	if err := dec(in); err != nil {
+		return nil, err

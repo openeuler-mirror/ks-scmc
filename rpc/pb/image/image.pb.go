@@ -893,3 +893,33 @@ func (x *ImageInfo) GetSize() int64 {
 func (x *ImageInfo) GetImageId() string {
 	if x != nil {
 		return x.ImageId
+	}
+	return ""
+}
+
+type ImageDBInfo struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id             int64  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name           string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Version        string `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
+	Description    string `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	VerifyStatus   int32  `protobuf:"varint,5,opt,name=verify_status,json=verifyStatus,proto3" json:"verify_status,omitempty"`       // 0:验签失败 1:异常 2:验签成功
+	ApprovalStatus int32  `protobuf:"varint,6,opt,name=approval_status,json=approvalStatus,proto3" json:"approval_status,omitempty"` // 0:待审批 1:审批拒绝 2:审批通过
+	Size           int64  `protobuf:"varint,7,opt,name=size,proto3" json:"size,omitempty"`                                           // unit: bytes
+	CreateAt       int64  `protobuf:"varint,21,opt,name=create_at,json=createAt,proto3" json:"create_at,omitempty"`
+	UpdateAt       int64  `protobuf:"varint,22,opt,name=update_at,json=updateAt,proto3" json:"update_at,omitempty"`
+	RejectReason   string `protobuf:"bytes,23,opt,name=reject_reason,json=rejectReason,proto3" json:"reject_reason,omitempty"`
+	NodeName       string `protobuf:"bytes,24,opt,name=node_name,json=nodeName,proto3" json:"node_name,omitempty"`
+	LoadStatus     int32  `protobuf:"varint,25,opt,name=load_status,json=loadStatus,proto3" json:"load_status,omitempty"`
+}
+
+func (x *ImageDBInfo) Reset() {
+	*x = ImageDBInfo{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_image_proto_msgTypes[17]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}

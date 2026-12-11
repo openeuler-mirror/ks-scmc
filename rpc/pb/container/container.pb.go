@@ -5360,3 +5360,26 @@ func (x *NetworkConfig) GetContainerId() string {
 func (x *NetworkConfig) GetIpAddress() string {
 	if x != nil {
 		return x.IpAddress
+	}
+	return ""
+}
+
+func (x *NetworkConfig) GetIpPrefixLen() int32 {
+	if x != nil {
+		return x.IpPrefixLen
+	}
+	return 0
+}
+
+func (x *NetworkConfig) GetMacAddress() string {
+	if x != nil {
+		return x.MacAddress
+	}
+	return ""
+}
+
+func (x *NetworkConfig) GetGateway() string {
+	if x != nil {
+		return x.Gateway
+	}
+	return ""

@@ -4478,3 +4478,26 @@ type ContainerInfo struct {
 	Started          int64             `protobuf:"varint,11,opt,name=started,proto3" json:"started,omitempty"`                         // 上次开机时间
 	ActiveApps       int64             `protobuf:"varint,12,opt,name=active_apps,json=activeApps,proto3" json:"active_apps,omitempty"` // 容器活跃的 app 数
 	AppScriptPresent int32             `protobuf:"varint,13,opt,name=app_script_present,json=appScriptPresent,proto3" json:"app_script_present,omitempty"`
+	ResourceStat     *ResourceStat     `protobuf:"bytes,101,opt,name=resource_stat,json=resourceStat,proto3" json:"resource_stat,omitempty"`
+}
+
+func (x *ContainerInfo) Reset() {
+	*x = ContainerInfo{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[79]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ContainerInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerInfo) ProtoMessage() {}
+
+func (x *ContainerInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[79]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

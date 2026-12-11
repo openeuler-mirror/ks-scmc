@@ -199,3 +199,32 @@ type UnsafeLoggingServer interface {
 
 func RegisterLoggingServer(s grpc.ServiceRegistrar, srv LoggingServer) {
 	s.RegisterService(&Logging_ServiceDesc, srv)
+}
+
+func _Logging_ListRuntime_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRuntimeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LoggingServer).ListRuntime(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Logging_ListRuntime_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LoggingServer).ListRuntime(ctx, req.(*ListRuntimeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Logging_ListWarn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWarnRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LoggingServer).ListWarn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{

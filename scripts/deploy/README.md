@@ -56,3 +56,23 @@ hosts:
     other_host: HOST_A
     server_id: 2
 ```
+
+### 1.2 配置选项
+
+默认配置如下
+
+```yml
+vars:
+  ansible_user: root
+  ansible_connection: paramiko
+  cluster:
+    enabled: false
+    virtual_ip:
+    virtual_ip_nic:
+  install:
+    download_url: ''
+    username: ''
+    password: ''
+    delete: false
+    default_kernel: ''
+    dest: /root/ks-scmc-packages.run

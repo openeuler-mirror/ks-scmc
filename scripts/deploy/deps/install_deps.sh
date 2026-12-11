@@ -61,3 +61,8 @@ case "$OS_NAME" in
 
     log "Installing Python Dependencies With Trusted Hosts."
     python3 -m pip install * --trusted-host pypi.org --trusted-host files.pythonhosted.org
+    ;;
+
+  KylinSec-PG-NS)
+    log "Installing RPM Dependencies."
+    rpm -Uvh --replacepkgs ./ansible-python/*.rpm

@@ -4176,3 +4176,26 @@ func (x *InspectTemplateRequest) GetId() int64 {
 	return 0
 }
 
+type InspectTemplateReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data *ContainerTemplate `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+}
+
+func (x *InspectTemplateReply) Reset() {
+	*x = InspectTemplateReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[75]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *InspectTemplateReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InspectTemplateReply) ProtoMessage() {}
+

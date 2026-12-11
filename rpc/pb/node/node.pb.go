@@ -1982,3 +1982,72 @@ func (x *GetNodeDefaultPortRequest) GetNodeId() int64 {
 type GetNodeDefaultPortReply struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	BlockedPorts []*PortStatus `protobuf:"bytes,1,rep,name=blocked_ports,json=blockedPorts,proto3" json:"blocked_ports,omitempty"`
+	SshdPort     int32         `protobuf:"varint,2,opt,name=sshd_port,json=sshdPort,proto3" json:"sshd_port,omitempty"`
+}
+
+func (x *GetNodeDefaultPortReply) Reset() {
+	*x = GetNodeDefaultPortReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[33]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetNodeDefaultPortReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNodeDefaultPortReply) ProtoMessage() {}
+
+func (x *GetNodeDefaultPortReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[33]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNodeDefaultPortReply.ProtoReflect.Descriptor instead.
+func (*GetNodeDefaultPortReply) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *GetNodeDefaultPortReply) GetBlockedPorts() []*PortStatus {
+	if x != nil {
+		return x.BlockedPorts
+	}
+	return nil
+}
+
+func (x *GetNodeDefaultPortReply) GetSshdPort() int32 {
+	if x != nil {
+		return x.SshdPort
+	}
+	return 0
+}
+
+type UpdateProcessWhiteListRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId         int64           `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	SecurityConfig *SecurityConfig `protobuf:"bytes,2,opt,name=security_config,json=securityConfig,proto3" json:"security_config,omitempty"`
+}
+
+func (x *UpdateProcessWhiteListRequest) Reset() {
+	*x = UpdateProcessWhiteListRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[34]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}

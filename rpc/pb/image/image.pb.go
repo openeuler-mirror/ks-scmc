@@ -177,3 +177,33 @@ func (*ListDBReply) ProtoMessage() {}
 
 func (x *ListDBReply) ProtoReflect() protoreflect.Message {
 	mi := &file_image_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDBReply.ProtoReflect.Descriptor instead.
+func (*ListDBReply) Descriptor() ([]byte, []int) {
+	return file_image_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListDBReply) GetImages() []*ImageDBInfo {
+	if x != nil {
+		return x.Images
+	}
+	return nil
+}
+
+// 签名已内置于镜像文件中，由后端根据是否开启校验对镜像内签名验签，不再单独传 sign
+type UploadRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Info      *UploadInfo `protobuf:"bytes,1,opt,name=info,proto3" json:"info,omitempty"`
+	ChunkData []byte      `protobuf:"bytes,3,opt,name=chunk_data,json=chunkData,proto3" json:"chunk_data,omitempty"`

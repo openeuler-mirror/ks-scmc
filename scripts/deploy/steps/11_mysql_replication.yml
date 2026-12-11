@@ -36,3 +36,16 @@
       MASTER_USER='replacation',
       MASTER_PASSWORD='replacation.2023',
       MASTER_LOG_FILE='${MASTER_LOG_FILE}',
+      MASTER_LOG_POS=${MASTER_LOG_POS};
+    START SLAVE;
+    FLUSH PRIVILEGES;
+    EOF
+- name: MYSQL 检查主从复制状态（高可用）
+  shell: |
+    set -e
+    LOCAL_STATUS=$(mysql -S /var/lib/mysql/mysql.sock -uroot -p'{{ mysql.root_password }}' -e "SHOW SLAVE STATUS \G" 2>&1)
+    REMOTE_STATUS=$(mysql -S /var/lib/mysql/mysql.sock -h{{ other_host }} -uroot -P3306 -p'{{ mysql.root_password }}' -e "SHOW SLAVE STATUS \G" 2>&1)
+
+    LOCAL_IO_OK=false
+    LOCAL_SQL_OK=false
+    REMOTE_IO_OK=false

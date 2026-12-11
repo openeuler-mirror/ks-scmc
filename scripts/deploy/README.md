@@ -153,3 +153,23 @@ ansible-playbook deploy.yml --skip-tags "install,mysql"
 按 `Ctrl-C` 中止等待
 
 再执行命令 `ansible-playbook deploy.yml --skip-tags "install"` 跳过安装环节继续剩下的流程
+
+### 3.3 系统启用 ks-agent, ansible 运行会卡住
+
+编辑文件 `/etc/bashrc`, 找到 ks-agent 相关的代码行将其注释保存，待安装完成后再恢复
+
+### 3.4 镜像签名GPG密钥
+
+生成密钥
+
+```shell
+# 根据提示输入信息，需要记住ID，在输出结果 gpg: key C5885179647A3BA4 marked as ultimately trusted
+# 其中的C5885179647A3BA4 即是ID。
+gpg --full-generate-key
+```
+
+导出公钥
+
+```shell
+gpg --output public-key.txt --export C5885179647A3BA4
+```

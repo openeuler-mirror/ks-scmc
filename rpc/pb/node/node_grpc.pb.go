@@ -485,3 +485,47 @@ func _Node_UpdateNetworkRule_Handler(srv interface{}, ctx context.Context, dec f
 		return srv.(NodeServer).UpdateNetworkRule(ctx, req.(*UpdateNetworkRuleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
+}
+
+func _Node_UpdateNetworkProcessWhiteList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateNetworkProcessWhiteListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NodeServer).UpdateNetworkProcessWhiteList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Node_UpdateNetworkProcessWhiteList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NodeServer).UpdateNetworkProcessWhiteList(ctx, req.(*UpdateNetworkProcessWhiteListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Node_UpdateProcessWhiteList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateProcessWhiteListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NodeServer).UpdateProcessWhiteList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Node_UpdateProcessWhiteList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NodeServer).UpdateProcessWhiteList(ctx, req.(*UpdateProcessWhiteListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Node_GetFileProtect_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetFileProtectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {

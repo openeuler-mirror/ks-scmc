@@ -4896,3 +4896,26 @@ func (x *CpuStat) ProtoReflect() protoreflect.Message {
 		return ms
 	}
 	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CpuStat.ProtoReflect.Descriptor instead.
+func (*CpuStat) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *CpuStat) GetCoreUsed() float64 {
+	if x != nil {
+		return x.CoreUsed
+	}
+	return 0
+}
+
+type MemoryStat struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Used       float64 `protobuf:"fixed64,1,opt,name=used,proto3" json:"used,omitempty"`
+	Limit      float64 `protobuf:"fixed64,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Percentage float64 `protobuf:"fixed64,3,opt,name=percentage,proto3" json:"percentage,omitempty"`
+}

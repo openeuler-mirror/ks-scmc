@@ -14,3 +14,19 @@
         disable           = no
         flags             = IPv4
         socker_type       = stream
+        wait              = no
+        user              = root
+        server            = /usr/bin/rsync
+        server_args       = --daemon
+        log_on_failure    += USERID
+      }
+- name: IMAGE 启动xinetd(高可用)
+  service: name=xinetd state=restarted enabled=true
+- name: IMAGE 创建rsync secrets文件(高可用)
+  copy:
+    dest: /etc/rsyncd.secrets
+    owner: root
+    group: root
+    mode: '0600'
+    backup: yes
+    content: |

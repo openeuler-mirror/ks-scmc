@@ -2051,3 +2051,71 @@ func (x *UpdateProcessWhiteListRequest) Reset() {
 		ms.StoreMessageInfo(mi)
 	}
 }
+
+func (x *UpdateProcessWhiteListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateProcessWhiteListRequest) ProtoMessage() {}
+
+func (x *UpdateProcessWhiteListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[34]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateProcessWhiteListRequest.ProtoReflect.Descriptor instead.
+func (*UpdateProcessWhiteListRequest) Descriptor() ([]byte, []int) {
+	return file_node_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *UpdateProcessWhiteListRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *UpdateProcessWhiteListRequest) GetSecurityConfig() *SecurityConfig {
+	if x != nil {
+		return x.SecurityConfig
+	}
+	return nil
+}
+
+type UpdateProcessWhiteListReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateProcessWhiteListReply) Reset() {
+	*x = UpdateProcessWhiteListReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[35]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateProcessWhiteListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateProcessWhiteListReply) ProtoMessage() {}
+
+func (x *UpdateProcessWhiteListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[35]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}

@@ -291,3 +291,44 @@ func (c *containerClient) UpdateBackup(ctx context.Context, in *UpdateBackupRequ
 func (c *containerClient) ResumeBackup(ctx context.Context, in *ResumeBackupRequest, opts ...grpc.CallOption) (*ResumeBackupReply, error) {
 	out := new(ResumeBackupReply)
 	err := c.cc.Invoke(ctx, Container_ResumeBackup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) RemoveBackup(ctx context.Context, in *RemoveBackupRequest, opts ...grpc.CallOption) (*RemoveBackupReply, error) {
+	out := new(RemoveBackupReply)
+	err := c.cc.Invoke(ctx, Container_RemoveBackup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) ListBackup(ctx context.Context, in *ListBackupRequest, opts ...grpc.CallOption) (*ListBackupReply, error) {
+	out := new(ListBackupReply)
+	err := c.cc.Invoke(ctx, Container_ListBackup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *containerClient) ExportBackup(ctx context.Context, in *ExportBackupRequest, opts ...grpc.CallOption) (Container_ExportBackupClient, error) {
+	stream, err := c.cc.NewStream(ctx, &Container_ServiceDesc.Streams[1], Container_ExportBackup_FullMethodName, opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &containerExportBackupClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type Container_ExportBackupClient interface {
+	Recv() (*ExportBackupReply, error)

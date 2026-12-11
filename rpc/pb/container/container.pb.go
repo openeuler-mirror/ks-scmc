@@ -2226,3 +2226,27 @@ func (x *ListBackupRequest) ProtoReflect() protoreflect.Message {
 		return ms
 	}
 	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBackupRequest.ProtoReflect.Descriptor instead.
+func (*ListBackupRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ListBackupRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *ListBackupRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+type ListBackupReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache

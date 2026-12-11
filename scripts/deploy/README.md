@@ -95,3 +95,22 @@ vars:
   - `dest`: 安装包文件位置
 3. 数据库配置项 `mysql`
   - `root_password`: 数据库root用户密码
+  - `scmc_password`: 后台服务访问数据库的密码
+4. `docker_dir`: docker数据存放目录
+5. `image_dir`: 上传镜像文件保存的目录
+6. 其他未标注的配置项不建议修改
+
+## 2 运行自动化配置流程
+
+```bash
+ansible-playbook deploy.yml --skip-tags "install" 
+```
+
+### 2.1 部署结束后自动清理 `hosts` 中的密码
+
+为降低客户现场明文密码残留风险，`deploy.yml` 在**全部任务执行完毕后**会自动执行 `steps/98_sanitize_hosts.yml`，在**执行 playbook 的控制机**上（`delegate_to: localhost` + `run_once: true`）直接改写与 `deploy.yml` 同目录的 **`hosts`** 文件。
+
+**清理规则**：将下列字段的值统一改为 YAML 空字符串 **`""`**（键名保留，便于下次部署前重新填写）：
+
+- 每台主机下的 `ansible_password`
+- `vars.install` 下的 `password`（下载安装包用的密码；仅匹配键名为 `password` 的行，**不会**误改 `ansible_password` 等）

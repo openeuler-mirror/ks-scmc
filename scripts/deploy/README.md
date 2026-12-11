@@ -37,3 +37,22 @@ ansible --version
 ```
 
 ## 1 更新配置文件 `hosts`
+
+### 1.1 主机列表
+
+1. `HOST_A` 和 `HOST_B` 替换为自己环境的IP地址
+2. 单节点场景下 `HOST_A` 和 `HOST_B` 只需要保留一个
+3. `ansible_password` 是root用户密码
+4. 双节点集群场景下必须配置 `other_host` (另一个节点的地址) 和 `server_id`
+
+```yml
+hosts:
+  HOST_A:
+    ansible_password: kylin.2022
+    other_host: HOST_B
+    server_id: 1
+  HOST_B:
+    ansible_password: kylin.2022
+    other_host: HOST_A
+    server_id: 2
+```

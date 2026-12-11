@@ -5685,3 +5685,26 @@ func (x *ContainerConfigs) GetUuid() string {
 	if x != nil {
 		return x.Uuid
 	}
+	return ""
+}
+
+func (x *ContainerConfigs) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ContainerConfigs) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ContainerConfigs) GetDesc() string {
+	if x != nil {
+		return x.Desc
+	}
+	return ""
+}

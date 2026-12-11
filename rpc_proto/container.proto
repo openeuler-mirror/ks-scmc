@@ -395,3 +395,53 @@ message MonitorHistoryReply {
     repeated MonitorSample memory_usage = 2;
     repeated MonitorSample disk_usage   = 3;
     repeated MonitorSample net_rx       = 4;
+    repeated MonitorSample net_tx       = 5;
+
+    ResourceLimit rsc_limit = 11;  // 资源使用限制
+}
+
+message ListTemplateRequest {
+    int64  per_page    = 1;
+    int64  next_page   = 2;
+    string sort        = 3;
+    string like_search = 4;
+}
+
+message ListTemplateReply {
+    int64                      per_page    = 1;
+    int64                      cur_page    = 2;
+    int64                      total_rows  = 3;
+    int64                      total_pages = 4;
+    repeated ContainerTemplate data        = 5;
+}
+
+message CreateTemplateRequest {
+    ContainerTemplate data = 1;
+}
+
+message CreateTemplateReply {
+    int64 id = 1;
+}
+
+message UpdateTemplateRequest {
+    ContainerTemplate data = 2;
+}
+
+message UpdateTemplateReply {}
+
+message RemoveTemplateRequest {
+    repeated int64 ids = 1;
+}
+
+message RemoveTemplateReply {}
+
+message InspectTemplateRequest {
+    int64 id = 1;
+}
+
+message InspectTemplateReply {
+    ContainerTemplate data = 1;
+}
+
+/***** DATA TYPES *****/
+

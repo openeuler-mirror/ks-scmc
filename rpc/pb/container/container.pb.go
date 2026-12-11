@@ -2157,3 +2157,26 @@ func (x *RemoveBackupRequest) GetImageRef() string {
 type RemoveBackupReply struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *RemoveBackupReply) Reset() {
+	*x = RemoveBackupReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[38]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RemoveBackupReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveBackupReply) ProtoMessage() {}
+
+func (x *RemoveBackupReply) ProtoReflect() protoreflect.Message {
+	mi := &file_container_proto_msgTypes[38]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {

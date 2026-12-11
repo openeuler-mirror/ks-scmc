@@ -563,3 +563,568 @@ func (x *RemoveNicReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveNicReply.ProtoReflect.Descriptor instead.
 func (*RemoveNicReply) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{9}
+}
+
+type UpdateNicRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId  int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Name    string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Parent  string `protobuf:"bytes,3,opt,name=parent,proto3" json:"parent,omitempty"`   // 物理网卡
+	Subnet  string `protobuf:"bytes,4,opt,name=subnet,proto3" json:"subnet,omitempty"`   // 网段
+	Gateway string `protobuf:"bytes,5,opt,name=gateway,proto3" json:"gateway,omitempty"` // 网关
+}
+
+func (x *UpdateNicRequest) Reset() {
+	*x = UpdateNicRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[10]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateNicRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateNicRequest) ProtoMessage() {}
+
+func (x *UpdateNicRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[10]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateNicRequest.ProtoReflect.Descriptor instead.
+func (*UpdateNicRequest) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *UpdateNicRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *UpdateNicRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *UpdateNicRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *UpdateNicRequest) GetSubnet() string {
+	if x != nil {
+		return x.Subnet
+	}
+	return ""
+}
+
+func (x *UpdateNicRequest) GetGateway() string {
+	if x != nil {
+		return x.Gateway
+	}
+	return ""
+}
+
+type UpdateNicReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateNicReply) Reset() {
+	*x = UpdateNicReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[11]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *UpdateNicReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateNicReply) ProtoMessage() {}
+
+func (x *UpdateNicReply) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[11]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateNicReply.ProtoReflect.Descriptor instead.
+func (*UpdateNicReply) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{11}
+}
+
+type ListIPtablesRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`               // require
+	ContainerId string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"` // for container require
+}
+
+func (x *ListIPtablesRequest) Reset() {
+	*x = ListIPtablesRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[12]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListIPtablesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIPtablesRequest) ProtoMessage() {}
+
+func (x *ListIPtablesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[12]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListIPtablesRequest.ProtoReflect.Descriptor instead.
+func (*ListIPtablesRequest) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListIPtablesRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *ListIPtablesRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+type ListIPtablesReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	ChainRules []*ChianRule `protobuf:"bytes,1,rep,name=chain_rules,json=chainRules,proto3" json:"chain_rules,omitempty"`
+}
+
+func (x *ListIPtablesReply) Reset() {
+	*x = ListIPtablesReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[13]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListIPtablesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIPtablesReply) ProtoMessage() {}
+
+func (x *ListIPtablesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[13]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListIPtablesReply.ProtoReflect.Descriptor instead.
+func (*ListIPtablesReply) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListIPtablesReply) GetChainRules() []*ChianRule {
+	if x != nil {
+		return x.ChainRules
+	}
+	return nil
+}
+
+type EnableIPtablesRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`               // require
+	ContainerId string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"` // for container require
+	Enable      bool   `protobuf:"varint,3,opt,name=enable,proto3" json:"enable,omitempty"`
+}
+
+func (x *EnableIPtablesRequest) Reset() {
+	*x = EnableIPtablesRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[14]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *EnableIPtablesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnableIPtablesRequest) ProtoMessage() {}
+
+func (x *EnableIPtablesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[14]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnableIPtablesRequest.ProtoReflect.Descriptor instead.
+func (*EnableIPtablesRequest) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *EnableIPtablesRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *EnableIPtablesRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *EnableIPtablesRequest) GetEnable() bool {
+	if x != nil {
+		return x.Enable
+	}
+	return false
+}
+
+type EnableIPtablesReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *EnableIPtablesReply) Reset() {
+	*x = EnableIPtablesReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[15]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *EnableIPtablesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EnableIPtablesReply) ProtoMessage() {}
+
+func (x *EnableIPtablesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[15]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EnableIPtablesReply.ProtoReflect.Descriptor instead.
+func (*EnableIPtablesReply) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{15}
+}
+
+type CreateIPtablesRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64     `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`               // require
+	ContainerId string    `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"` // for container require
+	Chain       string    `protobuf:"bytes,3,opt,name=chain,proto3" json:"chain,omitempty"`
+	Rule        *RuleInfo `protobuf:"bytes,4,opt,name=rule,proto3" json:"rule,omitempty"` // require
+}
+
+func (x *CreateIPtablesRequest) Reset() {
+	*x = CreateIPtablesRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[16]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CreateIPtablesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIPtablesRequest) ProtoMessage() {}
+
+func (x *CreateIPtablesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[16]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateIPtablesRequest.ProtoReflect.Descriptor instead.
+func (*CreateIPtablesRequest) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *CreateIPtablesRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *CreateIPtablesRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *CreateIPtablesRequest) GetChain() string {
+	if x != nil {
+		return x.Chain
+	}
+	return ""
+}
+
+func (x *CreateIPtablesRequest) GetRule() *RuleInfo {
+	if x != nil {
+		return x.Rule
+	}
+	return nil
+}
+
+type CreateIPtablesReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *CreateIPtablesReply) Reset() {
+	*x = CreateIPtablesReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[17]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *CreateIPtablesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIPtablesReply) ProtoMessage() {}
+
+func (x *CreateIPtablesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[17]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateIPtablesReply.ProtoReflect.Descriptor instead.
+func (*CreateIPtablesReply) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{17}
+}
+
+type ModifyIPtablesRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64     `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`               // require
+	ContainerId string    `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"` // for container require
+	OldChain    string    `protobuf:"bytes,3,opt,name=old_chain,json=oldChain,proto3" json:"old_chain,omitempty"`
+	NewChain    string    `protobuf:"bytes,4,opt,name=new_chain,json=newChain,proto3" json:"new_chain,omitempty"`
+	OldRule     *RuleInfo `protobuf:"bytes,5,opt,name=old_rule,json=oldRule,proto3" json:"old_rule,omitempty"` // require
+	NewRule     *RuleInfo `protobuf:"bytes,6,opt,name=new_rule,json=newRule,proto3" json:"new_rule,omitempty"` // require
+}
+
+func (x *ModifyIPtablesRequest) Reset() {
+	*x = ModifyIPtablesRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[18]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ModifyIPtablesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ModifyIPtablesRequest) ProtoMessage() {}
+
+func (x *ModifyIPtablesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[18]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ModifyIPtablesRequest.ProtoReflect.Descriptor instead.
+func (*ModifyIPtablesRequest) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ModifyIPtablesRequest) GetNodeId() int64 {
+	if x != nil {
+		return x.NodeId
+	}
+	return 0
+}
+
+func (x *ModifyIPtablesRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+func (x *ModifyIPtablesRequest) GetOldChain() string {
+	if x != nil {
+		return x.OldChain
+	}
+	return ""
+}
+
+func (x *ModifyIPtablesRequest) GetNewChain() string {
+	if x != nil {
+		return x.NewChain
+	}
+	return ""
+}
+
+func (x *ModifyIPtablesRequest) GetOldRule() *RuleInfo {
+	if x != nil {
+		return x.OldRule
+	}
+	return nil
+}
+
+func (x *ModifyIPtablesRequest) GetNewRule() *RuleInfo {
+	if x != nil {
+		return x.NewRule
+	}
+	return nil
+}
+
+type ModifyIPtablesReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *ModifyIPtablesReply) Reset() {
+	*x = ModifyIPtablesReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_network_proto_msgTypes[19]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ModifyIPtablesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ModifyIPtablesReply) ProtoMessage() {}
+
+func (x *ModifyIPtablesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_network_proto_msgTypes[19]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ModifyIPtablesReply.ProtoReflect.Descriptor instead.
+func (*ModifyIPtablesReply) Descriptor() ([]byte, []int) {
+	return file_network_proto_rawDescGZIP(), []int{19}
+}
+
+type RemoveIPtablesRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId      int64     `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`               // require
+	ContainerId string    `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"` // for container require
+	Chain       string    `protobuf:"bytes,3,opt,name=chain,proto3" json:"chain,omitempty"`

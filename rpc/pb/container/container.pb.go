@@ -2644,3 +2644,26 @@ func (x *InspectRequest) GetNodeId() int64 {
 	if x != nil {
 		return x.NodeId
 	}
+	return 0
+}
+
+func (x *InspectRequest) GetContainerId() string {
+	if x != nil {
+		return x.ContainerId
+	}
+	return ""
+}
+
+type InspectReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Configs *ContainerConfigs `protobuf:"bytes,1,opt,name=configs,proto3" json:"configs,omitempty"`
+}
+
+func (x *InspectReply) Reset() {
+	*x = InspectReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_container_proto_msgTypes[48]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))

@@ -131,3 +131,47 @@ func (c *nodeClient) Usage(ctx context.Context, in *UsageRequest, opts ...grpc.C
 	}
 	return out, nil
 }
+
+func (c *nodeClient) UpdateFileProtect(ctx context.Context, in *UpdateFileProtectRequest, opts ...grpc.CallOption) (*UpdateFileProtectReply, error) {
+	out := new(UpdateFileProtectReply)
+	err := c.cc.Invoke(ctx, Node_UpdateFileProtect_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) UpdateNetworkRule(ctx context.Context, in *UpdateNetworkRuleRequest, opts ...grpc.CallOption) (*UpdateNetworkRuleReply, error) {
+	out := new(UpdateNetworkRuleReply)
+	err := c.cc.Invoke(ctx, Node_UpdateNetworkRule_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) UpdateNetworkProcessWhiteList(ctx context.Context, in *UpdateNetworkProcessWhiteListRequest, opts ...grpc.CallOption) (*UpdateNetworkProcessWhiteListReply, error) {
+	out := new(UpdateNetworkProcessWhiteListReply)
+	err := c.cc.Invoke(ctx, Node_UpdateNetworkProcessWhiteList_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) UpdateProcessWhiteList(ctx context.Context, in *UpdateProcessWhiteListRequest, opts ...grpc.CallOption) (*UpdateProcessWhiteListReply, error) {
+	out := new(UpdateProcessWhiteListReply)
+	err := c.cc.Invoke(ctx, Node_UpdateProcessWhiteList_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *nodeClient) GetFileProtect(ctx context.Context, in *GetFileProtectRequest, opts ...grpc.CallOption) (*GetFileProtectReply, error) {
+	out := new(GetFileProtectReply)
+	err := c.cc.Invoke(ctx, Node_GetFileProtect_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil

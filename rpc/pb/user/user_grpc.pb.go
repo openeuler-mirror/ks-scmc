@@ -135,3 +135,48 @@ func (c *userClient) ListRole(ctx context.Context, in *ListRoleRequest, opts ...
 	out := new(ListRoleReply)
 	err := c.cc.Invoke(ctx, User_ListRole_FullMethodName, in, out, opts...)
 	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userClient) CreateRole(ctx context.Context, in *CreateRoleRequest, opts ...grpc.CallOption) (*CreateRoleReply, error) {
+	out := new(CreateRoleReply)
+	err := c.cc.Invoke(ctx, User_CreateRole_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userClient) UpdateRole(ctx context.Context, in *UpdateRoleRequest, opts ...grpc.CallOption) (*UpdateRoleReply, error) {
+	out := new(UpdateRoleReply)
+	err := c.cc.Invoke(ctx, User_UpdateRole_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userClient) RemoveRole(ctx context.Context, in *RemoveRoleRequest, opts ...grpc.CallOption) (*RemoveRoleReply, error) {
+	out := new(RemoveRoleReply)
+	err := c.cc.Invoke(ctx, User_RemoveRole_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// UserServer is the server API for User service.
+// All implementations must embed UnimplementedUserServer
+// for forward compatibility
+type UserServer interface {
+	// 登录创建会话
+	Login(context.Context, *LoginRequest) (*LoginReply, error)
+	// 退出登录删除会话
+	Logout(context.Context, *LogoutRequest) (*LogoutReply, error)
+	// 修改登录密码
+	UpdatePassword(context.Context, *UpdatePasswordRequest) (*UpdatePasswordReply, error)
+	// 查询用户列表
+	ListUser(context.Context, *ListUserRequest) (*ListUserReply, error)
+	// 创建新用户

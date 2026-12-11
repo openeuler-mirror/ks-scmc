@@ -314,3 +314,31 @@ func _Logging_GetLog_Handler(srv interface{}, ctx context.Context, dec func(inte
 
 func _Logging_ContainerWarnEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(WarnLog)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LoggingServer).ContainerWarnEvent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Logging_ContainerWarnEvent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LoggingServer).ContainerWarnEvent(ctx, req.(*WarnLog))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// Logging_ServiceDesc is the grpc.ServiceDesc for Logging service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Logging_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "logging.Logging",
+	HandlerType: (*LoggingServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListRuntime",
+			Handler:    _Logging_ListRuntime_Handler,
+		},
+		{

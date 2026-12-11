@@ -1367,3 +1367,71 @@ func (x *NodeStatus) GetState() int64 {
 		return x.State
 	}
 	return 0
+}
+
+func (x *NodeStatus) GetContainerStat() *ContainerStat {
+	if x != nil {
+		return x.ContainerStat
+	}
+	return nil
+}
+
+func (x *NodeStatus) GetCpuStat() *CpuStat {
+	if x != nil {
+		return x.CpuStat
+	}
+	return nil
+}
+
+func (x *NodeStatus) GetMemStat() *MemoryStat {
+	if x != nil {
+		return x.MemStat
+	}
+	return nil
+}
+
+func (x *NodeStatus) GetDiskStat() *DiskStat {
+	if x != nil {
+		return x.DiskStat
+	}
+	return nil
+}
+
+type ResourceLimit struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	CpuLimit    float64 `protobuf:"fixed64,1,opt,name=cpu_limit,json=cpuLimit,proto3" json:"cpu_limit,omitempty"`          // CPU使用核心数
+	MemoryLimit float64 `protobuf:"fixed64,2,opt,name=memory_limit,json=memoryLimit,proto3" json:"memory_limit,omitempty"` // 内存限制 单位MB
+	DiskLimit   float64 `protobuf:"fixed64,3,opt,name=disk_limit,json=diskLimit,proto3" json:"disk_limit,omitempty"`       // 磁盘限制 单位MB
+}
+
+func (x *ResourceLimit) Reset() {
+	*x = ResourceLimit{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_node_proto_msgTypes[23]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ResourceLimit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceLimit) ProtoMessage() {}
+
+func (x *ResourceLimit) ProtoReflect() protoreflect.Message {
+	mi := &file_node_proto_msgTypes[23]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourceLimit.ProtoReflect.Descriptor instead.

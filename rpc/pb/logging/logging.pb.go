@@ -555,3 +555,114 @@ func (x *ListRuntimeRequest) GetSortDesc() bool {
 	return false
 }
 
+func (x *ListRuntimeRequest) GetFilter() *Filter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+type ListRuntimeReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Logs       []*RuntimeLog `protobuf:"bytes,1,rep,name=logs,proto3" json:"logs,omitempty"`
+	PageSize   int64         `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`       // 页大小
+	PageNo     int64         `protobuf:"varint,3,opt,name=page_no,json=pageNo,proto3" json:"page_no,omitempty"`             // 当前页
+	TotalPages int64         `protobuf:"varint,4,opt,name=total_pages,json=totalPages,proto3" json:"total_pages,omitempty"` // 总页数
+}
+
+func (x *ListRuntimeReply) Reset() {
+	*x = ListRuntimeReply{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListRuntimeReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRuntimeReply) ProtoMessage() {}
+
+func (x *ListRuntimeReply) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRuntimeReply.ProtoReflect.Descriptor instead.
+func (*ListRuntimeReply) Descriptor() ([]byte, []int) {
+	return file_logging_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ListRuntimeReply) GetLogs() []*RuntimeLog {
+	if x != nil {
+		return x.Logs
+	}
+	return nil
+}
+
+func (x *ListRuntimeReply) GetPageSize() int64 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRuntimeReply) GetPageNo() int64 {
+	if x != nil {
+		return x.PageNo
+	}
+	return 0
+}
+
+func (x *ListRuntimeReply) GetTotalPages() int64 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type ListWarnRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	NodeId        int64  `protobuf:"varint,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	ContainerId   string `protobuf:"bytes,2,opt,name=container_id,json=containerId,proto3" json:"container_id,omitempty"`
+	ContainerName string `protobuf:"bytes,3,opt,name=container_name,json=containerName,proto3" json:"container_name,omitempty"`
+	EventModule   int64  `protobuf:"varint,4,opt,name=event_module,json=eventModule,proto3" json:"event_module,omitempty"`
+	PageSize      int64  `protobuf:"varint,21,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"` // 分页大小
+	PageNo        int64  `protobuf:"varint,22,opt,name=page_no,json=pageNo,proto3" json:"page_no,omitempty"`       // 分页页码
+	SortBy        string `protobuf:"bytes,23,opt,name=sort_by,json=sortBy,proto3" json:"sort_by,omitempty"`        // 排序字段(暂不用)
+	SortDesc      bool   `protobuf:"varint,24,opt,name=sort_desc,json=sortDesc,proto3" json:"sort_desc,omitempty"` // 倒序排序
+}
+
+func (x *ListWarnRequest) Reset() {
+	*x = ListWarnRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_logging_proto_msgTypes[7]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ListWarnRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWarnRequest) ProtoMessage() {}
+
+func (x *ListWarnRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_logging_proto_msgTypes[7]
+	if protoimpl.UnsafeEnabled && x != nil {

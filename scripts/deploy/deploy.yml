@@ -30,3 +30,14 @@
       when: cluster.enabled == true
       tags: vip
     - include_tasks: steps/43_keepalived_monitor.yml
+      when: cluster.enabled == true
+      tags: keepalived-monitor
+    - include_tasks: steps/44_x11_setup.yml
+      tags: x11
+    - include_tasks: steps/45_init_admin_users.yml
+      tags: users
+    - block:
+        - include_tasks: steps/98_sanitize_hosts.yml
+      tags: sanitize
+      run_once: true
+      delegate_to: localhost

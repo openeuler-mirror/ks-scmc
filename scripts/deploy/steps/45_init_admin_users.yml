@@ -1,0 +1,5 @@
+---
+# 放在部署末尾：集群场景下 VIP（keepalived）与其它组件就绪后再连 gRPC 初始化三权角色与用户
+- name: CONTROLLER 创建管理员用户
+  run_once: true
+  shell: |

@@ -3990,3 +3990,27 @@ func (x *UpdateTemplateRequest) ProtoReflect() protoreflect.Message {
 			ms.StoreMessageInfo(mi)
 		}
 		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateTemplateRequest.ProtoReflect.Descriptor instead.
+func (*UpdateTemplateRequest) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *UpdateTemplateRequest) GetData() *ContainerTemplate {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type UpdateTemplateReply struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+}
+
+func (x *UpdateTemplateReply) Reset() {
+	*x = UpdateTemplateReply{}

@@ -246,3 +246,53 @@ message ResumeBackupRequest {
     SecurityConfig security_config = 12;  // deprecated
 }
 
+message ResumeBackupReply {
+    string container_id = 1;  // 生成新容器id
+}
+
+message RemoveBackupRequest {
+    // for client
+    int64 node_id = 2;
+    int64 id      = 1;
+
+    // for agent service
+    string image_ref = 11;  // deprecated
+}
+
+message RemoveBackupReply {}
+
+message ListBackupRequest {
+    int64  node_id      = 1;
+    string container_id = 2;
+}
+
+message ListBackupReply {
+    repeated ContainerBackup data = 1;
+}
+
+message ListBackupImageRequest {}
+
+message ListBackupImageReply {
+    repeated string images = 1;
+}
+
+message ListRequest {
+    repeated int64 node_ids = 1;
+    bool           list_all = 2;
+}
+
+message ListReply {
+    repeated NodeContainer containers = 1;
+    repeated string        fail_nodes = 2;
+}
+
+message CreateRequest {
+    int64            node_id = 1;
+    ContainerConfigs configs = 2;
+}
+
+message CreateReply {
+    string          container_id = 1;
+    repeated string warnings     = 2;
+}
+

@@ -4942,3 +4942,26 @@ func (x *MemoryStat) ProtoReflect() protoreflect.Message {
 		if ms.LoadMessageInfo() == nil {
 			ms.StoreMessageInfo(mi)
 		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MemoryStat.ProtoReflect.Descriptor instead.
+func (*MemoryStat) Descriptor() ([]byte, []int) {
+	return file_container_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *MemoryStat) GetUsed() float64 {
+	if x != nil {
+		return x.Used
+	}
+	return 0
+}
+
+func (x *MemoryStat) GetLimit() float64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}

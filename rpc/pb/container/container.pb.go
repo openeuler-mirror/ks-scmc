@@ -7565,3 +7565,26 @@ var file_container_proto_depIdxs = []int32{
 	18,  // 118: container.Container.InspectBackup:output_type -> container.InspectBackupReply
 	68,  // 119: container.Container.ListTemplate:output_type -> container.ListTemplateReply
 	70,  // 120: container.Container.CreateTemplate:output_type -> container.CreateTemplateReply
+	72,  // 121: container.Container.UpdateTemplate:output_type -> container.UpdateTemplateReply
+	76,  // 122: container.Container.InspectTemplate:output_type -> container.InspectTemplateReply
+	74,  // 123: container.Container.RemoveTemplate:output_type -> container.RemoveTemplateReply
+	21,  // 124: container.Container.ListAppEntry:output_type -> container.ListAppEntryReply
+	23,  // 125: container.Container.AddAppEntry:output_type -> container.AddAppEntryReply
+	25,  // 126: container.Container.UpdateAppEntry:output_type -> container.UpdateAppEntryReply
+	27,  // 127: container.Container.RemoveAppEntry:output_type -> container.RemoveAppEntryReply
+	29,  // 128: container.Container.RunAppEntry:output_type -> container.RunAppEntryReply
+	31,  // 129: container.Container.KillAppEntry:output_type -> container.KillAppEntryReply
+	66,  // 130: container.Container.MonitorHistory:output_type -> container.MonitorHistoryReply
+	13,  // 131: container.Container.GetContainerStats:output_type -> container.StatsReply
+	102, // 132: container.Container.UpdateContainerVersion:output_type -> container.UpdateContainerVersionReply
+	104, // 133: container.Container.SyncAppConfig:output_type -> container.SyncAppEntryReply
+	98,  // [98:134] is the sub-list for method output_type
+	62,  // [62:98] is the sub-list for method input_type
+	62,  // [62:62] is the sub-list for extension type_name
+	62,  // [62:62] is the sub-list for extension extendee
+	0,   // [0:62] is the sub-list for field type_name
+}
+
+func init() { file_container_proto_init() }
+func file_container_proto_init() {
+	if File_container_proto != nil {

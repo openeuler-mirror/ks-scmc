@@ -575,3 +575,35 @@ func (dm *DockerManager) handleEvent(msg events.Message) {
 		if err != nil {
 			log.Errorf("Events: start or restart.Can not get container limit config,err: %v", err)
 			return
+		}
+
+		// 应用限速规则
+		if pid, err := getContainerPID(msg.Actor.ID); err == nil {
+			log.Errorf("Events: start or restart.Can not get container pid,err: %v", err)
+			if pid == 0 {
+				log.Errorf("container pid err.")
+				return
+			}
+			dm.tcController.ApplyLimit(pid, limit.UploadSpeed, limit.DownSpeed)
+		}
+
+	case "die", "destroy":
+		// 清理规则
+		if pid, err := getContainerPID(msg.Actor.ID); err == nil {
+			log.Errorf("Events: die or destroy.Can not get container limit config,err: %v", err)
+			if pid == 0 {
+				log.Errorf("Events: die or destroy.container pid err.")
+				return
+			}
+			dm.tcController.RemoveLimit(pid)
+		}
+		// dm.dbManager.DeleteLimit(event.ID)
+	}
+}
+
+type TrafficController struct{}
+
+func NewTrafficController() *TrafficController {
+	return &TrafficController{}
+}
+

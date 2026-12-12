@@ -2201,3 +2201,21 @@ func (s *ContainerServer) updateNetwork(ctx context.Context, cli *client.Client,
 	if netlog != nil && len(modNetworkLog) > 0 {
 		netlog.Detail = netlog.Detail + "修改网络: [" + strings.Join(modNetworkLog, ",") + "] "
 	}
+	if netlog != nil && len(delNetworkLog) > 0 {
+		netlog.Detail = netlog.Detail + "删除网络: [" + strings.Join(delNetworkLog, ",") + "] "
+	}
+	if netlog != nil && len(addNetworkLog) > 0 {
+		netlog.Detail = netlog.Detail + "添加网络: [" + strings.Join(addNetworkLog, ",") + "]"
+	}
+
+	return nil
+}
+
+func (s *ContainerServer) remove(cli *client.Client, containerID string, force bool, delapp bool) error {
+	if cli == nil {
+		c, err := docker.Client()
+		if err != nil {
+			return rpc.ErrInternal
+		}
+		cli = c
+	}

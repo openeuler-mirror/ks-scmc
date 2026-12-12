@@ -2935,3 +2935,21 @@ func addBackupJob(b *litedb.ContainerBackup) {
 		Reference: b.ImageRef,
 		Pause:     true,
 	})
+	if err != nil {
+		log.Warnf("commit container=%v err=%v", b.ContainerID, err)
+		b.Status = 2
+		if err := litedb.UpdateContainerBackup(b); err != nil {
+			log.Errorf("db.UpdateContainerBackup err=%v", err)
+		}
+		return
+	}
+
+	imageInfo, _, err := cli.ImageInspectWithRaw(ctx, newImage.ID)
+	if err != nil {
+		log.Warnf("inspect image=%v err=%v", newImage.ID, err)
+		b.Status = 2
+	} else {
+		log.Debugf("backup id=%v finished", b.ID)
+		b.ImageID = strings.TrimPrefix(newImage.ID, "sha256:")
+		b.ImageSize = imageInfo.Size
+		b.Status = 1

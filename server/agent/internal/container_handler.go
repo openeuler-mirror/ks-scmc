@@ -1356,3 +1356,22 @@ func (s *ContainerServer) setContainerXauthInfo(display, username, containerID, 
 	containerKey := ""
 	lines := strings.Split(xauthkey, "\n")
 	for _, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+
+		parts := strings.SplitN(line, "/", 2)
+		if len(parts) != 2 {
+			continue
+		}
+
+		containerKey = fmt.Sprintf("%s/%s", hostname, parts[1])
+		break
+	}
+
+	keys := strings.Fields(containerKey)
+	if len(keys) != 3 {
+		return "", fmt.Errorf("Get xauth key error!")
+	}
+

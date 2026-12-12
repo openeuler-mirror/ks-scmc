@@ -2237,3 +2237,22 @@ func (s *ContainerServer) remove(cli *client.Client, containerID string, force b
 	}
 
 	if err := kysec.CleanFileAccess(containerID); err != nil {
+		log.Warnf("CleanFileAccess container=%v err=%v", containerID, err)
+	}
+	if err := kysec.CleanWhiteList(containerID); err != nil {
+		log.Warnf("CleanWhiteList container=%v err=%v", containerID, err)
+	}
+	if err := kysec.CleanNProcRule(containerID); err != nil {
+		log.Warnf("RemoveRule container=%v err=%v", containerID, err)
+	}
+
+	if err := opensnitch.RemoveRule(containerID); err != nil {
+		log.Warnf("RemoveRule container=%v err=%v", containerID, err)
+	}
+
+	if err := removeContainerGraphicSetup(containerID); err != nil {
+		log.Warnf("removeContainerGraphicSetup container=%v err=%v", containerID, err)
+	}
+
+	// 清理容器的磁盘大小限制（loop device）
+	if err := removeContainerDiskLimit(containerID); err != nil {

@@ -24,3 +24,8 @@
     replace: '\1""'
 
 - name: Clear influxdb password in hosts
+  replace:
+    path: "{{ playbook_dir }}/hosts"
+    regexp: '^(\s*influxdb_password:\s*).*$'
+    replace: '\1""'
+

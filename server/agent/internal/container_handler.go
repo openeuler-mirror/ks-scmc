@@ -916,3 +916,21 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 		Labels:      labels,
 		Env:         createContainerEnvs(configs.Envs, configs.Uuid),
 		AttachStdin: true, // AttachStdin, Tty: make sure container like OS(ubuntu, centos) will not exit after start
+		Tty:         true,
+	}
+
+	if configs.Cmd != "" {
+		var cmdSlice strslice.StrSlice = strings.Fields(configs.Cmd)
+		config.Cmd = cmdSlice
+	} else {
+		var cmdSlice strslice.StrSlice = strings.Fields("/bin/bash")
+		config.Cmd = cmdSlice
+	}
+
+	/* 设置容器主机名称 */
+	if configs.Hostname != "" {
+		config.Hostname = configs.Hostname
+	} else {
+		/* 默认容器hostname和容器名一致 */
+		config.Hostname = configs.Name
+	}

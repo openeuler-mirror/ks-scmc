@@ -3155,3 +3155,22 @@ func (*ContainerServer) ListAppEntry(ctx context.Context, in *pb.ListAppEntryReq
 func (*ContainerServer) RunAppEntry(ctx context.Context, in *pb.RunAppEntryRequest) (*pb.RunAppEntryReply, error) {
 	app, err := litedb.GetAppEntryByID(in.AppId)
 	if err != nil {
+		log.Warnf("litedb.GetAppEntryByID err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	if app.IsGUI {
+		return nil, status.Error(codes.InvalidArgument, "无法运行GUI应用")
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		log.Warnf("docker.Client err:%s", err)
+		return nil, rpc.ErrInternal
+	}
+
+	if !containerIsRunning(ctx, cli, app.ContainerID) {
+		return nil, status.Error(codes.InvalidArgument, "容器未运行")
+	}
+
+	if appIsRunningWithCli(ctx, cli, app.IDResponse) {

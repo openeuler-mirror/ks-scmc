@@ -13,3 +13,9 @@
 
 - name: Clear mysql root password in hosts
   replace:
+    path: "{{ playbook_dir }}/hosts"
+    regexp: '^(\s*root_password:\s*).*$'
+    replace: '\1""'
+
+- name: Clear mysql scmc password in hosts
+  replace:

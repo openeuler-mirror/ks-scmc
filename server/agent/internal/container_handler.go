@@ -3008,3 +3008,22 @@ func (*ContainerServer) ExportBackup(in *pb.ExportBackupRequest, stream pb.Conta
 	chunk.ImgName = ""
 	chunk.ImgVersion = ""
 	buf := make([]byte, 16*1024)
+	for {
+		n, err := r.Read(buf)
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			log.Warnf("read image content err=%v", err)
+			return rpc.ErrInternal
+		}
+		chunk.Data = buf[:n]
+		if err := stream.Send(&chunk); err != nil {
+			log.Warnf("ExportBackup send stream err=%v", err)
+			return rpc.ErrInternal
+		}
+	}
+	return nil
+}
+
+func (*ContainerServer) InspectBackup(ctx context.Context, in *pb.InspectBackupRequest) (*pb.InspectBackupReply, error) {

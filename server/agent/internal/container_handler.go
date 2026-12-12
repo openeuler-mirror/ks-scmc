@@ -2806,3 +2806,22 @@ func (s *ContainerServer) ResumeBackup(ctx context.Context, in *pb.ResumeBackupR
 	if err != nil {
 		log.Infof("db.QueryContainerBackupByID err=%v", err)
 		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrInternal
+	}
+
+	if b.Status != int8(pb.BACKUP_STATUS_SUCCEED) && b.ContainerID != in.ContainerId {
+		log.Infof("invalid backup=%+v target container=%v", b, in.ContainerId)
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	cfgs, err := litedb.GetContainerConfigByUUID(b.UUID)
+	if err != nil {
+		log.Warnf("db get container configs uuid=%v err=%v", b.UUID, err)
+		return nil, rpc.ErrInternal
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal

@@ -2458,3 +2458,21 @@ func (s *ContainerServer) inspect(id string, backup bool) (*pb.ContainerConfigs,
 	return configs, pid, nil
 }
 
+func (s *ContainerServer) inspectConfig(cli *client.Client, config *container.Config, ret *pb.ContainerConfigs) {
+	// if image tag exists, use the tag, if not use image id
+	if _, _, err := cli.ImageInspectWithRaw(context.Background(), config.Image); err == nil {
+		ret.Image = config.Image
+	}
+
+	if v, ok := config.Labels["KS_SCMC_DESC"]; ok {
+		ret.Desc = v
+	}
+
+	if v, ok := config.Labels["KS_SCMC_UUID"]; ok {
+		ret.Uuid = v
+	}
+
+	if len(config.Env) > 0 {
+		ret.Envs = make([]*pb.EnvVar, 0, len(config.Env))
+		for _, e := range config.Env {
+			parts := strings.SplitN(e, "=", 2)

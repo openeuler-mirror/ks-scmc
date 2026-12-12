@@ -1907,3 +1907,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 				}
 			}
 		}
+		log.Debugf("%v envs change, in.Envs: %+v, generated envs: %+v", inspectConfigs.ContainerId, in.Envs, envs)
+	}
+
+	/*
+		if !reflect.DeepEqual(inspectConfigs.Envs, in.Envs) {
+			change |= docker.EnvBit
+			for k, v := range in.Envs {
+				envs = append(envs, k+"="+v)
+				// 磁盘读写速度、磁盘读写频率
+				if k == "disk_wio" || k == "disk_rio" || k == "disk_rbw" || k == "disk_wbw" {
+					if err := docker.SetContainerDiskLimit(k, in.ContainerId, v); err != nil {
+						return nil, err
+					}
+				}
+			}
+			log.Debugf("%v envs change, %+v, %+v", inspectConfigs.ContainerId, in.Envs, envs)
+		}
+	*/

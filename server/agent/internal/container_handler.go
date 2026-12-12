@@ -3339,3 +3339,21 @@ func (*ContainerServer) LoadImage(in *pb.LoadRequest, stream pb.Container_LoadIm
 					},
 				})
 			}
+			log.Errorf("response resolve failed: %v", err)
+			return rpc.ErrInternal
+		}
+		if msg.Error != nil {
+			return stream.Send(&pb.LoadProgress{
+				Update: &pb.LoadProgress_Result{
+					Result: &pb.LoadResult{
+						Success: false,
+						Detail:  msg.Error.Message,
+					},
+				},
+			})
+		}
+		// 处理进度更新
+		if msg.Progress != nil {
+			currentPercent := calculatePercent(msg.Progress)
+			if currentPercent != lastPercent {
+				lastPercent = currentPercent

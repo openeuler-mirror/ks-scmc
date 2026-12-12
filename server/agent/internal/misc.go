@@ -20,64 +20,12 @@ func getCPUUsage(dur time.Duration) (float64, error) {
 	if err != nil {
 		return 0, err
 	}
+	if len(cpus) == 0 {
+		return 0, nil
+	}
 
 	sum := 0.0
 	for _, v := range cpus {
 		sum += v
 	}
-	return sum / 100.0, nil
-}
-
-type cpuUsage struct {
-	sync.RWMutex
-
-	usedCores float64
-	updatedAt time.Time
-}
-
-func (c *cpuUsage) update() error {
-	v, err := getCPUUsage(0)
-	if err != nil {
-		return err
-	}
-
-	c.Lock()
-	defer c.Unlock()
-
-	c.usedCores = v
-	c.updatedAt = time.Now()
-	return nil
-}
-
-func (c *cpuUsage) get() (float64, error) {
-	c.RLock()
-	usedCores, updatedAt := c.usedCores, c.updatedAt
-	c.RUnlock()
-
-	if time.Since(updatedAt) <= time.Second {
-		return usedCores, nil
-	}
-
-	log.Debugf("cpu usage data out-date, refresh")
-	return getCPUUsage(time.Microsecond * 500)
-}
-
-// 定期获取主机CPU使用率
-// 保证RPC请求主机使用率时返回较新的CPU使用率
-func CPUUsageProbe() {
-	for {
-		if err := globalCPUUsage.update(); err != nil {
-			log.Infof("update cpu usage err=%v", err)
-		}
-
-		time.Sleep(time.Second)
-	}
-}
-
-func numCPU() int {
-	c, err := cpu.Counts(true)
-	if err != nil {
-		return runtime.NumCPU()
-	}
-	return c
-}
+	used := sum / 100.0

@@ -48,3 +48,9 @@ gpg --batch --passphrase "$PASSPHRASE" --output "$SEC_KEY_FILE" --export-secret-
 # 第六步：输出结果提示
 echo -e "\n[SUCCESS] 操作完成！"
 echo "├── 公钥文件：$(realpath $PUB_KEY_FILE)"
+echo "├── 私钥文件：$(realpath $SEC_KEY_FILE)"
+echo "├── 密钥ID：$KEY_ID"
+echo -e "\n[⚠️  高危警告]："
+echo "1. 私钥使用空密码（--passphrase ''），任何人获取该私钥文件即可冒用签名！"
+echo "2. 私钥文件请严格限制权限（建议执行：chmod 600 $SEC_KEY_FILE）"
+echo "3. 该密钥仅适合测试，绝对禁止用于生产环境！"

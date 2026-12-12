@@ -9,3 +9,8 @@ import (
 	"scmc/model/warnlog"
 	pb "scmc/rpc/pb/logging"
 )
+
+type LoggingServer struct {
+	pb.UnimplementedLoggingServer
+}
+

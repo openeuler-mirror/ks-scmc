@@ -1595,3 +1595,21 @@ func (s *ContainerServer) parallelProcessing(operate string, contaienrIds []stri
 	for _, id := range contaienrIds {
 		wg.Add(1)
 		go func(containerID string) {
+			defer wg.Done()
+			var err error
+			if operate == "ContainerStop" {
+				err = cli.ContainerStop(context.Background(), containerID, &timeout)
+			} else if operate == "ContainerRestart" {
+				err = cli.ContainerRestart(context.Background(), containerID, &timeout)
+			} else {
+				log.Warnf("%v: id=%v ", operate, containerID)
+				return
+			}
+
+			if err != nil {
+				log.Warnf("%v: id=%v %v", operate, containerID, err)
+				var faileReason string
+				if s, _ := status.FromError(err); s != nil {
+					faileReason = s.Message()
+				}
+				lock.Lock()

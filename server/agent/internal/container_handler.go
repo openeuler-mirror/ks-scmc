@@ -2513,3 +2513,21 @@ func (s *ContainerServer) inspectNetwork(id string, backup bool, settings *types
 		var ipAddr string
 		if m.IPAMConfig != nil {
 			ipAddr = m.IPAMConfig.IPv4Address // 返回用户填的IP地址
+		}
+
+		if !backup && m.IPAddress != "" {
+			ipAddr = m.IPAddress // 非备份情况下，当用户没填IP地址，返回运行时IP
+		}
+
+		ret.Networks = append(ret.Networks, &pb.NetworkConfig{
+			Interface:   iface,
+			ContainerId: id,
+			IpAddress:   ipAddr,
+			IpPrefixLen: int32(m.IPPrefixLen),
+			MacAddress:  m.MacAddress,
+			Gateway:     m.Gateway,
+			NetWbw:      nwbw,
+			NetRbw:      nrbw,
+		})
+	}
+}

@@ -501,3 +501,8 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 	return nil
 }
 
+// resizeUpperImage 调整 upper 镜像文件大小
+func resizeUpperImage(containerID string, newSizeMB float64) error {
+	imageFile := GetUpperImageFilePath(containerID)
+	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
+		return fmt.Errorf("磁盘限制镜像文件不存在: %s", imageFile)

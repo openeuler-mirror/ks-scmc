@@ -26,3 +26,9 @@ graceful_exit() {
     log_info "Received termination signal, script exiting gracefully..."
     exit 0
 }
+trap graceful_exit SIGINT SIGTERM
+
+# 前置校验1：运行用户
+if [[ "$(whoami)" != "${REQUIRED_USER}" ]]; then
+    echo "Error: Script must be run as ${REQUIRED_USER} user!"
+    exit 1

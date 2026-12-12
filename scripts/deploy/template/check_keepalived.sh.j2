@@ -71,3 +71,8 @@ target_task() {
                     if systemctl stop "${SVC}"; then
                         log_info "${SVC} service stopped successfully"
                     else
+                        log_error "Failed to stop ${SVC} service"
+                    fi
+                fi                
+                NOIP_START_TIME=""
+                return

@@ -1099,3 +1099,22 @@ func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb
 	if in.Configs == nil {
 		return nil, rpc.ErrInvalidArgument
 	}
+
+	var netlog db.RuntimeLog
+	initRuntimeLog(&netlog, ctx, in.NodeId, in.Configs.Name, int64(logging.EVENT_TYPE_CREATE_CONTAINER))
+
+	// in.Configs.Ipcname = "testipc"
+	uuid := uuid.New().String()
+	cfgs := litedb.ContainerConfig{
+		UUID:           uuid,
+		ContainerName:  in.Configs.Name,
+		SecurityConfig: in.Configs.SecurityConfig,
+	}
+
+	if err := litedb.CreateContainerConfig(&cfgs); err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	in.Configs.Uuid = uuid
+	id, err := s.create(in.NodeId, in.Configs, &netlog)
+

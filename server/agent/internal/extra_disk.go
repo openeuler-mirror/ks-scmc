@@ -176,3 +176,9 @@ func EnsureExtraDiskImagesMountedForAll() {
 		if os.IsNotExist(err) {
 			return
 		}
+		log.Warnf("Read extra-disks base dir failed: %v", err)
+		return
+	}
+	for _, e := range entries {
+		if !e.IsDir() {
+			continue

@@ -45,3 +45,11 @@ func modifyInterface(configPath, newInterface string) error {
 	if err != nil {
 		return fmt.Errorf("打开文件失败: %v", err)
 	}
+	defer file.Close()
+
+	// 写入修改后的内容
+	_, err = file.WriteString(newContent)
+	if err != nil {
+		return fmt.Errorf("写入配置文件失败: %v", err)
+	}
+

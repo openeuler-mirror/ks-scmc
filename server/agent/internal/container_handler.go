@@ -2127,3 +2127,22 @@ func (s *ContainerServer) UpdateContainerVersion(ctx context.Context, in *pb.Upd
 }
 
 func (s *ContainerServer) updateNetwork(ctx context.Context, cli *client.Client, containerID string, networks []*pb.NetworkConfig, netlog *db.RuntimeLog) error {
+	if len(networks) == 0 {
+		return nil
+	}
+
+	info, err := cli.ContainerInspect(context.Background(), containerID)
+	if err != nil {
+		log.Warnf("ContainerInspect: %v", err)
+		return transDockerError(err)
+	}
+
+	var addNetworkLog []string // 添加网络日志
+	var delNetworkLog []string // 删除网络日志
+	var modNetworkLog []string // 修改网络日志
+
+	if info.NetworkSettings == nil {
+		for _, v := range networks {
+			dockerNetworkConnect(ctx, cli, containerID, v)
+			if v.IpAddress != "" {
+				addNetworkLog = append(addNetworkLog, v.IpAddress)

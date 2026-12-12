@@ -17,3 +17,8 @@ CREATE TABLE IF NOT EXISTS `runtime_audit_container_names` (
 
 CREATE INDEX IF NOT EXISTS `idx_runtime_audit_container_deleted`
   ON `runtime_audit_container_names` (`is_deleted`, `deleted_at`);
+
+CREATE TABLE IF NOT EXISTS `runtime_audit_image_targets` (
+  `image_id` integer NOT NULL,
+  `display` text NOT NULL DEFAULT '',
+  `is_deleted` integer NOT NULL DEFAULT 0,

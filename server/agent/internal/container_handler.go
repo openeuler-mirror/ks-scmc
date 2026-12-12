@@ -365,3 +365,21 @@ func (s *ContainerServer) List(ctx context.Context, in *pb.ListRequest) (*pb.Lis
 		return nil, rpc.ErrInternal
 	}
 
+	var reply pb.ListReply
+	for _, c := range containers {
+		if s.isIpcContainer(c.ID) || s.isContainerCreateByShell(c.ID) { // 过滤掉 IPC 容器 和 非客户创建的容器
+			continue
+		}
+
+		appCheckCtx, appCheckCancel := context.WithTimeout(context.Background(), 2*time.Second)
+		appScriptPresent := containerAppScriptPresent(appCheckCtx, cli, c.ID)
+		appCheckCancel()
+
+		info := pb.ContainerInfo{
+			Id:               c.ID,
+			Image:            c.Image,
+			ImageId:          c.ImageID,
+			Command:          c.Command,
+			State:            containerListStateOverride(c.ID, c.State),
+			Created:          c.Created,
+			Started:          containerStartedTime(ctx, cli, &c),

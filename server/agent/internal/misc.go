@@ -29,3 +29,34 @@ func getCPUUsage(dur time.Duration) (float64, error) {
 		sum += v
 	}
 	used := sum / 100.0
+	maxCores := float64(len(cpus))
+	if used < 0 {
+		used = 0
+	} else if used > maxCores {
+		used = maxCores
+	}
+	return used, nil
+}
+
+type cpuUsage struct {
+	sync.RWMutex
+
+	usedCores float64
+	updatedAt time.Time
+}
+
+func (c *cpuUsage) update() error {
+	v, err := getCPUUsage(0)
+	if err != nil {
+		return err
+	}
+
+	c.Lock()
+	defer c.Unlock()
+
+	c.usedCores = v
+	c.updatedAt = time.Now()
+	return nil
+}
+
+func (c *cpuUsage) get() (float64, error) {

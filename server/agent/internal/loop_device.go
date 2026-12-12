@@ -495,3 +495,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 		if err := detachLoopDevice(imageFile); err != nil {
 			log.Warnf("Detach loop device failed: %v", err)
 		}
+	}
+
+	log.Infof("Change loopback image size succeed, image size: %s (%.2f MB -> %.2f MB), used size %.2f MB", imageFile, fsTotalMB, newSizeMB, fsUsedMB)
+	return nil
+}
+

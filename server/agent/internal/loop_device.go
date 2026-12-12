@@ -408,3 +408,9 @@ func getFSSizeMBForMountOrImage(mountPoint, imageFile string) (totalMB, usedMB f
 	if t, u, err := getFSSizeMBByStatfs(mountPoint); err == nil {
 		return t, u, nil
 	}
+	loopDev, err := getLoopDeviceInfo(imageFile)
+	if err != nil {
+		return 0, 0, fmt.Errorf("获取 loop device 失败: %v", err)
+	}
+	if loopDev == "" {
+		return 0, 0, fmt.Errorf("未关联 loop device: %s", imageFile)

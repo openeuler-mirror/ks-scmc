@@ -90,3 +90,9 @@ server() {
 
 client() {
 	echo "生成客户端证书"
+	openssl genrsa -out client.key.rsa ${BITS}
+	openssl pkcs8 -topk8 -in client.key.rsa -out client.key -nocrypt
+	openssl req -new -key client.key -out client.csr -subj "${SUB_CLI}"
+	openssl x509 -req -CA ca.pem -CAkey ca.key -CAcreateserial -in client.csr \
+  		-out client.pem -extensions v3_req -extfile client.conf -days ${DAYS}
+}

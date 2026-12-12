@@ -316,3 +316,9 @@ func cleanupResizeResources(imageFile, mountPoint string, wasMounted, createdLoo
 	}
 	if createdLoop {
 		detachLoopDevice(imageFile)
+	}
+}
+
+// expandFilesystem 扩容文件系统
+func expandFilesystem(imageFile, loopDev string, newSizeMB float64) error {
+	cmd := exec.Command("truncate", "-s", fmt.Sprintf("%.0fM", newSizeMB), imageFile)

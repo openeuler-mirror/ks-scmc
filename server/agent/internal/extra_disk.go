@@ -228,3 +228,9 @@ func RemoveContainerExtraDisksData(containerUUID string) {
 		_ = os.Remove(img)
 	}
 	if err := os.RemoveAll(dir); err != nil {
+		log.Warnf("RemoveContainerExtraDisksData RemoveAll %s err=%v", dir, err)
+	}
+}
+
+// CleanupRemovedExtraDiskHostFiles 从配置中移除的额外盘：卸载宿主机挂载点、detach loop、删除 .img/.mnt
+func CleanupRemovedExtraDiskHostFiles(containerUUID string, newDisks, prevDisks []*pb.ContainerDisk) {

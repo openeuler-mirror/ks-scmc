@@ -78,3 +78,9 @@ func EnsureExtraDiskMounted(containerUUID string, diskName string, sizeMB float6
 		return "", err
 	}
 	return mountPoint, nil
+}
+
+// ResizeExtraDiskImage 离线调整已存在额外数据盘镜像大小（与根分区 UpdateContainerDiskLimit / resizeUpperImage 同源逻辑）。
+func ResizeExtraDiskImage(containerID, containerUUID, diskName string, newSizeMB float64) error {
+	if containerID == "" {
+		return fmt.Errorf("container id empty")

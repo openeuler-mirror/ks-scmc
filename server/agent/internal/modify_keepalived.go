@@ -21,3 +21,11 @@ func modifyInterface(configPath, newInterface string) error {
 
 	// 获取文件信息以确定读取缓冲区大小
 	fileInfo, err := file.Stat()
+	if err != nil {
+		return fmt.Errorf("获取文件信息失败: %v", err)
+	}
+
+	// 读取文件内容
+	content := make([]byte, fileInfo.Size())
+	_, err = file.Read(content)
+	if err != nil {

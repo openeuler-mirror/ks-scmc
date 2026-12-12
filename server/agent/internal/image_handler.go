@@ -78,3 +78,43 @@ func (s *ImageServer) ListDB(ctx context.Context, in *pb.ListDBRequest) (*pb.Lis
 	}
 
 	var reply pb.ListDBReply
+	for _, dbImage := range images {
+		imageInfo := &pb.ImageDBInfo{
+			Id:             dbImage.ID,
+			Name:           dbImage.Name,
+			Version:        dbImage.Version,
+			Description:    dbImage.Description,
+			VerifyStatus:   dbImage.VerifyStatus,
+			ApprovalStatus: dbImage.ApprovalStatus,
+			Size:           dbImage.FileSize,
+			UpdateAt:       dbImage.UpdatedAt,
+			RejectReason:   dbImage.RejectReason,
+			LoadStatus:     0,
+		}
+
+		imageKey := dbImage.Name + ":" + dbImage.Version
+		if _, exists := onlineImagesMap[imageKey]; exists {
+			imageInfo.LoadStatus = 1
+		}
+
+		reply.Images = append(reply.Images, imageInfo)
+	}
+
+	return &reply, nil
+}
+
+func (s *ImageServer) checkTagsExists(tags string) bool {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	reply, err := s.List(ctx, &pb.ListRequest{})
+	if err != nil {
+		return false
+	}
+
+	for _, i := range reply.Images {
+		existTags := i.Name
+		if existTags == tags {
+			return true
+		}
+	}
+	return false

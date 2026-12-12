@@ -1485,3 +1485,21 @@ func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.S
 			case litedb.DiskResizeTaskStatusPending, litedb.DiskResizeTaskStatusRunning:
 				// 有正在执行或待执行的任务，提示等待
 				failReason = "后台正在更改磁盘大小限制，请稍后"
+			case litedb.DiskResizeTaskStatusFailed:
+				// 失败的任务，提示人工介入并给出失败原因
+				errorMsg := task.ErrorMessage
+				if errorMsg == "" {
+					errorMsg = "未知错误"
+				}
+				failReason = fmt.Sprintf("上次磁盘调整任务失败，请人工介入处理。失败原因: %s", errorMsg)
+			case litedb.DiskResizeTaskStatusCompleted:
+				// 已完成的任务不影响启动，但应该已经被删除了
+				// 如果还存在，删除它
+				_ = litedb.DeleteDiskResizeTask(task.ID)
+			}
+			if failReason != "" {
+				log.Warnf("Container start blocked: container=%v reason=%s", id, failReason)
+				reply.FailInfos = append(reply.FailInfos, &pb.ContainerFailInfo{
+					ContainerId: id,
+					FailReason:  failReason,
+				})

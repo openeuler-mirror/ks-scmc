@@ -123,3 +123,11 @@ func parseInterface(configPath string) (string, error) {
 		}
 	}
 
+	// 检查scanner是否出错
+	if err := scanner.Err(); err != nil {
+		return "", fmt.Errorf("读取配置文件失败: %w", err)
+	}
+
+	// 未找到interface配置
+	return "", fmt.Errorf("未找到interface配置")
+}

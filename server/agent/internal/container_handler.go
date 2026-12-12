@@ -1173,3 +1173,21 @@ func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb
 			outCfg.Config.Disks = toOutDiskConfigs(in.Configs.Disks)
 			litedb.UpdateContainerOutConfig(outCfg)
 		}
+
+		if len(in.Configs.Disks) > 0 {
+			if err := applyExtraDiskBlkioLimits(id, uuid, in.Configs.Disks, nil); err != nil {
+				log.Warnf("applyExtraDiskBlkioLimits at create container=%s err=%v", id, err)
+			}
+		}
+	}
+
+	if err == nil && netlog.Detail != "" {
+		runtimeLogChan <- &netlog
+	}
+
+	// 网络限速配置
+	litedb.DelNetworkLimit(id)
+	for _, ifs := range in.Configs.Networks {
+		data := &litedb.NetworkLimit{
+			ContainerID:         id,
+			DockerInterfaceName: ifs.Interface,

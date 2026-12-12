@@ -1779,3 +1779,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 
 	cfgs, err := litedb.GetContainerConfig(in.ContainerId)
 	if err != nil {
+		log.Infof("GetContainerConfig err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	var netlog db.RuntimeLog
+	initRuntimeLog(&netlog, ctx, in.NodeId, cfgs.ContainerName, int64(logging.EVENT_TYPE_UPDATE_CONTAINER))
+
+	for _, v := range in.Networks {
+		if err := checkNetworkInfo(v.Interface, in.ContainerId, &v.IpAddress, int(v.IpPrefixLen)); err != nil {
+			return nil, err
+		}
+		// 支持网络限速配置
+		data, err := litedb.GetNetworkLimitByNic(in.ContainerId, v.Interface)
+		if err != nil { // 没有找到
+			data = &litedb.NetworkLimit{
+				ContainerID:         in.ContainerId,
+				DockerInterfaceName: v.Interface,
+				NetWbw:              v.NetWbw,

@@ -494,3 +494,21 @@ func (s *ContainerServer) getContainerIps(curContainerId string) ([]string, erro
 		// 提取主网络 IP
 		networkSettings := inspect.NetworkSettings
 		if networkSettings != nil {
+			for _, network := range networkSettings.Networks {
+				if network.IPAddress != "" {
+					result = append(result, network.IPAddress)
+					break
+				}
+			}
+		}
+	}
+
+	return result, nil
+}
+
+// defaultDiskLimitMB 默认磁盘限制大小（5GB，对应单位 MB）
+const defaultDiskLimitMB = 5 * 1024.0
+
+// maxDiskLimitMB 最大磁盘限制大小（1000GB，对应单位 MB）
+const maxDiskLimitMB = 1000 * 1024.0
+

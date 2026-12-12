@@ -2219,3 +2219,21 @@ func (s *ContainerServer) remove(cli *client.Client, containerID string, force b
 		}
 		cli = c
 	}
+
+	configs, _, err := s.inspect(containerID, false)
+	if err != nil {
+		log.Warnf("inspect container=%v err=%v", containerID, err)
+		return err
+	}
+
+	if !force && configs.Status == "running" {
+		return rpc.ErrRemoveContainerWhenRunning
+	}
+
+	opts := types.ContainerRemoveOptions{RemoveVolumes: true, Force: force}
+	if err := cli.ContainerRemove(context.Background(), containerID, opts); err != nil {
+		log.Warnf("ContainerRemove: id=%v %v", containerID, err)
+		return rpc.ErrInternal
+	}
+
+	if err := kysec.CleanFileAccess(containerID); err != nil {

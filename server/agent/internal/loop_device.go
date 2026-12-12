@@ -616,3 +616,9 @@ func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
 
 	totalMB = float64(totalBytes) / (1024 * 1024)
 	usedMB = float64(usedBytes) / (1024 * 1024)
+	return totalMB, usedMB, nil
+}
+
+// setupContainerDiskLimit 为容器设置磁盘大小限制
+// 核心流程:
+// 1. truncate -s 10G upper.img

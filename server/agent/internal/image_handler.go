@@ -237,3 +237,43 @@ func (s *ImageServer) AgentSync(ctx context.Context, in *pb.AgentSyncRequest) (*
 			defer resp.Close()
 
 			var respString string
+			for {
+				data := make([]byte, 4096)
+				n, err := resp.Read(data)
+				if err == io.EOF {
+					break
+				}
+				respString += string(data[:n])
+			}
+			log.Infof("Imported image ID: %s ", respString)
+			re := regexp.MustCompile(`sha256:([a-f0-9]+)`)
+			match := re.FindStringSubmatch(respString)
+			if len(match) > 1 {
+				id = match[1]
+			}
+			log.Infof("Imported image ID: %s ", id)
+		} else {
+			imgf, err := os.Open(path)
+			if err != nil {
+				log.Errorf("open image file '%s': %v", path, err)
+				return
+			}
+			defer imgf.Close()
+			if _, err := cli.ImageLoad(bg, imgf, true); err != nil {
+				log.Errorf("load image file '%s': %v", path, err)
+				return
+			}
+		}
+
+		if err := cli.ImageTag(bg, id, tag); err != nil {
+			log.Errorf("tag image '%s' to '%s': %v", id, tag, err)
+		}
+		log.Infof("load image file=%s id=%s tag=%s OK", path, id, tag)
+	}
+
+	for _, i := range in.ToLoad {
+		loadImage(i.Path, i.ImageId, i.Tag)
+	}
+
+	return &pb.AgentSyncReply{}, nil
+}

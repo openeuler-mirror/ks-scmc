@@ -37,3 +37,9 @@ fi
 # 第四步：导出公钥（ASCII armor格式，便于传输/保存）
 echo "[INFO] 导出公钥到 $PUB_KEY_FILE..."
 #gpg --armor --export "$KEY_ID" > "$PUB_KEY_FILE"
+gpg --output "$PUB_KEY_FILE" --export "$KEY_ID" 
+
+
+# 第五步：导出私钥（空密码无需交互，同样ASCII格式）
+echo "[INFO] 导出私钥到 $SEC_KEY_FILE..."
+#gpg --batch --passphrase "$PASSPHRASE" --armor --export-secret-keys "$KEY_ID" > "$SEC_KEY_FILE"

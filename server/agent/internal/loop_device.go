@@ -622,3 +622,9 @@ func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
 // setupContainerDiskLimit 为容器设置磁盘大小限制
 // 核心流程:
 // 1. truncate -s 10G upper.img
+// 2. mkfs.ext4 -F upper.img
+// 3. 将 upper.img 通过 loop device 挂载到 mnt_point 目录
+// 4. 在 mnt_point 目录里创建 diff 和 work 目录
+// 5. 将容器的 upper_dir 的 diff 和 work 目录软链接到 loop device 里的 diff 和 work
+func setupContainerDiskLimit(containerID string, sizeMB float64) error {
+	// 获取容器的 overlayfs upper 层路径

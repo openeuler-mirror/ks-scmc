@@ -67,3 +67,9 @@ func getLoopDevices(imageFile string) ([]string, error) {
 	if err != nil {
 		// 如果没有找到 loop device，返回空字符串
 		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("查询 loop device 失败: %v", err)
+	}
+
+	outputStr := strings.TrimSpace(string(output))

@@ -90,3 +90,9 @@ func ResizeExtraDiskImage(containerID, containerUUID, diskName string, newSizeMB
 		return fmt.Errorf("获取 Docker 客户端失败: %v", err)
 	}
 	info, err := cli.ContainerInspect(context.Background(), containerID)
+	if err != nil {
+		return fmt.Errorf("获取容器信息失败: %v", err)
+	}
+	if info.State != nil && info.State.Running {
+		return fmt.Errorf("容器正在运行中，无法修改额外磁盘大小")
+	}

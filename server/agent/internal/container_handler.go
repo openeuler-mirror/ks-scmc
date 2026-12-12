@@ -2017,3 +2017,22 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 			if err := cli.ContainerStart(context.Background(), in.ContainerId, types.ContainerStartOptions{}); err != nil {
 				log.Warnf("start id=%v %v", in.ContainerId, err)
 			}
+			if err := cli.ContainerStop(context.Background(), in.ContainerId, &timeout); err != nil {
+				log.Warnf("stop id=%v %v", in.ContainerId, err)
+			}
+		} else {
+			// 磁盘创建/修改要求离线：此处不做 start/stop，仅在下次用户主动启动时生效
+		}
+		log.Infof("modify %v end, change:%v", in.ContainerId, change)
+	}
+
+	s.disklimit(cfgs.ContainerName, in)
+
+	newDisksForBlkio := in.Disks
+	if newDisksForBlkio == nil {
+		newDisksForBlkio = []*pb.ContainerDisk{}
+	}
+	// 有 disks 请求时合并 blkio；挂载变更且曾配置过额外盘时也要跑（例如删光额外盘须从 cgroup 去掉 loop 条目）
+	if len(newDisksForBlkio) > 0 || (change&docker.MountBit != 0 && len(inspectConfigs.Disks) > 0) {
+		if err := applyExtraDiskBlkioLimits(in.ContainerId, inspectConfigs.Uuid, newDisksForBlkio, inspectConfigs.Disks); err != nil {
+			log.Warnf("applyExtraDiskBlkioLimits container=%s err=%v", in.ContainerId, err)

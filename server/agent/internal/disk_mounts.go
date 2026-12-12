@@ -95,3 +95,9 @@ func mountsFromDisks(containerUUID string, disks []*pb.ContainerDisk) ([]*pb.Mou
 	}
 	out := make([]*pb.Mount, 0, len(disks))
 	for _, d := range disks {
+		if d == nil {
+			continue
+		}
+		name := strings.TrimSpace(d.Name)
+		mp := strings.TrimSpace(d.MountPoint)
+		if name == "" || mp == "" {

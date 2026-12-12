@@ -415,3 +415,35 @@ func UnionNetworkRules(arr1, arr2 []*litedb.NetworkRule) ([]*litedb.NetworkRule,
 					merged = append(merged, newRule)
 				}
 			}
+		}
+	}
+
+	return merged, nil
+}
+
+// --- IP地址处理逻辑 ---
+func parseCIDR(addr string) (*net.IPNet, error) {
+	if !strings.Contains(addr, "/") { // 处理单IP地址
+		addr += "/32" // IPv4掩码
+	}
+	_, ipNet, err := net.ParseCIDR(addr)
+	return ipNet, err
+}
+
+// 获取IP网段交集
+func getCommonIPNet(addr1, addr2 string) (*net.IPNet, bool) {
+	ipNet1, err1 := parseCIDR(addr1)
+	ipNet2, err2 := parseCIDR(addr2)
+	if err1 != nil || err2 != nil {
+		return nil, false
+	}
+
+	// 检查包含关系
+	if ipNet1.Contains(ipNet2.IP) && ipNet2.Contains(ipNet1.IP) {
+		return ipNet1, true // 等价网段
+	} else if ipNet1.Contains(ipNet2.IP) {
+		return ipNet2, true // ipNet2是子网
+	} else if ipNet2.Contains(ipNet1.IP) {
+		return ipNet1, true // ipNet1是子网
+	}
+	return nil, false

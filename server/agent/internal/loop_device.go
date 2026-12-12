@@ -327,3 +327,9 @@ func expandFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 		log.Errorf("Change image disk size failed: cmd=truncate -s %.0fM %s err=%v output=%s", newSizeMB, imageFile, err, string(output))
 		return fmt.Errorf("调整磁盘限制文件大小失败: %v, output: %s", err, string(output))
 	}
+
+	// 通知内核重新读取 loop 设备大小，否则 resize2fs 仍然看到旧的设备容量
+	cmd = exec.Command("losetup", "-c", loopDev)
+	output, err = cmd.CombinedOutput()
+	if err != nil {
+		log.Errorf("Refresh loop device size failed: cmd=losetup -c %s err=%v output=%s", loopDev, err, string(output))

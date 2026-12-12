@@ -251,3 +251,9 @@ func CleanupRemovedExtraDiskHostFiles(containerUUID string, newDisks, prevDisks 
 		}
 		san := sanitizeExtraDiskName(d.Name)
 		if _, ok := kept[san]; ok {
+			continue
+		}
+		mp := GetExtraDiskMountPoint(containerUUID, d.Name)
+		img := GetExtraDiskImageFilePath(containerUUID, d.Name)
+		if ok, _ := isMountPoint(mp); ok {
+			if err := unmountUpperImage(mp); err != nil {

@@ -3027,3 +3027,21 @@ func (*ContainerServer) ExportBackup(in *pb.ExportBackupRequest, stream pb.Conta
 }
 
 func (*ContainerServer) InspectBackup(ctx context.Context, in *pb.InspectBackupRequest) (*pb.InspectBackupReply, error) {
+	b, err := litedb.QueryContainerBackupByID(in.BackupId)
+	if err != nil {
+		log.Warnf("GetContainerConfigs err=%v", err)
+		return nil, rpc.ErrInternal
+
+	}
+
+	var reply pb.InspectBackupReply
+	reply.Backup = &pb.ContainerBackup{
+		Id:         b.ID,
+		Uuid:       b.UUID,
+		BackupName: b.BackupName,
+		BackupDesc: b.BackupDesc,
+		ImageRef:   b.ImageRef,
+		ImageSize:  b.ImageSize,
+		Status:     int64(b.Status),
+		CreatedAt:  b.CreatedAt,
+	}

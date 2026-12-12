@@ -578,3 +578,42 @@ func insertAndDeleteLines(parentNic string, filePath string, startStr, endStr st
 			endIndex = i
 			break // 找到结束索引后退出循环
 		}
+		if strings.Contains(line, "ip addr add") {
+			ipaddrInfo = line
+		}
+	}
+
+	// 删除添加的 Iptables 信息
+	if len(ipaddrInfo) > 0 {
+		deleteIptablesInfo(ipaddrInfo, parentNic)
+	}
+
+	// 检查是否找到了开始和结束的行
+	if startIndex == -1 || endIndex == -1 {
+		// 如果没有找到开始或结束标记，只插入新内容到文件末尾
+		lines = append(lines, newContents...)
+	} else {
+		// 删除指定行之间的内容，包括开始和结束行，并插入新内容
+		lines = append(lines[:startIndex], append(newContents, lines[endIndex+1:]...)...)
+	}
+
+	targetSubstr := strings.ToLower("keepalived") // 目标子串统一转为小写
+	var nonKeepalived []string
+	var keepalivedItems []string
+
+	for _, item := range lines {
+		if strings.Contains(strings.ToLower(item), targetSubstr) {
+			keepalivedItems = append(keepalivedItems, item)
+		} else {
+			nonKeepalived = append(nonKeepalived, item)
+		}
+	}
+
+	lines = append(nonKeepalived, keepalivedItems...)
+
+	// 写回文件
+	err = writeLines(filePath, lines)
+	if err != nil {
+		return fmt.Errorf("failed to write file %s:%v", filePath, err)
+	}
+

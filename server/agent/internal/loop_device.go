@@ -518,3 +518,9 @@ func ensureLoopDevice(imageFile string) (string, bool, error) {
 	loopDev, err := getLoopDeviceInfo(imageFile)
 	if err != nil {
 		return "", false, err
+	}
+	if loopDev != "" {
+		return loopDev, false, nil
+	}
+
+	// 没有关联，则创建新的 loop device

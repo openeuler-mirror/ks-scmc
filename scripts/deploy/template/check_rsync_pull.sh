@@ -20,3 +20,9 @@ image_path() {
     local docker_img_path
     docker_img_path=$(awk -F'[=\t ]+' '/^image-dir/ {gsub(/"/, "", $2); print $2; exit}' "${SCMC_CONFIG_PATH}")
 
+
+    # 非空校验与合法性校验
+    if [ -z "${docker_img_path}" ]; then
+        log_print "获取本地image path失败：未在${SCMC_CONFIG_PATH}中找到有效image-dir配置" "ERROR"
+        exit 1
+    fi

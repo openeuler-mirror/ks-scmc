@@ -1154,3 +1154,22 @@ func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb
 						DiskRbw:   r,
 						DiskWbw:   w,
 						DiskLimit: diskLimit,
+						IpcName:   in.Configs.Ipcname,
+						IpcID:     ipcID,
+						Disks:     toOutDiskConfigs(in.Configs.Disks),
+						AppRun:    in.Configs.GetMiscConfig().GetAppRun(),
+					},
+				}
+				litedb.CreateContainerOutConfig(outCfg)
+				go s.appEntrySync(outCfg.Config.AppRun, in.Configs.Name)
+			}
+		} else {
+			outCfg.ContainerID = id
+			outCfg.Config.DiskWbw = w
+			outCfg.Config.DiskRbw = r
+			outCfg.Config.DiskLimit = diskLimit
+			outCfg.Config.IpcName = in.Configs.Ipcname
+			outCfg.Config.IpcID = ipcID
+			outCfg.Config.Disks = toOutDiskConfigs(in.Configs.Disks)
+			litedb.UpdateContainerOutConfig(outCfg)
+		}

@@ -2256,3 +2256,21 @@ func (s *ContainerServer) remove(cli *client.Client, containerID string, force b
 
 	// 清理容器的磁盘大小限制（loop device）
 	if err := removeContainerDiskLimit(containerID); err != nil {
+		log.Warnf("RemoveContainerDiskLimit container=%v err=%v", containerID, err)
+	}
+
+	uuid := strings.TrimSpace(configs.Uuid)
+	if uuid == "" {
+		if cc, err := litedb.GetContainerConfig(containerID); err == nil && cc != nil {
+			uuid = strings.TrimSpace(cc.UUID)
+		}
+	}
+	RemoveContainerExtraDisksData(uuid)
+
+	// 清理容器的磁盘调整任务
+	if err := litedb.DeleteDiskResizeTaskByContainerID(containerID); err != nil {
+		log.Warnf("DeleteDiskResizeTaskByContainerID container=%v err=%v", containerID, err)
+	}
+
+	if delapp { // 更新容器版本的时候不能删
+		appEntry, err := litedb.ListAppEntry(containerID)

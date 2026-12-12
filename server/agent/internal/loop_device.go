@@ -662,3 +662,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 		return fmt.Errorf("创建磁盘镜像配置目录失败: %v", err)
 	}
 
+	// 删除原有的 diff 和 work 目录（如果存在），准备创建软链接
+	upperDiffDir := upperDir
+	upperWorkDir := filepath.Join(upperDir, "../work")
+
+	// 强制删除，确保目录完全删除
+	if err := os.RemoveAll(upperDiffDir); err != nil {

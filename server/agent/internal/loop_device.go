@@ -697,3 +697,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 // removeContainerDiskLimit 移除容器的磁盘大小限制
 func removeContainerDiskLimit(containerID string) error {
 	imageFile := GetUpperImageFilePath(containerID)
+	mountPoint := GetUpperImageMountPoint(containerID)
+
+	// 检查文件是否存在
+	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
+		// 文件不存在，说明没有设置磁盘限制
+		return nil

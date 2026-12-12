@@ -9,3 +9,9 @@ SCMC_CONFIG_PATH="/etc/ks-scmc/server.toml"
 
 # 统一日志函数：实时获取时间，确保时效性和格式统一
 log_print() {
+    local log_content="$1"
+    local current_time=$(date "+%F  %H:%M:%S")  # 每次日志都获取当前时间
+    printf 'Time: %s\t %s\n' "${current_time}" "${log_content}" >> "${LOG_FILE}"
+}
+
+# 动态提取镜像路径函数

@@ -2403,3 +2403,21 @@ func (s *ContainerServer) inspect(id string, backup bool) (*pb.ContainerConfigs,
 	} else {
 		w = outCfg.Config.DiskWbw
 		r = outCfg.Config.DiskRbw
+		AppRun = outCfg.Config.AppRun
+		disks = fromOutDiskConfigs(outCfg.Config.Disks)
+	}
+
+	if info.HostConfig != nil {
+		configs.RestartPolicy = &pb.RestartPolicy{
+			Name:     info.HostConfig.RestartPolicy.Name,
+			MaxRetry: int32(info.HostConfig.RestartPolicy.MaximumRetryCount),
+		}
+
+		configs.ResourceLimit = &pb.ResourceLimit{
+			CpuLimit:        float64(info.HostConfig.Resources.NanoCPUs) / 1e9,
+			CpuPrio:         fromCPUShares(info.HostConfig.Resources.CPUShares),
+			DiskPrio:        fromBlkioWeight(info.HostConfig.Resources.BlkioWeight),
+			MemoryLimit:     float64(info.HostConfig.Resources.Memory) / megaBytes,
+			MemorySoftLimit: float64(info.HostConfig.Resources.MemoryReservation) / megaBytes,
+			DiskWbw:         w,
+			DiskRbw:         r,

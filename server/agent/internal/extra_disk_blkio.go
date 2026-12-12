@@ -31,3 +31,9 @@ func loopDeviceMajorMinorKey(loopDevPath string) (string, error) {
 	return fmt.Sprintf("%d:%d", maj, min), nil
 }
 
+func extraDiskLoopDeviceKey(containerUUID, diskName string) (string, error) {
+	img := GetExtraDiskImageFilePath(containerUUID, diskName)
+	loopDev, err := getLoopDeviceInfo(img)
+	if err != nil || loopDev == "" {
+		return "", err
+	}

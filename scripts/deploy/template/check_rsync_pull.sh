@@ -37,3 +37,9 @@ init_log() {
     if [ ! -d "${LOG_PATH}" ]; then
         mkdir -p "${LOG_PATH}"
         chmod 755 "${LOG_PATH}"  # 明确目录权限，仅所有者可写
+    fi
+
+    if [ ! -f "${LOG_FILE}" ]; then
+        touch "${LOG_FILE}"
+        chmod 644 "${LOG_FILE}"  # 安全权限：所有者读写，其他仅可读，移除777
+    fi

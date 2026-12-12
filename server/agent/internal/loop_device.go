@@ -322,3 +322,8 @@ func cleanupResizeResources(imageFile, mountPoint string, wasMounted, createdLoo
 // expandFilesystem 扩容文件系统
 func expandFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 	cmd := exec.Command("truncate", "-s", fmt.Sprintf("%.0fM", newSizeMB), imageFile)
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		log.Errorf("Change image disk size failed: cmd=truncate -s %.0fM %s err=%v output=%s", newSizeMB, imageFile, err, string(output))
+		return fmt.Errorf("调整磁盘限制文件大小失败: %v, output: %s", err, string(output))
+	}

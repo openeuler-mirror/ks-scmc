@@ -1393,3 +1393,21 @@ func (s *ContainerServer) setContainerXauthInfo(display, username, containerID, 
 
 	log.Warnf("xauthFilePath = %s", xauthFilePath)
 
+	cmd := exec.Command("sudo", append([]string{"xauth"}, cmdArgs...)...)
+	cmd.Env = append(os.Environ(), fmt.Sprintf("DISPLAY=%s", display))
+	if output, err := cmd.Output(); err != nil {
+		log.Warnf("Run xauth err: %v, cmd: %v, output=%q", err, cmd, string(output))
+		return "", err
+	}
+
+	return xauthFilePath, nil
+}
+
+// 这里只能是容器名，不能是容器ID
+// do.sh 不存在，就判断app.sh 是否存在
+func (s *ContainerServer) ExecSSHAccessContainerGUI(containerID, containerName, scriptPath string) {
+	if !s.CheckFileInContainer(containerID, scriptPath) {
+		log.Warnf("container: %s, File: %s not exist!", containerName, scriptPath)
+		return
+	}
+

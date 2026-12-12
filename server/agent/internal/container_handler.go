@@ -1852,3 +1852,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 		return nil, transDockerError(err)
 	}
 
+	if len(body.Warnings) > 0 {
+		log.Infof("ContainerUpdate result warnings: %v", body.Warnings)
+	}
+
+	s.updateNetwork(ctx, cli, in.ContainerId, in.Networks, &netlog)
+
+	// 若容器已有镜像携带的 binary_hashes，而本次更新请求未携带该字段，则进行继承，避免后续安全配置更新丢失 binary_hashes。
+	if cfgs.SecurityConfig != nil && len(cfgs.SecurityConfig.ImageBinaryHashes) > 0 {
+		if in.SecurityConfig == nil || len(in.SecurityConfig.ImageBinaryHashes) == 0 {
+			if in.SecurityConfig == nil {
+				in.SecurityConfig = &pb.SecurityConfig{}
+			}
+			if in.SecurityConfig.ImageBinaryHashes == nil {
+				in.SecurityConfig.ImageBinaryHashes = make(map[string]string, len(cfgs.SecurityConfig.ImageBinaryHashes))
+			}
+			for k, v := range cfgs.SecurityConfig.ImageBinaryHashes {
+				// 只在调用方未显式覆盖该 key 时继承
+				if _, exists := in.SecurityConfig.ImageBinaryHashes[k]; !exists {

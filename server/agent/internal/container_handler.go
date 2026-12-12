@@ -3192,3 +3192,21 @@ func (*ContainerServer) RunAppEntry(ctx context.Context, in *pb.RunAppEntryReque
 	if err := cli.ContainerExecStart(ctx, idRes.ID, types.ExecStartCheck{
 		Detach: true,
 		Tty:    false,
+	}); err != nil {
+		log.Warnf("ContainerExecStart err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	app.IDResponse = idRes.ID
+	if err := litedb.UpdateAppEntry(app); err != nil {
+		log.Warnf("litedb.UpdateAppEntry err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	return &pb.RunAppEntryReply{}, nil
+}
+
+func (*ContainerServer) KillAppEntry(ctx context.Context, in *pb.KillAppEntryRequest) (*pb.KillAppEntryReply, error) {
+	app, err := litedb.GetAppEntryByID(in.AppId)
+	if err != nil {
+		log.Warnf("litedb.GetAppEntryByID err=%v", err)

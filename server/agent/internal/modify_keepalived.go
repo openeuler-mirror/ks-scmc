@@ -201,3 +201,11 @@ func ModifyInterface(newInterface string) {
 		} else {
 			log.Warnf("Get  unicast_src_ip  err: %v", err)
 		}
+	*/
+
+	err := modifyInterface(configPath, newInterface)
+	if err != nil {
+		log.Warnf("modify keepalived config err: %v", err)
+	}
+}
+

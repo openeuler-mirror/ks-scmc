@@ -114,3 +114,42 @@ func (s *NetworkServer) listDockerIfaces(ctx context.Context) ([]*pb.NetworkInte
 			IsUp:      true,
 		})
 	}
+
+	return ifaces, nil
+}
+
+func (s *NetworkServer) ifaceGateway(name string) (string, error) {
+	link, err := netlink.LinkByName(name)
+	if err != nil {
+		log.Infof("netlink.LinkByName(%s) err=%v", name, err)
+		return "", err
+	}
+
+	routes, err := netlink.RouteList(link, netlink.FAMILY_V4)
+	if err != nil {
+		log.Infof("link=%s netlink.RouteList %v", name, err)
+		return "", err
+	}
+
+	var gw string
+	for _, r := range routes {
+		if r.Gw != nil {
+			gw = r.Gw.String()
+		}
+	}
+	if gw == "" {
+		gw = "0.0.0.0"
+	}
+	return gw, nil
+}
+
+func (s *NetworkServer) listPhysicalIfaces() ([]*pb.NetworkInterface, error) {
+	ifs, err := net.Interfaces()
+	if err != nil {
+		log.Warnf("net.Interface err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	ifaces := make([]*pb.NetworkInterface, 0, len(ifs))
+	for _, i := range ifs {
+		log.Tracef("Network interface %+v", i)

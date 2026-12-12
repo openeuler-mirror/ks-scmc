@@ -732,3 +732,8 @@ func removeContainerDiskLimit(containerID string) error {
 	if _, err := os.Stat(mountPoint); err == nil {
 		if isMounted, _ := isMountPoint(mountPoint); isMounted {
 			if err := unmountUpperImage(mountPoint); err != nil {
+				log.Warnf("Unmount failed: %v", err)
+			}
+		}
+		// 删除挂载点目录
+		os.RemoveAll(mountPoint)

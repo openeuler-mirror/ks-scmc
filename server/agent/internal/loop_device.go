@@ -668,3 +668,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 
 	// 强制删除，确保目录完全删除
 	if err := os.RemoveAll(upperDiffDir); err != nil {
+		log.Warnf("Delete image diff file failed: %v", err)
+	}
+	if err := os.RemoveAll(upperWorkDir); err != nil {
+		log.Warnf("Delete image upper file failed: %v", err)
+	}
+

@@ -472,3 +472,8 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 
 	if newSizeMB > fsTotalMB {
 		if err := expandFilesystem(imageFile, loopDev, newSizeMB); err != nil {
+			cleanupResizeResources(imageFile, mountPoint, wasMounted, createdLoop)
+			return err
+		}
+	} else {
+		if err := shrinkFilesystem(imageFile, loopDev, newSizeMB); err != nil {

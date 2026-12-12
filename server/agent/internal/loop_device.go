@@ -587,3 +587,9 @@ func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
 
 	var blockSize, blockCount, freeBlocks int64
 	scanner := bufio.NewScanner(bytes.NewReader(output))
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if strings.HasPrefix(line, "Block size:") {
+			fmt.Sscanf(line, "Block size: %d", &blockSize)
+		} else if strings.HasPrefix(line, "Block count:") {
+			fmt.Sscanf(line, "Block count: %d", &blockCount)

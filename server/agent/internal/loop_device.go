@@ -570,3 +570,9 @@ func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error)
 	totalBytes := stat.Blocks * blockSize
 	usedBytes := (stat.Blocks - stat.Bavail) * blockSize
 	const mb = 1024 * 1024
+	totalMB = float64(totalBytes) / mb
+	usedMB = float64(usedBytes) / mb
+	return totalMB, usedMB, nil
+}
+
+// getExt4FSSizeMB 通过 dumpe2fs 读取 ext4 设备的总大小和已用空间（单位：MB）。

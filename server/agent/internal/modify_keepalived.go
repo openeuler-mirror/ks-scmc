@@ -29,3 +29,11 @@ func modifyInterface(configPath, newInterface string) error {
 	content := make([]byte, fileInfo.Size())
 	_, err = file.Read(content)
 	if err != nil {
+		return fmt.Errorf("读取配置文件失败: %v", err)
+	}
+
+	// 正则匹配 vrrp_instance VI_1 块中的 interface 行
+	re := regexp.MustCompile(`(vrrp_instance VI_1\s*\{\s*.*?interface\s+)\S+`)
+	newContent := re.ReplaceAllStringFunc(string(content), func(match string) string {
+		// 替换interface后的旧值为新值
+		return regexp.MustCompile(`interface\s+\S+`).ReplaceAllString(match, "interface "+newInterface)

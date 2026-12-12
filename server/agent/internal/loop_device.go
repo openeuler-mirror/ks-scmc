@@ -391,3 +391,9 @@ func shrinkFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 	output, err = cmd.CombinedOutput()
 	if err != nil {
 		log.Errorf("Shrink file system failed: cmd=resize2fs %s %.0fM err=%v output=%s", loopDev, newSizeMB, err, string(output))
+		return fmt.Errorf("收缩文件系统大小失败: %v, output: %s", err, string(output))
+	}
+
+	cmd = exec.Command("truncate", "-s", fmt.Sprintf("%.0fM", newSizeMB), imageFile)
+	output, err = cmd.CombinedOutput()
+	if err != nil {

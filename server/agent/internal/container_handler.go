@@ -218,3 +218,22 @@ func (s *ContainerServer) isIpcContainer(id string) bool {
 	return true
 }
 
+// 容器记录不再数据库中不展示
+func (s *ContainerServer) isContainerCreateByShell(id string) bool {
+	_, err := litedb.GetContainerConfig(id)
+	if err != nil { // 不存在数据库记录，说明非我们客户端创建
+		return true
+	}
+	return false
+}
+
+func (s *ContainerServer) appEntrySync(app_run bool, name string) {
+	nodes, err := db.ListNodes()
+	if err != nil {
+		return
+	}
+
+	for _, node := range nodes {
+		sync := pb.SyncAppEntryRequest{
+			AppRun: app_run,
+			Name:   name,

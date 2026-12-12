@@ -258,3 +258,9 @@ func EnsureDiskLimitMountedForAll() {
 		}
 		log.Warnf("Read upper-images dir failed: %v", err)
 		return
+	}
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".img") {
+			continue
+		}
+		containerID := strings.TrimSuffix(e.Name(), ".img")

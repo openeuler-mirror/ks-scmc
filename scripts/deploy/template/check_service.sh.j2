@@ -9,3 +9,8 @@ KEEPALIVED_CONF="/etc/keepalived/keepalived.conf"
 # check LOG_PATH, LOG_FILE
 if [ ! -d ${LOG_PATH} ]; then
 	mkdir -p ${LOG_PATH}
+fi
+
+if [ ! -f ${LOG_FILE} ]; then
+	touch ${LOG_FILE}
+	chmod 777 ${LOG_FILE}

@@ -199,3 +199,9 @@ func RemoveContainerExtraDisksData(containerUUID string) {
 	dir := getExtraDiskDir(containerUUID)
 	if _, err := os.Stat(dir); os.IsNotExist(err) {
 		return
+	}
+	entries, err := ioutil.ReadDir(dir)
+	if err != nil {
+		log.Warnf("RemoveContainerExtraDisksData read dir=%s err=%v", dir, err)
+		return
+	}

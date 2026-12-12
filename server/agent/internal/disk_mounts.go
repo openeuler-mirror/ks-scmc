@@ -112,3 +112,9 @@ func mountsFromDisks(containerUUID string, disks []*pb.ContainerDisk) ([]*pb.Mou
 			Source:    hostMountPoint,
 			Target:    mp,
 			ReadOnly:  false,
+			Consistency: "",
+		})
+	}
+	return out, nil
+}
+

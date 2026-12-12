@@ -2311,3 +2311,21 @@ func (s *ContainerServer) Remove(ctx context.Context, in *pb.RemoveRequest) (*pb
 		return nil, rpc.ErrInternal
 	}
 
+	var reply pb.RemoveReply
+	for _, id := range in.Ids[0].ContainerIds {
+		err := s.remove(cli, id, false, true)
+		if err != nil {
+			var faileReason string
+			if s, _ := status.FromError(err); s != nil {
+				faileReason = s.Message()
+			}
+			reply.FailInfos = append(reply.FailInfos, &pb.ContainerFailInfo{
+				ContainerId: id,
+				FailReason:  faileReason,
+			})
+			reply.FailIds = append(reply.FailIds, id)
+			continue
+		}
+		litedb.RemoveContainerConfig([]string{id})
+		litedb.DeleteContainerOutConfigByIDs([]string{id})
+

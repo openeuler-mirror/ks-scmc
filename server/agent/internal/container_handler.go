@@ -3229,3 +3229,21 @@ func (*ContainerServer) KillAppEntry(ctx context.Context, in *pb.KillAppEntryReq
 
 	execIns, err := cli.ContainerExecInspect(ctx, app.IDResponse)
 	if err != nil {
+		log.Warnf("cli.ContainerExecInspect err:%s", err)
+		return nil, rpc.ErrInternal
+	}
+
+	if !execIns.Running {
+		return nil, status.Error(codes.Internal, "应用未运行")
+	}
+
+	err = syscall.Kill(execIns.Pid, syscall.SIGKILL)
+	if err != nil {
+		log.Warnf("cli.ContainerExecInspect err:%s", err)
+		return nil, status.Error(codes.Internal, "停止应用失败")
+	}
+
+	return &pb.KillAppEntryReply{}, nil
+}
+
+func (*ContainerServer) Pause(ctx context.Context, in *pb.PauseRequest) (*pb.PauseReply, error) {

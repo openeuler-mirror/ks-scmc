@@ -171,3 +171,9 @@ func mountUpperImage(imageFile, mountPoint string) error {
 
 	// 检查是否已经挂载
 	if isMounted, _ := isMountPoint(mountPoint); isMounted {
+		log.Infof("Mountpoint %s existed", mountPoint)
+		return nil
+	}
+
+	// 关联 loop device（如果还没有关联）
+	loopDev, err := getLoopDeviceInfo(imageFile)

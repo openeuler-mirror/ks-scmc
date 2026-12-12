@@ -63,3 +63,67 @@ CREATE TABLE IF NOT EXISTS `node_infos` (
 CREATE TABLE IF NOT EXISTS `image_infos` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '',
+  `version` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '',
+  `description` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '',
+  `file_size` bigint(20) NOT NULL DEFAULT '0',
+  `file_type` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '',
+  `check_sum` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '',
+  `image_id` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT 'docker镜像ID',
+  `file_path` text COLLATE utf8mb4_bin ,
+  `sign_path` text COLLATE utf8mb4_bin ,  /* deprecated */
+  `binary_hashes` longtext COLLATE utf8mb4_bin COMMENT '镜像签名metadata中的binary_hashes(JSON: path->md5Hex)',
+  `reject_reason` text COLLATE utf8mb4_bin ,
+  `approval_status` tinyint(1) NOT NULL DEFAULT '0' COMMENT '0:待审批 1:审批拒绝 2:审批通过',
+  `verify_status` tinyint(1) NOT NULL DEFAULT '0' COMMENT '0:验签失败 1:异常 2:验签成功',
+  `signature` blob COMMENT '镜像文件签名内容',
+  `created_at` bigint(20) NOT NULL DEFAULT '0',
+  `updated_at` bigint(20) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `index_unique` (`name`,`version`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `runtime_logs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `event_type` int(10) NOT NULL DEFAULT '0' COMMENT '事件类型',
+  `event_type_` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT 'event_type调试',
+  `event_module` int(10) NOT NULL DEFAULT '0' COMMENT '事件模块',
+  `node_id` bigint(20) NOT NULL DEFAULT '0',
+  `node_info` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '节点名+节点IP',
+  `user_id` bigint(20) NOT NULL DEFAULT '0' COMMENT '操作用户ID',
+  `target` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '操作对象',
+  `detail` text COLLATE utf8mb4_bin  NOT NULL COMMENT '详情',
+  `status_code` int(10) NOT NULL DEFAULT '0' COMMENT '错误码 0:OK',
+  `error` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '错误信息',
+  `created_at` bigint(20) NOT NULL DEFAULT '0',
+  `updated_at` bigint(20) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `warn_logs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `event_type` int(10) NOT NULL DEFAULT '0' COMMENT '事件类型',
+  `event_module` int(10) NOT NULL DEFAULT '0' COMMENT '事件模块',
+  `node_id` bigint(20) NOT NULL DEFAULT '0',
+  `node_info` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '节点名+节点IP',
+  `container_id` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '容器ID',
+  `container_name` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '容器ID',
+  `detail` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '详情',
+  `have_read` tinyint(1) NOT NULL DEFAULT '0' COMMENT '0:未读 1:已读',
+  `created_at` bigint(20) NOT NULL DEFAULT '0',
+  `updated_at` bigint(20) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `log_settings` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `setting_name` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '配置名',
+  `setting_value` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '配置值',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `setting_name` (`setting_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `container_templates` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '容器名',
+  `node_id` bigint(20) NOT NULL DEFAULT '0' COMMENT '节点ID',
+  `config_json` text COLLATE utf8mb4_bin  NOT NULL COMMENT '配置参数 以JSON形式存储',

@@ -2366,3 +2366,21 @@ func (s *ContainerServer) inspect(id string, backup bool) (*pb.ContainerConfigs,
 		return nil, 0, transDockerError(err)
 	}
 
+	configs := &pb.ContainerConfigs{
+		ContainerId:   info.ID,
+		Name:          strings.TrimPrefix(info.Name, "/"),
+		Image:         info.Image,
+		ResourceLimit: &pb.ResourceLimit{},
+		MiscConfig:    &pb.ContainerMiscConfig{},
+	}
+
+	var pid int
+	if info.State != nil {
+		configs.Status = containerListStateOverride(info.ID, info.State.Status)
+		pid = info.State.Pid
+	}
+
+	if info.Config != nil {
+		s.inspectConfig(cli, info.Config, configs)
+	}
+

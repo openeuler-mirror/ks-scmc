@@ -40,3 +40,9 @@ check_core_services() {
 	if [[ ${#failed_services[@]} -ne 0 ]]; then
 		echo "$(date '+%Y-%m-%d %H:%M:%S') - 服务运行异常：${failed_services[*]}" >> ${LOG_FILE}
 		exit 1
+	fi
+{% endraw %}
+}
+
+# 主检查流程
+main() {

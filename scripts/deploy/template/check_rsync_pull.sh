@@ -94,3 +94,8 @@ get_vip() {
         exit 1
     fi
 
+    echo "${vip}"
+}
+
+check_vip() {
+    local vip="$1"

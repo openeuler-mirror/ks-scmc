@@ -21,8 +21,6 @@ vrrp_instance VI_1 {
     priority {{ keepalived_priority }}
     advert_int 1
     nopreempt
-    notify_master "/etc/keepalived/scripts/mysql_master.sh"
-    notify_backup "/etc/keepalived/scripts/mysql_slave.sh"
 
     authentication {
         auth_type PASS

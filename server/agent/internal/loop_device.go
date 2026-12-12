@@ -108,3 +108,9 @@ func getLoopDeviceInfo(imageFile string) (string, error) {
 		return "", err
 	}
 	if len(devices) == 0 {
+		return "", nil
+	}
+	if len(devices) > 1 {
+		log.Warnf("Same image file has more than on loop device, use first record, file=%s devices=%v", imageFile, devices)
+	}
+	return devices[0], nil

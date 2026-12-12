@@ -190,3 +190,35 @@ func containerStartedTime(ctx context.Context, cli *client.Client, c *types.Cont
 	}
 	return 0
 }
+
+func containerName(names []string) string {
+	// 参考docker cli实现 去掉link特性连接的其他容器名
+	for _, name := range names {
+		if strings.HasPrefix(name, "/") && len(strings.Split(name[1:], "/")) == 1 {
+			return name[1:]
+		}
+	}
+	return ""
+}
+
+func containerResourceStat(realtimeStats map[string]*pb.ResourceStat, c *types.Container) *pb.ResourceStat {
+	data := pb.ResourceStat{
+		CpuStat: &pb.CpuStat{},
+		MemStat: &pb.MemoryStat{},
+		DiskStat: &pb.DiskStat{
+			Used:  float64(c.SizeRw) / 1e6, // 与docker client保持一致
+			Limit: float64(c.SizeRootFs) / 1e6,
+			Total: float64(c.SizeRootFs) / 1e6,
+		},
+	}
+
+	if v, ok := c.Labels["KS_SCMC_DISK_LIMIT"]; ok {
+		fmt.Sscanf(v, "%f", &data.DiskStat.Limit)
+	}
+
+	if realtimeStats == nil {
+		return &data
+	}
+
+	if stat, ok := realtimeStats[c.ID]; ok {
+		if stat.CpuStat != nil {

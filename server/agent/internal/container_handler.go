@@ -2696,3 +2696,22 @@ func (*ContainerServer) RemoveBackup(ctx context.Context, in *pb.RemoveBackupReq
 
 	ci, err := cli.ContainerInspect(ctx, cfgs.ContainerID)
 	if err != nil {
+		log.Infof("ContainerInspect err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	if ci.Config.Image == b.ImageRef {
+		return nil, rpc.ErrRemoveContainerBackupWhenRunning
+	}
+
+	if err := litedb.RemoveContainerBackup(b); err != nil {
+		log.Warnf("db remove backup record err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	docker.RemoveImage(ctx, b.ImageRef, false)
+
+	return &pb.RemoveBackupReply{}, nil
+}
+
+// rebindContainerDBAfterResume updates local DB rows from oldContainerID to newContainerID after backup resume recreates the container.

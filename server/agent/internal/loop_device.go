@@ -379,3 +379,9 @@ func shrinkFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 			if exitCode >= 4 {
 				log.Errorf("Run e2fsck check failed: cmd=e2fsck -fp %s exitCode=%d output=%s", loopDev, exitCode, string(output))
 				return fmt.Errorf("e2fsck 检查文件系统失败: exit code %d, output: %s", exitCode, string(output))
+			}
+			// exitCode 1-3 表示已修复或需要重启，这是正常的
+			log.Infof("Run e2fsck check finished: cmd=e2fsck -fp %s exitCode=%d output=%s", loopDev, exitCode, string(output))
+		} else {
+			log.Warnf("Run e2fsck check finished: cmd=e2fsck -fp %s err=%v output=%s", loopDev, err, string(output))
+		}

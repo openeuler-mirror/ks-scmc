@@ -318,3 +318,35 @@ func extractVIPFromConfig(filePath string) (string, error) {
 			}
 
 			// 进入 virtual_ipaddress 块后提取 IP
+			if inVirtualIPBlock {
+				if strings.Contains(line, "}") {
+					break // 退出 virtual_ipaddress 块
+				}
+
+				if ipv4Pattern.MatchString(line) {
+					return strings.TrimSpace(strings.Split(line, "/")[0]), nil
+				}
+			}
+		}
+	}
+
+	return "", fmt.Errorf("VIP not found in config")
+}
+*/
+
+// 通用切片比较函数
+func sliceEqual(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+
+	// 如果接受乱序可排序后比较
+	sort.Strings(a)
+	sort.Strings(b)
+
+	// 要求严格顺序匹配
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}

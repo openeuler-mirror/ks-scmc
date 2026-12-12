@@ -423,3 +423,42 @@ func (s *NetworkServer) ModifyIPtables(ctx context.Context, in *pb.ModifyIPtable
 		newChain = defaultContainerChain
 	}
 
+	if in.OldChain != "" {
+		oldChain = in.OldChain
+	}
+	oldPolicy := defaultPolicy
+	if in.OldRule.Policy != "" {
+		oldPolicy = in.OldRule.Policy
+	}
+	oldrule := iptables.RuleInfo{
+		Source:       in.OldRule.Source,
+		Destination:  in.OldRule.Destination,
+		Protocol:     in.OldRule.Protocol,
+		SrcPort:      in.OldRule.SrcPort,
+		DestPort:     in.OldRule.DestPort,
+		InInterface:  in.OldRule.InInterface,
+		OutInterface: in.OldRule.OutInterface,
+		Policy:       oldPolicy,
+	}
+
+	if in.NewChain != "" {
+		newChain = in.NewChain
+	}
+	newPolicy := defaultPolicy
+	if in.NewRule.Policy != "" {
+		newPolicy = in.NewRule.Policy
+	}
+	newrule := iptables.RuleInfo{
+		Source:       in.NewRule.Source,
+		Destination:  in.NewRule.Destination,
+		Protocol:     in.NewRule.Protocol,
+		SrcPort:      in.NewRule.SrcPort,
+		DestPort:     in.NewRule.DestPort,
+		InInterface:  in.NewRule.InInterface,
+		OutInterface: in.NewRule.OutInterface,
+		Policy:       newPolicy,
+	}
+
+	if err := iptables.ModifyRule(who, in.ContainerId, pid, oldChain, oldrule, newChain, newrule); err != nil {
+		log.Warnf("ModifyContainerRule: %v", err)
+		return nil, rpc.ErrInternal

@@ -2770,3 +2770,21 @@ func rebindContainerDBAfterResume(oldContainerID, newContainerID string) error {
 		}
 	}
 
+	ipcConfig, err := litedb.GetIpcConfigByID(oldContainerID)
+	if err != nil {
+		log.Errorf("GetIpcConfigByID containerID=%s err=%v", oldContainerID, err)
+		return rpc.ErrInternal
+	}
+	if ipcConfig != nil {
+		ipcConfig.ContainerID = newContainerID
+		if err := litedb.UpdateIpcConfig(ipcConfig); err != nil {
+			log.Errorf("db.UpdateIpcConfig err=%v", err)
+			return rpc.ErrInternal
+		}
+	}
+
+	networkLimits, err := litedb.ListNetworkLimit(oldContainerID)
+	if err != nil {
+		log.Errorf("ListNetworkLimit containerID=%s err=%v", oldContainerID, err)
+		return rpc.ErrInternal
+	}

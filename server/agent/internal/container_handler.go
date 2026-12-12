@@ -1632,3 +1632,21 @@ func (s *ContainerServer) Stop(ctx context.Context, in *pb.StopRequest) (*pb.Sto
 	if (len(in.Ids)) <= 0 || len(in.Ids[0].ContainerIds) <= 0 {
 		return nil, rpc.ErrInvalidArgument
 	}
+
+	okIDs, failInfos, err := s.parallelProcessing("ContainerStop", in.Ids[0].ContainerIds)
+	if err != nil {
+		return nil, err
+	}
+
+	if len(okIDs) > 0 {
+		// 容器停止成功，要通知所有容器更新 iptables 规则
+		file, err := os.OpenFile(updateContainerFlagFile, os.O_RDONLY|os.O_CREATE, 0o644)
+		if err != nil {
+			log.Warnf("create flag failed when stop contain: %v", updateContainerFlagFile)
+		}
+		defer file.Close()
+	}
+
+	return &pb.StopReply{
+		OkIds:     okIDs,
+		FailInfos: failInfos,

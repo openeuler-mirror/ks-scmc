@@ -14,3 +14,9 @@ func toOutDiskConfigs(disks []*pb.ContainerDisk) []litedb.ContainerDiskConfig {
 	for _, d := range disks {
 		if d == nil {
 			continue
+		}
+		name := strings.TrimSpace(d.Name)
+		mp := strings.TrimSpace(d.MountPoint)
+		if name == "" && mp == "" {
+			continue
+		}

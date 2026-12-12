@@ -262,3 +262,9 @@ func CleanupRemovedExtraDiskHostFiles(containerUUID string, newDisks, prevDisks 
 		}
 		_ = os.RemoveAll(mp)
 		if err := detachLoopDevice(img); err != nil {
+			log.Warnf("CleanupRemovedExtraDiskHostFiles detach %s err=%v", img, err)
+		}
+		_ = os.Remove(img)
+	}
+}
+

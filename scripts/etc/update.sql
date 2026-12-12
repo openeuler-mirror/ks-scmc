@@ -14,3 +14,9 @@ USE `ks-scmc`;
 -- user_login_fails：登录失败/锁定（缺表会报 Error 1146）
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `user_login_fails` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `user_id` bigint NOT NULL COMMENT '用户ID（关联user_infos表的id）',
+  `source` varchar(255) NOT NULL COMMENT '登录来源（如IP地址/客户端标识，用于维度锁定）',
+  `fail_cnt` int NOT NULL DEFAULT '0' COMMENT '登录失败次数',
+  `lock_until` bigint NOT NULL DEFAULT '0' COMMENT '锁定截止时间（毫秒级时间戳，0表示未锁定）',
+  `created_at` bigint NOT NULL DEFAULT '0' COMMENT '创建时间（毫秒级时间戳，GORM自动填充）',

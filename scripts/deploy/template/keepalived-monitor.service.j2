@@ -3,3 +3,8 @@ Description=Keepalived 服务监控保活脚本
 After=network.target syslog.target
 # Requires=keepalived.service
 
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/bin/bash /etc/keepalived/scripts/check_keepalived.sh

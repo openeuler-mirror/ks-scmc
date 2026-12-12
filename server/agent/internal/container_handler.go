@@ -3431,3 +3431,21 @@ func (s *ContainerServer) SetContainerExtraHosts(ctx context.Context, in *pb.Set
 	}
 	_, err = s.Update(ctx_, updateRequest)
 	if err != nil {
+		log.Errorf("update container id=%v hosts failed: %v", in.ContainerId, err)
+		return nil, rpc.ErrInternal
+	}
+	return reply, nil
+}
+
+func (s *ContainerServer) SetContainerQuota(ctx context.Context, in *pb.SetQuotaRequest) (reply *pb.SetQuotaReply, err error) {
+	// 先将配置写入数据库
+	data := &db.ContainerLimits{
+		NodeId:      in.NodeId,
+		ContainerId: in.ContainerId,
+		UploadSpeed: in.ContainerLimit.NetWbw,
+		DownSpeed:   in.ContainerLimit.NetRbw,
+	}
+	if err := db.CreateContainerLimits(data); err != nil {
+		log.Errorf("create  container limits failed: %v", err)
+		return nil, rpc.ErrInternal
+	}

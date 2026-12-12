@@ -769,3 +769,21 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 		downloadRules = sec.NetworkRule.Rules
 	case 4:
 		// 4 级模板策略，全部不可访问，除非在白名单中，等效于强制开启白名单
+		sec.NetworkRule.IsOn = true
+		sec.DisableCmdOperation = true
+		downloadRules = sec.NetworkRule.Rules
+	case 3:
+		// 三级模板策略，能访问平台，平台外的通过白名单也可以访问，等效于强制开启白名单，且平台IP都在白名单内
+		sec.DisableCmdOperation = true
+		downloadRules = sec.NetworkRule.Rules
+		fallthrough
+	case 2:
+		// 三级模板策略网络规则等同于二级模板，只是少了启停控制
+		sec.NetworkRule.IsOn = true
+		for _, ip := range hostips {
+			rule := &litedb.NetworkRule{
+				Protocols: []string{"tcp", "udp", "icmp"},
+				Addr:      ip,
+				Port:      0,
+				Drop:      false,
+			}

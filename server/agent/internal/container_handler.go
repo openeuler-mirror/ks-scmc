@@ -2293,3 +2293,21 @@ func (s *ContainerServer) remove(cli *client.Client, containerID string, force b
 		log.Warnf("DelSensitiveContainers err=%v", err)
 	}
 
+	// 移除残余文件夹数据
+	hostPath := filepath.Join(common.Config.Agent.ContainerExtraDataBasedir, configs.Name)
+	log.Warnf("remove all : %v", hostPath)
+	os.RemoveAll(hostPath)
+
+	return nil
+}
+
+func (s *ContainerServer) Remove(ctx context.Context, in *pb.RemoveRequest) (*pb.RemoveReply, error) {
+	if (len(in.Ids)) <= 0 || len(in.Ids[0].ContainerIds) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+

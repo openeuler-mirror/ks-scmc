@@ -230,3 +230,42 @@ func (s *NetworkServer) Connect(ctx context.Context, in *pb.ConnectRequest) (*pb
 		Gateway:     in.Gateway,
 		IPAddress:   in.IpAddress,
 		IPPrefixLen: int(in.IpPrefixLen),
+		MacAddress:  in.MacAddress,
+	}
+
+	config.IPAMConfig = &network.EndpointIPAMConfig{
+		IPv4Address: in.IpAddress,
+	}
+
+	err = cli.NetworkConnect(context.Background(), in.Interface, in.ContainerId, config)
+	if err != nil {
+		log.Warnf("NetworkConnect: %v", err)
+		return nil, transDockerError(err)
+	}
+
+	return &pb.ConnectReply{}, err
+}
+
+func (s *NetworkServer) Disconnect(ctx context.Context, in *pb.DisconnectRequest) (*pb.DisconnectReply, error) {
+	if in.Interface == "" || in.ContainerId == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	if err = cli.NetworkDisconnect(context.Background(), in.Interface, in.ContainerId, true); err != nil {
+		log.Warnf("NetworkDisconnect: %v", err)
+		return nil, transDockerError(err)
+	}
+
+	return &pb.DisconnectReply{}, err
+}
+
+func (s *NetworkServer) ListIPtables(ctx context.Context, in *pb.ListIPtablesRequest) (*pb.ListIPtablesReply, error) {
+	who := iptables.OperateNode
+	pid := 0
+	if in.ContainerId != "" {
+		cli, err := docker.Client()

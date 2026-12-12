@@ -24,3 +24,9 @@ if [[ -z $HOST ]];then
 	echo "$(date '+%Y-%m-%d %H:%M:%S') 获取本地IP地址失败" >> ${LOG_FILE}
 	exit 1
 fi
+
+# 检查核心服务状态
+check_core_services() {
+	local services=("ks-scmc-controller" "mysqld")
+	local failed_services=()
+

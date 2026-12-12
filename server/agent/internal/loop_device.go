@@ -183,3 +183,9 @@ func mountUpperImage(imageFile, mountPoint string) error {
 
 	if loopDev == "" {
 		// 关联 loop device: losetup -f imageFile
+		// 注意：losetup -f 会自动分配一个空闲的 loop device 并关联文件
+		// 但 -f 选项不会输出 loop device 路径，需要使用 -j 查询
+		cmd := exec.Command("losetup", "-f", imageFile)
+		if err := cmd.Run(); err != nil {
+			if exitErr, ok := err.(*exec.ExitError); ok {
+				return fmt.Errorf("关联 loop device 失败: %v, stderr: %s", err, string(exitErr.Stderr))

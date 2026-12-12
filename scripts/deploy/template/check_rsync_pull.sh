@@ -54,3 +54,9 @@ init_log() {
 
 # 前置校验：检查关键命令与配置文件是否存在
 pre_check() {
+    # 检查rsync命令是否安装
+    if ! command -v rsync &> /dev/null; then
+        log_print "前置校验失败：未安装rsync命令，请先安装rsync " "ERROR"
+        exit 1
+    fi
+

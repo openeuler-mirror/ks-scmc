@@ -66,3 +66,8 @@ pre_check() {
         exit 1
     fi
 
+    # 检查SCMC配置文件是否存在
+    if [ ! -f "${SCMC_CONFIG_PATH}" ]; then
+        log_print "前置校验失败：SCMC配置文件不存在：${SCMC_CONFIG_PATH}" "ERROR"
+        exit 1
+    fi

@@ -383,3 +383,22 @@ func (s *ContainerServer) List(ctx context.Context, in *pb.ListRequest) (*pb.Lis
 			State:            containerListStateOverride(c.ID, c.State),
 			Created:          c.Created,
 			Started:          containerStartedTime(ctx, cli, &c),
+			Name:             containerName(c.Names),
+			ActiveApps:       int64(s.runAppCnt(ctx, c.ID)),
+			AppScriptPresent: appScriptPresent,
+			ResourceStat:     containerResourceStat(stats, &c),
+		}
+
+		// 用户要求 CPU 使用率不能超过 100%, 这里计算一个平均值
+		inspectCtx, cancel := context.WithTimeout(context.Background(), time.Second)
+		defer cancel()
+
+		// 默认使用主机总CPU核心数作为基准
+		cpuBase := float64(numCPU())
+		memoryLimit := int64(0)
+		memoryUsageRatio := 0.0
+		memoryUsage := info.ResourceStat.MemStat.Used // 这里单位为MB
+
+		// 尝试从容器配置中获取CPU限制（若有）
+		containerInfo, err := cli.ContainerInspect(inspectCtx, c.ID)
+		if err == nil && containerInfo.HostConfig != nil && containerInfo.HostConfig.NanoCPUs > 0 {

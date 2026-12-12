@@ -304,3 +304,9 @@ func detachLoopDevice(imageFile string) error {
 
 	if lastErr != nil {
 		return fmt.Errorf("Detach part of loop device failed: %v", lastErr)
+	}
+
+	return nil
+}
+
+// cleanupResizeResources 清理 resize 操作中的资源（恢复挂载、分离 loop device）

@@ -154,3 +154,11 @@ func getNicNameByIP(ipStr string) (string, error) {
 	}
 
 	// 遍历每个接口，匹配IP
+	for _, iface := range interfaces {
+		// 跳过禁用的接口
+		if iface.Flags&net.FlagUp == 0 {
+			continue
+		}
+
+		// 获取接口的所有地址
+		addrs, err := iface.Addrs()

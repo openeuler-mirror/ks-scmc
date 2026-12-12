@@ -385,3 +385,9 @@ func shrinkFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 		} else {
 			log.Warnf("Run e2fsck check finished: cmd=e2fsck -fp %s err=%v output=%s", loopDev, err, string(output))
 		}
+	}
+
+	cmd = exec.Command("resize2fs", loopDev, fmt.Sprintf("%.0fM", newSizeMB))
+	output, err = cmd.CombinedOutput()
+	if err != nil {
+		log.Errorf("Shrink file system failed: cmd=resize2fs %s %.0fM err=%v output=%s", loopDev, newSizeMB, err, string(output))

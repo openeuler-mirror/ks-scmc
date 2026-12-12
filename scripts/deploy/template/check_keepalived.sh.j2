@@ -65,3 +65,9 @@ target_task() {
         # 检查是否已有记录的开始时间
         if [[ -n "${NOIP_START_TIME}" ]]; then
             elapsed_time=$((current_time - NOIP_START_TIME))
+            if [[ ${elapsed_time} -ge ${TIMEOUT} ]]; then
+                log_error "Network interface ${UNICAST_SRC_IP} has no IP address consecutively for ${elapsed_time} seconds (exceeds timeout ${TIMEOUT} s), stopping keepalived service"
+                if systemctl is-active --quiet "${SVC}"; then
+                    if systemctl stop "${SVC}"; then
+                        log_info "${SVC} service stopped successfully"
+                    else

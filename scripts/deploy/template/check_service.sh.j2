@@ -30,3 +30,8 @@ check_core_services() {
 	local services=("ks-scmc-controller" "mysqld")
 	local failed_services=()
 
+	for svc in "${services[@]}"; do
+		if ! systemctl is-active --quiet "${svc}"; then
+			failed_services+=("${svc}")
+		fi
+	done

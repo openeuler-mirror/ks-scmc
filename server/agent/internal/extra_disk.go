@@ -50,3 +50,8 @@ func GetExtraDiskMountPoint(containerUUID string, diskName string) string {
 // 返回：挂载点目录（host path）
 func EnsureExtraDiskMounted(containerUUID string, diskName string, sizeMB float64) (string, error) {
 	if containerUUID == "" {
+		return "", fmt.Errorf("container uuid empty")
+	}
+
+	diskName = sanitizeExtraDiskName(diskName)
+	if diskName == "" {

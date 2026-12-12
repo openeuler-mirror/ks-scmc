@@ -94,3 +94,35 @@ func containerGraphicSetup(containerName string, config *container.Config, hostC
 	*/
 	hostConfig.Mounts = append(mnts,
 		mount.Mount{
+			Type:   mount.TypeBind,
+			Source: "/tmp",
+			Target: "/tmp",
+		},
+	)
+
+	return nil
+}
+
+func removeContainerGraphicSetup(containerName string) error {
+	hostPath := filepath.Join(common.Config.Agent.ContainerExtraDataBasedir, containerName)
+	return os.RemoveAll(hostPath)
+}
+
+func appIsRunning(ctx context.Context, idResponse string) bool {
+	cli, err := docker.Client()
+	if err != nil {
+		log.Infof("docker.Client err:%s", err)
+		return false
+	}
+
+	return appIsRunningWithCli(ctx, cli, idResponse)
+}
+
+// containerAppScriptPresent 在运行中的容器内检测 /app.sh 是否存在且可执行；满足返回 1，否则 0
+func containerAppScriptPresent(ctx context.Context, cli *client.Client, containerID string) int32 {
+	if !containerIsRunning(ctx, cli, containerID) {
+		return 0
+	}
+
+	f, stat, err := cli.CopyFromContainer(ctx, containerID, "/app.sh")
+	if err != nil {

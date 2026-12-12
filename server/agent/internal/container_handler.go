@@ -2439,3 +2439,22 @@ func (s *ContainerServer) inspect(id string, backup bool) (*pb.ContainerConfigs,
 			} else {
 				if cfg != nil {
 					configs.Ipcname = cfg.ContainerName
+				}
+			}
+		}
+	}
+
+	configs.MiscConfig.AppRun = AppRun
+	configs.Disks = disks
+
+	if info.NetworkSettings != nil {
+		s.inspectNetwork(info.ID, backup, info.NetworkSettings, configs)
+	}
+
+	if info.Config.Cmd != nil {
+		configs.Cmd = strings.Join(info.Config.Cmd, " ")
+	}
+
+	return configs, pid, nil
+}
+

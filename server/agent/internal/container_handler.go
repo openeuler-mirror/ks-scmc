@@ -3063,3 +3063,22 @@ func (*ContainerServer) AddAppEntry(ctx context.Context, in *pb.AddAppEntryReque
 	}
 
 	if err := litedb.AddAppEntry(&litedb.AppEntry{
+		ContainerID: in.App.ContainerId,
+		Name:        in.App.Name,
+		ExePath:     in.App.ExePath,
+		IsGUI:       in.App.IsGui,
+	}); err != nil {
+		log.Warnf("AddAppEntry err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	return &pb.AddAppEntryReply{}, nil
+}
+
+func (*ContainerServer) RemoveAppEntry(ctx context.Context, in *pb.RemoveAppEntryRequest) (*pb.RemoveAppEntryReply, error) {
+	if len(in.AppIds) == 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	for _, appId := range in.AppIds {
+		e, err := litedb.GetAppEntryByID(appId)

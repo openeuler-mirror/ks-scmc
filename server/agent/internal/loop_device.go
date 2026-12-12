@@ -593,3 +593,9 @@ func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
 			fmt.Sscanf(line, "Block size: %d", &blockSize)
 		} else if strings.HasPrefix(line, "Block count:") {
 			fmt.Sscanf(line, "Block count: %d", &blockCount)
+		} else if strings.HasPrefix(line, "Free blocks:") {
+			fmt.Sscanf(line, "Free blocks: %d", &freeBlocks)
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		return 0, 0, fmt.Errorf("解析 dumpe2fs 输出失败: %v", err)

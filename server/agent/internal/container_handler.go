@@ -145,3 +145,21 @@ func fromBlkioWeight(blkioWeight uint16) int64 {
 
 var (
 	defaultCPUShares        int64 = 1280
+	updateContainerFlagFile       = filepath.Join(common.Config.Network.IPtablesPath, "updateIptables.flag")
+)
+
+func toCPUShares(cpuPrio int64) int64 {
+	// 小于等于0,或大于5都返回defaultCPUShares
+	if cpuPrio <= 0 || cpuPrio > 5 {
+		return defaultCPUShares
+	}
+	if v, ok := cpuShareMap[cpuPrio]; ok {
+		return v
+	}
+	return defaultCPUShares
+}
+
+// 1,3,5 表示低中高, 默认设置为低
+func fromCPUShares(cpuShares int64) int64 {
+	if cpuShares <= defaultCPUShares {
+		return 1

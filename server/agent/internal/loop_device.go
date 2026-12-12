@@ -90,3 +90,9 @@ func getLoopDevices(imageFile string) ([]string, error) {
 		if len(fields) == 0 {
 			continue
 		}
+		loopDev := fields[0]
+		if strings.HasSuffix(loopDev, ":") {
+			loopDev = loopDev[:len(loopDev)-1]
+		}
+		devices = append(devices, loopDev)
+	}

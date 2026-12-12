@@ -32,3 +32,9 @@ func sanitizeExtraDiskName(name string) string {
 
 func getExtraDiskDir(containerUUID string) string {
 	return filepath.Join(extraDiskBaseDir, containerUUID)
+}
+
+func GetExtraDiskImageFilePath(containerUUID string, diskName string) string {
+	diskName = sanitizeExtraDiskName(diskName)
+	return filepath.Join(getExtraDiskDir(containerUUID), diskName+".img")
+}

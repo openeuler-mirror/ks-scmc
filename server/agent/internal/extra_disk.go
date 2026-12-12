@@ -107,3 +107,9 @@ func createDiskImageFile(imageFile string, sizeMB float64) (string, error) {
 		return "", fmt.Errorf("invalid disk size: %.2f", sizeMB)
 	}
 
+	// 如果文件已存在，直接返回
+	if _, err := os.Stat(imageFile); err == nil {
+		return imageFile, nil
+	}
+
+	// 确保父目录存在

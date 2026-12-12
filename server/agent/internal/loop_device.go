@@ -241,3 +241,8 @@ func EnsureDiskLimitMounted(containerID string) error {
 	imageFile := GetUpperImageFilePath(containerID)
 	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
 		return nil // 无磁盘限制，无需处理
+	}
+	mountPoint := GetUpperImageMountPoint(containerID)
+	if err := mountUpperImage(imageFile, mountPoint); err != nil {
+		return fmt.Errorf("恢复磁盘限制挂载失败 container=%s: %w", containerID, err)
+	}

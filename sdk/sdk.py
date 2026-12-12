@@ -1,6 +1,8 @@
-import grpc
+# -*- coding: utf-8 -*-
 
-import logging_pb2, logging_pb2_grpc
+import grpc
+import logging_pb2
+import logging_pb2_grpc
 
 
 class RpcClient(object):
@@ -20,28 +22,3 @@ class RpcClient(object):
             stub = logging_pb2_grpc.LoggingStub(chan)
             return stub.ListRuntime(
                 logging_pb2.ListRuntimeRequest(**kwargs),
-                metadata=self._md)
-
-    def query_warn_log(self, **kwargs):
-        """ 查询告警事件日志 """
-        with self._chan() as chan:
-            stub = logging_pb2_grpc.LoggingStub(chan)
-            return stub.ListWarn(
-                logging_pb2.ListWarnRequest(**kwargs),
-                metadata=self._md)
-
-    def set_warn_log_read(self, ids):
-        """ 设置告警事件日志已读 """
-        with self._chan() as chan:
-            stub = logging_pb2_grpc.LoggingStub(chan)
-            return stub.ReadWarn(
-                logging_pb2.ReadWarnRequest(ids=ids),
-                metadata=self._md)
-
-    def subscribe_warn_log(self):
-        """ 实时订阅告警事件日志 """
-        chan = self._chan()
-        stub = logging_pb2_grpc.LoggingStub(chan)
-        return stub.SubscribeWarn(
-            logging_pb2.SubscribeWarnRequest(),
-            metadata=self._md)

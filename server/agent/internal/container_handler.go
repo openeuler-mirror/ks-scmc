@@ -2862,3 +2862,21 @@ func (*ContainerServer) ListBackup(ctx context.Context, in *pb.ListBackupRequest
 		log.Infof("GetContainerConfigs err=%v", err)
 		return nil, rpc.ErrInternal
 
+	}
+	data, err := litedb.QueryContainerBackupByUUID(cfgs.UUID)
+	if err != nil {
+		log.Infof("db.QueryContainerBackupByUUID err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	var reply pb.ListBackupReply
+	for _, b := range data {
+		reply.Data = append(reply.Data, &pb.ContainerBackup{
+			Id:         b.ID,
+			Uuid:       b.UUID,
+			BackupName: b.BackupName,
+			BackupDesc: b.BackupDesc,
+			ImageRef:   b.ImageRef,
+			ImageSize:  b.ImageSize,
+			Status:     int64(b.Status),
+			CreatedAt:  b.CreatedAt,

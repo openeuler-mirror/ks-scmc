@@ -1430,3 +1430,21 @@ func (s *ContainerServer) ExecSSHAccessContainerGUI(containerID, containerName, 
 		log.Warnf("setContainerXauthInfo err: %v", err)
 		xauthpath = ""
 	} else {
+		env = fmt.Sprintf("%s -e XAUTHORITY=%s", env, xauthpath)
+	}
+
+	if xauthpath == "" {
+		xauthpath = "/tmp/.xauth/Xauthority"
+	}
+
+	cmdArgs := []string{
+		"exec",
+		"-e", fmt.Sprintf("DISPLAY=%s", display),
+		"-e", fmt.Sprintf("XAUTHORITY=%s", xauthpath),
+		containerName,
+		scriptPath,
+	}
+
+	customEnv := []string{
+		fmt.Sprintf("DISPLAY=%s", display),
+	}

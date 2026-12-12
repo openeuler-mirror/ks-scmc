@@ -2990,3 +2990,21 @@ func (*ContainerServer) ExportBackup(in *pb.ExportBackupRequest, stream pb.Conta
 	chunk := pb.ExportBackupReply{
 		ImgSize:    img.Size,
 		ImgName:    strings.Split(b.ImageRef, ":")[0],
+		ImgVersion: in.ImgVersion,
+	}
+	if err := stream.Send(&chunk); err != nil {
+		log.Warnf("ExportBackup send image info err=%v", err)
+		return rpc.ErrInternal
+	}
+
+	r, err := cli.ImageSave(context.Background(), []string{b.ImageRef})
+	if err != nil {
+		log.Warnf("ImageSave err=%v", err)
+		return rpc.ErrInternal
+	}
+	defer r.Close()
+
+	chunk.ImgSize = 0
+	chunk.ImgName = ""
+	chunk.ImgVersion = ""
+	buf := make([]byte, 16*1024)

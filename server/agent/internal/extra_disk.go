@@ -73,3 +73,8 @@ func EnsureExtraDiskMounted(containerUUID string, diskName string, sizeMB float6
 	}
 
 	mountPoint := GetExtraDiskMountPoint(containerUUID, diskName)
+	if err := mountUpperImage(imageFile, mountPoint); err != nil {
+		_ = detachLoopDevice(imageFile)
+		return "", err
+	}
+	return mountPoint, nil

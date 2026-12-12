@@ -2568,3 +2568,21 @@ func (s *ContainerServer) MonitorHistory(ctx context.Context, in *pb.MonitorHist
 		MemoryLimit: float64(memInfo.Total) / megaBytes,
 	}
 
+	if in.ContainerId != "" {
+		cli, err := docker.Client()
+		if err != nil {
+			return nil, rpc.ErrInternal
+		}
+		info, err := cli.ContainerInspect(context.Background(), in.ContainerId)
+		if err != nil {
+			log.Infof("ContainerInspect:  %v", err)
+			return nil, transDockerError(err)
+		}
+
+		containerName = strings.TrimPrefix(info.Name, "/")
+		if info.HostConfig != nil {
+			if info.HostConfig.NanoCPUs > 0 {
+				rscLimit.CpuLimit = float64(info.HostConfig.NanoCPUs) / 1e9
+			}
+			if info.HostConfig.Memory > 0 {
+				rscLimit.MemoryLimit = float64(info.HostConfig.Memory) / megaBytes

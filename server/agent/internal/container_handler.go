@@ -934,3 +934,22 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 		/* 默认容器hostname和容器名一致 */
 		config.Hostname = configs.Name
 	}
+
+	// 因为容器内需要使用GPU，这里需要设置为 true.
+	hostConfig := container.HostConfig{
+		Privileged: true, // force non-privileged
+	}
+
+	// 设置 IPC 信息
+	if configs.Ipcname != "" {
+		modeName := "container:ipc." + configs.Ipcname
+		hostConfig.IpcMode = container.IpcMode(modeName)
+	}
+
+	for _, m := range configs.Mounts {
+		hostConfig.Mounts = append(hostConfig.Mounts, mount.Mount{
+			Type:     mount.Type(m.Type),
+			Source:   m.Source,
+			Target:   m.Target,
+			ReadOnly: m.ReadOnly,
+		})

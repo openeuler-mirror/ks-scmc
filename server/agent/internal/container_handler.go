@@ -3376,3 +3376,21 @@ func (*ContainerServer) LoadImage(in *pb.LoadRequest, stream pb.Container_LoadIm
 	}
 }
 
+func calculatePercent(p *jsonmessage.JSONProgress) float32 {
+	if p.Total == 0 {
+		return 0
+	}
+	return float32(p.Current) / float32(p.Total) * 100
+}
+
+func (s *ContainerServer) SetContainerExtraHosts(ctx context.Context, in *pb.SetHostsRequest) (reply *pb.SetHostsReply, err error) {
+	hostsFile := path.Join(hostsPath, in.ContainerId, "hosts")
+	content, err := ioutil.ReadFile(hostsFile)
+	if err != nil {
+		log.Errorf("read container hosts file failed: %v", err)
+		return nil, rpc.ErrInternal
+	}
+	trimmedContent := strings.TrimRight(string(content), "\n")
+	var processedLines []string
+	for _, line := range in.ContainerExtrahosts {
+		processedLine := strings.ReplaceAll(line, ":", " ")

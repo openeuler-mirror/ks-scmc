@@ -99,3 +99,9 @@ get_vip() {
 
 check_vip() {
     local vip="$1"
+    # 精确匹配VIP，避免子网冲突，变量包裹双引号
+    cnt=$(ip addr | grep -wc "${vip}")
+    if [ "${cnt}" -eq 1 ];then
+        log_print "Node is vip node, skip rsync pull."
+        exit 1
+    else

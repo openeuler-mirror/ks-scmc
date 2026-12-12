@@ -639,3 +639,35 @@ func (tc *TrafficController) RemoveLimit(pid int) error {
 			// 忽略"Device or resource busy"等错误
 			log.Errorf("cmd: %v. exec error: %v", cmd, err)
 		}
+	}
+	return nil
+}
+
+func setupIngress(pid int, rate float64) error {
+	if err := createIFB(pid); err != nil {
+		return err
+	}
+
+	cmds := []string{
+		fmt.Sprintf("nsenter -t %d -n tc qdisc add dev eth0 handle ffff: ingress", pid),
+		fmt.Sprintf("nsenter -t %d -n tc filter add dev eth0 parent ffff: protocol ip u32 match u32 0 0 action mirred egress redirect dev ifb0", pid),
+		fmt.Sprintf("nsenter -t %d -n tc qdisc add dev ifb0 root tbf rate %.1fmbit latency 100ms burst %.1f",
+			pid, rate*8, calculateBurst(rate)),
+	}
+
+	for _, cmd := range cmds {
+		if err := exec.Command("sh", "-c", cmd).Run(); err != nil {
+			log.Errorf("ingress setup failed: %v", err)
+			return fmt.Errorf("ingress setup failed: %v", err)
+		}
+	}
+	return nil
+}
+
+func setupEgress(pid int, rate float64) error {
+	cmd := fmt.Sprintf("nsenter -t %d -n tc qdisc add dev eth0 root tbf rate %.1fmbit latency 100ms burst %.1f",
+		pid, rate*8, calculateBurst(rate))
+	return exec.Command("sh", "-c", cmd).Run()
+}
+
+func createIFB(pid int) error {

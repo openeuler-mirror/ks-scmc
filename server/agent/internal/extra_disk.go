@@ -188,3 +188,8 @@ func EnsureExtraDiskImagesMountedForAll() {
 			log.Warnf("EnsureExtraDiskImagesMountedForUUID uuid=%s err=%v", uuid, err)
 		}
 	}
+}
+
+// RemoveContainerExtraDisksData 删除容器整目录 extra-disks/<UUID>（先卸载 *.mnt、detach *.img 的 loop）
+func RemoveContainerExtraDisksData(containerUUID string) {
+	containerUUID = strings.TrimSpace(containerUUID)

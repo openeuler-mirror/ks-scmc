@@ -2825,3 +2825,21 @@ func (s *ContainerServer) ResumeBackup(ctx context.Context, in *pb.ResumeBackupR
 	cli, err := docker.Client()
 	if err != nil {
 		return nil, rpc.ErrInternal
+	}
+
+	// inspect container
+	configs, _, err := s.inspect(in.ContainerId, true)
+	if err != nil {
+		log.Warnf("inspect container=%v err=%v", in.ContainerId, err)
+		return nil, rpc.ErrInternal
+	}
+
+	// remove old container
+	if err := s.remove(cli, in.ContainerId, true, true); err != nil {
+		log.Warnf("remove container=%v err=%v", in.ContainerId, err)
+		return nil, rpc.ErrInternal
+	}
+
+	// create new contaienr
+	configs.Image = b.ImageRef
+	configs.SecurityConfig = cfgs.SecurityConfig

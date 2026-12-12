@@ -26,3 +26,8 @@ func (s *LoggingServer) ContainerWarnEvent(ctx context.Context, in *pb.WarnLog) 
 				ContainerName: in.ContainerName,
 				Detail:        in.Detail,
 			},
+		})
+	}
+	log.Warnf("ContainerWarnEvent in: %v", in)
+	return &reply, nil
+}

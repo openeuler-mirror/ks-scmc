@@ -501,3 +501,41 @@ func (s *NetworkServer) RemoveIPtables(ctx context.Context, in *pb.RemoveIPtable
 	rule := iptables.RuleInfo{
 		Source:       in.Rule.Source,
 		Destination:  in.Rule.Destination,
+		Protocol:     in.Rule.Protocol,
+		SrcPort:      in.Rule.SrcPort,
+		DestPort:     in.Rule.DestPort,
+		InInterface:  in.Rule.InInterface,
+		OutInterface: in.Rule.OutInterface,
+		Policy:       policy,
+	}
+
+	if err := iptables.DelRule(who, in.ContainerId, pid, chain, rule); err != nil {
+		log.Warnf("DelRule: %v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.RemoveIPtablesReply{}, nil
+}
+
+/* 删除 iptables 相关信息 */
+func deleteIptablesInfo(ipaddrInfo, parentNic string) {
+	if len(ipaddrInfo) == 0 {
+		return
+	}
+
+	var iptbInfo string
+	var cird string
+	parts := strings.Fields(ipaddrInfo)
+	for _, part := range parts {
+		_, ipnet, err := net.ParseCIDR(part)
+		if err == nil {
+			s := ipnet.String()
+			iptbInfo = "iptables -t nat -D POSTROUTING -s " + s + " -o " + parentNic + " -j MASQUERADE"
+			cird = s
+		}
+	}
+
+	/* 执行命令 */
+	if len(iptbInfo) > 0 {
+		cmd := exec.Command(
+			"iptables",

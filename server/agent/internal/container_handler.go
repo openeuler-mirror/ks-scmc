@@ -126,3 +126,22 @@ func toBlkioWeight(diskPrio int64) uint16 {
 	}
 	if v, ok := blkioWeightMap[diskPrio]; ok {
 		return uint16(v)
+	}
+	return defaultBlkioWeight
+}
+
+// blkioWeight => 磁盘优先级
+func fromBlkioWeight(blkioWeight uint16) int64 {
+	if blkioWeight <= defaultBlkioWeight {
+		return 0
+	}
+	for k, v := range blkioWeightMap {
+		if v == blkioWeight {
+			return k
+		}
+	}
+	return 0
+}
+
+var (
+	defaultCPUShares        int64 = 1280

@@ -139,3 +139,11 @@ func parseInterface(configPath string) (string, error) {
 func getNicNameByIP(ipStr string) (string, error) {
 	// 解析IP字符串为net.IP类型
 	targetIP := net.ParseIP(ipStr)
+	if targetIP == nil {
+		return "", fmt.Errorf("IP地址格式错误: %s", ipStr)
+	}
+	// 只处理IPv4
+	if targetIP.To4() == nil {
+		return "", fmt.Errorf("仅支持IPv4地址，当前IP: %s", ipStr)
+	}
+

@@ -110,3 +110,8 @@ target_task() {
 # 启动日志
 log_info "====================================="
 log_info "keepalived service monitoring script started, checking every 3 seconds"
+log_info "Configuration file: ${KEEPALIVED_CONF}"
+log_info "Service name: ${SVC}"
+log_info "Log file: ${LOG_FILE}"
+log_info "Timeout: ${TIMEOUT} seconds (stop keepalived service if network interface has no IP address consecutively exceeds this time)"
+log_info "====================================="

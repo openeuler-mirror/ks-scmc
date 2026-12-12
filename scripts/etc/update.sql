@@ -20,3 +20,8 @@ CREATE TABLE IF NOT EXISTS `user_login_fails` (
   `fail_cnt` int NOT NULL DEFAULT '0' COMMENT '登录失败次数',
   `lock_until` bigint NOT NULL DEFAULT '0' COMMENT '锁定截止时间（毫秒级时间戳，0表示未锁定）',
   `created_at` bigint NOT NULL DEFAULT '0' COMMENT '创建时间（毫秒级时间戳，GORM自动填充）',
+  `updated_at` bigint NOT NULL DEFAULT '0' COMMENT '更新时间（毫秒级时间戳，GORM自动填充）',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin COMMENT='用户登录失败记录表（按用户+来源维度锁定）';
+
+-- ---------------------------------------------------------------------

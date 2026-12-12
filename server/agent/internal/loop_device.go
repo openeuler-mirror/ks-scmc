@@ -189,3 +189,8 @@ func mountUpperImage(imageFile, mountPoint string) error {
 		if err := cmd.Run(); err != nil {
 			if exitErr, ok := err.(*exec.ExitError); ok {
 				return fmt.Errorf("关联 loop device 失败: %v, stderr: %s", err, string(exitErr.Stderr))
+			}
+			return fmt.Errorf("关联 loop device 失败: %v", err)
+		}
+		// 查询关联的 loop device
+		loopDev, err = getLoopDeviceInfo(imageFile)

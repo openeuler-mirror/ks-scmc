@@ -3486,3 +3486,21 @@ func (*ContainerServer) SyncAppConfig(ctx context.Context, in *pb.SyncAppEntryRe
 	if err != nil {
 		if err == db.ErrRecordNotFound {
 			outCfg := &litedb.ContainerOutConfig{
+				ContainerID:   in.GetName(), // 这个时候还没有创建容器，用容器名称代替ID
+				ContainerName: in.GetName(),
+				Config: litedb.KyConfig{
+					AppRun: in.AppRun,
+				},
+			}
+			litedb.CreateContainerOutConfig(outCfg)
+		}
+		return &pb.SyncAppEntryReply{}, nil
+	}
+
+	if outCfg.Config.AppRun != in.AppRun {
+		outCfg.Config.AppRun = in.AppRun
+		litedb.UpdateContainerOutConfig(outCfg)
+	}
+
+	return &pb.SyncAppEntryReply{}, nil
+}

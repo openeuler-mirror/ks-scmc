@@ -124,3 +124,9 @@ func createDiskImageFile(imageFile string, sizeMB float64) (string, error) {
 	}
 	if err := runCmd("mkfs.ext4", "-F", imageFile); err != nil {
 		_ = os.Remove(imageFile)
+		return "", err
+	}
+	return imageFile, nil
+}
+
+func runCmd(name string, args ...string) error {

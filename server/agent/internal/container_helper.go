@@ -671,3 +671,35 @@ func setupEgress(pid int, rate float64) error {
 }
 
 func createIFB(pid int) error {
+	cmds := []string{
+		"modprobe ifb",
+		fmt.Sprintf("ip link add ifb0 type ifb"),
+		fmt.Sprintf("ip link set ifb0 netns %d", pid),
+		fmt.Sprintf("nsenter -t %d -n ip link set ifb0 up", pid),
+	}
+
+	for _, cmd := range cmds {
+		if err := exec.Command("sh", "-c", cmd).Run(); err != nil {
+			return fmt.Errorf("IFB creation failed: %v", err)
+		}
+	}
+	return nil
+}
+
+func calculateBurst(rate float64) float64 {
+	if rate < 1 {
+		return 1000
+	}
+	return rate * 125000 // 1MB/s = 1,000,000 bytes
+}
+
+func getContainerPID(containerID string) (int, error) {
+	// 实现获取容器PID的逻辑（通过docker inspect）
+	// 返回PID和可能的错误
+	s := &ContainerServer{}
+	pid, err := s.GetContainerPid(containerID)
+	if err != nil {
+		return 0, err
+	}
+	return pid, nil
+}

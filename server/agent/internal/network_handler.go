@@ -191,3 +191,42 @@ func (s *NetworkServer) listPhysicalIfaces() ([]*pb.NetworkInterface, error) {
 			iface.IpMask = strings.Join(s, ".")
 		}
 		iface.Gateway, _ = s.ifaceGateway(i.Name)
+		ifaces = append(ifaces, iface)
+	}
+	return ifaces, nil
+}
+
+func (s *NetworkServer) List(ctx context.Context, in *pb.ListRequest) (*pb.ListReply, error) {
+	dockerIfaces, err := s.listDockerIfaces(ctx)
+	if err != nil {
+		log.Errorf("listDockerIfaces: %v", err)
+		return nil, err
+	}
+
+	physicalIfaces, err := s.listPhysicalIfaces()
+	if err != nil {
+		log.Errorf("listPhysicalIfaces: %v", err)
+		return nil, err
+	}
+
+	return &pb.ListReply{
+		RealIfs:    physicalIfaces,
+		VirtualIfs: dockerIfaces,
+	}, nil
+}
+
+func (s *NetworkServer) Connect(ctx context.Context, in *pb.ConnectRequest) (*pb.ConnectReply, error) {
+	if in.Interface == "" || in.ContainerId == "" || in.IpAddress == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	config := &network.EndpointSettings{
+		NetworkID:   in.Interface,
+		Gateway:     in.Gateway,
+		IPAddress:   in.IpAddress,
+		IPPrefixLen: int(in.IpPrefixLen),

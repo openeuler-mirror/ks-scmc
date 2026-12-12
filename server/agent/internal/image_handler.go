@@ -197,3 +197,43 @@ func (s *ImageServer) AgentSync(ctx context.Context, in *pb.AgentSyncRequest) (*
 		f, err := os.Open(path)
 		if err != nil {
 			log.Errorf("open image file '%s': %v", path, err)
+			return
+		}
+		defer f.Close()
+
+		isTarFileSystem := true
+		reader := tar.NewReader(f)
+		for {
+			header, err := reader.Next()
+			if err != nil {
+				if err.Error() == "EOF" {
+					break
+				}
+				log.Errorf("无法读取归档文件：%v", err)
+				return
+			}
+			// log.Debugln(header.Name)
+			if header.Name == registry.ManifestFileName {
+				isTarFileSystem = false
+				break
+			}
+		}
+
+		if isTarFileSystem {
+			tarf, err := os.Open(path)
+			if err != nil {
+				log.Errorf("open image file '%s': %v", path, err)
+				return
+			}
+			defer tarf.Close()
+
+			resp, err := cli.ImageImport(bg, types.ImageImportSource{
+				Source:     tarf,
+				SourceName: "-", // 从标准输入流读取
+			}, "", types.ImageImportOptions{})
+			if err != nil {
+				log.Errorf("load tar image file '%s': %v", path, err)
+			}
+			defer resp.Close()
+
+			var respString string

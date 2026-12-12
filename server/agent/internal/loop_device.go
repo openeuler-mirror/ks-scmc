@@ -553,3 +553,8 @@ func getFSSizeMB(containerID string) (totalMB, usedMB float64, err error) {
 		return 0, 0, fmt.Errorf("获取 loop device 失败: %v", err)
 	}
 	return getExt4FSSizeMB(loopDev)
+}
+
+// getFSSizeMBByStatfs 通过 statfs(2) 读取挂载点的总大小和已用空间（单位：MB），与 df 一致。
+// 使用内核实时统计，避免 dumpe2fs 在挂载时超级块中 Free blocks 未及时更新导致的偏差。
+func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error) {

@@ -3210,3 +3210,22 @@ func (*ContainerServer) KillAppEntry(ctx context.Context, in *pb.KillAppEntryReq
 	app, err := litedb.GetAppEntryByID(in.AppId)
 	if err != nil {
 		log.Warnf("litedb.GetAppEntryByID err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	if app.IsGUI {
+		return nil, status.Error(codes.InvalidArgument, "无法停止GUI应用")
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		log.Warnf("docker.Client err:%s", err)
+		return nil, rpc.ErrInternal
+	}
+
+	if !containerIsRunning(ctx, cli, app.ContainerID) {
+		return nil, status.Error(codes.InvalidArgument, "容器未运行")
+	}
+
+	execIns, err := cli.ContainerExecInspect(ctx, app.IDResponse)
+	if err != nil {

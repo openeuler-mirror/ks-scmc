@@ -160,3 +160,57 @@ func influxdbQuery(start, end int64, interval uint, containerName string) (*pb.M
 
 	queries := strings.Join([]string{
 		cpuQuery(uint(interval)),
+		memQuery(),
+		diskQuery(),
+		rxQuery(),
+		txQuery(),
+	}, ";")
+
+	q := client.NewQueryWithParameters(queries, "cadvisor", "s", client.Params{
+		"container":   client.StringValue(containerName),
+		"net_machine": client.StringValue(influxNetMachineTagValue),
+		"start":       client.TimeValue(time.Unix(start, 0)),
+		"end":         client.TimeValue(time.Unix(end, 0)),
+		"interval":    client.DurationValue(time.Minute * time.Duration(interval)),
+	})
+
+	response, err := cli.Query(q)
+	if err != nil {
+		log.Warnf("influxdb query error=%v", err)
+		return nil, err
+	} else if response.Error() != nil {
+		log.Warnf("influxdb query error=%v", response.Error())
+		return nil, response.Error()
+	}
+
+	var reply pb.MonitorHistoryReply
+	hooks := []*[]*pb.MonitorSample{
+		&reply.CpuUsage,
+		&reply.MemoryUsage,
+		&reply.DiskUsage,
+		&reply.NetRx,
+		&reply.NetTx,
+	}
+
+	for i, r := range response.Results {
+		if len(hooks) >= i+1 {
+			var list []*pb.MonitorSample
+			for _, s := range r.Series {
+				for _, v := range s.Values {
+					ts, _ := v[0].(json.Number).Int64()
+					val := 0.0
+					n, ok := v[1].(json.Number)
+					if ok {
+						val, _ = n.Float64()
+					}
+					list = append(list, &pb.MonitorSample{
+						Timestamp: ts,
+						Value:     val,
+					})
+				}
+			}
+			*hooks[i] = list
+		}
+	}
+	return &reply, nil
+}

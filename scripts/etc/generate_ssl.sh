@@ -73,3 +73,9 @@ SUB_CLI="/C=${COUNTRY_NAME}/ST=${STATE}/L=${LOCALITY}/O=${ORGNAIZATION}/CN=${COM
 BITS=2048   # RSA位数
 DAYS=3650   # 证书有效天数
 
+ca() {
+    echo "生成CA证书..."
+    openssl req -x509 -new -newkey rsa:${BITS} -nodes -keyout ca.key -out ca.pem \
+        -subj "${SUBJECT}" -config ca.conf -days ${DAYS} -extensions v3_req
+}
+

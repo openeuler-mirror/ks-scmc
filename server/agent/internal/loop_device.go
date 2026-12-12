@@ -402,3 +402,9 @@ func shrinkFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 	}
 	return nil
 }
+
+// getFSSizeMBForMountOrImage 优先已挂载的挂载点 statfs，否则通过镜像关联的 loop 设备读 dumpe2fs。
+func getFSSizeMBForMountOrImage(mountPoint, imageFile string) (totalMB, usedMB float64, err error) {
+	if t, u, err := getFSSizeMBByStatfs(mountPoint); err == nil {
+		return t, u, nil
+	}

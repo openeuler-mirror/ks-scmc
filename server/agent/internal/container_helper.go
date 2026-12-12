@@ -607,3 +607,35 @@ func NewTrafficController() *TrafficController {
 	return &TrafficController{}
 }
 
+func (tc *TrafficController) ApplyLimit(pid int, upload, download float64) error {
+	if upload == 0 && download == 0 {
+		return tc.RemoveLimit(pid)
+	}
+
+	if upload > 0 {
+		if err := setupIngress(pid, upload); err != nil {
+			return err
+		}
+	}
+
+	if download > 0 {
+		if err := setupEgress(pid, download); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (tc *TrafficController) RemoveLimit(pid int) error {
+	cmds := []string{
+		fmt.Sprintf("nsenter -t %d -n tc qdisc del dev eth0 root", pid),
+		fmt.Sprintf("nsenter -t %d -n tc qdisc del dev eth0 ingress", pid),
+		fmt.Sprintf("nsenter -t %d -n tc qdisc del dev ifb0 root", pid),
+		fmt.Sprintf("nsenter -t %d -n ip link del ifb0", pid),
+	}
+
+	for _, cmd := range cmds {
+		if err := exec.Command("sh", "-c", cmd).Run(); err != nil {
+			// 忽略"Device or resource busy"等错误
+			log.Errorf("cmd: %v. exec error: %v", cmd, err)
+		}

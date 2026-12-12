@@ -88,3 +88,9 @@ get_vip() {
         exit 1
     fi
 
+    # 新增IP格式校验（IPv4）
+    if ! echo "${vip}" | grep -qE '^([0-9]{1,3}\.){3}[0-9]{1,3}$'; then
+        log_print "提取的VIP格式无效：${vip}，请检查Keepalived配置文件"
+        exit 1
+    fi
+

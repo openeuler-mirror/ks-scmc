@@ -547,3 +547,9 @@ func getFSSizeMB(containerID string) (totalMB, usedMB float64, err error) {
 	}
 
 	// 回退：用 dumpe2fs 读取 loop device
+	blockFile := GetUpperImageFilePath(containerID)
+	loopDev, err := getLoopDeviceInfo(blockFile)
+	if err != nil || loopDev == "" {
+		return 0, 0, fmt.Errorf("获取 loop device 失败: %v", err)
+	}
+	return getExt4FSSizeMB(loopDev)

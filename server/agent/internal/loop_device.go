@@ -218,3 +218,8 @@ func mountUpperImage(imageFile, mountPoint string) error {
 		log.Errorf(errMsg)
 		return fmt.Errorf("挂载磁盘限制镜像失败: %v", err)
 	}
+
+	log.Infof("Mount container upper file succeed, %s (loop device: %s) to %s", imageFile, loopDev, mountPoint)
+	return nil
+}
+

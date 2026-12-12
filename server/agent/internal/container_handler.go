@@ -3100,3 +3100,22 @@ func (*ContainerServer) RemoveAppEntry(ctx context.Context, in *pb.RemoveAppEntr
 	return &pb.RemoveAppEntryReply{}, nil
 }
 
+func (*ContainerServer) UpdateAppEntry(ctx context.Context, in *pb.UpdateAppEntryRequest) (*pb.UpdateAppEntryReply, error) {
+	if in.App == nil {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	e, err := litedb.GetAppEntryByID(in.App.Id)
+	if err != nil {
+		log.Warnf("litedb.GetAppEntryByID err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	if appIsRunning(ctx, e.IDResponse) {
+		return nil, status.Error(codes.Internal, "应用正在运行")
+	}
+
+	e.ExePath = in.App.ExePath
+	e.Name = in.App.Name
+	e.IsGUI = in.App.IsGui
+	if err := litedb.UpdateAppEntry(e); err != nil {

@@ -170,3 +170,9 @@ func EnsureExtraDiskImagesMountedForUUID(containerUUID string) error {
 }
 
 // EnsureExtraDiskImagesMountedForAll 扫描 /var/lib/ks-scmc/extra-disks 下各容器 UUID 子目录并恢复挂载（Agent 启动时调用，与 EnsureDiskLimitMountedForAll 同类）
+func EnsureExtraDiskImagesMountedForAll() {
+	entries, err := ioutil.ReadDir(extraDiskBaseDir)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return
+		}

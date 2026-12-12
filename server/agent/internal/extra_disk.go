@@ -147,3 +147,9 @@ func EnsureExtraDiskImagesMountedForUUID(containerUUID string) error {
 	}
 	dir := getExtraDiskDir(containerUUID)
 	entries, err := ioutil.ReadDir(dir)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return fmt.Errorf("read extra-disks dir %s: %w", dir, err)
+	}

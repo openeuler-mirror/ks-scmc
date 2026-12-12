@@ -142,3 +142,9 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 		if err := os.Remove(imageFile); err != nil {
 			log.Warnf("Delete old disk image failed: %v", err)
 		}
+	}
+
+	// 创建稀疏文件: truncate -s 5120M upper.img
+	cmd := exec.Command("truncate", "-s", fmt.Sprintf("%.0fM", sizeMB), imageFile)
+	if err := cmd.Run(); err != nil {
+		log.Errorf("Create disk image failed: cmd=%v err=%v", cmd, err)

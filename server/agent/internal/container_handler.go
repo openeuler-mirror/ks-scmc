@@ -585,3 +585,22 @@ func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateReque
 
 	// 容器处于关闭状态，可以修改磁盘大小
 	if oldDiskLimit <= 0.0 {
+		// 兼容历史容器：磁盘限制配置无效时，不做更新也不报错
+		log.Warnf("Invalid or missing disk limit config, skip update: container=%v", in.ContainerId)
+		return nil
+	}
+
+	// 检查底层文件系统可用空间
+	imageFile := GetUpperImageFilePath(in.ContainerId)
+	availableMB, err := CheckAvailableSpace(filepath.Dir(imageFile), in.ResourceLimit.DiskLimit)
+	if err != nil {
+		log.Errorf("Failed to check underlying filesystem space: container=%v err=%v", in.ContainerId, err)
+		return err
+	}
+	log.Infof("Underlying filesystem available space: %.2f MB, required: %.2f MB", availableMB, in.ResourceLimit.DiskLimit)
+
+	// 先检查数据库中是否有任务
+	existingTask, err := litedb.GetDiskResizeTask(in.ContainerId)
+	if err == nil && existingTask != nil {
+		// 存在任务，根据任务状态处理
+		switch existingTask.Status {

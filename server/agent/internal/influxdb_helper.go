@@ -106,3 +106,57 @@ func influxdbQueryNodeMax(start, end int64) ([3]float64, error) {
 	}, " ")
 
 	q := client.NewQueryWithParameters(queries, "cadvisor", "s", client.Params{
+		"start": client.TimeValue(time.Unix(start, 0)),
+		"end":   client.TimeValue(time.Unix(end, 0)),
+	})
+
+	response, err := cli.Query(q)
+	if err != nil {
+		log.Warnf("influxdb query error=%v", err)
+		return data, err
+	} else if response.Error() != nil {
+		log.Warnf("influxdb query error=%v", response.Error())
+		return data, response.Error()
+	}
+
+	for i, r := range response.Results {
+		if len(data) <= i {
+			break
+		}
+
+		for _, s := range r.Series {
+			for _, v := range s.Values {
+				n, ok := v[1].(json.Number)
+				if ok {
+					data[i], _ = n.Float64()
+				}
+			}
+		}
+	}
+
+	log.Debugf("in time [%v-%v], max used: %v", start, end, data)
+	return data, nil
+}
+
+func influxdbQuery(start, end int64, interval uint, containerName string) (*pb.MonitorHistoryReply, error) {
+	password, err := common.Config.InfluxDB.DecryptPassword()
+	if err != nil {
+		log.Warnf("Decrypt influxdb password error=%v", err)
+		return nil, err
+	}
+
+	cli, err := client.NewHTTPClient(client.HTTPConfig{
+		Addr:     "http://" + common.Config.InfluxDB.Addr,
+		Username: common.Config.InfluxDB.Username,
+		Password: password,
+	})
+	if err != nil {
+		log.Warnf("Get influxdb client error=%v", err)
+		return nil, err
+	}
+
+	log.Infof("get influxdb client success")
+	defer cli.Close()
+
+	queries := strings.Join([]string{
+		cpuQuery(uint(interval)),

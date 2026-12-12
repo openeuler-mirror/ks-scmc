@@ -44,3 +44,9 @@ func GetExtraDiskMountPoint(containerUUID string, diskName string) string {
 	diskName = sanitizeExtraDiskName(diskName)
 	return filepath.Join(getExtraDiskDir(containerUUID), diskName+".mnt")
 }
+
+// EnsureExtraDiskMounted 创建并挂载额外磁盘镜像（若已存在则确保挂载存在）。
+// sizeMB: 磁盘大小（MB），仅在首次创建时生效。
+// 返回：挂载点目录（host path）
+func EnsureExtraDiskMounted(containerUUID string, diskName string, sizeMB float64) (string, error) {
+	if containerUUID == "" {

@@ -454,3 +454,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 		log.Infof("Disk size not changed")
 		cleanupResizeResources(imageFile, mountPoint, wasMounted, createdLoop)
 		return nil
+	}
+
+	if newSizeMB > fsTotalMB {
+		availableMB, err := CheckAvailableSpace(filepath.Dir(imageFile), newSizeMB)
+		if err != nil {
+			cleanupResizeResources(imageFile, mountPoint, wasMounted, createdLoop)

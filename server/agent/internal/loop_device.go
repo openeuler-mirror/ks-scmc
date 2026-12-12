@@ -264,3 +264,9 @@ func EnsureDiskLimitMountedForAll() {
 			continue
 		}
 		containerID := strings.TrimSuffix(e.Name(), ".img")
+		if err := EnsureDiskLimitMounted(containerID); err != nil {
+			log.Warnf("EnsureDiskLimitMounted container=%s err=%v", containerID, err)
+		}
+	}
+}
+

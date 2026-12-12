@@ -1760,3 +1760,22 @@ func (s *ContainerServer) compareEnvSlices(a, b []*pb.EnvVar) bool {
 			continue
 		}
 		if a[i] == nil || b[i] == nil {
+			return false
+		}
+		if a[i].Key != b[i].Key || a[i].Value != b[i].Value {
+			return false
+		}
+	}
+
+	return true
+}
+
+func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb.UpdateReply, error) {
+	var reply pb.UpdateReply
+	if in.ContainerId == "" || (in.ResourceLimit == nil && in.RestartPolicy == nil && in.Networks == nil && in.SecurityConfig == nil &&
+		len(in.Disks) == 0 && len(in.Mounts) == 0 && len(in.Envs) == 0 && strings.TrimSpace(in.Ipcname) == "" && in.GetMiscConfig() == nil) {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	cfgs, err := litedb.GetContainerConfig(in.ContainerId)
+	if err != nil {

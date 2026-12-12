@@ -222,3 +222,35 @@ func containerResourceStat(realtimeStats map[string]*pb.ResourceStat, c *types.C
 
 	if stat, ok := realtimeStats[c.ID]; ok {
 		if stat.CpuStat != nil {
+			data.CpuStat = stat.CpuStat
+		}
+		if stat.MemStat != nil {
+			data.MemStat = stat.MemStat
+		}
+		if stat.NetStat != nil {
+			data.NetStat = stat.NetStat
+		}
+	}
+	return &data
+}
+
+func createContainerEnvs(envs []*pb.EnvVar, uuid string) []string {
+	ret := make([]string, 0, len(envs)+1)
+	seen := make(map[string]int, len(envs)+1)
+	for _, env := range envs { // 指针类型必须判断
+		if env == nil {
+			continue
+		}
+		if env.Key == "" {
+			continue
+		}
+		v := fmt.Sprintf("%s=%s", env.Key, env.Value)
+		if idx, ok := seen[env.Key]; ok {
+			ret[idx] = v
+			continue
+		}
+		seen[env.Key] = len(ret)
+		ret = append(ret, v)
+	}
+
+	ret = upsertEnv(ret, "KS_SCMC_UUID", uuid)

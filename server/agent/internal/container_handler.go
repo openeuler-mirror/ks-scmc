@@ -2164,3 +2164,21 @@ func (s *ContainerServer) updateNetwork(ctx context.Context, cli *client.Client,
 		ipstr := info.NetworkSettings.Networks[k].IPAddress
 		if ipstr != "" {
 			delNetworkLog = append(delNetworkLog, ipstr)
+		}
+
+		// 删除容器里面的 ifb 网卡信息
+		data, err := litedb.GetNetworkLimitByNic(containerID, k)
+		if err == nil {
+			delContainerNicIfb(containerID, data.ContainerInterfaceName)
+		}
+		// 删除网卡配置信息
+		litedb.DelNetworkLimitByDockNic(containerID, k)
+	}
+
+	for _, v := range networks {
+		_, ok := info.NetworkSettings.Networks[v.Interface]
+		if !ok {
+			dockerNetworkConnect(ctx, cli, containerID, v) // 新连接
+			if v.IpAddress != "" {
+				addNetworkLog = append(addNetworkLog, v.IpAddress)
+			}

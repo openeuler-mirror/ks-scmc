@@ -15,3 +15,9 @@ import (
 	log "github.com/sirupsen/logrus"
 
 	"scmc/model/docker"
+)
+
+const (
+	upperImageBaseDir = "/var/lib/ks-scmc/upper-images"
+)
+

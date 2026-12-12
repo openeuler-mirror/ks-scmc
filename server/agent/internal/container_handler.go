@@ -182,3 +182,21 @@ func dockerResourceConfig(in *pb.ResourceLimit) container.Resources {
 		}
 		r.CPUShares = toCPUShares(in.CpuPrio)
 		r.BlkioWeight = toBlkioWeight(in.DiskPrio)
+		r.Memory = int64(in.MemoryLimit * megaBytes)
+		r.MemoryReservation = int64(in.MemorySoftLimit * megaBytes)
+		r.MemorySwap = -1 // prevent contaienr start error
+	}
+
+	return r
+}
+
+func ensureImage(imageRef string) error {
+	_, err := docker.IsImageExist(imageRef)
+	if err != nil {
+		log.Infof("docker.IsImageExist err=%v", err)
+		return rpc.ErrInternal
+	}
+
+	return nil
+}
+

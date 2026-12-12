@@ -622,3 +622,21 @@ func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateReque
 			// 继续执行后续逻辑
 		}
 	}
+
+	// 没有任务或已清理旧任务，根据磁盘限制大小决定是同步还是异步执行
+	// 从配置获取阈值，如果未配置则使用默认值 10GB
+	asyncDiskResizeThresholdMB := common.Config.Agent.AsyncDiskResizeThresholdMB
+	if asyncDiskResizeThresholdMB <= 0 {
+		asyncDiskResizeThresholdMB = 10 * 1024.0 // 默认 10GB
+	}
+	cname := ""
+	if inspectConfigs != nil {
+		cname = strings.TrimSpace(inspectConfigs.Name)
+	}
+	if in.ResourceLimit.DiskLimit < asyncDiskResizeThresholdMB {
+		// 同步执行：直接调整磁盘大小
+		setContainerDiskResizeMaint(in.ContainerId, cname, true)
+		defer setContainerDiskResizeMaint(in.ContainerId, cname, false)
+		if err := UpdateContainerDiskLimit(in.ContainerId, in.ResourceLimit.DiskLimit); err != nil {
+			log.Errorf("Failed to update container disk limit: container=%v err=%v", in.ContainerId, err)
+			return err

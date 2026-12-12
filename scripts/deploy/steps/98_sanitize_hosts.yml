@@ -19,3 +19,8 @@
 
 - name: Clear mysql scmc password in hosts
   replace:
+    path: "{{ playbook_dir }}/hosts"
+    regexp: '^(\s*scmc_password:\s*).*$'
+    replace: '\1""'
+
+- name: Clear influxdb password in hosts

@@ -9,3 +9,9 @@ SEC_KEY_FILE="./private-key.txt"     # 私钥导出路径
 # ==================================================================
 
 # 第一步：检查gpg是否安装
+if ! command -v gpg &> /dev/null; then
+    echo "[ERROR] GPG未安装，请先执行：yum install gnupg -y 或 apt install gnupg -y"
+    exit 1
+fi
+
+# 第二步：检查密钥是否已存在（避免重复生成）

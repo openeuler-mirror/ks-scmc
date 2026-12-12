@@ -576,3 +576,8 @@ func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error)
 }
 
 // getExt4FSSizeMB 通过 dumpe2fs 读取 ext4 设备的总大小和已用空间（单位：MB）。
+// 注意：文件系统挂载时超级块中的 Free blocks 不会实时更新，可能滞后，导致已用空间偏小。
+// 若挂载点可用，应优先使用 getFSSizeMBByStatfs(mountPoint) 以与 df 一致。
+func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
+	cmd := exec.Command("dumpe2fs", "-h", loopDev)
+	output, err := cmd.Output()

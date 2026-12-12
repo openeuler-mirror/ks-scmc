@@ -1081,3 +1081,21 @@ func getUIDFromCtx(ctx context.Context) int64 {
 				uid = id
 			}
 		}
+	}
+	return uid
+}
+
+func initRuntimeLog(netlog *db.RuntimeLog, ctx context.Context, NodeId int64, ContainerName string, eventType int64) {
+	netlog.UserID = getUIDFromCtx(ctx)
+	netlog.NodeId = NodeId
+	netlog.EventType = eventType
+	netlog.EventModule = int64(logging.EVENT_MODULE_CONTAINER)
+	if ContainerName != "" {
+		netlog.Target = fmt.Sprintf("%v", ContainerName)
+	}
+}
+
+func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb.CreateReply, error) {
+	if in.Configs == nil {
+		return nil, rpc.ErrInvalidArgument
+	}

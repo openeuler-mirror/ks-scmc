@@ -38,3 +38,9 @@ DNS.6 = "localhost"
 IP.1 = "127.0.0.1"
 EOF
 
+# 添加客户端配置文件
+cat << EOF > client.conf
+[req]
+distinguished_name  = req_distinguished_name
+req_extensions     = v3_req
+

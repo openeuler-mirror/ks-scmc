@@ -657,3 +657,8 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 		return fmt.Errorf("创建磁盘镜像配置目录失败: %v", err)
 	}
 	if err := os.MkdirAll(workDir, 0755); err != nil {
+		unmountUpperImage(mountPoint)
+		detachLoopDevice(imageFile)
+		return fmt.Errorf("创建磁盘镜像配置目录失败: %v", err)
+	}
+

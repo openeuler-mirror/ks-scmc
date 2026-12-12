@@ -160,3 +160,9 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 
 	log.Infof("Create disk image succeed: %s (size: %.2f MB)", imageFile, sizeMB)
 	return imageFile, nil
+}
+
+// mountUpperImage 挂载 upper 镜像文件到指定目录
+func mountUpperImage(imageFile, mountPoint string) error {
+	// 确保挂载点目录存在
+	if err := os.MkdirAll(mountPoint, 0755); err != nil {

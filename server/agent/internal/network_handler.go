@@ -75,3 +75,42 @@ func (s *NetworkServer) listDockerIfaces(ctx context.Context) ([]*pb.NetworkInte
 	ns, err := cli.NetworkList(ctx, types.NetworkListOptions{})
 	if err != nil {
 		log.Warnf("NetworkList: %v", err)
+		return nil, transDockerError(err)
+	}
+
+	ifaces := make([]*pb.NetworkInterface, 0, len(ns))
+	for _, n := range ns {
+		// 不显示默认网卡
+		if isPredefinedNetwork(n.Name) {
+			continue
+		}
+		if len(n.IPAM.Config) != 1 {
+			log.Warnf("bridge network[%s] unexpect config %v", n.Name, n.IPAM.Config)
+			continue
+		}
+
+		conf := n.IPAM.Config[0]
+		addr, masklen, err := parseSubnet(conf.Subnet)
+		if err != nil {
+			log.Warnf("bridge network[%s] parse subnet=%v return err=%v", n.Name, conf.Subnet, err)
+		}
+
+		detail, err := cli.NetworkInspect(ctx, n.Name, types.NetworkInspectOptions{})
+		if err != nil {
+			log.Warnf("NetworkInspect: %v", err)
+		}
+
+		var linkIfs string
+		if detail.Options != nil {
+			linkIfs = detail.Options["parent"]
+		}
+
+		ifaces = append(ifaces, &pb.NetworkInterface{
+			Name:      n.Name,
+			BindReal:  linkIfs,
+			IpAddress: addr,
+			IpMaskLen: int32(masklen),
+			Gateway:   conf.Gateway,
+			IsUp:      true,
+		})
+	}

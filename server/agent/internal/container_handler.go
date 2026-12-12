@@ -1320,3 +1320,21 @@ func (s *ContainerServer) getXauthCert(display, username string) (xauthList stri
 
 	if err := cmd.Run(); err != nil {
 		log.Warnf("Run %+v err: %v", cmd, err)
+		return "", fmt.Errorf("执行xauth命令失败: %v, 错误输出: %s", err, stderrBuf.String())
+	}
+
+	// 返回捕获的xauth list内容
+	xauthList = stdoutBuf.String()
+	return xauthList, nil
+}
+
+// 设置容器的Xauth 信息
+func (s *ContainerServer) setContainerXauthInfo(display, username, containerID, containerName string) (path string, err error) {
+	xauthkey, err := s.getXauthCert(display, username)
+	if err != nil {
+		return "", err
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return "", fmt.Errorf("Docker Clien err: %v", err)

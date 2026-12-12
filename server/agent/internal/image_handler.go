@@ -157,3 +157,43 @@ func (s *ImageServer) AgentSync(ctx context.Context, in *pb.AgentSyncRequest) (*
 	if len(in.ToRemove) == 0 && len(in.ToLoad) == 0 {
 		return nil, rpc.ErrInvalidArgument
 	}
+
+	uuid := strings.TrimSpace(in.Uuid)
+	if uuid != "" {
+		node, err := db.QueryNodeByUUID(uuid)
+		if (err != nil) || (node.Deleted == true) {
+			log.Warnf("No node with uuid : %s found. (or Deleted)", in.Uuid)
+			return &pb.AgentSyncReply{}, nil
+		}
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		log.Error("acquire docker client: ", err)
+		return nil, rpc.ErrInternal
+	}
+
+	bg := context.Background()
+	opt := types.ImageRemoveOptions{Force: true}
+	backupIDs := getBackupImageRefs()
+	for _, repoTag := range in.ToRemove {
+		if isImageUsedByBackup(repoTag, backupIDs) {
+			log.Infof("Skip removing image '%s': in use by backup", repoTag)
+			continue
+		}
+		_, err = cli.ImageRemove(bg, repoTag, opt)
+		if err != nil {
+			log.Infof("remove image '%s': %v", repoTag, err)
+		} else {
+			log.Infof("remove image '%s' OK", repoTag)
+		}
+	}
+
+	loadImage := func(path, id, tag string) {
+		if s.checkTagsExists(tag) {
+			return
+		}
+
+		f, err := os.Open(path)
+		if err != nil {
+			log.Errorf("open image file '%s': %v", path, err)

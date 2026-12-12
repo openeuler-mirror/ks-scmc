@@ -55,3 +55,9 @@ func disksEqual(a, b []*pb.ContainerDisk) bool {
 	normalize := func(in []*pb.ContainerDisk) []pb.ContainerDisk {
 		out := make([]pb.ContainerDisk, 0, len(in))
 		for _, d := range in {
+			if d == nil {
+				continue
+			}
+			name := strings.TrimSpace(d.Name)
+			mp := strings.TrimSpace(d.MountPoint)
+			if name == "" && mp == "" {

@@ -511,3 +511,35 @@ func GetDockerManager(cli *client.Client) *DockerManager {
 	})
 	return instance
 }
+
+func (dm *DockerManager) Start() {
+	dm.startOnce.Do(func() {
+		dm.mu.Lock()
+		defer dm.mu.Unlock()
+
+		if !dm.isRunning {
+			go dm.startEventLoop() // 真正的启动逻辑
+			dm.isRunning = true
+		}
+	})
+}
+
+func (dm *DockerManager) startEventLoop() {
+	ctx, cancel := context.WithCancel(context.Background())
+	dm.cancel = cancel
+	options := types.EventsOptions{
+		Filters: filters.NewArgs(
+			filters.Arg("type", events.ContainerEventType),
+		),
+	}
+	// 在同一条 Events 流上循环读取；流结束后重连。避免每条消息都 Events() 导致 FD 泄漏。
+	for {
+		msgChan, errs := dm.client.Events(ctx, options)
+		streamOpen := true
+		for streamOpen {
+			select {
+			case msg := <-msgChan:
+				dm.handleEvent(msg)
+			case err, ok := <-errs:
+				if ok && err != nil {
+					log.Printf("Docker event error: %v", err)

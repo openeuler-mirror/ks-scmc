@@ -44,3 +44,8 @@ func disksStructureEqual(a, b []*pb.ContainerDisk) bool {
 		return false
 	}
 	for i := range aa {
+		if aa[i].Name != bb[i].Name || aa[i].MountPoint != bb[i].MountPoint || aa[i].SizeMb != bb[i].SizeMb {
+			return false
+		}
+	}
+	return true

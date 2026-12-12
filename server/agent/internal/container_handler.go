@@ -2109,3 +2109,21 @@ func (s *ContainerServer) UpdateContainerVersion(ctx context.Context, in *pb.Upd
 	if err != nil {
 		log.Warnf("ListAppEntry(%v) err=%v", containerId, err)
 	} else {
+		for _, entry := range appEntry {
+			entry.ContainerID = id
+			litedb.UpdateAppEntry(entry)
+		}
+	}
+
+	nlimitdata, err := litedb.ListNetworkLimit(containerId)
+	if err == nil {
+		for _, entry := range nlimitdata {
+			entry.ContainerID = id
+			litedb.UpdateNetworkLimit(entry)
+		}
+	}
+
+	return &pb.UpdateContainerVersionReply{}, nil
+}
+
+func (s *ContainerServer) updateNetwork(ctx context.Context, cli *client.Client, containerID string, networks []*pb.NetworkConfig, netlog *db.RuntimeLog) error {

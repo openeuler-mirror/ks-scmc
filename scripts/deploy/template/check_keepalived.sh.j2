@@ -15,3 +15,8 @@ NOIP_START_TIME=""
 # 日志打印函数
 log_info() {
     echo "[$(date +'%Y-%m-%d %H:%M:%S')] [INFO] $1" >> "${LOG_FILE}"
+}
+
+log_error() {
+    echo "[$(date +'%Y-%m-%d %H:%M:%S')] [ERROR] $1" >> "${LOG_FILE}"
+}

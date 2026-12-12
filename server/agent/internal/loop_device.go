@@ -298,3 +298,9 @@ func detachLoopDevice(imageFile string) error {
 			log.Warnf("Detach loop device failed: %s (file: %s) err=%v", loopDev, imageFile, err)
 			lastErr = err
 			continue
+		}
+		log.Infof("Detach loop device succeed: %s (file: %s)", loopDev, imageFile)
+	}
+
+	if lastErr != nil {
+		return fmt.Errorf("Detach part of loop device failed: %v", lastErr)

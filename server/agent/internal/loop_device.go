@@ -772,3 +772,9 @@ func UpdateContainerDiskLimit(containerID string, newSizeMB float64) error {
 		return fmt.Errorf("容器正在运行中，无法修改磁盘大小限制")
 	}
 
+	// 调整 upper 镜像文件大小
+	return resizeUpperImage(containerID, newSizeMB)
+}
+
+// getContainerUpperDir 获取容器的 overlayfs upper 层路径
+func getContainerUpperDir(containerID string) (string, error) {

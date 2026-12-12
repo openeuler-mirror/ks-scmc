@@ -2715,3 +2715,21 @@ func (*ContainerServer) RemoveBackup(ctx context.Context, in *pb.RemoveBackupReq
 }
 
 // rebindContainerDBAfterResume updates local DB rows from oldContainerID to newContainerID after backup resume recreates the container.
+func rebindContainerDBAfterResume(oldContainerID, newContainerID string) error {
+
+	containerConfig, err := litedb.GetContainerConfig(oldContainerID)
+	if err != nil {
+		log.Errorf("GetContainerConfig containerID=%s err=%v", oldContainerID, err)
+		return rpc.ErrInternal
+	}
+	containerConfig.ContainerID = newContainerID
+	if err := litedb.UpdateContainerConfig(containerConfig); err != nil {
+		log.Errorf("db.UpdateContainerConfig err=%v", err)
+		return rpc.ErrInternal
+	}
+
+	containerBackups, err := litedb.QueryContainerBackupByContainer([]string{oldContainerID})
+	if err != nil {
+		log.Errorf("QueryContainerBackupByContainer containerID=%s err=%v", oldContainerID, err)
+		return rpc.ErrInternal
+	}

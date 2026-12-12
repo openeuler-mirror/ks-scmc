@@ -2531,3 +2531,21 @@ func (s *ContainerServer) inspectNetwork(id string, backup bool, settings *types
 		})
 	}
 }
+
+func (s *ContainerServer) Inspect(ctx context.Context, in *pb.InspectRequest) (*pb.InspectReply, error) {
+	data, err := litedb.GetContainerConfig(in.ContainerId)
+	if err != nil {
+		log.Infof("db get container configs id=%v err=%v", in.ContainerId, err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	configs, _, err := s.inspect(in.ContainerId, false)
+	if err != nil {
+		return nil, err
+	}
+	configs.SecurityConfig = data.SecurityConfig
+
+	return &pb.InspectReply{Configs: configs}, nil
+}
+
+func (s *ContainerServer) MonitorHistory(ctx context.Context, in *pb.MonitorHistoryRequest) (*pb.MonitorHistoryReply, error) {

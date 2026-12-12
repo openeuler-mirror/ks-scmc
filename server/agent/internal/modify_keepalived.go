@@ -209,3 +209,11 @@ func ModifyInterface(newInterface string) {
 	}
 }
 
+func GetKAInterface() string {
+	configPath := "/etc/keepalived/keepalived.conf"
+	nicName, err := parseInterface(configPath)
+	if err != nil {
+		return ""
+	}
+	return nicName
+}

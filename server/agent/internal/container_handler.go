@@ -659,3 +659,21 @@ func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateReque
 			ContainerID: in.ContainerId,
 			NewSizeMB:   in.ResourceLimit.DiskLimit,
 			Status:      litedb.DiskResizeTaskStatusPending,
+		}
+		if err := litedb.CreateDiskResizeTask(task); err != nil {
+			log.Errorf("Failed to create disk resize task: container=%v err=%v", in.ContainerId, err)
+			return fmt.Errorf("创建磁盘调整任务失败: %v", err)
+		}
+
+		log.Infof("Created disk resize task (async execution): container=%v newSize=%.2fMB", in.ContainerId, in.ResourceLimit.DiskLimit)
+		// 注意：这里不更新数据库中的 DiskLimit，等任务完成后再更新
+	}
+
+	return nil
+}
+
+func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string, pid int, fromUpdate bool, sec *pb.SecurityConfig, oldsec *pb.SecurityConfig) error {
+	if sec == nil {
+		return nil
+	}
+

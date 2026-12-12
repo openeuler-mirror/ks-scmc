@@ -1999,3 +1999,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 			litedb.UpdateContainerOutConfig(outCfg)
 		}
 		go s.appEntrySync(in.GetMiscConfig().GetAppRun(), cfgs.ContainerName)
+	}
+
+	log.Warnf("change: %v docker.NoneBit: %v", change, docker.NoneBit)
+	if change != docker.NoneBit {
+		if err = docker.ModifyContainerConfig(inspectConfigs.ContainerId, change, envs, mountMap); err != nil {
+			log.Infof("UpdateContainerConfig err=%v", err)
+			return nil, rpc.ErrInternal
+		}
+		log.Infof("status:%v", inspectConfigs.Status)
+		timeout := time.Second
+		if inspectConfigs.Status == "running" {
+			if err = cli.ContainerRestart(context.Background(), in.ContainerId, &timeout); err != nil {
+				log.Warnf("restart id=%v %v", in.ContainerId, err)
+			}
+		} else if !diskLayoutChanged {
+			if err := cli.ContainerStart(context.Background(), in.ContainerId, types.ContainerStartOptions{}); err != nil {
+				log.Warnf("start id=%v %v", in.ContainerId, err)
+			}

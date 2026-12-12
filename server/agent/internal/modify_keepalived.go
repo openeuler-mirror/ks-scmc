@@ -92,3 +92,11 @@ func parseUnicastSrcIP(configPath string) (string, error) {
 
 	// 未找到unicast_src_ip配置
 	return "", fmt.Errorf("未找到unicast_src_ip配置")
+}
+// */
+
+// 解析keepalived.conf，提取interface 值
+// 参数：configPath - 配置文件路径；
+// 返回：interface 的值，错误信息
+func parseInterface(configPath string) (string, error) {
+	// 打开配置文件

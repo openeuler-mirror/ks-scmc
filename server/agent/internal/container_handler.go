@@ -640,3 +640,22 @@ func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateReque
 		if err := UpdateContainerDiskLimit(in.ContainerId, in.ResourceLimit.DiskLimit); err != nil {
 			log.Errorf("Failed to update container disk limit: container=%v err=%v", in.ContainerId, err)
 			return err
+		}
+
+		// 更新数据库中的磁盘限制值
+		outCfg, err := litedb.GetContainerOutConfig(in.ContainerId)
+		if err == nil {
+			outCfg.Config.DiskLimit = in.ResourceLimit.DiskLimit
+			if err := litedb.UpdateContainerOutConfig(outCfg); err != nil {
+				log.Warnf("Failed to update disk limit in database: container=%v err=%v", in.ContainerId, err)
+			} else {
+				log.Infof("Successfully updated disk limit in database: container=%v diskLimit=%.2fMB", in.ContainerId, in.ResourceLimit.DiskLimit)
+			}
+		}
+	} else {
+		// 异步执行：创建任务
+		// 此时数据库中应该没有任务（已检查并清理）
+		task := &litedb.DiskResizeTask{
+			ContainerID: in.ContainerId,
+			NewSizeMB:   in.ResourceLimit.DiskLimit,
+			Status:      litedb.DiskResizeTaskStatusPending,

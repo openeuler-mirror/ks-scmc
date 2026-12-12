@@ -2054,3 +2054,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 
 	return &reply, nil
 }
+
+func (s *ContainerServer) UpdateContainerVersion(ctx context.Context, in *pb.UpdateContainerVersionRequest) (*pb.UpdateContainerVersionReply, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	containerId := in.ContainerId
+
+	cfgs, err := litedb.GetContainerConfig(containerId)
+	if err != nil {
+		log.Warnf("db get container configs id=%v err=%v", containerId, err)
+		return nil, rpc.ErrInternal
+	}
+
+	// inspect container
+	configs, _, err := s.inspect(containerId, true)
+	if err != nil {

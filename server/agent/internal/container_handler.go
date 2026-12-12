@@ -732,3 +732,22 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 	}
 
 	// 支持安全分级模板
+	if sec.SecurityLevelTemplate < 1 || sec.SecurityLevelTemplate > 5 {
+		// 默认设置为 5 级模板
+		sec.SecurityLevelTemplate = 5
+	}
+
+	// 网络进程白名单比较独立，各个级别的模板都可以设置
+	if err := s.SetNprocProtection(id, uuid, sec.NprocProtection); err != nil {
+		log.Warnf("SaveRule id=%v err=%v", id, err)
+		// return rpc.ErrContainerNprocProtection
+	}
+
+	if sec.NetworkRule == nil {
+		sec.NetworkRule = oldsec.NetworkRule
+	}
+
+	hostips, err := s.getHostIps(nodeid)
+	if err != nil {
+		log.Warnf("get host ips failed, %v", err)
+		return rpc.ErrContainerSecurityLevel

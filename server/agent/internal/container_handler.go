@@ -3174,3 +3174,21 @@ func (*ContainerServer) RunAppEntry(ctx context.Context, in *pb.RunAppEntryReque
 	}
 
 	if appIsRunningWithCli(ctx, cli, app.IDResponse) {
+		return nil, status.Error(codes.Internal, "应用正在运行")
+	}
+
+	idRes, err := cli.ContainerExecCreate(ctx, app.ContainerID, types.ExecConfig{
+		Cmd: strings.Split(app.ExePath, " "),
+	})
+	if err != nil {
+		log.Warnf("ContainerExecCreate err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+	if idRes.ID == "" {
+		log.Warnln("ContainerExecCreate exec ID empty")
+		return nil, rpc.ErrInternal
+	}
+
+	if err := cli.ContainerExecStart(ctx, idRes.ID, types.ExecStartCheck{
+		Detach: true,
+		Tty:    false,

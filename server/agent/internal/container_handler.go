@@ -3467,3 +3467,22 @@ func (s *ContainerServer) GetContainerPid(containerId string) (int, error) {
 	return pid, nil
 }
 
+func (*ContainerServer) GetContainerStats(ctx context.Context, in *pb.StatsRequest) (*pb.StatsReply, error) {
+	// 这里并不关心 StatsRequest.HostId
+	json_str, _ := docker.HandleStatsRequest()
+	return &pb.StatsReply{StatsData: json_str}, nil
+}
+
+func (*ContainerServer) SyncAppConfig(ctx context.Context, in *pb.SyncAppEntryRequest) (*pb.SyncAppEntryReply, error) {
+	if in.GetVip() != strings.TrimSpace(common.Config.Controller.VirtualIP) {
+		return &pb.SyncAppEntryReply{}, nil
+	}
+
+	if in.GetName() == "" {
+		return &pb.SyncAppEntryReply{}, nil
+	}
+
+	outCfg, err := litedb.GetContainerOutConfigByName(in.GetName())
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			outCfg := &litedb.ContainerOutConfig{

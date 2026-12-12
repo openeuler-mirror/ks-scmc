@@ -15,3 +15,9 @@ import (
 	pb "scmc/rpc/pb/container"
 	"scmc/model/docker"
 )
+
+const (
+	extraDiskBaseDir = "/var/lib/ks-scmc/extra-disks"
+)
+
+var extraDiskNameRe = regexp.MustCompile(`[^a-zA-Z0-9._-]`)

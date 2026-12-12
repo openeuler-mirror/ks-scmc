@@ -1228,3 +1228,21 @@ type DesktopSession struct {
 	Display  string
 	Active   bool
 }
+
+// 获取当前的会话和用户名
+// SESSION UID USER SEAT TTY
+func GetActiveDesktopSessions() ([]DesktopSession, error) {
+	var sessions []DesktopSession
+	cmd := exec.Command("loginctl", "list-sessions", "--no-legend")
+	output, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("loginctl failed: %v", err)
+	}
+
+	scanner := bufio.NewScanner(strings.NewReader(string(output)))
+	for scanner.Scan() {
+		line := scanner.Text()
+		fields := strings.Fields(line)
+		if len(fields) < 4 {
+			continue
+		}

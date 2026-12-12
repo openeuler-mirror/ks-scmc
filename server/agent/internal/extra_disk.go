@@ -84,3 +84,9 @@ func EnsureExtraDiskMounted(containerUUID string, diskName string, sizeMB float6
 func ResizeExtraDiskImage(containerID, containerUUID, diskName string, newSizeMB float64) error {
 	if containerID == "" {
 		return fmt.Errorf("container id empty")
+	}
+	cli, err := docker.Client()
+	if err != nil {
+		return fmt.Errorf("获取 Docker 客户端失败: %v", err)
+	}
+	info, err := cli.ContainerInspect(context.Background(), containerID)

@@ -36,3 +36,9 @@ SET @col_exists := (
   SELECT COUNT(*)
   FROM information_schema.COLUMNS
   WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = 'image_infos'
+    AND COLUMN_NAME = 'binary_hashes'
+);
+SET @sql := IF(
+  @col_exists = 0,
+  'ALTER TABLE `image_infos` ADD COLUMN `binary_hashes` longtext COLLATE utf8mb4_bin NULL COMMENT ''镜像签名metadata中的binary_hashes(JSON: path->md5Hex)'' AFTER `sign_path`',

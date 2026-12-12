@@ -48,3 +48,9 @@ fi
 
 # 核心业务函数
 target_task() {
+    if [[ -f "${KEEPALIVED_CONF}" ]]; then
+        UNICAST_SRC_IP=$(awk '/^[[:space:]]*unicast_src_ip[[:space:]]+/ {print $2; exit}' "${KEEPALIVED_CONF}" 2>/dev/null)
+    fi
+
+    if [[ -z "${UNICAST_SRC_IP}" ]]; then
+        log_info "Failed to extract unicast_src_ip from configuration file, skipping this check"

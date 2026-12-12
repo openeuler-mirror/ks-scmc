@@ -685,3 +685,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 	if err := os.Symlink(workDir, upperWorkDir); err != nil {
 		// 清理已创建的软链接
 		os.Remove(upperDiffDir)
+		unmountUpperImage(mountPoint)
+		detachLoopDevice(imageFile)
+		return fmt.Errorf("创建 work 软链接失败: %v", err)
+	}
+
+	log.Infof("Setup disk limit succeed: container=%s upperDir=%s mountPoint=%s", containerID, upperDir, mountPoint)

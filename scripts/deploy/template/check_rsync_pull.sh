@@ -105,3 +105,8 @@ check_vip() {
         log_print "Node is vip node, skip rsync pull."
         exit 1
     else
+        log_print "Node not vip node, check rsync pull."
+    fi
+}
+
+run_rsync_pull() {

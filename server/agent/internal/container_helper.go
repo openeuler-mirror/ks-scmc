@@ -62,3 +62,35 @@ func containerGraphicSetup(containerName string, config *container.Config, hostC
 	}
 
 	authDir := filepath.Join(hostPath, "xauth")
+	if err := os.MkdirAll(authDir, 0o755); err != nil {
+		log.Warnf("mkdir %v: %v", authDir, err)
+		return err
+	}
+
+	// set environment for display, shared X11 socket/auth file
+	config.Env = upsertEnv(config.Env, "DISPLAY", ":0")
+	config.Env = upsertEnv(config.Env, "XAUTHORITY", filepath.Join(containerAuthPath, authFile))
+
+	var mnts []mount.Mount
+	for _, m := range hostConfig.Mounts {
+		if m.Target == containerSocketPath || m.Target == containerAuthPath || m.Target == "/tmp" {
+			continue // remove duplicate mnt point
+		}
+		mnts = append(mnts, m)
+	}
+	/*
+		hostConfig.Mounts = append(mnts,
+			mount.Mount{
+				Type:   mount.TypeBind,
+				Source: socketDir,
+				Target: containerSocketPath,
+			},
+			mount.Mount{
+				Type:   mount.TypeBind,
+				Source: authDir,
+				Target: containerAuthPath,
+			},
+		)
+	*/
+	hostConfig.Mounts = append(mnts,
+		mount.Mount{

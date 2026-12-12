@@ -1503,3 +1503,22 @@ func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.S
 					ContainerId: id,
 					FailReason:  failReason,
 				})
+				continue
+			}
+		}
+
+		// Ensure disk limit mount before start (fixes un-mounted loop device after host reboot)
+		if err := EnsureDiskLimitMounted(id); err != nil {
+			log.Warnf("EnsureDiskLimitMounted before start: container=%v err=%v", id, err)
+			reply.FailInfos = append(reply.FailInfos, &pb.ContainerFailInfo{
+				ContainerId: id,
+				FailReason:  fmt.Sprintf("恢复磁盘限制挂载失败: %v", err),
+			})
+			continue
+		}
+
+		// Ensure extra data disk images mounted (bind source is *.mnt; after reboot loop may be detached)
+		if inf, errInsp := cli.ContainerInspect(context.Background(), id); errInsp == nil && inf.Config != nil {
+			uuid := strings.TrimSpace(inf.Config.Labels["KS_SCMC_UUID"])
+			if uuid != "" {
+				if err := EnsureExtraDiskImagesMountedForUUID(uuid); err != nil {

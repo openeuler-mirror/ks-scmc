@@ -628,3 +628,8 @@ func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
 // 5. 将容器的 upper_dir 的 diff 和 work 目录软链接到 loop device 里的 diff 和 work
 func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 	// 获取容器的 overlayfs upper 层路径
+	upperDir, err := getContainerUpperDir(containerID)
+	if err != nil {
+		return fmt.Errorf("获取容器 upper 层路径失败: %v", err)
+	}
+

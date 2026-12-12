@@ -437,3 +437,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 		return err
 	}
 
+	fsTotalMB, fsUsedMB, err := getFSSizeMBForMountOrImage(mountPoint, imageFile)
+	if err != nil {
+		cleanupResizeResources(imageFile, mountPoint, wasMounted, createdLoop)
+		return fmt.Errorf("获取文件系统信息失败: %v", err)
+	}
+	log.Infof("File system info: total size: %.2f MB, used size: %.2f MB, file: %s", fsTotalMB, fsUsedMB, imageFile)

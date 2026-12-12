@@ -2972,3 +2972,21 @@ func (*ContainerServer) ExportBackup(in *pb.ExportBackupRequest, stream pb.Conta
 	if b.Status != int8(pb.BACKUP_STATUS_SUCCEED) {
 		return status.Error(codes.Internal, "备份失败，无法导出")
 	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return rpc.ErrInternal
+	}
+
+	img, _, err := cli.ImageInspectWithRaw(context.Background(), b.ImageRef)
+	if err != nil {
+		if docker.IsErrNotFound(err) {
+			return rpc.ErrNotFound
+		}
+		log.Warnf("ImageInspectWithRaw err=%v", err)
+		return rpc.ErrInternal
+	}
+
+	chunk := pb.ExportBackupReply{
+		ImgSize:    img.Size,
+		ImgName:    strings.Split(b.ImageRef, ":")[0],

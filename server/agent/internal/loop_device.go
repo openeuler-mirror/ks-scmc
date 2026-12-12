@@ -252,3 +252,9 @@ func EnsureDiskLimitMounted(containerID string) error {
 // EnsureDiskLimitMountedForAll 扫描所有磁盘限制镜像并恢复挂载（用于 Agent 启动时，解决宿主机重启后 --restart=always 容器无法启动的问题）
 func EnsureDiskLimitMountedForAll() {
 	entries, err := ioutil.ReadDir(upperImageBaseDir)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return
+		}
+		log.Warnf("Read upper-images dir failed: %v", err)
+		return

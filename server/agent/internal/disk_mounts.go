@@ -38,3 +38,9 @@ func disksStructureEqual(a, b []*pb.ContainerDisk) bool {
 		return out
 	}
 
+	aa := normalize(a)
+	bb := normalize(b)
+	if len(aa) != len(bb) {
+		return false
+	}
+	for i := range aa {

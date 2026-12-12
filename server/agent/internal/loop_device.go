@@ -27,3 +27,9 @@ func CheckAvailableSpace(path string, requiredMB float64) (float64, error) {
 	var stat syscall.Statfs_t
 	if err := syscall.Statfs(path, &stat); err != nil {
 		return 0, fmt.Errorf("获取文件系统信息失败: %v", err)
+	}
+
+	// 计算可用空间（MB）
+	// Bavail: 非特权用户可用的空闲块数
+	// Bsize: 文件系统块大小
+	availableBytes := uint64(stat.Bavail) * uint64(stat.Bsize)

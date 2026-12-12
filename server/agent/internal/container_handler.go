@@ -1301,3 +1301,22 @@ func (s *ContainerServer) getXauthCert(display, username string) (xauthList stri
 		return "", fmt.Errorf("用户名不能为空")
 	}
 
+	authFile := filepath.Join("/run/lightdm", username, "xauthority")
+	if _, err := os.Stat(authFile); err != nil {
+		return "", fmt.Errorf("xauthority文件不存在: %s, 错误: %v", authFile, err)
+	}
+
+	cmdArgs := []string{
+		"-f",
+		authFile,
+		"list",
+		display,
+	}
+	var stdoutBuf, stderrBuf bytes.Buffer
+	cmd := exec.Command("xauth", cmdArgs...)
+	cmd.Stdout = &stdoutBuf
+	cmd.Stderr = &stderrBuf
+	cmd.Stdin = os.Stdin
+
+	if err := cmd.Run(); err != nil {
+		log.Warnf("Run %+v err: %v", cmd, err)

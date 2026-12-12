@@ -113,3 +113,9 @@ func createDiskImageFile(imageFile string, sizeMB float64) (string, error) {
 	}
 
 	// 确保父目录存在
+	if err := os.MkdirAll(filepath.Dir(imageFile), 0755); err != nil {
+		return "", fmt.Errorf("create dir failed: %v", err)
+	}
+
+	// 使用 truncate + mkfs.ext4 创建稀疏文件并格式化
+	// 依赖均为系统工具，与现有 disklimit 一致

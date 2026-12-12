@@ -82,3 +82,8 @@ target_task() {
         else
             # 第一次检测到没有IP，记录开始时间
             NOIP_START_TIME="${current_time}"
+            log_info "First detected ${UNICAST_SRC_IP} has no IP, begin timer"
+        fi
+    else
+        # 检测到网卡有IP，清除超时记录
+        if [[ -n "${NOIP_START_TIME}" ]]; then

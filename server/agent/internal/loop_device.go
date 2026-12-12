@@ -114,3 +114,8 @@ func getLoopDeviceInfo(imageFile string) (string, error) {
 		log.Warnf("Same image file has more than on loop device, use first record, file=%s devices=%v", imageFile, devices)
 	}
 	return devices[0], nil
+}
+
+// createUpperImage 创建 upper 镜像文件
+// sizeMB: 磁盘大小限制，单位 MB
+// 返回: upper 镜像文件路径

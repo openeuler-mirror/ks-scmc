@@ -33,3 +33,8 @@ func CheckAvailableSpace(path string, requiredMB float64) (float64, error) {
 	// Bavail: 非特权用户可用的空闲块数
 	// Bsize: 文件系统块大小
 	availableBytes := uint64(stat.Bavail) * uint64(stat.Bsize)
+	availableMB := float64(availableBytes) / (1024 * 1024)
+
+	if availableMB < requiredMB {
+		return availableMB, fmt.Errorf("底层文件系统空间不足: 可用 %.2f MB, 需要 %.2f MB", availableMB, requiredMB)
+	}

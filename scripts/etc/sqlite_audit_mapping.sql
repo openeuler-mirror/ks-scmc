@@ -3,3 +3,8 @@
 -- 用法示例：sqlite3 /var/lib/ks-scmc/data.db < sqlite_audit_mapping.sql
 
 PRAGMA foreign_keys = OFF;
+
+CREATE TABLE IF NOT EXISTS `runtime_audit_container_names` (
+  `node_id` integer NOT NULL,
+  `container_id` text NOT NULL,
+  `container_name` text NOT NULL DEFAULT '',

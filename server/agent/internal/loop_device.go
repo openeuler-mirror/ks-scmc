@@ -119,3 +119,9 @@ func getLoopDeviceInfo(imageFile string) (string, error) {
 // createUpperImage 创建 upper 镜像文件
 // sizeMB: 磁盘大小限制，单位 MB
 // 返回: upper 镜像文件路径
+func createUpperImage(containerID string, sizeMB float64) (string, error) {
+	if err := initUpperImageBaseDir(); err != nil {
+		return "", err
+	}
+
+	imageFile := GetUpperImageFilePath(containerID)

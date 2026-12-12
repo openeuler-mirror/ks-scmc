@@ -1063,3 +1063,21 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 			log.Warnf("After setDiskLimit failed remove container=%v err=%v", body.ID, err)
 			return body.ID, err
 		}
+		return "", err
+	}
+
+	return body.ID, nil
+}
+
+// 要从 controller 传递过来才有
+func getUIDFromCtx(ctx context.Context) int64 {
+	var uid int64
+	md, ok := metadata.FromIncomingContext(ctx)
+	if ok {
+		values := md["user_id"]
+		if len(values) > 0 {
+			id, err := strconv.ParseInt(values[0], 10, 64)
+			if err == nil {
+				uid = id
+			}
+		}

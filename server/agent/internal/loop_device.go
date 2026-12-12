@@ -293,3 +293,8 @@ func detachLoopDevice(imageFile string) error {
 
 	var lastErr error
 	for _, loopDev := range devices {
+		cmd := exec.Command("losetup", "-d", loopDev)
+		if err := cmd.Run(); err != nil {
+			log.Warnf("Detach loop device failed: %s (file: %s) err=%v", loopDev, imageFile, err)
+			lastErr = err
+			continue

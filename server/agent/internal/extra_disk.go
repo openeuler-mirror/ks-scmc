@@ -96,3 +96,8 @@ func ResizeExtraDiskImage(containerID, containerUUID, diskName string, newSizeMB
 	if info.State != nil && info.State.Running {
 		return fmt.Errorf("容器正在运行中，无法修改额外磁盘大小")
 	}
+	imageFile := GetExtraDiskImageFilePath(containerUUID, diskName)
+	mountPoint := GetExtraDiskMountPoint(containerUUID, diskName)
+	return resizeLoopbackExt4Image(imageFile, mountPoint, newSizeMB)
+}
+

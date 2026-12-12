@@ -26,3 +26,9 @@ else
     gpg --batch --passphrase "$PASSPHRASE" --quick-generate-key "$GPG_USER_ID" rsa4096 default 0
     
     # 提取新生成的密钥ID（兼容不同gpg版本的输出格式）
+    KEY_ID=$(gpg --list-keys --with-colons "$GPG_USER_ID" | grep -E '^fpr:' | cut -d':' -f10 | head -1)
+    if [ -z "$KEY_ID" ]; then
+        echo "[ERROR] 密钥生成失败，未提取到密钥ID"
+        exit 1
+    fi
+    echo "[INFO] 密钥生成成功，密钥ID：$KEY_ID"

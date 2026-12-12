@@ -383,3 +383,35 @@ func UnionNetworkRules(arr1, arr2 []*litedb.NetworkRule) ([]*litedb.NetworkRule,
 			if !ok {
 				continue
 			}
+
+			// 2. 检查端口交集
+			commonPort := getCommonPort(r1.Port, r2.Port)
+			if commonPort == ^uint32(0) { // 无有效端口交集
+				continue
+			}
+
+			// 3. 检查协议交集
+			commonProtocols := getCommonProtocols(r1.Protocols, r2.Protocols)
+			if len(commonProtocols) == 0 {
+				continue
+			}
+
+			newipnet := ipNet.String()
+			if strings.HasSuffix(newipnet, "/32") {
+				newipnet = strings.Split(newipnet, "/")[0]
+			}
+
+			// 构造新规则
+			newRule := &litedb.NetworkRule{
+				Addr:      newipnet,
+				Port:      commonPort,
+				Protocols: commonProtocols,
+			}
+
+			// 去重处理
+			if sig := getRuleSignature(newRule); sig != "" {
+				if _, exists := seen[sig]; !exists {
+					seen[sig] = struct{}{}
+					merged = append(merged, newRule)
+				}
+			}

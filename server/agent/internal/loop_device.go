@@ -270,3 +270,8 @@ func EnsureDiskLimitMountedForAll() {
 	}
 }
 
+// unmountUpperImage 卸载 upper 镜像文件
+func unmountUpperImage(mountPoint string) error {
+	cmd := exec.Command("umount", mountPoint)
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("卸载 upper 镜像文件失败: %v", err)

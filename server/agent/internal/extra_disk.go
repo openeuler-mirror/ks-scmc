@@ -55,3 +55,9 @@ func EnsureExtraDiskMounted(containerUUID string, diskName string, sizeMB float6
 
 	diskName = sanitizeExtraDiskName(diskName)
 	if diskName == "" {
+		return "", fmt.Errorf("disk name empty")
+	}
+
+	baseDir := getExtraDiskDir(containerUUID)
+	if err := os.MkdirAll(baseDir, 0755); err != nil {
+		return "", fmt.Errorf("create extra disk base dir failed: %v", err)

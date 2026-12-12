@@ -206,3 +206,9 @@ func mountUpperImage(imageFile, mountPoint string) error {
 	if _, err := os.Stat(loopDev); err != nil {
 		return fmt.Errorf("loop device 不存在: %s, err: %v", loopDev, err)
 	}
+
+	// 挂载: mount -t ext4 /dev/loopX mountPoint
+	// 注意：如果文件系统已经格式化，直接挂载即可
+	cmd := exec.Command("mount", "-t", "ext4", loopDev, mountPoint)
+	output, err := cmd.CombinedOutput()
+	if err != nil {

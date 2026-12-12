@@ -48,3 +48,8 @@ func fromOutDiskConfigs(disks []litedb.ContainerDiskConfig) []*pb.ContainerDisk 
 			SizeMb:     d.SizeMB,
 			DiskRbw:    d.DiskRbw,
 			DiskWbw:    d.DiskWbw,
+		})
+	}
+	return out
+}
+

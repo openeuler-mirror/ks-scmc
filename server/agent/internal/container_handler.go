@@ -1118,3 +1118,21 @@ func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb
 	in.Configs.Uuid = uuid
 	id, err := s.create(in.NodeId, in.Configs, &netlog)
 
+	// 通过 ipcname 获取 ipc容器的容器 id
+	ipcID := ""
+	if in.Configs.Ipcname != "" {
+		ipcInfo, err := litedb.GetIpcConfigByName(in.Configs.Ipcname)
+		if err != nil {
+			log.Warnf("GetIpcConfigByName name: %v, err: %v", in.Configs.Ipcname, err)
+		} else {
+			ipcID = ipcInfo.ContainerID
+		}
+	}
+
+	if err != nil {
+		litedb.RemoveContainerConfigByID(cfgs.ID)
+	} else {
+		cfgs.ContainerID = id
+		litedb.UpdateContainerConfig(&cfgs)
+
+		// 容器磁盘限制相关数据

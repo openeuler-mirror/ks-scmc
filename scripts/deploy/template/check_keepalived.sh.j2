@@ -32,3 +32,8 @@ trap graceful_exit SIGINT SIGTERM
 if [[ "$(whoami)" != "${REQUIRED_USER}" ]]; then
     echo "Error: Script must be run as ${REQUIRED_USER} user!"
     exit 1
+fi
+
+# 前置校验2：配置文件
+if [[ ! -f "${KEEPALIVED_CONF}" ]]; then
+    log_error "Configuration file does not exist: ${KEEPALIVED_CONF}"

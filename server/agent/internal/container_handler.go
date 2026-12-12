@@ -108,3 +108,21 @@ func buildProcProtectionHashes(containerID string, exeList []string, strictExeLi
 	for _, p := range defaultShellPaths {
 		if _, exists := exeSet[p]; exists {
 			continue
+		}
+		h, err := docker.ContainerFileMD5(containerID, p)
+		if err != nil {
+			log.Warnf("ContainerFileMD5 shell path=%v err=%v", p, err)
+			continue
+		}
+		hashes = append(hashes, h)
+	}
+	return hashes, nil
+}
+
+// 磁盘优先级=>blkioWeigh
+func toBlkioWeight(diskPrio int64) uint16 {
+	if diskPrio <= 0 {
+		return defaultBlkioWeight
+	}
+	if v, ok := blkioWeightMap[diskPrio]; ok {
+		return uint16(v)

@@ -1797,3 +1797,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 				ContainerID:         in.ContainerId,
 				DockerInterfaceName: v.Interface,
 				NetWbw:              v.NetWbw,
+				NetRbw:              v.NetRbw,
+			}
+			litedb.CreateNetworkLimit(data)
+		} else {
+			if (data.NetWbw != v.NetWbw) || (data.NetRbw != v.NetRbw) {
+				data.NetWbw = v.NetWbw
+				data.NetRbw = v.NetRbw
+				litedb.UpdateNetworkLimit(data)
+				s.ContainerTCConfig(in.ContainerId, v.Interface)
+			}
+		}
+	}
+
+	inspectConfigs, pid, err := s.inspect(in.ContainerId, false)
+	if err != nil {
+		log.Warnf("inspect container=%v err=%v", in.ContainerId, err)
+		return nil, rpc.ErrInternal
+	}

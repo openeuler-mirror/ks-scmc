@@ -32,3 +32,8 @@ else
         exit 1
     fi
     echo "[INFO] 密钥生成成功，密钥ID：$KEY_ID"
+fi
+
+# 第四步：导出公钥（ASCII armor格式，便于传输/保存）
+echo "[INFO] 导出公钥到 $PUB_KEY_FILE..."
+#gpg --armor --export "$KEY_ID" > "$PUB_KEY_FILE"

@@ -420,3 +420,22 @@ func (s *ContainerServer) List(ctx context.Context, in *pb.ListRequest) (*pb.Lis
 			cpuUsage = 1.0
 		}
 
+		info.ResourceStat.MemStat.Limit = float64(memoryLimit / megaBytes)
+		info.ResourceStat.MemStat.Percentage = memoryUsageRatio
+		info.ResourceStat.CpuStat.CoreUsed = cpuUsage
+		// DiskLimit 以数据库中的最新配置为准，避免仅依赖容器 label 导致修改后返回旧值
+		if outCfg, err := litedb.GetContainerOutConfig(c.ID); err == nil && outCfg != nil && outCfg.Config.DiskLimit > 0 {
+			info.ResourceStat.DiskStat.Limit = outCfg.Config.DiskLimit
+		}
+
+		if c.State == "running" {
+			if fsTotalMB, fsUsedMB, err := getFSSizeMB(c.ID); err == nil {
+				info.ResourceStat.DiskStat.Used = fsUsedMB
+				info.ResourceStat.DiskStat.Total = fsTotalMB
+				if info.ResourceStat.DiskStat.Limit > 0 && info.ResourceStat.DiskStat.Limit > fsTotalMB {
+					info.ResourceStat.DiskStat.Limit = fsTotalMB
+				}
+			}
+		}
+
+		reply.Containers = append(reply.Containers, &pb.NodeContainer{Info: &info})

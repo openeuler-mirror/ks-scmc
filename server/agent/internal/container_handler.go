@@ -2788,3 +2788,21 @@ func rebindContainerDBAfterResume(oldContainerID, newContainerID string) error {
 		log.Errorf("ListNetworkLimit containerID=%s err=%v", oldContainerID, err)
 		return rpc.ErrInternal
 	}
+	for _, networkLimit := range networkLimits {
+		networkLimit.ContainerID = newContainerID
+	}
+	if len(networkLimits) > 0 {
+		if err := litedb.UpdateNetworkLimits(networkLimits); err != nil {
+			log.Errorf("db.UpdateNetworkLimits err=%v", err)
+			return rpc.ErrInternal
+		}
+	}
+
+	return nil
+}
+
+func (s *ContainerServer) ResumeBackup(ctx context.Context, in *pb.ResumeBackupRequest) (*pb.ResumeBackupReply, error) {
+	b, err := litedb.QueryContainerBackupByID(in.BackupId)
+	if err != nil {
+		log.Infof("db.QueryContainerBackupByID err=%v", err)
+		if err == db.ErrRecordNotFound {

@@ -466,3 +466,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 	}
 
 	if newSizeMB <= fsUsedMB {
+		cleanupResizeResources(imageFile, mountPoint, wasMounted, createdLoop)
+		return fmt.Errorf("请求的磁盘大小(%.2f MB)小于已使用空间(%.2f MB)，无法缩小", newSizeMB, fsUsedMB)
+	}
+
+	if newSizeMB > fsTotalMB {
+		if err := expandFilesystem(imageFile, loopDev, newSizeMB); err != nil {

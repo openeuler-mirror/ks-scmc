@@ -2733,3 +2733,21 @@ func rebindContainerDBAfterResume(oldContainerID, newContainerID string) error {
 		log.Errorf("QueryContainerBackupByContainer containerID=%s err=%v", oldContainerID, err)
 		return rpc.ErrInternal
 	}
+	for _, bk := range containerBackups {
+		bk.ContainerID = newContainerID
+	}
+	if err = litedb.UpdateContainerBackup(containerBackups); err != nil {
+		log.Errorf("db.UpdateContainerBackup err=%v", err)
+		return rpc.ErrInternal
+	}
+
+	outConfig, err := litedb.GetContainerOutConfig(oldContainerID)
+	if err != nil {
+		log.Errorf("GetContainerOutConfig containerID=%s err=%v", oldContainerID, err)
+		return rpc.ErrInternal
+	}
+	if outConfig != nil {
+		outConfig.ContainerID = newContainerID
+		if err = litedb.UpdateContainerOutConfig(outConfig); err != nil {
+			log.Errorf("db.UpdateContainerOutConfig err=%v", err)
+			return rpc.ErrInternal

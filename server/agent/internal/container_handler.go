@@ -1265,3 +1265,21 @@ func GetActiveDesktopSessions() ([]DesktopSession, error) {
 	}
 	return sessions, nil
 }
+
+func getSessionDetails(sessionID, username, userID string) (DesktopSession, error) {
+	session := DesktopSession{Username: username, UID: userID}
+	cmd := exec.Command("loginctl", "show-session", sessionID,
+		"-p", "Display", "-p", "Active")
+	output, err := cmd.Output()
+	if err == nil {
+		lines := strings.Split(strings.TrimSpace(string(output)), "\n")
+		for _, line := range lines {
+			parts := strings.Split(line, "=")
+			if len(parts) != 2 {
+				continue
+			}
+
+			if strings.HasPrefix(parts[0], "Display") {
+				session.Display = parts[1]
+			} else if parts[1] == "yes" {
+				session.Active = true

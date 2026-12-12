@@ -32,6 +32,7 @@ func calculateNetworkTraffic(stats *v1.ContainerStats) (rxBytes, txBytes uint64)
 	return rxBytes, txBytes
 }
 
+/*
 func calculateNetworkSpeed(prevStats *v1.ContainerStats, currentStats *v1.ContainerStats) (rxSpeed, txSpeed float64) {
 	// 计算两次采样的字节增量
 	prevRx, prevTx := calculateNetworkTraffic(prevStats)
@@ -47,6 +48,7 @@ func calculateNetworkSpeed(prevStats *v1.ContainerStats, currentStats *v1.Contai
 
 	return rxRate, txRate
 }
+// */
 
 func getContainerStats() (map[string]*pb.ResourceStat, error) {
 	cli, err := cadvisorClient()

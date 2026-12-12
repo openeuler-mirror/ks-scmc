@@ -292,3 +292,21 @@ func setContainerDiskResizeMaint(containerID, containerName string, on bool) {
 			cn = containerID
 		}
 		outCfg = &litedb.ContainerOutConfig{
+			ContainerID:   containerID,
+			ContainerName: cn,
+			Config: litedb.KyConfig{
+				DiskResizeMaint: true,
+			},
+		}
+		_ = litedb.CreateContainerOutConfig(outCfg)
+		return
+	}
+	if outCfg.Config.DiskResizeMaint == on {
+		return
+	}
+	outCfg.Config.DiskResizeMaint = on
+	_ = litedb.UpdateContainerOutConfig(outCfg)
+}
+
+func doExtraDiskCapacityResizes(containerID, containerName, uuid string, inspectDisks, effectiveDisks []*pb.ContainerDisk) error {
+	const extraDiskSizeEps = 0.5

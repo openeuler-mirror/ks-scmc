@@ -35,3 +35,8 @@ check_core_services() {
 			failed_services+=("${svc}")
 		fi
 	done
+
+{% raw %}
+	if [[ ${#failed_services[@]} -ne 0 ]]; then
+		echo "$(date '+%Y-%m-%d %H:%M:%S') - 服务运行异常：${failed_services[*]}" >> ${LOG_FILE}
+		exit 1

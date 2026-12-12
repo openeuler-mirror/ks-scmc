@@ -223,3 +223,9 @@ func mountUpperImage(imageFile, mountPoint string) error {
 	return nil
 }
 
+// isMountPoint 检查路径是否是挂载点
+func isMountPoint(path string) (bool, error) {
+	cmd := exec.Command("findmnt", "-n", "-o", "TARGET", path)
+	output, err := cmd.Output()
+	if err != nil {
+		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {

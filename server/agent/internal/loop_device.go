@@ -460,3 +460,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 		availableMB, err := CheckAvailableSpace(filepath.Dir(imageFile), newSizeMB)
 		if err != nil {
 			cleanupResizeResources(imageFile, mountPoint, wasMounted, createdLoop)
+			return err
+		}
+		log.Infof("Underlying filesystem available space: %.2f MB, required: %.2f MB", availableMB, newSizeMB)
+	}
+
+	if newSizeMB <= fsUsedMB {

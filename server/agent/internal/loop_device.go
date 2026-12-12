@@ -425,3 +425,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 	}
 
 	wasMounted, err := isMountPoint(mountPoint)
+	if err != nil {
+		return fmt.Errorf("检查磁盘镜像挂载状态失败: %v", err)
+	}
+
+	loopDev, createdLoop, err := ensureLoopDevice(imageFile)
+	if err != nil {

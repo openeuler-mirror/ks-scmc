@@ -1668,3 +1668,22 @@ func (s *ContainerServer) Kill(ctx context.Context, in *pb.KillRequest) (*pb.Kil
 		if err := cli.ContainerKill(context.Background(), id, ""); err != nil {
 			log.Warnf("ContainerKill: id=%v %v", id, err)
 			var faileReason string
+			if s, _ := status.FromError(err); s != nil {
+				faileReason = s.Message()
+			}
+			reply.FailInfos = append(reply.FailInfos, &pb.ContainerFailInfo{
+				ContainerId: id,
+				FailReason:  faileReason,
+			})
+			continue
+		}
+		reply.OkIds = append(reply.OkIds, id)
+	}
+
+	return &reply, nil
+}
+
+func (s *ContainerServer) Restart(ctx context.Context, in *pb.RestartRequest) (*pb.RestartReply, error) {
+	if (len(in.Ids)) <= 0 || len(in.Ids[0].ContainerIds) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}

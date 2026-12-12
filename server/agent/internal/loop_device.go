@@ -310,3 +310,9 @@ func detachLoopDevice(imageFile string) error {
 }
 
 // cleanupResizeResources 清理 resize 操作中的资源（恢复挂载、分离 loop device）
+func cleanupResizeResources(imageFile, mountPoint string, wasMounted, createdLoop bool) {
+	if wasMounted {
+		mountUpperImage(imageFile, mountPoint)
+	}
+	if createdLoop {
+		detachLoopDevice(imageFile)

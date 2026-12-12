@@ -1687,3 +1687,21 @@ func (s *ContainerServer) Restart(ctx context.Context, in *pb.RestartRequest) (*
 	if (len(in.Ids)) <= 0 || len(in.Ids[0].ContainerIds) <= 0 {
 		return nil, rpc.ErrInvalidArgument
 	}
+
+	okIDs, failInfos, err := s.parallelProcessing("ContainerRestart", in.Ids[0].ContainerIds)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.RestartReply{
+		OkIds:     okIDs,
+		FailInfos: failInfos,
+	}, nil
+}
+
+func (s *ContainerServer) disklimit(containerName string, in *pb.UpdateRequest) {
+	outCfg, err := litedb.GetContainerOutConfig(in.ContainerId)
+	if err != nil { // 这里不应该出错, 记录在创建容器的时候生成的
+		var w, r int64 = 0, 0
+		if in.ResourceLimit != nil {
+			w = in.ResourceLimit.DiskWbw

@@ -2182,3 +2182,22 @@ func (s *ContainerServer) updateNetwork(ctx context.Context, cli *client.Client,
 			if v.IpAddress != "" {
 				addNetworkLog = append(addNetworkLog, v.IpAddress)
 			}
+			s.ContainerTCConfig(containerID, v.Interface)
+			continue
+		}
+
+		// 修改IP
+		if v.IpAddress != info.NetworkSettings.Networks[v.Interface].IPAddress {
+			dockerNetworkDisconnect(ctx, cli, containerID, v.Interface)
+			dockerNetworkConnect(ctx, cli, containerID, v)
+			dstStr := "dhcp"
+			if v.IpAddress != "" {
+				dstStr = v.IpAddress
+			}
+			modNetworkLog = append(modNetworkLog, fmt.Sprintf("%s->%s", info.NetworkSettings.Networks[v.Interface].IPAddress, dstStr))
+		}
+	}
+
+	if netlog != nil && len(modNetworkLog) > 0 {
+		netlog.Detail = netlog.Detail + "修改网络: [" + strings.Join(modNetworkLog, ",") + "] "
+	}

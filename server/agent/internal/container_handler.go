@@ -530,3 +530,22 @@ func (s *ContainerServer) setDiskLimit(nodeid int64, containerID string, resourc
 		return fmt.Errorf("磁盘限制大小超过最大值: %.2f MB (最大允许: %.2f MB)", resourceLimit.DiskLimit, maxDiskLimitMB)
 	}
 
+	// 设置磁盘限制：创建镜像文件、挂载、创建软链接
+	if err := setupContainerDiskLimit(containerID, resourceLimit.DiskLimit); err != nil {
+		log.Errorf("SetupContainerDiskLimit failed, node=%v container=%v err=%v", nodeid, containerID, err)
+		return err
+	}
+
+	log.Debugf("SetupContainerDiskLimit succeed, node=%v container=%v size=%.2fMB", nodeid, containerID, resourceLimit.DiskLimit)
+	return nil
+}
+
+// updateDiskLimit 统一处理 Update 接口里的磁盘大小限制变更逻辑
+// 约束：
+// - 仅当 in.ResourceLimit.DiskLimit > 0 时处理
+// - 容器运行中不允许修改（返回错误，导致 Update 失败）
+// - 容器关闭状态：已有则扩/缩容；没有则创建磁盘限制
+// 注意：仅当真正修改磁盘限制且执行失败时才返回 error；其他情况返回 nil
+func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateRequest, inspectConfigs *pb.ContainerConfigs) error {
+	if cli == nil || in == nil {
+		return fmt.Errorf("更新磁盘限制时参数错误")

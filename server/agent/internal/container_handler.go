@@ -989,3 +989,22 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 
 	networkConfig := &network.NetworkingConfig{
 		EndpointsConfig: make(map[string]*network.EndpointSettings, len(configs.Networks)),
+	}
+
+	var loginfo []string
+
+	for _, v := range configs.Networks {
+		if err := checkNetworkInfo(v.Interface, "", &v.IpAddress, int(v.IpPrefixLen)); err != nil {
+			return "", err
+		}
+
+		networkConfig.EndpointsConfig[v.Interface] = &network.EndpointSettings{
+			IPAMConfig: &network.EndpointIPAMConfig{
+				IPv4Address: v.IpAddress,
+			},
+			IPAddress:   v.IpAddress,
+			IPPrefixLen: int(v.IpPrefixLen),
+			MacAddress:  v.MacAddress,
+			Gateway:     v.Gateway,
+		}
+

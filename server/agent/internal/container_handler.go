@@ -347,3 +347,21 @@ func doExtraDiskCapacityResizes(containerID, containerName, uuid string, inspect
 	return nil
 }
 
+func (s *ContainerServer) List(ctx context.Context, in *pb.ListRequest) (*pb.ListReply, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	stats, err := getContainerStats()
+	if err != nil {
+		log.Warnf("getContainerStats: %v", err)
+	}
+
+	opts := types.ContainerListOptions{All: in.GetListAll(), Size: true}
+	containers, err := cli.ContainerList(context.Background(), opts)
+	if err != nil {
+		log.Warnf("ContainerList: %v", err)
+		return nil, rpc.ErrInternal
+	}
+

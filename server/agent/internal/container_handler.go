@@ -2348,3 +2348,21 @@ func (s *ContainerServer) removeContainerBackups(ids []string) error {
 
 	for _, b := range backups {
 		docker.RemoveImage(context.Background(), b.ImageRef, false)
+	}
+
+	litedb.RemoveContainerBackup(backups)
+	return nil
+}
+
+func (s *ContainerServer) inspect(id string, backup bool) (*pb.ContainerConfigs, int, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, 0, rpc.ErrInternal
+	}
+
+	info, _, err := cli.ContainerInspectWithRaw(context.Background(), id, true)
+	if err != nil {
+		log.Warnf("ContainerInspectWithRaw: %v", err)
+		return nil, 0, transDockerError(err)
+	}
+

@@ -125,3 +125,9 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 	}
 
 	imageFile := GetUpperImageFilePath(containerID)
+
+	// 检查文件是否已存在
+	if _, err := os.Stat(imageFile); err == nil {
+		// 文件已存在，检查是否已关联 loop device
+		loopDev, err := getLoopDeviceInfo(imageFile)
+		if err != nil {

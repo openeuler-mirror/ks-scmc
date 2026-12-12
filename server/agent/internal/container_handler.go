@@ -1026,3 +1026,21 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 			},
 		}
 	}
+
+	body, err := cli.ContainerCreate(context.Background(), &config, &hostConfig, networkConfigCreate, nil, configs.Name)
+	if err != nil {
+		log.Warnf("ContainerCreate: %v", err)
+		return "", transDockerError(err)
+	}
+
+	if len(configs.Networks) > 1 {
+		for i := 1; i < len(configs.Networks); i++ {
+			ifs := configs.Networks[i].Interface
+			network := networkConfig.EndpointsConfig[ifs]
+			err = cli.NetworkConnect(context.Background(), ifs, body.ID, network)
+			if err != nil {
+				log.Warnf("NetworkConnect: %v", err)
+			}
+		}
+	}
+

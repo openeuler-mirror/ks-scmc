@@ -54,3 +54,8 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 
 	readPatch := make(map[string]int64)
 	writePatch := make(map[string]int64)
+
+	newNames := make(map[string]struct{})
+	for _, d := range newDisks {
+		if d == nil {
+			continue

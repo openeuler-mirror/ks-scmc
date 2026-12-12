@@ -61,3 +61,9 @@ func disksEqual(a, b []*pb.ContainerDisk) bool {
 			name := strings.TrimSpace(d.Name)
 			mp := strings.TrimSpace(d.MountPoint)
 			if name == "" && mp == "" {
+				continue
+			}
+			out = append(out, pb.ContainerDisk{
+				Name:       name,
+				MountPoint: mp,
+				SizeMb:     d.SizeMb,

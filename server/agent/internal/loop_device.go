@@ -766,3 +766,9 @@ func UpdateContainerDiskLimit(containerID string, newSizeMB float64) error {
 	if err != nil {
 		return fmt.Errorf("获取容器信息失败: %v", err)
 	}
+
+	// 检查容器是否处于关闭状态
+	if info.State != nil && info.State.Running {
+		return fmt.Errorf("容器正在运行中，无法修改磁盘大小限制")
+	}
+

@@ -3320,3 +3320,22 @@ func (*ContainerServer) LoadImage(in *pb.LoadRequest, stream pb.Container_LoadIm
 	ctx, cancel := context.WithTimeout(stream.Context(), dockerTimeout)
 	defer cancel()
 	resp, err := dockerCli.ImageLoad(ctx, pr, false)
+	if err != nil {
+		log.Errorf("image loaded error: %v", err)
+	}
+	defer resp.Body.Close()
+	decoder := json.NewDecoder(resp.Body)
+	var lastPercent float32
+	for {
+		var msg jsonmessage.JSONMessage
+		if err = decoder.Decode(&msg); err != nil {
+			if err == io.EOF {
+				return stream.Send(&pb.LoadProgress{
+					Update: &pb.LoadProgress_Result{
+						Result: &pb.LoadResult{
+							Success: true,
+							Detail:  "image load success",
+						},
+					},
+				})
+			}

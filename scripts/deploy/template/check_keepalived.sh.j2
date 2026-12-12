@@ -54,3 +54,9 @@ target_task() {
 
     if [[ -z "${UNICAST_SRC_IP}" ]]; then
         log_info "Failed to extract unicast_src_ip from configuration file, skipping this check"
+        return
+    fi
+	
+    cnt=$(ip addr | grep -wc "${UNICAST_SRC_IP}")
+    if [ "${cnt}" -eq 0 ]; then
+        # 检测到网卡没有IP

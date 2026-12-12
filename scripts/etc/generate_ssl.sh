@@ -27,3 +27,9 @@ basicConstraints = CA:FALSE
 keyUsage = nonRepudiation, digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
 subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = "vip"
+DNS.2 = "kssec1"
+DNS.3 = "kssec2" 
+DNS.4 = "kssec3"

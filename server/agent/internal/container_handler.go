@@ -1723,3 +1723,22 @@ func (s *ContainerServer) disklimit(containerName string, in *pb.UpdateRequest) 
 	} else {
 		chg := false
 		if in.ResourceLimit != nil {
+			if outCfg.Config.DiskRbw != in.ResourceLimit.DiskRbw {
+				outCfg.Config.DiskRbw = in.ResourceLimit.DiskRbw
+				r := in.ResourceLimit.DiskRbw
+				rStr := fmt.Sprintf("%d", r)
+				docker.SetContainerDiskLimit("disk_rbw", in.ContainerId, rStr)
+				chg = true
+			}
+			if outCfg.Config.DiskWbw != in.ResourceLimit.DiskWbw {
+				outCfg.Config.DiskWbw = in.ResourceLimit.DiskWbw
+				w := in.ResourceLimit.DiskWbw
+				wStr := fmt.Sprintf("%d", w)
+				docker.SetContainerDiskLimit("disk_wbw", in.ContainerId, wStr)
+				chg = true
+			}
+			if chg {
+				litedb.UpdateContainerOutConfig(outCfg) // 更新数据库
+			}
+		}
+	}

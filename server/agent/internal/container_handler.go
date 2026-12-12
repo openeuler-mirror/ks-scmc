@@ -2036,3 +2036,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 	if len(newDisksForBlkio) > 0 || (change&docker.MountBit != 0 && len(inspectConfigs.Disks) > 0) {
 		if err := applyExtraDiskBlkioLimits(in.ContainerId, inspectConfigs.Uuid, newDisksForBlkio, inspectConfigs.Disks); err != nil {
 			log.Warnf("applyExtraDiskBlkioLimits container=%s err=%v", in.ContainerId, err)
+		}
+	}
+	if change&docker.MountBit != 0 && len(inspectConfigs.Disks) > 0 {
+		CleanupRemovedExtraDiskHostFiles(inspectConfigs.Uuid, newDisksForBlkio, inspectConfigs.Disks)
+	}
+
+	// 处理磁盘大小限制的更新（失败则整个 Update 失败）
+	if err := s.updateDiskLimit(cli, in, inspectConfigs); err != nil {
+		log.Warnf("UpdateDiskLimit failed: container=%v err=%v", in.ContainerId, err)
+		return nil, err
+	}
+
+	if netlog.Detail != "" {
+		runtimeLogChan <- &netlog
+	}
+
+	return &reply, nil
+}

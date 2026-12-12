@@ -85,3 +85,8 @@ func getLoopDevices(imageFile string) ([]string, error) {
 		if line == "" {
 			continue
 		}
+		// 每行格式类似: /dev/loop0: [0000]:123456 (/path/to/file.img)
+		fields := strings.Fields(line)
+		if len(fields) == 0 {
+			continue
+		}

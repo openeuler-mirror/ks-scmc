@@ -186,3 +186,11 @@ func getNicNameByIP(ipStr string) (string, error) {
 }
 // */
 
+func ModifyInterface(newInterface string) {
+	configPath := "/etc/keepalived/keepalived.conf"
+	/*
+		interfaceName := newInterface
+		ip, err := parseUnicastSrcIP(configPath)
+		if err == nil {
+			nicName, err := getNicNameByIP(ip)
+			if err == nil {

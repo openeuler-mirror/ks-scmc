@@ -194,3 +194,9 @@ func mountUpperImage(imageFile, mountPoint string) error {
 		}
 		// 查询关联的 loop device
 		loopDev, err = getLoopDeviceInfo(imageFile)
+		if err != nil {
+			return fmt.Errorf("查询关联的 loop device 失败: %v", err)
+		}
+		if loopDev == "" {
+			return fmt.Errorf("无法获取关联的 loop device，文件可能未正确关联")
+		}

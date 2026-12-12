@@ -115,3 +115,9 @@ log_info "Service name: ${SVC}"
 log_info "Log file: ${LOG_FILE}"
 log_info "Timeout: ${TIMEOUT} seconds (stop keepalived service if network interface has no IP address consecutively exceeds this time)"
 log_info "====================================="
+
+# 无限循环监控
+while true; do
+    target_task
+    sleep 3
+done

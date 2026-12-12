@@ -79,3 +79,9 @@ func getLoopDevices(imageFile string) ([]string, error) {
 
 	lines := strings.Split(outputStr, "\n")
 	var devices []string
+
+	for _, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}

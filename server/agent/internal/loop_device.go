@@ -691,3 +691,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 	}
 
 	log.Infof("Setup disk limit succeed: container=%s upperDir=%s mountPoint=%s", containerID, upperDir, mountPoint)
+	return nil
+}
+
+// removeContainerDiskLimit 移除容器的磁盘大小限制
+func removeContainerDiskLimit(containerID string) error {
+	imageFile := GetUpperImageFilePath(containerID)

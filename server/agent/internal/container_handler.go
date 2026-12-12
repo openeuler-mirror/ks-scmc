@@ -2586,3 +2586,22 @@ func (s *ContainerServer) MonitorHistory(ctx context.Context, in *pb.MonitorHist
 			}
 			if info.HostConfig.Memory > 0 {
 				rscLimit.MemoryLimit = float64(info.HostConfig.Memory) / megaBytes
+			}
+			if info.HostConfig.MemoryReservation > 0 {
+				rscLimit.MemorySoftLimit = float64(info.HostConfig.MemoryReservation) / megaBytes
+			}
+		}
+	}
+
+	r, err := influxdbQuery(in.StartTime, in.EndTime, uint(in.Interval), containerName)
+	if err != nil {
+		log.Infof("query influxdb error=%v", err)
+		return nil, rpc.ErrInternal
+	}
+	// CPU 使用量按核数/限制封顶，避免图表显示超过 (核数×100)%
+	if rscLimit.CpuLimit > 0 && r.CpuUsage != nil {
+		for _, s := range r.CpuUsage {
+			if s.Value > rscLimit.CpuLimit {
+				s.Value = rscLimit.CpuLimit
+			}
+		}

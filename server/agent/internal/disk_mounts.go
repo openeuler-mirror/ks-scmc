@@ -107,3 +107,8 @@ func mountsFromDisks(containerUUID string, disks []*pb.ContainerDisk) ([]*pb.Mou
 		if err != nil {
 			return nil, err
 		}
+		out = append(out, &pb.Mount{
+			Type:      "bind",
+			Source:    hostMountPoint,
+			Target:    mp,
+			ReadOnly:  false,

@@ -77,3 +77,8 @@ pre_check() {
 
 get_vip() {
     local vip
+    # 变量包裹双引号，避免配置文件路径含特殊字符
+    vip=$(grep "virtual_ipaddress" -A 1 "${KEEPALIVED_CONF}" | grep -v "virtual_ipaddress")
+    vip=${vip// /}
+    vip=${vip%/*}
+

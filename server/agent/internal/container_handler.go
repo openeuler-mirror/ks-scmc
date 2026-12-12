@@ -3284,3 +3284,21 @@ func (*ContainerServer) LoadImage(in *pb.LoadRequest, stream pb.Container_LoadIm
 	pr, pw := io.Pipe()
 	defer pr.Close()
 	go func() {
+		defer pw.Close()
+		file, err := os.Open(in.TarPath)
+		if err != nil {
+			log.Errorf("open file failed: %v", err)
+			pw.CloseWithError(rpc.ErrNotFound)
+			return
+		}
+		defer file.Close()
+		buf := make([]byte, bufSize)
+		for {
+			n, err := file.Read(buf)
+			if err != nil && err != io.EOF {
+				log.Errorf("read tar file error: %v", err)
+				pw.CloseWithError(err)
+				return
+			}
+			if n > 0 {
+				if _, err := pw.Write(buf[:n]); err != nil {

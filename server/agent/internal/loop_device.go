@@ -645,3 +645,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 	// 挂载 loop device 到 mnt_point
 	if err := mountUpperImage(imageFile, mountPoint); err != nil {
 		detachLoopDevice(imageFile)
+		return fmt.Errorf("挂载磁盘镜像文件失败: %v", err)
+	}
+
+	// 在 mnt_point 目录里创建 diff 和 work 目录
+	diffDir := filepath.Join(mountPoint, "diff")
+	workDir := filepath.Join(mountPoint, "work")

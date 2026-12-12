@@ -3247,3 +3247,21 @@ func (*ContainerServer) KillAppEntry(ctx context.Context, in *pb.KillAppEntryReq
 }
 
 func (*ContainerServer) Pause(ctx context.Context, in *pb.PauseRequest) (*pb.PauseReply, error) {
+	if in.ContainerId == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+	if err = cli.ContainerPause(ctx, in.ContainerId); err != nil {
+		log.Errorf("ContainerPause: id=%v %v", in.ContainerId, err)
+		return nil, transDockerError(err)
+	}
+	return &pb.PauseReply{}, nil
+}
+
+func (*ContainerServer) Unpause(ctx context.Context, in *pb.UnpauseRequest) (*pb.UnpauseReply, error) {
+	if in.ContainerId == "" {
+		return nil, rpc.ErrInvalidArgument
+	}

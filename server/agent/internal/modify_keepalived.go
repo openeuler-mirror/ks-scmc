@@ -194,3 +194,10 @@ func ModifyInterface(newInterface string) {
 		if err == nil {
 			nicName, err := getNicNameByIP(ip)
 			if err == nil {
+				interfaceName = nicName
+			} else {
+				log.Warnf("Get ip %s nic err: %v", ip, err)
+			}
+		} else {
+			log.Warnf("Get  unicast_src_ip  err: %v", err)
+		}

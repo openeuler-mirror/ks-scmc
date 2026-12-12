@@ -42,3 +42,8 @@ SET @col_exists := (
 SET @sql := IF(
   @col_exists = 0,
   'ALTER TABLE `image_infos` ADD COLUMN `binary_hashes` longtext COLLATE utf8mb4_bin NULL COMMENT ''镜像签名metadata中的binary_hashes(JSON: path->md5Hex)'' AFTER `sign_path`',
+  'SELECT ''skip: image_infos.binary_hashes already exists'' AS info'
+);
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;

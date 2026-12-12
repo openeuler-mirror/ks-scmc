@@ -529,3 +529,9 @@ func ensureLoopDevice(imageFile string) (string, bool, error) {
 		return "", false, fmt.Errorf("关联 loop device 失败: %v", err)
 	}
 
+	loopDev, err = getLoopDeviceInfo(imageFile)
+	if err != nil || loopDev == "" {
+		return "", false, fmt.Errorf("查询新关联的 loop device 失败: %v", err)
+	}
+
+	return loopDev, true, nil

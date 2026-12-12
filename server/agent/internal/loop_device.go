@@ -56,3 +56,9 @@ func GetUpperImageFilePath(containerID string) string {
 }
 
 // GetUpperImageMountPoint 获取容器的 upper 镜像文件挂载点路径（host path）
+func GetUpperImageMountPoint(containerID string) string {
+	return filepath.Join(upperImageBaseDir, containerID+".mnt")
+}
+
+// getLoopDevices 获取与指定镜像文件关联的所有 loop device
+func getLoopDevices(imageFile string) ([]string, error) {

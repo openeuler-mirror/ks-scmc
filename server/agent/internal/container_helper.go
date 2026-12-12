@@ -158,3 +158,35 @@ func appIsRunningWithCli(ctx context.Context, cli *client.Client, idResponse str
 func containerIsRunning(ctx context.Context, cli *client.Client, containerID string) bool {
 	ins, err := cli.ContainerInspect(ctx, containerID)
 	if err != nil {
+		log.Infof("cli.ContainerInspect err:%s", err)
+		return false
+	}
+
+	if ins.State == nil {
+		return false
+	}
+
+	return ins.State.Running
+}
+
+func containerStartedTime(ctx context.Context, cli *client.Client, c *types.Container) int64 {
+	if c.State == "created" {
+		return 0
+	}
+
+	info, err := cli.ContainerInspect(ctx, c.ID)
+	if err != nil {
+		log.Warnf("ContainerInspect id=%v err=%v", c.ID, err)
+		return 0 // dont return error
+	}
+
+	if info.State != nil {
+		startedAt, err := time.ParseInLocation(time.RFC3339Nano, info.State.StartedAt, time.UTC)
+		if err != nil {
+			log.Warnf("ParseInLocation time=%v err=%v", info.State.StartedAt, err)
+			return 0
+		}
+		return startedAt.Unix()
+	}
+	return 0
+}

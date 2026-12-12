@@ -87,3 +87,9 @@ target_task() {
     else
         # 检测到网卡有IP，清除超时记录
         if [[ -n "${NOIP_START_TIME}" ]]; then
+            NOIP_START_TIME=""
+            log_info "Network interface ${UNICAST_SRC_IP} IP address recovered"
+        fi
+        
+        # 检查并启动keepalived服务
+        if ! systemctl is-active --quiet "${SVC}"; then

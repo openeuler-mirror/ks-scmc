@@ -479,3 +479,35 @@ func getCommonProtocols(p1, p2 []string) []string {
 	return common
 }
 
+// 生成规则唯一签名
+func getRuleSignature(r *litedb.NetworkRule) string {
+	if r == nil || len(r.Protocols) == 0 {
+		return ""
+	}
+	return fmt.Sprintf("%s:%d:%s", r.Addr, r.Port, strings.Join(r.Protocols, ","))
+}
+
+type DockerManager struct {
+	client       *client.Client
+	tcController *TrafficController
+	cancel       context.CancelFunc
+	startOnce    sync.Once  // 保证启动逻辑只执行一次
+	mu           sync.Mutex // 状态锁
+	isRunning    bool       // 运行状态标识
+}
+
+var (
+	instance *DockerManager
+	once     sync.Once
+)
+
+func GetDockerManager(cli *client.Client) *DockerManager {
+	once.Do(func() {
+		tc := NewTrafficController()
+		instance = &DockerManager{
+			client:       cli,
+			tcController: tc,
+		}
+	})
+	return instance
+}

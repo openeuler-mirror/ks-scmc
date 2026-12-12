@@ -439,3 +439,21 @@ func (s *ContainerServer) List(ctx context.Context, in *pb.ListRequest) (*pb.Lis
 		}
 
 		reply.Containers = append(reply.Containers, &pb.NodeContainer{Info: &info})
+	}
+
+	return &reply, nil
+}
+
+func (s *ContainerServer) getHostIps(nodeid int64) ([]string, error) {
+	var result []string
+
+	vip, err := getVIPAddr()
+	if err != nil {
+		log.Warnf("get platform vip failed, err: %v", err)
+	} else {
+		result = append(result, vip)
+	}
+
+	n, err := db.QueryNodeByID(nodeid)
+	if err != nil {
+		log.Warnf("get platform nodeip failed, err: %v", err)

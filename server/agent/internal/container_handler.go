@@ -1540,3 +1540,21 @@ func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.S
 				if strings.HasSuffix(err.Error(), "Address already in use") {
 					faileReason = "IP已被占用"
 				} else if s, _ := status.FromError(err); s != nil {
+					faileReason = s.Message()
+				}
+			*/
+
+			if strings.HasSuffix(err.Error(), "Address already in use") {
+				failReason = "IP已被占用"
+			}
+
+			if failReason == "" && strings.Contains(err.Error(), "network") && strings.HasSuffix(err.Error(), "not found") {
+				failReason = "网卡不存在"
+			}
+
+			if failReason == "" {
+				failReason = "启动命令错误"
+			}
+
+			reply.FailInfos = append(reply.FailInfos, &pb.ContainerFailInfo{
+				ContainerId: id,

@@ -714,3 +714,21 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 			}
 			entries = append(entries, kysec.ProcListEntry{Path: p, HashHex: h})
 		}
+		if len(entries) > 0 {
+			// clear=true：确保更新时内核侧状态与当前配置一致
+			if err := kysec.UpdateProcList(id, true, entries, nil, true); err != nil {
+				log.Warnf("UpdateProcList %v err: %v", id, err)
+				// 不影响容器创建主流程：仅记录日志
+			}
+		}
+	}
+
+	// 网络进程白名单，通过内核实现
+	if sec.NprocProtection != nil {
+		IsOn := sec.NprocProtection.IsOn
+		if err := kysec.UpdateNprocProtection(id, IsOn, sec.NprocProtection.ExeList, []string{}); err != nil {
+			log.Warnf("UpdateNprocProtection %v err: %v", id, err)
+		}
+	}
+
+	// 支持安全分级模板

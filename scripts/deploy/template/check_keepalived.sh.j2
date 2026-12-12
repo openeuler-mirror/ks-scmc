@@ -20,3 +20,9 @@ log_info() {
 log_error() {
     echo "[$(date +'%Y-%m-%d %H:%M:%S')] [ERROR] $1" >> "${LOG_FILE}"
 }
+
+# 优雅退出处理
+graceful_exit() {
+    log_info "Received termination signal, script exiting gracefully..."
+    exit 0
+}

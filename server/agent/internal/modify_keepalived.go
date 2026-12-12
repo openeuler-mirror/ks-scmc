@@ -53,3 +53,11 @@ func modifyInterface(configPath, newInterface string) error {
 		return fmt.Errorf("写入配置文件失败: %v", err)
 	}
 
+	return nil
+}
+
+/*
+// 解析keepalived.conf，提取 unicast_src_ip值
+// 参数：configPath - 配置文件路径；
+// 返回：unicast_src_ip的值，错误信息
+func parseUnicastSrcIP(configPath string) (string, error) {

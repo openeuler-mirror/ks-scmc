@@ -246,3 +246,9 @@ func EnsureDiskLimitMounted(containerID string) error {
 	if err := mountUpperImage(imageFile, mountPoint); err != nil {
 		return fmt.Errorf("恢复磁盘限制挂载失败 container=%s: %w", containerID, err)
 	}
+	return nil
+}
+
+// EnsureDiskLimitMountedForAll 扫描所有磁盘限制镜像并恢复挂载（用于 Agent 启动时，解决宿主机重启后 --restart=always 容器无法启动的问题）
+func EnsureDiskLimitMountedForAll() {
+	entries, err := ioutil.ReadDir(upperImageBaseDir)

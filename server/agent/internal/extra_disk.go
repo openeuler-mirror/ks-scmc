@@ -216,3 +216,9 @@ func RemoveContainerExtraDisksData(containerUUID string) {
 			}
 		}
 		_ = os.RemoveAll(mp)
+	}
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".img") {
+			continue
+		}
+		img := filepath.Join(dir, e.Name())

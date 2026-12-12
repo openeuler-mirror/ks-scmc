@@ -118,3 +118,42 @@ func (s *ImageServer) checkTagsExists(tags string) bool {
 		}
 	}
 	return false
+}
+
+// 获取备份镜像的列表信息
+func getBackupImageRefs() map[string]bool {
+	backups, err := litedb.ListContainerBackup()
+	if err != nil {
+		log.Warnf("ListContainerBackup err=%v", err)
+		return nil
+	}
+	ids := make(map[string]bool)
+	for _, b := range backups {
+		if b.ImageID != "" {
+			ids[b.ImageRef] = true
+		}
+	}
+	return ids
+}
+
+// 检查要删除的镜像是否被备用镜像引用
+func isImageUsedByBackup(removeID string, backupIDs map[string]bool) bool {
+	if len(backupIDs) == 0 {
+		return false
+	}
+	removeID = strings.TrimPrefix(removeID, "sha256:")
+	for bid := range backupIDs {
+		if removeID == bid || strings.HasPrefix(bid, removeID) || strings.HasPrefix(removeID, bid) {
+			return true
+		}
+	}
+	return false
+}
+
+func (s *ImageServer) AgentSync(ctx context.Context, in *pb.AgentSyncRequest) (*pb.AgentSyncReply, error) {
+	imageSyncGuard.Lock()
+	defer imageSyncGuard.Unlock()
+
+	if len(in.ToRemove) == 0 && len(in.ToLoad) == 0 {
+		return nil, rpc.ErrInvalidArgument
+	}

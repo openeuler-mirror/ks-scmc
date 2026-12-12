@@ -38,3 +38,43 @@ func (s *ImageServer) List(ctx context.Context, in *pb.ListRequest) (*pb.ListRep
 		log.Warnf("ImageList: %v", err)
 		return nil, transDockerError(err)
 	}
+
+	var reply pb.ListReply
+	for _, i := range images {
+		for _, s := range i.RepoTags {
+			n := strings.IndexRune(s, ':')
+			if n > -1 {
+				reply.Images = append(reply.Images, &pb.ImageInfo{
+					Name: s,
+					Repo: s[0:n],
+					Tag:  s[n+1:],
+				})
+			} else {
+				reply.Images = append(reply.Images, &pb.ImageInfo{
+					Name: s,
+					Repo: s,
+				})
+			}
+		}
+	}
+	return &reply, nil
+}
+
+func (s *ImageServer) ListDB(ctx context.Context, in *pb.ListDBRequest) (*pb.ListDBReply, error) {
+	images, err := db.ListImages()
+	if err != nil {
+		log.Warnf("Failed to get images list: %v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	listReply, err := s.List(ctx, &pb.ListRequest{})
+	if err != nil {
+		log.Warnf("Failed to get images list from database: %v", err)
+	}
+
+	onlineImagesMap := make(map[string]bool)
+	for _, img := range listReply.Images {
+		onlineImagesMap[img.Name] = true
+	}
+
+	var reply pb.ListDBReply

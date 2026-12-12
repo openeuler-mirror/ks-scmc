@@ -539,3 +539,42 @@ func deleteIptablesInfo(ipaddrInfo, parentNic string) {
 	if len(iptbInfo) > 0 {
 		cmd := exec.Command(
 			"iptables",
+			"-t", "nat",
+			"-D", "POSTROUTING",
+			"-s", cird,
+			"-o", parentNic,
+			"-j", "MASQUERADE",
+		)
+
+		err := cmd.Run()
+		if err != nil {
+			log.Warnf("Run Command=%s, err=%v", iptbInfo, err)
+		}
+	}
+}
+
+func insertAndDeleteLines(parentNic string, filePath string, startStr, endStr string, newContents []string) error {
+	// 打开文件
+	file, err := os.Open(filePath)
+	if err != nil {
+		return fmt.Errorf("failed to open file: %v", filePath)
+	}
+	defer file.Close()
+
+	// 读取文件内容
+	lines, err := readLines(file)
+	if err != nil {
+		return fmt.Errorf("failed to read file: %v", filePath)
+	}
+
+	var ipaddrInfo string
+	// 查找开始和结束的行索引
+	startIndex, endIndex := -1, -1
+	for i, line := range lines {
+		if strings.Contains(line, startStr) {
+			startIndex = i
+		}
+		if strings.Contains(line, endStr) && startIndex != -1 {
+			endIndex = i
+			break // 找到结束索引后退出循环
+		}

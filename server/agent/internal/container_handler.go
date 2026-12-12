@@ -3119,3 +3119,21 @@ func (*ContainerServer) UpdateAppEntry(ctx context.Context, in *pb.UpdateAppEntr
 	e.Name = in.App.Name
 	e.IsGUI = in.App.IsGui
 	if err := litedb.UpdateAppEntry(e); err != nil {
+		log.Warnf("litedb.UpdateAppEntry err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	return &pb.UpdateAppEntryReply{}, nil
+}
+
+func (*ContainerServer) ListAppEntry(ctx context.Context, in *pb.ListAppEntryRequest) (*pb.ListAppEntryReply, error) {
+	if in.ContainerId == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	entries, err := litedb.ListAppEntry(in.ContainerId)
+	if err != nil {
+		log.Warnf("litedb.ListAppEntry err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+

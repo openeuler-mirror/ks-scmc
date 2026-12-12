@@ -286,3 +286,35 @@ var ipv4Pattern = regexp.MustCompile(
 		`(?:/\d{1,3})?` +
 		`\s*$`,
 )
+// */
+
+/*
+// 从 Keepalived 配置文件中提取 VIP
+func extractVIPFromConfig(filePath string) (string, error) {
+	file, err := os.Open(filePath)
+	if err != nil {
+		return "", fmt.Errorf("failed to open file: %v", err)
+	}
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	inVrrpInstance := false
+	inVirtualIPBlock := false
+
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+
+		// 检查是否进入 vrrp_instance 块
+		if strings.HasPrefix(line, "vrrp_instance") {
+			inVrrpInstance = true
+			continue
+		}
+
+		// 在 vrrp_instance 块内检查 virtual_ipaddress
+		if inVrrpInstance {
+			if strings.HasPrefix(line, "virtual_ipaddress") {
+				inVirtualIPBlock = true
+				continue
+			}
+
+			// 进入 virtual_ipaddress 块后提取 IP

@@ -3,3 +3,9 @@
 HOST="{{ inventory_hostname }}"
 
 LOG_PATH="/var/log/keepalived"
+LOG_FILE=${LOG_PATH}/action.log
+KEEPALIVED_CONF="/etc/keepalived/keepalived.conf"
+
+# check LOG_PATH, LOG_FILE
+if [ ! -d ${LOG_PATH} ]; then
+	mkdir -p ${LOG_PATH}

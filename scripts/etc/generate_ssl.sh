@@ -79,3 +79,9 @@ ca() {
         -subj "${SUBJECT}" -config ca.conf -days ${DAYS} -extensions v3_req
 }
 
+server() {
+	echo "生成服务器证书..."
+	openssl genrsa -out server.key.rsa ${BITS}
+	openssl pkcs8 -topk8 -in server.key.rsa -out server.key -nocrypt
+	openssl req -new -key server.key -out server.csr -config server.conf -subj "${SUB_SRV}"
+	openssl x509 -req -CA ca.pem -CAkey ca.key -CAcreateserial -in server.csr \

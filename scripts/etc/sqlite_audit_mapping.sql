@@ -12,3 +12,8 @@ CREATE TABLE IF NOT EXISTS `runtime_audit_container_names` (
   `deleted_at` integer NOT NULL DEFAULT 0,
   `created_at` integer NOT NULL DEFAULT 0,
   `updated_at` integer NOT NULL DEFAULT 0,
+  PRIMARY KEY (`node_id`, `container_id`)
+);
+
+CREATE INDEX IF NOT EXISTS `idx_runtime_audit_container_deleted`
+  ON `runtime_audit_container_names` (`is_deleted`, `deleted_at`);

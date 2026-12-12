@@ -1522,3 +1522,21 @@ func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.S
 			uuid := strings.TrimSpace(inf.Config.Labels["KS_SCMC_UUID"])
 			if uuid != "" {
 				if err := EnsureExtraDiskImagesMountedForUUID(uuid); err != nil {
+					log.Warnf("EnsureExtraDiskImagesMountedForUUID before start: container=%v uuid=%s err=%v", id, uuid, err)
+					reply.FailInfos = append(reply.FailInfos, &pb.ContainerFailInfo{
+						ContainerId: id,
+						FailReason:  fmt.Sprintf("恢复额外数据盘挂载失败: %v", err),
+					})
+					continue
+				}
+			}
+		}
+
+		if err := cli.ContainerStart(context.Background(), id, opts); err != nil {
+			log.Warnf("ContainerStart: id=%v %v", id, err)
+			var failReason string
+
+			/*
+				if strings.HasSuffix(err.Error(), "Address already in use") {
+					faileReason = "IP已被占用"
+				} else if s, _ := status.FromError(err); s != nil {

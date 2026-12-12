@@ -43,3 +43,8 @@ gpg --output "$PUB_KEY_FILE" --export "$KEY_ID"
 # 第五步：导出私钥（空密码无需交互，同样ASCII格式）
 echo "[INFO] 导出私钥到 $SEC_KEY_FILE..."
 #gpg --batch --passphrase "$PASSPHRASE" --armor --export-secret-keys "$KEY_ID" > "$SEC_KEY_FILE"
+gpg --batch --passphrase "$PASSPHRASE" --output "$SEC_KEY_FILE" --export-secret-keys "$KEY_ID"
+
+# 第六步：输出结果提示
+echo -e "\n[SUCCESS] 操作完成！"
+echo "├── 公钥文件：$(realpath $PUB_KEY_FILE)"

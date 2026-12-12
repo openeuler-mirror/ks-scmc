@@ -15,3 +15,8 @@ log_print() {
 }
 
 # 动态提取镜像路径函数
+image_path() {
+    # 纯awk提取，减少管道，提高效率；声明局部变量，避免全局污染
+    local docker_img_path
+    docker_img_path=$(awk -F'[=\t ]+' '/^image-dir/ {gsub(/"/, "", $2); print $2; exit}' "${SCMC_CONFIG_PATH}")
+

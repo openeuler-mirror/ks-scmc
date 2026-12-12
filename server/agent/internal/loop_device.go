@@ -778,3 +778,9 @@ func UpdateContainerDiskLimit(containerID string, newSizeMB float64) error {
 
 // getContainerUpperDir 获取容器的 overlayfs upper 层路径
 func getContainerUpperDir(containerID string) (string, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return "", fmt.Errorf("获取 Docker 客户端失败: %v", err)
+	}
+
+	ctx := context.Background()

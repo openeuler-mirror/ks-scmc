@@ -541,3 +541,9 @@ func ensureLoopDevice(imageFile string) (string, bool, error) {
 // 优先使用 statfs 读取挂载点（与 df 一致），失败时回退到 dumpe2fs 读取设备（用于未挂载场景）。
 func getFSSizeMB(containerID string) (totalMB, usedMB float64, err error) {
 	// 优先用 statfs 读挂载点（与 df 一致），失败再回退 dumpe2fs（容器未挂载场景）
+	mountPoint := GetUpperImageMountPoint(containerID)
+	if fsTotalMB, fsUsedMB, err := getFSSizeMBByStatfs(mountPoint); err == nil {
+		return fsTotalMB, fsUsedMB, nil
+	}
+
+	// 回退：用 dumpe2fs 读取 loop device

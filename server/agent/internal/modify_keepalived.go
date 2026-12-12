@@ -147,3 +147,10 @@ func getNicNameByIP(ipStr string) (string, error) {
 		return "", fmt.Errorf("仅支持IPv4地址，当前IP: %s", ipStr)
 	}
 
+	// 获取系统所有网络接口
+	interfaces, err := net.Interfaces()
+	if err != nil {
+		return "", fmt.Errorf("获取网络接口失败: %w", err)
+	}
+
+	// 遍历每个接口，匹配IP

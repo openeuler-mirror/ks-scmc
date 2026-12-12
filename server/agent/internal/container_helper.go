@@ -350,3 +350,36 @@ func sliceEqual(a, b []string) bool {
 			return false
 		}
 	}
+	return true
+}
+
+// 深度比较两个NetworkRule是否相等
+func isRuleEqual(a, b *litedb.NetworkRule) bool {
+	return a.Addr == b.Addr &&
+		a.Port == b.Port &&
+		sliceEqual(a.Protocols, b.Protocols)
+}
+
+// 检查规则是否存在（线性搜索）
+func containsRule(rules []*litedb.NetworkRule, target *litedb.NetworkRule) bool {
+	for _, rule := range rules {
+		if isRuleEqual(rule, target) {
+			return true
+		}
+	}
+	return false
+}
+
+// 合并规则的交集
+func UnionNetworkRules(arr1, arr2 []*litedb.NetworkRule) ([]*litedb.NetworkRule, error) {
+	merged := make([]*litedb.NetworkRule, 0)
+	seen := make(map[string]struct{}) // 用于去重的特征码集合
+
+	// 遍历所有规则组合
+	for _, r1 := range arr1 {
+		for _, r2 := range arr2 {
+			// 1. 检查IP交集
+			ipNet, ok := getCommonIPNet(r1.Addr, r2.Addr)
+			if !ok {
+				continue
+			}

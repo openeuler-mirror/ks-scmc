@@ -1136,3 +1136,21 @@ func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb
 		litedb.UpdateContainerConfig(&cfgs)
 
 		// 容器磁盘限制相关数据
+		var w, r int64 = int64(0), int64(0)
+		diskLimit := 5 * 1024.0
+		if in.Configs.ResourceLimit != nil {
+			w = in.Configs.ResourceLimit.DiskWbw
+			r = in.Configs.ResourceLimit.DiskRbw
+			diskLimit = in.Configs.ResourceLimit.DiskLimit
+		}
+
+		outCfg, err := litedb.GetContainerOutConfigByName(in.Configs.Name)
+		if err != nil {
+			if err == db.ErrRecordNotFound {
+				outCfg = &litedb.ContainerOutConfig{
+					ContainerID:   id,
+					ContainerName: in.Configs.Name,
+					Config: litedb.KyConfig{
+						DiskRbw:   r,
+						DiskWbw:   w,
+						DiskLimit: diskLimit,

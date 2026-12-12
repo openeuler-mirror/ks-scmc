@@ -385,3 +385,41 @@ func (s *NetworkServer) CreateIPtables(ctx context.Context, in *pb.CreateIPtable
 		Source:       in.Rule.Source,
 		Destination:  in.Rule.Destination,
 		Protocol:     in.Rule.Protocol,
+		SrcPort:      in.Rule.SrcPort,
+		DestPort:     in.Rule.DestPort,
+		InInterface:  in.Rule.InInterface,
+		OutInterface: in.Rule.OutInterface,
+		Policy:       policy,
+	}
+
+	if err := iptables.AddRule(who, in.ContainerId, pid, chain, rule); err != nil {
+		log.Warnf("AddRule: %v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.CreateIPtablesReply{}, nil
+}
+
+func (s *NetworkServer) ModifyIPtables(ctx context.Context, in *pb.ModifyIPtablesRequest) (*pb.ModifyIPtablesReply, error) {
+	who := iptables.OperateNode
+	pid := 0
+	oldChain := defaultNodeChain
+	newChain := defaultNodeChain
+
+	if in.ContainerId != "" {
+		cli, err := docker.Client()
+		if err != nil {
+			return nil, rpc.ErrInternal
+		}
+
+		info, err := cli.ContainerInspect(context.Background(), in.ContainerId)
+		if err != nil || info.State.Pid == 0 {
+			log.Warnf("ContainerInspect err(%v) or container not start", err)
+			return nil, transDockerError(err)
+		}
+		who = iptables.OperateContainer
+		pid = info.State.Pid
+		oldChain = defaultContainerChain
+		newChain = defaultContainerChain
+	}
+

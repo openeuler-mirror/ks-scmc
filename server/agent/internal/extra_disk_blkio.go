@@ -37,3 +37,9 @@ func extraDiskLoopDeviceKey(containerUUID, diskName string) (string, error) {
 	if err != nil || loopDev == "" {
 		return "", err
 	}
+	return loopDeviceMajorMinorKey(loopDev)
+}
+
+func diskNameNorm(name string) string {
+	return sanitizeExtraDiskName(name)
+}

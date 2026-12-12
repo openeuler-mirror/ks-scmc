@@ -27,3 +27,8 @@ func disksStructureEqual(a, b []*pb.ContainerDisk) bool {
 			mp := strings.TrimSpace(d.MountPoint)
 			if name == "" && mp == "" {
 				continue
+			}
+			out = append(out, pb.ContainerDisk{
+				Name:       name,
+				MountPoint: mp,
+				SizeMb:     d.SizeMb,

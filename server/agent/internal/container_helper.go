@@ -126,3 +126,35 @@ func containerAppScriptPresent(ctx context.Context, cli *client.Client, containe
 
 	f, stat, err := cli.CopyFromContainer(ctx, containerID, "/app.sh")
 	if err != nil {
+		log.Debugf("CopyFromContainer app.sh check id=%s err=%v", containerID, err)
+		return 0
+	}
+	defer f.Close()
+
+	if stat.Mode.IsDir() {
+		log.Debugf("app.sh is directory id=%s", containerID)
+		return 0
+	}
+	if stat.Mode&0o111 == 0 {
+		return 0
+	}
+	return 1
+}
+
+func appIsRunningWithCli(ctx context.Context, cli *client.Client, idResponse string) bool {
+	if idResponse == "" {
+		return false
+	}
+
+	execins, err := cli.ContainerExecInspect(ctx, idResponse)
+	if err != nil {
+		log.Infof("cli.ContainerExecInspect err:%s", err)
+		return false
+	}
+
+	return execins.Running
+}
+
+func containerIsRunning(ctx context.Context, cli *client.Client, containerID string) bool {
+	ins, err := cli.ContainerInspect(ctx, containerID)
+	if err != nil {

@@ -414,3 +414,9 @@ func getFSSizeMBForMountOrImage(mountPoint, imageFile string) (totalMB, usedMB f
 	}
 	if loopDev == "" {
 		return 0, 0, fmt.Errorf("未关联 loop device: %s", imageFile)
+	}
+	return getExt4FSSizeMB(loopDev)
+}
+
+// resizeLoopbackExt4Image 调整 loop 挂载的 ext4 镜像大小（根盘 upper 与额外数据盘共用逻辑）。
+func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) error {

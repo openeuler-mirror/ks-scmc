@@ -15,3 +15,8 @@ if ! command -v gpg &> /dev/null; then
 fi
 
 # 第二步：检查密钥是否已存在（避免重复生成）
+echo "[INFO] 检查是否已存在同名密钥..."
+if gpg --list-keys "$GPG_USER_ID" &> /dev/null; then
+    echo "[WARN] 密钥 $GPG_USER_ID 已存在，跳过生成步骤（如需重新生成，请先删除旧密钥）"
+    # 提取已存在的密钥ID
+    KEY_ID=$(gpg --list-keys --with-colons "$GPG_USER_ID" | grep -E '^fpr:' | cut -d':' -f10 | head -1)

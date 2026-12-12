@@ -53,3 +53,21 @@ import (
 
 const (
 	// defaultCPUShares   = 1024
+	maxCPUShares       = 3072
+	maxBlkioWeight     = 1000
+	defaultBlkioWeight = 0
+	bufSize            = 4 * 1024 * 1024
+	dockerTimeout      = 10 * time.Minute
+	hostsPath          = "/var/lib/docker/containers"
+)
+
+// --cpushares不设置的话，docker默认是1024
+// 优先级为1,设置为默认值的1.25倍
+// 优先级为2,设置为默认值的1.5倍
+// 优先级为3,设置为默认值的2倍
+// 优先级为4,设置为默认值的2.5倍
+// 优先级为5,设置为默认值的3倍
+var cpuShareMap = map[int64]int64{
+	1: 1280,
+	2: 1536,
+	3: 2048,

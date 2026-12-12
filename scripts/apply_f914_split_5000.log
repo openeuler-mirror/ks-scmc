@@ -37,3 +37,4 @@
 [09:57:24] [1650/5000] last=cb80bd938fbb path=scripts/deploy/deps/KylinSec-PG-NS/deps/Jinja2-3.0.3-py3-none-any.whl part=1/1
 [09:59:27] [1700/5000] last=3855fff4c585 path=scripts/deploy/deps/KylinSec-Server-CYSR/paramiko-2.11.0-py2.py3-none-any.whl part=2/4
 [10:00:08] [1750/5000] last=c3478eb33bf2 path=scripts/deploy/steps/40_setup_controller.yml part=3/18
+[10:00:47] [1800/5000] last=8cf3b297c72d path=scripts/deploy/steps/99_print_vars.yml part=2/4

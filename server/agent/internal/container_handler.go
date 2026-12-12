@@ -1944,3 +1944,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 
 	mountMap, equal := docker.CompareMounts(inspectConfigs.Mounts, mergedMounts)
 	if !equal {
+		change |= docker.MountBit
+		log.Debugf("%v mounts change", inspectConfigs.ContainerId)
+	}
+
+	outCfg, err := litedb.GetContainerOutConfig(in.ContainerId)
+	if err != nil {
+		log.Warnf("GetContainerOutConfig id:%v, err:%v", in.ContainerId, err)
+		outCfg = &litedb.ContainerOutConfig{
+			ContainerID:   in.ContainerId,
+			ContainerName: cfgs.ContainerName,
+			Config: litedb.KyConfig{
+				IpcName: "",
+				IpcID:   "",
+			},
+		}
+		litedb.CreateContainerOutConfig(outCfg)
+	}
+

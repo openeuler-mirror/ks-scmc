@@ -71,3 +71,22 @@ var cpuShareMap = map[int64]int64{
 	1: 1280,
 	2: 1536,
 	3: 2048,
+	4: 2560,
+	5: maxCPUShares,
+}
+
+var blkioWeightMap = map[int64]uint16{
+	1: 600,
+	2: 700,
+	3: 800,
+	4: 900,
+	5: maxBlkioWeight,
+}
+
+// defaultShellPaths 常见 shell 可执行文件路径，用于检查容器内是否存在
+var defaultShellPaths = []string{
+	"/bin/bash", "/bin/sh", "/bin/dash", "/bin/ash", "/bin/zsh",
+}
+
+// buildProcProtectionHashes 根据 ExeList 与 defaultShellPaths 中不在 ExeList 的路径，计算容器内可执行文件的 MD5 白名单 hash。
+// strictExeList 为 true 时，ExeList 中任一路径取 MD5 失败则返回错误；为 false 时仅跳过该路径并打日志。

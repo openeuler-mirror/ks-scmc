@@ -564,3 +564,9 @@ func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error)
 	}
 	// 与 df 一致：总容量 = Blocks * Bsize，已用 = (Blocks - Bavail) * Bsize（Bavail 为对非 root 可用块数，已用含保留块）
 	blockSize := uint64(stat.Bsize)
+	if blockSize == 0 {
+		blockSize = 4096
+	}
+	totalBytes := stat.Blocks * blockSize
+	usedBytes := (stat.Blocks - stat.Bavail) * blockSize
+	const mb = 1024 * 1024

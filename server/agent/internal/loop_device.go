@@ -524,3 +524,8 @@ func ensureLoopDevice(imageFile string) (string, bool, error) {
 	}
 
 	// 没有关联，则创建新的 loop device
+	cmd := exec.Command("losetup", "-f", imageFile)
+	if err := cmd.Run(); err != nil {
+		return "", false, fmt.Errorf("关联 loop device 失败: %v", err)
+	}
+

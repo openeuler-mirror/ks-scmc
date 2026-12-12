@@ -20,3 +20,9 @@ if gpg --list-keys "$GPG_USER_ID" &> /dev/null; then
     echo "[WARN] 密钥 $GPG_USER_ID 已存在，跳过生成步骤（如需重新生成，请先删除旧密钥）"
     # 提取已存在的密钥ID
     KEY_ID=$(gpg --list-keys --with-colons "$GPG_USER_ID" | grep -E '^fpr:' | cut -d':' -f10 | head -1)
+else
+    # 第三步：生成密钥（使用你指定的命令）
+    echo "[INFO] 开始生成GPG密钥对..."
+    gpg --batch --passphrase "$PASSPHRASE" --quick-generate-key "$GPG_USER_ID" rsa4096 default 0
+    
+    # 提取新生成的密钥ID（兼容不同gpg版本的输出格式）

@@ -787,3 +787,22 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 				Port:      0,
 				Drop:      false,
 			}
+			if !containsRule(sec.NetworkRule.Rules, rule) {
+				downloadRules = append(downloadRules, rule)
+			}
+		}
+		downloadRules = append(downloadRules, sec.NetworkRule.Rules...)
+	case 1:
+		sec.NetworkRule.IsOn = true
+		var platformrules []*litedb.NetworkRule
+
+		if sec.NetworkAccessControll {
+			for _, ip := range append(hostips, containerips...) {
+				rule := &litedb.NetworkRule{
+					Protocols: []string{"tcp", "udp", "icmp"},
+					Addr:      ip,
+					Port:      0,
+					Drop:      false,
+				}
+				platformrules = append(platformrules, rule)
+			}

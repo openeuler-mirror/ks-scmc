@@ -222,3 +222,9 @@ func RemoveContainerExtraDisksData(containerUUID string) {
 			continue
 		}
 		img := filepath.Join(dir, e.Name())
+		if err := detachLoopDevice(img); err != nil {
+			log.Warnf("RemoveContainerExtraDisksData detach %s err=%v", img, err)
+		}
+		_ = os.Remove(img)
+	}
+	if err := os.RemoveAll(dir); err != nil {

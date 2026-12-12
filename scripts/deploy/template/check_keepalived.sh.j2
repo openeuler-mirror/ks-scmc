@@ -4,3 +4,8 @@
 
 # 配置项
 KEEPALIVED_CONF="/etc/keepalived/keepalived.conf"
+SVC="keepalived.service"
+LOG_FILE="/var/log/keepalived_monitor.log"
+REQUIRED_USER="root"
+TIMEOUT=35  # 超时时间（秒），连续检测到网卡没有IP超过此时间则停止keepalived服务
+

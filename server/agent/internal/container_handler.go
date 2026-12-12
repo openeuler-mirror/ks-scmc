@@ -2843,3 +2843,22 @@ func (s *ContainerServer) ResumeBackup(ctx context.Context, in *pb.ResumeBackupR
 	// create new contaienr
 	configs.Image = b.ImageRef
 	configs.SecurityConfig = cfgs.SecurityConfig
+	id, err := s.create(in.NodeId, configs, nil) // netlog
+	if err != nil {
+		log.Warnf("create container err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	if err := rebindContainerDBAfterResume(in.ContainerId, id); err != nil {
+		return nil, err
+	}
+
+	return &pb.ResumeBackupReply{ContainerId: id}, nil
+}
+
+func (*ContainerServer) ListBackup(ctx context.Context, in *pb.ListBackupRequest) (*pb.ListBackupReply, error) {
+	cfgs, err := litedb.GetContainerConfig(in.ContainerId)
+	if err != nil {
+		log.Infof("GetContainerConfigs err=%v", err)
+		return nil, rpc.ErrInternal
+

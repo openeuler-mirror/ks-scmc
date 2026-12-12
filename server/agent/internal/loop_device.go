@@ -148,3 +148,9 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 	cmd := exec.Command("truncate", "-s", fmt.Sprintf("%.0fM", sizeMB), imageFile)
 	if err := cmd.Run(); err != nil {
 		log.Errorf("Create disk image failed: cmd=%v err=%v", cmd, err)
+		return "", fmt.Errorf("创建磁盘限制镜像失败: %v", err)
+	}
+
+	// 格式化文件系统: mkfs.ext4 -F upper.img
+	cmd = exec.Command("mkfs.ext4", "-F", imageFile)
+	if err := cmd.Run(); err != nil {

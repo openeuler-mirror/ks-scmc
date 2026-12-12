@@ -287,3 +287,9 @@ func detachLoopDevice(imageFile string) error {
 	if err != nil {
 		return err
 	}
+	if len(devices) == 0 {
+		return nil // 没有关联的 loop device
+	}
+
+	var lastErr error
+	for _, loopDev := range devices {

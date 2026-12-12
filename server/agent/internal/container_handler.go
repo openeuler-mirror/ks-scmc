@@ -310,3 +310,21 @@ func setContainerDiskResizeMaint(containerID, containerName string, on bool) {
 
 func doExtraDiskCapacityResizes(containerID, containerName, uuid string, inspectDisks, effectiveDisks []*pb.ContainerDisk) error {
 	const extraDiskSizeEps = 0.5
+	maint := false
+	defer func() {
+		if maint {
+			setContainerDiskResizeMaint(containerID, containerName, false)
+		}
+	}()
+	for _, d := range effectiveDisks {
+		if d == nil {
+			continue
+		}
+		var oldSize = -1.0
+		for _, od := range inspectDisks {
+			if od == nil {
+				continue
+			}
+			if sanitizeExtraDiskName(strings.TrimSpace(od.Name)) == sanitizeExtraDiskName(strings.TrimSpace(d.Name)) {
+				oldSize = od.SizeMb
+				break

@@ -8,3 +8,7 @@ Type=simple
 User=root
 Group=root
 ExecStart=/bin/bash /etc/keepalived/scripts/check_keepalived.sh
+Restart=on-failure
+RestartSec=5
+TimeoutSec=30
+StandardOutput=syslog

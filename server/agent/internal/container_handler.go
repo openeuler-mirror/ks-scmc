@@ -457,3 +457,21 @@ func (s *ContainerServer) getHostIps(nodeid int64) ([]string, error) {
 	n, err := db.QueryNodeByID(nodeid)
 	if err != nil {
 		log.Warnf("get platform nodeip failed, err: %v", err)
+		return result, err
+	} else {
+		result = append(result, n.Address)
+	}
+
+	return result, nil
+}
+
+// 获取所有运行中容器的 IP 地址
+func (s *ContainerServer) getContainerIps(curContainerId string) ([]string, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	containers, err := cli.ContainerList(context.Background(), types.ContainerListOptions{})
+	if err != nil {
+		return nil, fmt.Errorf("get container list: %w", err)

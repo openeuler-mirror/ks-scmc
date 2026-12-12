@@ -26,3 +26,9 @@ image_path() {
         log_print "获取本地image path失败：未在${SCMC_CONFIG_PATH}中找到有效image-dir配置" "ERROR"
         exit 1
     fi
+
+    # 覆盖全局变量，更新为动态提取的路径
+    LOCAL_SYNC_DIR="${docker_img_path}"
+    log_print "成功获取本地镜像路径：${LOCAL_SYNC_DIR}" "INFO"
+}
+

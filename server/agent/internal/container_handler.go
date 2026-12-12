@@ -1008,3 +1008,21 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 			Gateway:     v.Gateway,
 		}
 
+		if v.IpAddress != "" {
+			loginfo = append(loginfo, fmt.Sprintf("%s", v.IpAddress))
+		}
+	}
+
+	if netlog != nil && len(loginfo) != 0 {
+		netlog.Detail = "创建网络: [" + strings.Join(loginfo, ",") + "]"
+	}
+
+	var networkConfigCreate *network.NetworkingConfig
+	if len(configs.Networks) > 0 {
+		ifs := configs.Networks[0].Interface
+		networkConfigCreate = &network.NetworkingConfig{
+			EndpointsConfig: map[string]*network.EndpointSettings{
+				ifs: networkConfig.EndpointsConfig[ifs],
+			},
+		}
+	}

@@ -806,3 +806,21 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 				}
 				platformrules = append(platformrules, rule)
 			}
+			// 白名单打开，对外访问控制打开情况下，只有在白名单内的平台和容器IP可以访问
+			downloadRules, err = UnionNetworkRules(platformrules, sec.NetworkRule.Rules)
+			if err != nil {
+				log.Warnf("UnionNetworkRules failed, %v", err)
+				return rpc.ErrContainerSecurityLevel
+			}
+
+		} else {
+			// 白名单打开，对外访问控制关闭情况下，平台和容器IP且不在白名单内，禁止，加黑名单，其它流量，允许
+			// 换种方式实现，同时加白名单和黑名单，白名单的优先级高
+			for _, ip := range append(hostips, containerips...) {
+				rule := &litedb.NetworkRule{
+					Protocols: []string{"tcp", "udp", "icmp"},
+					Addr:      ip,
+					Port:      0,
+					Drop:      true,
+				}
+				platformrules = append(platformrules, rule)

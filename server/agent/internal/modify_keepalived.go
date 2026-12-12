@@ -76,3 +76,11 @@ func parseUnicastSrcIP(configPath string) (string, error) {
 			continue
 		}
 
+		if strings.HasPrefix(line, "unicast_src_ip") {
+			parts := strings.Fields(line)
+			if len(parts) >= 2 {
+				return strings.TrimSpace(parts[1]), nil
+			}
+			return "", fmt.Errorf("unicast_src_ip配置格式错误: %s", line)
+		}
+	}

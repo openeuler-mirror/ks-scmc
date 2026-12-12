@@ -177,3 +177,9 @@ func mountUpperImage(imageFile, mountPoint string) error {
 
 	// 关联 loop device（如果还没有关联）
 	loopDev, err := getLoopDeviceInfo(imageFile)
+	if err != nil {
+		return err
+	}
+
+	if loopDev == "" {
+		// 关联 loop device: losetup -f imageFile

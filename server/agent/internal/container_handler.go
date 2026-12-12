@@ -2953,3 +2953,22 @@ func addBackupJob(b *litedb.ContainerBackup) {
 		b.ImageID = strings.TrimPrefix(newImage.ID, "sha256:")
 		b.ImageSize = imageInfo.Size
 		b.Status = 1
+	}
+
+	log.Debugf("AddBackupJob UpdateContainerBackup")
+	if err := litedb.UpdateContainerBackup(b); err != nil {
+		log.Errorf("db.UpdateContainerBackup err=%v", err)
+	}
+}
+
+func (*ContainerServer) ExportBackup(in *pb.ExportBackupRequest, stream pb.Container_ExportBackupServer) error {
+	b, err := litedb.QueryContainerBackupByID(in.BackupId)
+	if err != nil {
+		log.Warnf("QueryContainerBackupByID err=%v", err)
+		return rpc.ErrInternal
+
+	}
+
+	if b.Status != int8(pb.BACKUP_STATUS_SUCCEED) {
+		return status.Error(codes.Internal, "备份失败，无法导出")
+	}

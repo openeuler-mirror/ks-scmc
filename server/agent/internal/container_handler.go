@@ -1466,3 +1466,22 @@ func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.S
 		return nil, rpc.ErrInvalidArgument
 	}
 
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	var (
+		reply pb.StartReply
+		opts  types.ContainerStartOptions
+	)
+
+	for _, id := range in.Ids[0].ContainerIds {
+		// 检查是否有磁盘调整任务
+		task, err := litedb.GetDiskResizeTask(id)
+		if err == nil && task != nil {
+			var failReason string
+			switch task.Status {
+			case litedb.DiskResizeTaskStatusPending, litedb.DiskResizeTaskStatusRunning:
+				// 有正在执行或待执行的任务，提示等待
+				failReason = "后台正在更改磁盘大小限制，请稍后"

@@ -170,3 +170,11 @@ func getNicNameByIP(ipStr string) (string, error) {
 		// 解析每个地址，匹配目标IP
 		for _, addr := range addrs {
 			// 解析CIDR格式（如10.20.31.29/24）
+			ipNet, ok := addr.(*net.IPNet)
+			if !ok {
+				continue
+			}
+
+			// 对比IPv4地址（忽略子网掩码）
+			if ipNet.IP.To4() != nil && ipNet.IP.Equal(targetIP) {
+				return iface.Name, nil

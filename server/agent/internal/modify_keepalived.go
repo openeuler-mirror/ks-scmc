@@ -131,3 +131,11 @@ func parseInterface(configPath string) (string, error) {
 	// 未找到interface配置
 	return "", fmt.Errorf("未找到interface配置")
 }
+
+/*
+// 根据IP地址查找对应的网卡名称
+// 参数：ipStr - 目标IP地址（IPv4）
+// 返回：网卡名（如eth0），错误信息
+func getNicNameByIP(ipStr string) (string, error) {
+	// 解析IP字符串为net.IP类型
+	targetIP := net.ParseIP(ipStr)

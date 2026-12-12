@@ -153,3 +153,41 @@ func (s *NetworkServer) listPhysicalIfaces() ([]*pb.NetworkInterface, error) {
 	ifaces := make([]*pb.NetworkInterface, 0, len(ifs))
 	for _, i := range ifs {
 		log.Tracef("Network interface %+v", i)
+		isVirt, err := isVirtualNic(i.Name)
+		if isVirt || err != nil {
+			continue
+		}
+
+		iface := &pb.NetworkInterface{
+			Name:       i.Name,
+			IsUp:       strings.Contains(i.Flags.String(), "up"),
+			MacAddress: i.HardwareAddr.String(),
+		}
+
+		addrs, err := i.Addrs()
+		if err != nil || len(addrs) == 0 {
+			ifaces = append(ifaces, iface)
+			log.Warnf("retrieve addrs from interface %v err=%v", i, err)
+			continue
+		}
+
+		addr := addrs[0]
+		ip, ipNet, err := net.ParseCIDR(addr.String())
+		if err != nil {
+			ifaces = append(ifaces, iface)
+			log.Warnf("net.ParseCIDR(%s) err=%v", addr.String(), err)
+			continue
+		}
+
+		if ipv4 := ip.To4(); ipv4 != nil {
+			ones, _ := ipNet.Mask.Size()
+			iface.IpAddress = ipv4.String()
+			iface.IpMaskLen = int32(ones)
+
+			var s []string
+			for _, i := range ipNet.Mask {
+				s = append(s, strconv.Itoa(int(i)))
+			}
+			iface.IpMask = strings.Join(s, ".")
+		}
+		iface.Gateway, _ = s.ifaceGateway(i.Name)

@@ -356,3 +356,9 @@ func expandFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 		}
 	}
 
+	cmd = exec.Command("resize2fs", loopDev)
+	output, err = cmd.CombinedOutput()
+	if err != nil {
+		log.Errorf("Resize file system failed: cmd=resize2fs %s err=%v output=%s", loopDev, err, string(output))
+		return fmt.Errorf("扩展文件系统大小失败: %v, output: %s", err, string(output))
+	}

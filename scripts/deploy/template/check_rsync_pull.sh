@@ -82,3 +82,9 @@ get_vip() {
     vip=${vip// /}
     vip=${vip%/*}
 
+    # 非空校验
+    if [ -z "${vip}" ]; then
+        log_print "提取VIP失败！配置文件中未找到有效virtual_ipaddress配置"
+        exit 1
+    fi
+

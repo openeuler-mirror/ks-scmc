@@ -680,3 +680,8 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 		detachLoopDevice(imageFile)
 		return fmt.Errorf("创建磁盘镜像配置链接失败: %v", err)
 	}
+
+	// 创建软链接：upper_dir/work -> mnt_point/work
+	if err := os.Symlink(workDir, upperWorkDir); err != nil {
+		// 清理已创建的软链接
+		os.Remove(upperDiffDir)

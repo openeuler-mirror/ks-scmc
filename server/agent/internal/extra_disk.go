@@ -130,3 +130,9 @@ func createDiskImageFile(imageFile string, sizeMB float64) (string, error) {
 }
 
 func runCmd(name string, args ...string) error {
+	// 放在单独函数，便于统一错误格式
+	cmd := exec.Command(name, args...)
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("run %s %v failed: %v, output=%s", name, args, err, string(output))
+	}

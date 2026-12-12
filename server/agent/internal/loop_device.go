@@ -714,3 +714,9 @@ func removeContainerDiskLimit(containerID string) error {
 		// 删除软链接
 		if err := os.Remove(upperDiffDir); err != nil {
 			log.Warnf("Delete diff soft link failed: %v", err)
+		}
+		if err := os.Remove(upperWorkDir); err != nil {
+			log.Warnf("Delete work soft link failed: %v", err)
+		}
+
+		// 重新创建空的 diff 和 work 目录（Docker 会使用这些目录）

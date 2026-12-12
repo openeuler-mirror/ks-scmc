@@ -328,3 +328,22 @@ func doExtraDiskCapacityResizes(containerID, containerName, uuid string, inspect
 			if sanitizeExtraDiskName(strings.TrimSpace(od.Name)) == sanitizeExtraDiskName(strings.TrimSpace(d.Name)) {
 				oldSize = od.SizeMb
 				break
+			}
+		}
+		if oldSize < 0 {
+			continue
+		}
+		if math.Abs(oldSize-d.SizeMb) <= extraDiskSizeEps {
+			continue
+		}
+		if !maint {
+			setContainerDiskResizeMaint(containerID, containerName, true)
+			maint = true
+		}
+		if err := ResizeExtraDiskImage(containerID, uuid, d.Name, d.SizeMb); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+

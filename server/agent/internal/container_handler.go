@@ -567,3 +567,21 @@ func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateReque
 	if inspectConfigs != nil && inspectConfigs.ResourceLimit != nil {
 		oldDiskLimit = inspectConfigs.ResourceLimit.DiskLimit
 	}
+	if oldDiskLimit == in.ResourceLimit.DiskLimit {
+		log.Infof("DiskLimit not changed, container=%v", in.ContainerId)
+		return nil
+	}
+
+	info, err := cli.ContainerInspect(context.Background(), in.ContainerId)
+	if err != nil {
+		log.Warnf("UpdateDiskLimit ContainerInspect failed: container=%v err=%v", in.ContainerId, err)
+		return fmt.Errorf("获取容器属性失败: %v", err)
+	}
+	if info.State != nil && info.State.Running {
+		log.Warnf("Container is running, cannot change disklimit")
+		err := fmt.Errorf("容器正在运行中，无法修改磁盘大小限制")
+		return err
+	}
+
+	// 容器处于关闭状态，可以修改磁盘大小
+	if oldDiskLimit <= 0.0 {

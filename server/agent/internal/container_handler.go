@@ -2623,3 +2623,21 @@ func (*ContainerServer) CreateBackup(ctx context.Context, in *pb.CreateBackupReq
 	if !args.BackupDesc.Check(in.BackupDesc) {
 		return nil, status.Errorf(codes.InvalidArgument, "参数错误：备份描述无效")
 	} else if !args.ImageVersion.Check(in.BackupName) {
+		return nil, status.Errorf(codes.InvalidArgument, "参数错误：备份版本名无效")
+	}
+
+	cfgs, err := litedb.GetContainerConfig(in.ContainerId)
+	if err != nil {
+		log.Infof("GetContainerConfigs err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	b, err := litedb.CreateContainerBackup(cfgs.UUID, in.BackupName, in.BackupDesc)
+	if err != nil {
+		if strings.HasPrefix(err.Error(), "UNIQUE constraint failed") {
+			return nil, status.Errorf(codes.InvalidArgument, "已存在同名备份")
+		}
+
+		return nil, rpc.ErrInternal
+	}
+

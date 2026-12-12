@@ -153,3 +153,9 @@ func EnsureExtraDiskImagesMountedForUUID(containerUUID string) error {
 		}
 		return fmt.Errorf("read extra-disks dir %s: %w", dir, err)
 	}
+	var lastErr error
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".img") {
+			continue
+		}
+		diskStem := strings.TrimSuffix(e.Name(), ".img")

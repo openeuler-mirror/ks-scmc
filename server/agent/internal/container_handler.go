@@ -1650,3 +1650,21 @@ func (s *ContainerServer) Stop(ctx context.Context, in *pb.StopRequest) (*pb.Sto
 	return &pb.StopReply{
 		OkIds:     okIDs,
 		FailInfos: failInfos,
+	}, nil
+}
+
+func (s *ContainerServer) Kill(ctx context.Context, in *pb.KillRequest) (*pb.KillReply, error) {
+	if (len(in.Ids)) <= 0 || len(in.Ids[0].ContainerIds) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	var reply pb.KillReply
+	for _, id := range in.Ids[0].ContainerIds {
+		if err := cli.ContainerKill(context.Background(), id, ""); err != nil {
+			log.Warnf("ContainerKill: id=%v %v", id, err)
+			var faileReason string

@@ -824,3 +824,21 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 					Drop:      true,
 				}
 				platformrules = append(platformrules, rule)
+			}
+
+			downloadRules = append(sec.NetworkRule.Rules, platformrules...)
+			listType = 2
+		}
+	default:
+		log.Warnf("invalid parameter SecurityLevelTemplate: %v", sec.SecurityLevelTemplate)
+		return rpc.ErrContainerSecurityLevel
+	}
+
+	if err := s.SetNetworkRule(id, name, pid, sec.NetworkRule.IsOn, listType, downloadRules); err != nil {
+		log.Warnf("UpdateContainerIPtablesFile %v err: %v", name, err)
+		return rpc.ErrContainerNetworkRule
+	}
+
+	// 启停控制比较独立，各个级别的模板设置方式都一样
+	if err := authz.HandleSensitiveContainer(sec.DisableCmdOperation, fromUpdate, name, id); err != nil {
+		log.Warnf("HandleSensitiveContainer err=%v", err)

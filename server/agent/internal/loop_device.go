@@ -166,3 +166,8 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 func mountUpperImage(imageFile, mountPoint string) error {
 	// 确保挂载点目录存在
 	if err := os.MkdirAll(mountPoint, 0755); err != nil {
+		return fmt.Errorf("创建挂载点目录失败: %v", err)
+	}
+
+	// 检查是否已经挂载
+	if isMounted, _ := isMountPoint(mountPoint); isMounted {

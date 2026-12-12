@@ -48,3 +48,9 @@ func diskNameNorm(name string) string {
 // prevDisks 可为 nil；用于删除已移除数据盘对应条目。
 func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prevDisks []*pb.ContainerDisk) error {
 	if containerID == "" || containerUUID == "" {
+		return nil
+	}
+	log.Infof("applyExtraDiskBlkioLimits start containerID=%s uuid=%s new=%d prev=%d", containerID, containerUUID, len(newDisks), len(prevDisks))
+
+	readPatch := make(map[string]int64)
+	writePatch := make(map[string]int64)

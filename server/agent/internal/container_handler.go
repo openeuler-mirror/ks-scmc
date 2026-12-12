@@ -897,3 +897,22 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 	}
 
 	if err := ensureImage(configs.Image); err != nil {
+		return "", status.Errorf(codes.Internal, "检查镜像信息失败")
+	}
+
+	labels := map[string]string{
+		"KS_SCMC_DESC": configs.Desc,
+		"KS_SCMC_UUID": configs.Uuid,
+	}
+	// 写入磁盘限制到 label，List 时用此值显示 limit，否则会误用 Docker SizeRootFs（根文件系统总大小）作为 limit
+	if configs.ResourceLimit != nil && configs.ResourceLimit.DiskLimit > 0 {
+		labels["KS_SCMC_DISK_LIMIT"] = fmt.Sprintf("%f", configs.ResourceLimit.DiskLimit)
+	} else {
+		labels["KS_SCMC_DISK_LIMIT"] = fmt.Sprintf("%f", defaultDiskLimitMB)
+	}
+
+	config := container.Config{
+		Image:       configs.Image,
+		Labels:      labels,
+		Env:         createContainerEnvs(configs.Envs, configs.Uuid),
+		AttachStdin: true, // AttachStdin, Tty: make sure container like OS(ubuntu, centos) will not exit after start

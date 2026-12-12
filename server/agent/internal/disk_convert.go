@@ -36,3 +36,9 @@ func fromOutDiskConfigs(disks []litedb.ContainerDiskConfig) []*pb.ContainerDisk 
 		return nil
 	}
 	out := make([]*pb.ContainerDisk, 0, len(disks))
+	for _, d := range disks {
+		name := strings.TrimSpace(d.Name)
+		mp := strings.TrimSpace(d.MountPoint)
+		if name == "" && mp == "" {
+			continue
+		}

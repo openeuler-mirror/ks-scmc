@@ -3412,3 +3412,22 @@ func (s *ContainerServer) SetContainerExtraHosts(ctx context.Context, in *pb.Set
 	if err != nil {
 		log.Errorf("inspect container id=%v  error: %v", in.ContainerId, err)
 	}
+	containerConfigs := inspectResp.Configs
+	hostsMount := &pb.Mount{
+		Type:        "bind",
+		Source:      newHostsFilePath,
+		Target:      "/etc/hosts",
+		ReadOnly:    false,
+		Consistency: "consistent",
+	}
+	containerConfigs.Mounts = append(containerConfigs.Mounts, hostsMount)
+	updateRequest := &pb.UpdateRequest{
+		NodeId:        in.NodeId,
+		ContainerId:   in.ContainerId,
+		ResourceLimit: containerConfigs.ResourceLimit,
+		RestartPolicy: containerConfigs.RestartPolicy,
+		Networks:      containerConfigs.Networks,
+		Mounts:        containerConfigs.Mounts,
+	}
+	_, err = s.Update(ctx_, updateRequest)
+	if err != nil {

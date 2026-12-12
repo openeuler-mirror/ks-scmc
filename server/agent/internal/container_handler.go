@@ -1705,3 +1705,21 @@ func (s *ContainerServer) disklimit(containerName string, in *pb.UpdateRequest) 
 		var w, r int64 = 0, 0
 		if in.ResourceLimit != nil {
 			w = in.ResourceLimit.DiskWbw
+			r = in.ResourceLimit.DiskRbw
+		}
+		outCfg = &litedb.ContainerOutConfig{
+			ContainerID:   in.ContainerId,
+			ContainerName: containerName,
+			Config: litedb.KyConfig{
+				DiskRbw: r,
+				DiskWbw: w,
+			},
+		}
+		litedb.CreateContainerOutConfig(outCfg)
+		rStr := fmt.Sprintf("%d", r)
+		wStr := fmt.Sprintf("%d", w)
+		docker.SetContainerDiskLimit("disk_rbw", in.ContainerId, rStr)
+		docker.SetContainerDiskLimit("disk_wbw", in.ContainerId, wStr)
+	} else {
+		chg := false
+		if in.ResourceLimit != nil {

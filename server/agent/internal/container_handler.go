@@ -879,3 +879,21 @@ func (s *ContainerServer) SetNprocProtection(id, uuid string, cfg *secpb.ProcPro
 
 	if err := opensnitch.SaveRule(inRule, id, uuid); err != nil {
 		return rpc.ErrContainerNprocProtection
+	}
+
+	return nil
+}
+
+func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, netlog *db.RuntimeLog) (string, error) {
+	if configs == nil || configs.Image == "" {
+		return "", rpc.ErrInvalidArgument
+	} else if !regexp.MustCompile(containerNamePattern).MatchString(configs.Name) {
+		return "", status.Errorf(codes.InvalidArgument, "容器名参数错误")
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return "", rpc.ErrInternal
+	}
+
+	if err := ensureImage(configs.Image); err != nil {

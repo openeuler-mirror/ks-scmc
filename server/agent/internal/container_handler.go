@@ -273,3 +273,22 @@ func (s *ContainerServer) runAppCnt(ctx context.Context, containerID string) int
 
 func containerListStateOverride(containerID, dockerState string) string {
 	if litedb.HasPendingDiskResizeTask(containerID) {
+		return "maintenance"
+	}
+	if outCfg, err := litedb.GetContainerOutConfig(containerID); err == nil && outCfg.Config.DiskResizeMaint {
+		return "maintenance"
+	}
+	return dockerState
+}
+
+func setContainerDiskResizeMaint(containerID, containerName string, on bool) {
+	outCfg, err := litedb.GetContainerOutConfig(containerID)
+	if err != nil {
+		if !on {
+			return
+		}
+		cn := strings.TrimSpace(containerName)
+		if cn == "" {
+			cn = containerID
+		}
+		outCfg = &litedb.ContainerOutConfig{

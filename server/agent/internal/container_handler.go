@@ -1870,3 +1870,22 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 			for k, v := range cfgs.SecurityConfig.ImageBinaryHashes {
 				// 只在调用方未显式覆盖该 key 时继承
 				if _, exists := in.SecurityConfig.ImageBinaryHashes[k]; !exists {
+					in.SecurityConfig.ImageBinaryHashes[k] = v
+				}
+			}
+		}
+	}
+
+	if err := s.setSecurityConfig(in.NodeId, in.ContainerId, inspectConfigs.Uuid,
+		inspectConfigs.Name, pid, true, in.SecurityConfig, cfgs.SecurityConfig); err != nil {
+		log.Warnf("Update setSecurityConfig err=%v", err)
+		return nil, err
+	}
+
+	cfgs.SecurityConfig = in.SecurityConfig
+	if err := litedb.UpdateContainerConfig(cfgs); err != nil {
+		log.Infof("UpdateContainerConfig err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	var change int

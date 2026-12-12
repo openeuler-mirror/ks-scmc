@@ -3394,3 +3394,21 @@ func (s *ContainerServer) SetContainerExtraHosts(ctx context.Context, in *pb.Set
 	var processedLines []string
 	for _, line := range in.ContainerExtrahosts {
 		processedLine := strings.ReplaceAll(line, ":", " ")
+		processedLines = append(processedLines, processedLine)
+	}
+	fullContent := trimmedContent + "\n" + strings.Join(processedLines, "\n") + "\n"
+	newHostsFilePath := path.Join(hostsPath, in.ContainerId, "new_hosts")
+	if err := ioutil.WriteFile(newHostsFilePath, []byte(fullContent), 0o644); err != nil {
+		log.Errorf("write to new container hosts failed: %v", err)
+		return nil, rpc.ErrInternal
+	}
+	ctx_, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	inspectReq := &pb.InspectRequest{
+		NodeId:      in.NodeId,
+		ContainerId: in.ContainerId,
+	}
+	inspectResp, err := s.Inspect(ctx_, inspectReq)
+	if err != nil {
+		log.Errorf("inspect container id=%v  error: %v", in.ContainerId, err)
+	}

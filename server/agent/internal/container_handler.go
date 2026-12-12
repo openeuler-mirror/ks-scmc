@@ -842,3 +842,22 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 	// 启停控制比较独立，各个级别的模板设置方式都一样
 	if err := authz.HandleSensitiveContainer(sec.DisableCmdOperation, fromUpdate, name, id); err != nil {
 		log.Warnf("HandleSensitiveContainer err=%v", err)
+		return rpc.ErrContainerCmdOperation
+	}
+
+	return nil
+}
+
+// ResumeContainerProcProtection 在程序重启后恢复容器进程保护配置，与 setSecurityConfig 中 ProcProtection 逻辑一致：
+// 使用 ExeList 与 defaultShellPaths 中不在 ExeList 的路径计算 hash 后写入白名单，供 resumeContainerConfigs 调用。
+func ResumeContainerProcProtection(containerID string, pp *secpb.ProcProtection) error {
+	if pp == nil {
+		return nil
+	}
+	hashes, _ := buildProcProtectionHashes(containerID, pp.ExeList, false)
+	return kysec.UpdateWhiteList(containerID, pp.IsOn, hashes, []string{})
+}
+
+func (s *ContainerServer) SetNetworkRule(id, name string, pid int, on bool, blacklist int, rules []*litedb.NetworkRule) error {
+	fileName := id + "-" + name
+	if err := iptables.UpdateContainerIPtablesFile(fileName, pid, on, blacklist, rules); err != nil {

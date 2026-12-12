@@ -10,3 +10,8 @@ req_extensions = v3_req
 [v3_req]
 basicConstraints = CA:true
 keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier    = hash
+authorityKeyIdentifier  = keyid:always,issuer
+EOF
+
+# 需要将客户端访问服务端的IP或域名都加入'alt_name'配置中

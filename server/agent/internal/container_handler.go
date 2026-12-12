@@ -2880,3 +2880,21 @@ func (*ContainerServer) ListBackup(ctx context.Context, in *pb.ListBackupRequest
 			ImageSize:  b.ImageSize,
 			Status:     int64(b.Status),
 			CreatedAt:  b.CreatedAt,
+		})
+	}
+
+	return &reply, nil
+}
+
+func (*ContainerServer) ListBackupImage(ctx context.Context, in *pb.ListBackupImageRequest) (*pb.ListBackupImageReply, error) {
+	backups, err := litedb.ListContainerBackup()
+	if err != nil {
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	var r pb.ListBackupImageReply
+	for _, b := range backups {
+		r.Images = append(r.Images, b.ImageRef)
+	}
+
+	return &r, nil

@@ -9,3 +9,9 @@ LOG_FILE="/var/log/keepalived_monitor.log"
 REQUIRED_USER="root"
 TIMEOUT=35  # 超时时间（秒），连续检测到网卡没有IP超过此时间则停止keepalived服务
 
+# 超时计时变量
+NOIP_START_TIME=""
+
+# 日志打印函数
+log_info() {
+    echo "[$(date +'%Y-%m-%d %H:%M:%S')] [INFO] $1" >> "${LOG_FILE}"

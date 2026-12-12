@@ -2605,3 +2605,21 @@ func (s *ContainerServer) MonitorHistory(ctx context.Context, in *pb.MonitorHist
 				s.Value = rscLimit.CpuLimit
 			}
 		}
+	}
+
+	r.RscLimit = &rscLimit
+	return r, nil
+}
+
+func (*ContainerServer) CreateBackup(ctx context.Context, in *pb.CreateBackupRequest) (*pb.CreateBackupReply, error) {
+	if in.ContainerId == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+	if in.BackupName == "" {
+		now := time.Now()
+		in.BackupName = now.Format("20060102150405") + fmt.Sprintf("%d", now.Nanosecond()/1000000)
+	}
+
+	if !args.BackupDesc.Check(in.BackupDesc) {
+		return nil, status.Errorf(codes.InvalidArgument, "参数错误：备份描述无效")
+	} else if !args.ImageVersion.Check(in.BackupName) {

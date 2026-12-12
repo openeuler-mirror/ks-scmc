@@ -633,3 +633,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 		return fmt.Errorf("获取容器 upper 层路径失败: %v", err)
 	}
 
+	// 创建 upper 镜像文件
+	imageFile, err := createUpperImage(containerID, sizeMB)
+	if err != nil {
+		return err
+	}
+

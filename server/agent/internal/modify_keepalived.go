@@ -162,3 +162,11 @@ func getNicNameByIP(ipStr string) (string, error) {
 
 		// 获取接口的所有地址
 		addrs, err := iface.Addrs()
+		if err != nil {
+			fmt.Printf("警告：获取接口%s地址失败: %v\n", iface.Name, err)
+			continue
+		}
+
+		// 解析每个地址，匹配目标IP
+		for _, addr := range addrs {
+			// 解析CIDR格式（如10.20.31.29/24）

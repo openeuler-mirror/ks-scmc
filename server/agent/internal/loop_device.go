@@ -154,3 +154,9 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 	// 格式化文件系统: mkfs.ext4 -F upper.img
 	cmd = exec.Command("mkfs.ext4", "-F", imageFile)
 	if err := cmd.Run(); err != nil {
+		os.Remove(imageFile) // 清理文件
+		return "", fmt.Errorf("格式化文件系统失败: %v", err)
+	}
+
+	log.Infof("Create disk image succeed: %s (size: %.2f MB)", imageFile, sizeMB)
+	return imageFile, nil

@@ -475,3 +475,22 @@ func (s *ContainerServer) getContainerIps(curContainerId string) ([]string, erro
 	containers, err := cli.ContainerList(context.Background(), types.ContainerListOptions{})
 	if err != nil {
 		return nil, fmt.Errorf("get container list: %w", err)
+	}
+
+	var result []string
+	for _, container := range containers {
+
+		// 如果为当前容器，则跳过该容器
+		if container.ID == curContainerId {
+			continue
+		}
+
+		// 获取容器详细信息
+		inspect, err := cli.ContainerInspect(context.Background(), container.ID)
+		if err != nil {
+			continue // 跳过无法获取详情的容器
+		}
+
+		// 提取主网络 IP
+		networkSettings := inspect.NetworkSettings
+		if networkSettings != nil {

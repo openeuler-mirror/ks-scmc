@@ -67,3 +67,9 @@ func EnsureExtraDiskMounted(containerUUID string, diskName string, sizeMB float6
 	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
 		// 复用 loop_device.go 的 createUpperImage/mountUpperImage 逻辑：创建 ext4 镜像并挂载
 		// 这里不与容器 overlay upper 软链绑定，仅作为普通数据盘挂载点。
+		if _, err := createDiskImageFile(imageFile, sizeMB); err != nil {
+			return "", err
+		}
+	}
+
+	mountPoint := GetExtraDiskMountPoint(containerUUID, diskName)

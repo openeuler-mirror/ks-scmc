@@ -1980,3 +1980,22 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 				} else {
 					// 更新数据库
 					outCfg.Config.IpcName = strings.TrimSpace(in.Ipcname)
+					outCfg.Config.IpcID = ipcInfo.ContainerID
+					litedb.UpdateContainerOutConfig(outCfg)
+					change |= docker.IpcBit
+				}
+			} else {
+				outCfg.Config.IpcName = ""
+				outCfg.Config.IpcID = ""
+				litedb.UpdateContainerOutConfig(outCfg)
+				change |= docker.IpcBit
+			}
+		}
+	}
+
+	if in.GetMiscConfig() != nil {
+		if outCfg.Config.AppRun != in.GetMiscConfig().GetAppRun() {
+			outCfg.Config.AppRun = in.GetMiscConfig().GetAppRun()
+			litedb.UpdateContainerOutConfig(outCfg)
+		}
+		go s.appEntrySync(in.GetMiscConfig().GetAppRun(), cfgs.ContainerName)

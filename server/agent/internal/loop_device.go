@@ -581,3 +581,9 @@ func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error)
 func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
 	cmd := exec.Command("dumpe2fs", "-h", loopDev)
 	output, err := cmd.Output()
+	if err != nil {
+		return 0, 0, fmt.Errorf("执行 dumpe2fs 失败: %v", err)
+	}
+
+	var blockSize, blockCount, freeBlocks int64
+	scanner := bufio.NewScanner(bytes.NewReader(output))

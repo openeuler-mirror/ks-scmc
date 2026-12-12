@@ -100,3 +100,11 @@ func parseUnicastSrcIP(configPath string) (string, error) {
 // 返回：interface 的值，错误信息
 func parseInterface(configPath string) (string, error) {
 	// 打开配置文件
+	file, err := os.Open(configPath)
+	if err != nil {
+		return "", fmt.Errorf("打开配置文件失败: %w", err)
+	}
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {

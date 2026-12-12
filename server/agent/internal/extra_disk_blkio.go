@@ -87,3 +87,9 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 		key, err := extraDiskLoopDeviceKey(containerUUID, d.Name)
 		if err != nil || key == "" {
 			log.Debugf("extra disk blkio skip name=%s uuid=%s err=%v", d.Name, containerUUID, err)
+			log.Warnf("applyExtraDiskBlkioLimits newDiskKey empty name=%s uuid=%s err=%v", d.Name, containerUUID, err)
+			continue
+		}
+		log.Infof("applyExtraDiskBlkioLimits newDisk name=%s key=%s rbw=%d wbw=%d", d.Name, key, d.DiskRbw, d.DiskWbw)
+		if d.DiskRbw > 0 {
+			readPatch[key] = mbpsToBpsBytes(d.DiskRbw)

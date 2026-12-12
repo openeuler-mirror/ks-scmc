@@ -119,3 +119,8 @@ func createDiskImageFile(imageFile string, sizeMB float64) (string, error) {
 
 	// 使用 truncate + mkfs.ext4 创建稀疏文件并格式化
 	// 依赖均为系统工具，与现有 disklimit 一致
+	if err := runCmd("truncate", "-s", fmt.Sprintf("%.0fM", sizeMB), imageFile); err != nil {
+		return "", err
+	}
+	if err := runCmd("mkfs.ext4", "-F", imageFile); err != nil {
+		_ = os.Remove(imageFile)

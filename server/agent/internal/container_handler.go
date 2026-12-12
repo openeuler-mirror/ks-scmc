@@ -861,3 +861,21 @@ func ResumeContainerProcProtection(containerID string, pp *secpb.ProcProtection)
 func (s *ContainerServer) SetNetworkRule(id, name string, pid int, on bool, blacklist int, rules []*litedb.NetworkRule) error {
 	fileName := id + "-" + name
 	if err := iptables.UpdateContainerIPtablesFile(fileName, pid, on, blacklist, rules); err != nil {
+		return rpc.ErrContainerNetworkRule
+	}
+
+	return nil
+}
+
+func (s *ContainerServer) SetNprocProtection(id, uuid string, cfg *secpb.ProcProtection) error {
+	if cfg == nil {
+		return nil
+	}
+
+	inRule := &litedb.ProcProtection{
+		IsOn:    cfg.IsOn,
+		ExeList: cfg.ExeList,
+	}
+
+	if err := opensnitch.SaveRule(inRule, id, uuid); err != nil {
+		return rpc.ErrContainerNprocProtection

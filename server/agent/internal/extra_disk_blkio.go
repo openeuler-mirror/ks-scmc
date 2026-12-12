@@ -109,3 +109,9 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 	}
 	log.Infof("applyExtraDiskBlkioLimits merge patches containerID=%s uuid=%s readPatch=%d writePatch=%d", containerID, containerUUID, len(readPatch), len(writePatch))
 	if err := docker.MergeBlkioThrottleBpsPatches(containerID, readPatch, writePatch); err != nil {
+		log.Warnf("applyExtraDiskBlkioLimits merge failed containerID=%s uuid=%s err=%v", containerID, containerUUID, err)
+		return err
+	}
+	log.Infof("applyExtraDiskBlkioLimits done containerID=%s uuid=%s", containerID, containerUUID)
+	return nil
+}

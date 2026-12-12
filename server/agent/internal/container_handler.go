@@ -3265,3 +3265,22 @@ func (*ContainerServer) Unpause(ctx context.Context, in *pb.UnpauseRequest) (*pb
 	if in.ContainerId == "" {
 		return nil, rpc.ErrInvalidArgument
 	}
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+	if err = cli.ContainerUnpause(ctx, in.ContainerId); err != nil {
+		log.Errorf("ContainerPause: id=%v %v", in.ContainerId, err)
+		return nil, transDockerError(err)
+	}
+	return &pb.UnpauseReply{}, nil
+}
+
+func (*ContainerServer) LoadImage(in *pb.LoadRequest, stream pb.Container_LoadImageServer) error {
+	if _, err := os.Stat(in.TarPath); err != nil {
+		log.Errorf("file not found err: %v", err)
+		return rpc.ErrInternal
+	}
+	pr, pw := io.Pipe()
+	defer pr.Close()
+	go func() {

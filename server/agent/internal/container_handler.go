@@ -2917,3 +2917,21 @@ func addBackupJob(b *litedb.ContainerBackup) {
 		b.Status = 2
 		if err := litedb.UpdateContainerBackup(b); err != nil {
 			log.Errorf("db.UpdateContainerBackup err=%v", err)
+		}
+		return
+	}
+
+	if info.Config == nil {
+		log.Warnf("inspect container=%v .Config=nil", b.ContainerID)
+		b.Status = 2
+		if err := litedb.UpdateContainerBackup(b); err != nil {
+			log.Errorf("db.UpdateContainerBackup err=%v", err)
+		}
+		return
+	}
+
+	b.ImageRef = strings.Split(info.Config.Image, ":")[0] + ":bk-" + b.BackupName
+	newImage, err := cli.ContainerCommit(ctx, b.ContainerID, types.ContainerCommitOptions{
+		Reference: b.ImageRef,
+		Pause:     true,
+	})

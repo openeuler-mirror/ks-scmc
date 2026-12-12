@@ -20,3 +20,9 @@ func (s *LoggingServer) ContainerWarnEvent(ctx context.Context, in *pb.WarnLog) 
 		warnlog.Create([]*db.WarnLog{
 			{
 				NodeId:        in.NodeId,
+				NodeInfo:      in.NodeInfo,
+				EventType:     in.EventType,
+				EventModule:   in.EventModule,
+				ContainerName: in.ContainerName,
+				Detail:        in.Detail,
+			},

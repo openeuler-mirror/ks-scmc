@@ -362,3 +362,9 @@ func expandFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 		log.Errorf("Resize file system failed: cmd=resize2fs %s err=%v output=%s", loopDev, err, string(output))
 		return fmt.Errorf("扩展文件系统大小失败: %v, output: %s", err, string(output))
 	}
+	return nil
+}
+
+// shrinkFilesystem 缩容文件系统
+func shrinkFilesystem(imageFile, loopDev string, newSizeMB float64) error {
+	// resize2fs 要求先运行 e2fsck -fp 检查并自动修复文件系统

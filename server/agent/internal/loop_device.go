@@ -784,3 +784,8 @@ func getContainerUpperDir(containerID string) (string, error) {
 	}
 
 	ctx := context.Background()
+	info, err := cli.ContainerInspect(ctx, containerID)
+	if err != nil {
+		return "", fmt.Errorf("获取容器信息失败: %v", err)
+	}
+

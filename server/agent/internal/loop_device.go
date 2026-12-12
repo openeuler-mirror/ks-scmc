@@ -44,3 +44,9 @@ func CheckAvailableSpace(path string, requiredMB float64) (float64, error) {
 
 // initUpperImageBaseDir 初始化 upper 镜像文件基础目录
 func initUpperImageBaseDir() error {
+	if err := os.MkdirAll(upperImageBaseDir, 0755); err != nil {
+		return fmt.Errorf("创建磁盘限制设备基础目录失败: %v", err)
+	}
+	return nil
+}
+

@@ -1246,3 +1246,22 @@ func GetActiveDesktopSessions() ([]DesktopSession, error) {
 		if len(fields) < 4 {
 			continue
 		}
+		sessionID := fields[0]
+		username := fields[2]
+		userID := fields[1]
+		sessionType := fields[3]
+		isGraphical := strings.Contains(sessionType, "tty") ||
+			strings.Contains(sessionType, "seat") ||
+			strings.Contains(sessionType, "x11") ||
+			strings.Contains(sessionType, "wayland")
+		if !isGraphical {
+			continue
+		}
+
+		session, err := getSessionDetails(sessionID, username, userID)
+		if err == nil && session.Active {
+			sessions = append(sessions, session)
+		}
+	}
+	return sessions, nil
+}

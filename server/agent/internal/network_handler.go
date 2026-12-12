@@ -269,3 +269,41 @@ func (s *NetworkServer) ListIPtables(ctx context.Context, in *pb.ListIPtablesReq
 	pid := 0
 	if in.ContainerId != "" {
 		cli, err := docker.Client()
+		if err != nil {
+			return nil, rpc.ErrInternal
+		}
+
+		info, err := cli.ContainerInspect(context.Background(), in.ContainerId)
+		if err != nil || info.State.Pid == 0 {
+			log.Warnf("ContainerInspect err(%v) or container not start", err)
+			return nil, transDockerError(err)
+		}
+		who = iptables.OperateContainer
+		pid = info.State.Pid
+	}
+
+	list, err := iptables.ListRules(who, pid)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	var reply pb.ListIPtablesReply
+
+	for _, chains := range list {
+		var chainRule pb.ChianRule
+		chainRule.Chain = chains.Chain
+		for _, rule := range chains.Rules {
+			chainRule.Rule = append(chainRule.Rule, &pb.RuleInfo{
+				Source:       rule.Source,
+				Destination:  rule.Destination,
+				Protocol:     rule.Protocol,
+				SrcPort:      rule.SrcPort,
+				DestPort:     rule.DestPort,
+				InInterface:  rule.InInterface,
+				OutInterface: rule.OutInterface,
+				Policy:       rule.Policy,
+			})
+		}
+
+		reply.ChainRules = append(reply.ChainRules, &chainRule)
+	}

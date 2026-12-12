@@ -2476,3 +2476,21 @@ func (s *ContainerServer) inspectConfig(cli *client.Client, config *container.Co
 		ret.Envs = make([]*pb.EnvVar, 0, len(config.Env))
 		for _, e := range config.Env {
 			parts := strings.SplitN(e, "=", 2)
+			if len(parts) >= 2 {
+				ret.Envs = append(ret.Envs, &pb.EnvVar{
+					Key:   parts[0],
+					Value: parts[1],
+				})
+			}
+		}
+		/*
+				ret.Envs = make(map[string]string, len(config.Env))
+				for _, e := range config.Env {
+					parts := strings.SplitN(e, "=", 2)
+					if len(parts) >= 2 {
+						ret.Envs[parts[0]] = parts[1]
+					}
+				}
+		// */
+	}
+

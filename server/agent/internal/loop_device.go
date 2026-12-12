@@ -137,3 +137,8 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 		if loopDev != "" {
 			log.Infof("Disk image existed: %s", imageFile)
 			return imageFile, nil
+		}
+		// 文件存在但未关联，删除旧文件
+		if err := os.Remove(imageFile); err != nil {
+			log.Warnf("Delete old disk image failed: %v", err)
+		}

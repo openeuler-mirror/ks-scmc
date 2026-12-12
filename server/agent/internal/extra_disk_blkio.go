@@ -98,3 +98,9 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 		}
 		if d.DiskWbw > 0 {
 			writePatch[key] = mbpsToBpsBytes(d.DiskWbw)
+		} else {
+			writePatch[key] = 0
+		}
+	}
+
+	if len(readPatch) == 0 && len(writePatch) == 0 {

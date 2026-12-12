@@ -234,3 +234,8 @@ func RemoveContainerExtraDisksData(containerUUID string) {
 
 // CleanupRemovedExtraDiskHostFiles 从配置中移除的额外盘：卸载宿主机挂载点、detach loop、删除 .img/.mnt
 func CleanupRemovedExtraDiskHostFiles(containerUUID string, newDisks, prevDisks []*pb.ContainerDisk) {
+	containerUUID = strings.TrimSpace(containerUUID)
+	if containerUUID == "" || len(prevDisks) == 0 {
+		return
+	}
+	kept := make(map[string]struct{})

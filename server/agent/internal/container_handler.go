@@ -2898,3 +2898,22 @@ func (*ContainerServer) ListBackupImage(ctx context.Context, in *pb.ListBackupIm
 	}
 
 	return &r, nil
+}
+
+func addBackupJob(b *litedb.ContainerBackup) {
+	cli, err := docker.Client()
+	if err != nil {
+		log.Warnf("create docker cli err=%v", err)
+		b.Status = 2
+		return
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), common.Config.Agent.BackupTimeoutDuration())
+	defer cancel()
+
+	info, err := cli.ContainerInspect(ctx, b.ContainerID)
+	if err != nil {
+		log.Warnf("inspect container=%v err=%v", b.ContainerID, err)
+		b.Status = 2
+		if err := litedb.UpdateContainerBackup(b); err != nil {
+			log.Errorf("db.UpdateContainerBackup err=%v", err)

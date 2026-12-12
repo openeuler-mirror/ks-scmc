@@ -122,3 +122,8 @@ run_rsync_pull() {
 
 # 入口
 main() {
+    pre_check
+    image_path
+    init_log
+    local vip=$(get_vip)
+    check_vip "${vip}"

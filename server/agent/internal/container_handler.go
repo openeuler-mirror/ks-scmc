@@ -2091,3 +2091,21 @@ func (s *ContainerServer) UpdateContainerVersion(ctx context.Context, in *pb.Upd
 		log.Warnf("create container err=%v", err)
 		return nil, rpc.ErrInternal
 	}
+
+	cfgs.ContainerID = id
+	litedb.UpdateContainerConfig(cfgs)
+
+	// 更新 container_out_configs 表
+	outCfg, err := litedb.GetContainerOutConfigByName(cfgs.ContainerName)
+	if err != nil {
+		log.Warnf("GetContainerOutConfigByName(%v) err=%v", cfgs.ContainerName, err)
+	} else {
+		outCfg.ContainerID = id
+		litedb.UpdateContainerOutConfig(outCfg)
+	}
+
+	// 更新 app_entries 表
+	appEntry, err := litedb.ListAppEntry(containerId)
+	if err != nil {
+		log.Warnf("ListAppEntry(%v) err=%v", containerId, err)
+	} else {

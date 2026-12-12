@@ -1448,3 +1448,21 @@ func (s *ContainerServer) ExecSSHAccessContainerGUI(containerID, containerName, 
 	customEnv := []string{
 		fmt.Sprintf("DISPLAY=%s", display),
 	}
+	cmd := exec.Command("sudo", append([]string{"docker"}, cmdArgs...)...)
+	cmd.Env = append(os.Environ(), customEnv...)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	cmd.Stdin = os.Stdin
+
+	if err := cmd.Run(); err != nil {
+		log.Warnf("Run %+v err: %v", cmd, err)
+	}
+
+	return
+}
+
+func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.StartReply, error) {
+	if (len(in.Ids)) <= 0 || len(in.Ids[0].ContainerIds) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+

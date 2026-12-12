@@ -20,3 +20,9 @@ func toOutDiskConfigs(disks []*pb.ContainerDisk) []litedb.ContainerDiskConfig {
 		if name == "" && mp == "" {
 			continue
 		}
+		out = append(out, litedb.ContainerDiskConfig{
+			Name:       name,
+			MountPoint: mp,
+			SizeMB:     d.SizeMb,
+			DiskRbw:    d.DiskRbw,
+			DiskWbw:    d.DiskWbw,

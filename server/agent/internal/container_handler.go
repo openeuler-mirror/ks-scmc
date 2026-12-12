@@ -1044,3 +1044,22 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 		}
 	}
 
+	if err := s.setSecurityConfig(nodeid, body.ID, configs.Uuid, configs.Name, 0,
+		false, configs.SecurityConfig, nil); err != nil {
+		log.Warnf("setSecurityConfig failed err=%v", err)
+		if e := s.remove(cli, body.ID, true, true); e != nil {
+			log.Warnf("after setSecurityConfig failed remove container=%v err=%v", body.ID, e)
+			return body.ID, err
+		}
+		return "", err
+	}
+
+	// 如果设置了磁盘限制，或需要使用默认磁盘限制，则创建并挂载 loop device。
+	// 注意：setDiskLimit 会在需要时把默认值写回 configs.ResourceLimit.DiskLimit，
+	// 这样配置会保存到数据库，前端 Inspect 时能拿到最终生效的值。
+	if err := s.setDiskLimit(nodeid, body.ID, configs.ResourceLimit); err != nil {
+		log.Warnf("SetDiskLimit failed err=%v", err)
+		if err := s.remove(cli, body.ID, true, true); err != nil {
+			log.Warnf("After setDiskLimit failed remove container=%v err=%v", body.ID, err)
+			return body.ID, err
+		}

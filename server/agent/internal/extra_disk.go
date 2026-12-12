@@ -182,3 +182,9 @@ func EnsureExtraDiskImagesMountedForAll() {
 	for _, e := range entries {
 		if !e.IsDir() {
 			continue
+		}
+		uuid := e.Name()
+		if err := EnsureExtraDiskImagesMountedForUUID(uuid); err != nil {
+			log.Warnf("EnsureExtraDiskImagesMountedForUUID uuid=%s err=%v", uuid, err)
+		}
+	}

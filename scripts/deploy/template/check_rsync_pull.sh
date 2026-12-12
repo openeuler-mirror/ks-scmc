@@ -116,3 +116,9 @@ run_rsync_pull() {
         log_print "rsync同步操作执行成功!"
     else
         log_print "rsync同步操作执行失败! 错误详情请查看：${LOG_FILE}"
+        exit 1  # 同步失败退出，明确脚本状态
+    fi
+}
+
+# 入口
+main() {

@@ -789,3 +789,9 @@ func getContainerUpperDir(containerID string) (string, error) {
 		return "", fmt.Errorf("获取容器信息失败: %v", err)
 	}
 
+	// 从 GraphDriver 中获取 UpperDir
+	if info.GraphDriver.Data == nil {
+		return "", fmt.Errorf("容器 GraphDriver 数据为空")
+	}
+
+	upperDir, ok := info.GraphDriver.Data["UpperDir"]

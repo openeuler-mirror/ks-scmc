@@ -60,3 +60,34 @@ func (c *cpuUsage) update() error {
 }
 
 func (c *cpuUsage) get() (float64, error) {
+	c.RLock()
+	usedCores, updatedAt := c.usedCores, c.updatedAt
+	c.RUnlock()
+
+	if time.Since(updatedAt) <= time.Second {
+		return usedCores, nil
+	}
+
+	log.Debugf("cpu usage data out-date, refresh")
+	return getCPUUsage(50 * time.Millisecond)
+}
+
+// 定期获取主机CPU使用率
+// 保证RPC请求主机使用率时返回较新的CPU使用率
+func CPUUsageProbe() {
+	for {
+		if err := globalCPUUsage.update(); err != nil {
+			log.Infof("update cpu usage err=%v", err)
+		}
+
+		time.Sleep(time.Second)
+	}
+}
+
+func numCPU() int {
+	c, err := cpu.Counts(true)
+	if err != nil {
+		return runtime.NumCPU()
+	}
+	return c
+}

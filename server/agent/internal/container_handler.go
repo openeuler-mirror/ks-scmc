@@ -237,3 +237,21 @@ func (s *ContainerServer) appEntrySync(app_run bool, name string) {
 		sync := pb.SyncAppEntryRequest{
 			AppRun: app_run,
 			Name:   name,
+			Vip:    common.Config.Controller.VirtualIP,
+		}
+		conn, err := getAgentConn(node.Address)
+		if err != nil {
+			continue
+		}
+		go func() {
+			ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+			defer cancel()
+			pb.NewContainerClient(conn).SyncAppConfig(ctx, &sync)
+		}()
+	}
+}
+
+// 容器中运行的 app 数
+func (s *ContainerServer) runAppCnt(ctx context.Context, containerID string) int {
+	if containerID == "" {
+		return 0

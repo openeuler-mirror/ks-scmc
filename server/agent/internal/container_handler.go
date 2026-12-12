@@ -549,3 +549,21 @@ func (s *ContainerServer) setDiskLimit(nodeid int64, containerID string, resourc
 func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateRequest, inspectConfigs *pb.ContainerConfigs) error {
 	if cli == nil || in == nil {
 		return fmt.Errorf("更新磁盘限制时参数错误")
+	}
+	if in.ResourceLimit == nil {
+		return nil
+	}
+	if in.ContainerId == "" || in.ResourceLimit.DiskLimit <= 0.0 {
+		// 未设置磁盘限制或不需要修改，视为成功
+		return fmt.Errorf("更新磁盘限制时参数错误")
+	}
+
+	// 验证最大值：1000GB
+	if in.ResourceLimit.DiskLimit > maxDiskLimitMB {
+		return fmt.Errorf("磁盘限制大小超过最大值: %.2f MB (最大允许: %.2f MB)", in.ResourceLimit.DiskLimit, maxDiskLimitMB)
+	}
+
+	oldDiskLimit := 0.0
+	if inspectConfigs != nil && inspectConfigs.ResourceLimit != nil {
+		oldDiskLimit = inspectConfigs.ResourceLimit.DiskLimit
+	}

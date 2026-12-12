@@ -737,3 +737,9 @@ func removeContainerDiskLimit(containerID string) error {
 		}
 		// 删除挂载点目录
 		os.RemoveAll(mountPoint)
+	}
+
+	// 分离 loop device
+	if err := detachLoopDevice(imageFile); err != nil {
+		log.Warnf("Detach loop device failed: %v", err)
+	}

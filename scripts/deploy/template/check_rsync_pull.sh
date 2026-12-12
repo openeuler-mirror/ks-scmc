@@ -60,3 +60,9 @@ pre_check() {
         exit 1
     fi
 
+    # 检查Keepalived配置文件是否存在
+    if [ ! -f "${KEEPALIVED_CONF}" ]; then
+        log_print "前置校验失败：Keepalived配置文件不存在：${KEEPALIVED_CONF}" "ERROR"
+        exit 1
+    fi
+

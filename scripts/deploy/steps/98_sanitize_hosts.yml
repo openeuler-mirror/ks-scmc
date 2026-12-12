@@ -29,3 +29,8 @@
     regexp: '^(\s*influxdb_password:\s*).*$'
     replace: '\1""'
 
+- name: Clear rsync password in hosts
+  replace:
+    path: "{{ playbook_dir }}/hosts"
+    regexp: '^(\s*rsync_password:\s*).*$'
+    replace: '\1""'

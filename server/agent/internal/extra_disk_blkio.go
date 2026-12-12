@@ -93,3 +93,8 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 		log.Infof("applyExtraDiskBlkioLimits newDisk name=%s key=%s rbw=%d wbw=%d", d.Name, key, d.DiskRbw, d.DiskWbw)
 		if d.DiskRbw > 0 {
 			readPatch[key] = mbpsToBpsBytes(d.DiskRbw)
+		} else {
+			readPatch[key] = 0
+		}
+		if d.DiskWbw > 0 {
+			writePatch[key] = mbpsToBpsBytes(d.DiskWbw)

@@ -127,3 +127,9 @@ main() {
     init_log
     local vip=$(get_vip)
     check_vip "${vip}"
+    run_rsync_pull "${vip}"
+    log_print "脚本执行完成"
+}
+
+main
+

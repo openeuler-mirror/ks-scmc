@@ -31,3 +31,8 @@ func toOutDiskConfigs(disks []*pb.ContainerDisk) []litedb.ContainerDiskConfig {
 	return out
 }
 
+func fromOutDiskConfigs(disks []litedb.ContainerDiskConfig) []*pb.ContainerDisk {
+	if len(disks) == 0 {
+		return nil
+	}
+	out := make([]*pb.ContainerDisk, 0, len(disks))

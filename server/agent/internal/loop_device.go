@@ -651,3 +651,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 	// 在 mnt_point 目录里创建 diff 和 work 目录
 	diffDir := filepath.Join(mountPoint, "diff")
 	workDir := filepath.Join(mountPoint, "work")
+	if err := os.MkdirAll(diffDir, 0755); err != nil {
+		unmountUpperImage(mountPoint)
+		detachLoopDevice(imageFile)
+		return fmt.Errorf("创建磁盘镜像配置目录失败: %v", err)
+	}
+	if err := os.MkdirAll(workDir, 0755); err != nil {

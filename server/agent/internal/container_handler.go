@@ -3082,3 +3082,21 @@ func (*ContainerServer) RemoveAppEntry(ctx context.Context, in *pb.RemoveAppEntr
 
 	for _, appId := range in.AppIds {
 		e, err := litedb.GetAppEntryByID(appId)
+		if err != nil {
+			log.Warnf("litedb.GetAppEntryByID err=%v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+
+		if appIsRunning(ctx, e.IDResponse) {
+			return nil, status.Errorf(codes.Internal, "%v正在运行,无法删除", e.Name)
+		}
+	}
+
+	if err := litedb.RemoveAppEntry(in.AppIds); err != nil {
+		log.Warnf("litedb.RemoveAppEntry err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	return &pb.RemoveAppEntryReply{}, nil
+}
+

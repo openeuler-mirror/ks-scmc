@@ -101,3 +101,9 @@ func mountsFromDisks(containerUUID string, disks []*pb.ContainerDisk) ([]*pb.Mou
 		name := strings.TrimSpace(d.Name)
 		mp := strings.TrimSpace(d.MountPoint)
 		if name == "" || mp == "" {
+			continue
+		}
+		hostMountPoint, err := EnsureExtraDiskMounted(containerUUID, name, d.SizeMb)
+		if err != nil {
+			return nil, err
+		}

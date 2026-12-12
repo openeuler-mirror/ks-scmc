@@ -32,3 +32,8 @@ image_path() {
     log_print "成功获取本地镜像路径：${LOCAL_SYNC_DIR}" "INFO"
 }
 
+init_log() {
+    # 变量全包裹双引号，避免特殊字符问题
+    if [ ! -d "${LOG_PATH}" ]; then
+        mkdir -p "${LOG_PATH}"
+        chmod 755 "${LOG_PATH}"  # 明确目录权限，仅所有者可写

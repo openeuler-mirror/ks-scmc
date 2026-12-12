@@ -2660,3 +2660,21 @@ func (*ContainerServer) UpdateBackup(ctx context.Context, in *pb.UpdateBackupReq
 		}
 		return nil, rpc.ErrInternal
 	}
+
+	b.BackupDesc = in.BackupDesc
+	if err := litedb.UpdateContainerBackup(b); err != nil {
+		log.Infof("db.UpdateContainerBackup err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.UpdateBackupReply{}, nil
+}
+
+func (*ContainerServer) RemoveBackup(ctx context.Context, in *pb.RemoveBackupRequest) (*pb.RemoveBackupReply, error) {
+	b, err := litedb.QueryContainerBackupByID(in.Id)
+	if err != nil {
+		log.Infof("db.QueryContainerBackupByID err=%v", err)
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrInternal

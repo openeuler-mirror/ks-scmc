@@ -165,3 +165,8 @@ func EnsureExtraDiskImagesMountedForUUID(containerUUID string) error {
 			log.Warnf("EnsureExtraDiskImagesMounted uuid=%s img=%s err=%v", containerUUID, imageFile, err)
 			lastErr = err
 		}
+	}
+	return lastErr
+}
+
+// EnsureExtraDiskImagesMountedForAll 扫描 /var/lib/ks-scmc/extra-disks 下各容器 UUID 子目录并恢复挂载（Agent 启动时调用，与 EnsureDiskLimitMountedForAll 同类）

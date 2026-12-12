@@ -3302,3 +3302,21 @@ func (*ContainerServer) LoadImage(in *pb.LoadRequest, stream pb.Container_LoadIm
 			}
 			if n > 0 {
 				if _, err := pw.Write(buf[:n]); err != nil {
+					log.Errorf("write to buf error: %v", err)
+					return
+				}
+				if err == io.EOF {
+					log.Infof("write to buf finished.")
+					return
+				}
+			}
+		}
+	}()
+	dockerCli, err := docker.ClientWithTimeout(dockerTimeout)
+	if err != nil {
+		log.Errorf("docker cli init error: %v", err)
+	}
+	defer dockerCli.Close()
+	ctx, cancel := context.WithTimeout(stream.Context(), dockerTimeout)
+	defer cancel()
+	resp, err := dockerCli.ImageLoad(ctx, pr, false)

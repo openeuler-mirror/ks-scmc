@@ -703,3 +703,9 @@ func removeContainerDiskLimit(containerID string) error {
 	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
 		// 文件不存在，说明没有设置磁盘限制
 		return nil
+	}
+
+	// 获取容器的 upper 层路径，恢复软链接
+	upperDir, err := getContainerUpperDir(containerID)
+	if err == nil {
+		upperDiffDir := filepath.Join(upperDir, "diff")

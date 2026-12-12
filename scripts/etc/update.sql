@@ -31,3 +31,8 @@ CREATE TABLE IF NOT EXISTS `user_login_fails` (
 -- 确认索引名后删除，例如（名称以实际查询为准）：
 --   ALTER TABLE `user_sessions` DROP INDEX `user_id`;
 -- ---------------------------------------------------------------------
+
+SET @col_exists := (
+  SELECT COUNT(*)
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE()

@@ -2549,3 +2549,22 @@ func (s *ContainerServer) Inspect(ctx context.Context, in *pb.InspectRequest) (*
 }
 
 func (s *ContainerServer) MonitorHistory(ctx context.Context, in *pb.MonitorHistoryRequest) (*pb.MonitorHistoryReply, error) {
+	now := time.Now()
+	if in.StartTime >= in.EndTime || in.Interval < 1 || in.StartTime < now.Add(-time.Hour*24*10).Unix() {
+		log.Info("MonitorHistory invalid time args")
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	containerName := "/" // query influxdb need container name, "/" for query the host
+
+	memInfo, err := mem.VirtualMemory()
+	if err != nil {
+		log.Infof("VirtualMemory err=%v", err)
+		return nil, err
+	}
+
+	rscLimit := pb.ResourceLimit{
+		CpuLimit:    float64(numCPU()),
+		MemoryLimit: float64(memInfo.Total) / megaBytes,
+	}
+

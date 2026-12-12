@@ -1962,3 +1962,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 		litedb.CreateContainerOutConfig(outCfg)
 	}
 
+	// 持久化额外盘列表：有传 disks、或挂载变更导致删盘/清空时须写库（含清空为 0 块盘）
+	if !disksEqual(inspectConfigs.Disks, in.Disks) &&
+		(len(in.Disks) > 0 || (change&docker.MountBit != 0 && len(inspectConfigs.Disks) > 0)) {
+		outCfg.Config.Disks = toOutDiskConfigs(in.Disks)
+		_ = litedb.UpdateContainerOutConfig(outCfg)
+	}
+
+	{
+		// 如果当前传递过来的和以前的不一样
+		if strings.TrimSpace(outCfg.Config.IpcName) != strings.TrimSpace(in.Ipcname) {
+			// 获取 ipcBase 容器的容器ID
+			if strings.TrimSpace(in.Ipcname) != "" {
+				ipcInfo, err := litedb.GetIpcConfigByName(strings.TrimSpace(in.Ipcname))
+				if err != nil {
+					log.Warnf("Update litedb.GetIpcConfigByName %v, err: %v", in.Ipcname, err)
+				} else {
+					// 更新数据库
+					outCfg.Config.IpcName = strings.TrimSpace(in.Ipcname)

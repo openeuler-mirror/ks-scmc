@@ -46,3 +46,19 @@ addr = "127.0.0.1:8086"
 username = "root"
 # 通过ks-scmc-encrypt加密的密码
 password = ""
+
+[perf]
+# 性能分析开关：开启后会启动 pprof HTTP 服务（默认仅监听本机）
+enable = false
+host = "127.0.0.1"
+port = 6060
+
+# 可选：性能排查开销项（默认关闭）
+block_profile_rate = 0
+mutex_profile_fraction = 0
+
+# 可选：周期性打印内存统计（秒；0 表示关闭）
+memstats_log_interval_sec = 0
+
+# 可选：内存泄漏排查落盘目录（为空表示不允许落盘；仍可使用 /debug/pprof/heap 在线抓取）
+heap_dump_dir = ""

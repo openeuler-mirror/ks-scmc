@@ -2421,3 +2421,21 @@ func (s *ContainerServer) inspect(id string, backup bool) (*pb.ContainerConfigs,
 			MemorySoftLimit: float64(info.HostConfig.Resources.MemoryReservation) / megaBytes,
 			DiskWbw:         w,
 			DiskRbw:         r,
+		}
+
+		// 从数据库读取磁盘限制
+		outCfg, err := litedb.GetContainerOutConfig(info.ID)
+		if err == nil && outCfg.Config.DiskLimit > 0.0 {
+			configs.ResourceLimit.DiskLimit = outCfg.Config.DiskLimit
+			log.Debugf("Get Disk Limit from db container=%s diskLimit=%.2fMB", info.ID[:12], configs.ResourceLimit.DiskLimit)
+		}
+
+		if info.HostConfig.IpcMode.IsContainer() {
+			parts := strings.SplitN(string(info.HostConfig.IpcMode), ":", 2) // parts[1] 为 IPC 容器的容器ID
+			// 容器ID转换为 ipc 名称
+			cfg, err := litedb.GetIpcConfigByID(strings.TrimSpace(parts[1]))
+			if err != nil {
+				configs.Ipcname = ""
+			} else {
+				if cfg != nil {
+					configs.Ipcname = cfg.ContainerName

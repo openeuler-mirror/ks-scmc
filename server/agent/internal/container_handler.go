@@ -696,3 +696,21 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 		if err != nil {
 			return rpc.ErrContainerProcProtection
 		}
+
+		if err := kysec.UpdateWhiteList(id, sec.ProcProtection.IsOn, hashes, []string{}); err != nil {
+			log.Warnf("UpdateWhiteList %v err: %v", id, err)
+			return rpc.ErrContainerProcProtection
+		}
+	}
+
+	// 镜像签名 metadata 中携带的关键二进制 hash（path -> md5 hex），用于下发 NLMSG_FUNC_TYPE_PL
+	if len(sec.ImageBinaryHashes) > 0 {
+		entries := make([]kysec.ProcListEntry, 0, len(sec.ImageBinaryHashes))
+		for p, h := range sec.ImageBinaryHashes {
+			p = strings.TrimSpace(p)
+			h = strings.TrimSpace(h)
+			if p == "" || h == "" {
+				continue
+			}
+			entries = append(entries, kysec.ProcListEntry{Path: p, HashHex: h})
+		}

@@ -677,3 +677,22 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 		return nil
 	}
 
+	if fromUpdate {
+		if err := kysec.CleanAll(id, false); err != nil {
+			log.Warnf("kysec.CleanAll: %v", err)
+			return rpc.ErrContainerFileProtection
+		}
+	}
+
+	if sec.FileProtection != nil {
+		if err := kysec.UpdateFileAccess(id, sec.FileProtection.IsOn, sec.FileProtection.FileList, []string{}); err != nil {
+			log.Warnf("UpdateFileAccess %v err: %v", id, err)
+			return rpc.ErrContainerFileProtection
+		}
+	}
+
+	if sec.ProcProtection != nil {
+		hashes, err := buildProcProtectionHashes(id, sec.ProcProtection.ExeList, true)
+		if err != nil {
+			return rpc.ErrContainerProcProtection
+		}

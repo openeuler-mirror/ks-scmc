@@ -726,3 +726,9 @@ func removeContainerDiskLimit(containerID string) error {
 		if err := os.MkdirAll(upperWorkDir, 0755); err != nil {
 			log.Warnf("Create work dir failed: %v", err)
 		}
+	}
+
+	// 如果已挂载，先卸载
+	if _, err := os.Stat(mountPoint); err == nil {
+		if isMounted, _ := isMountPoint(mountPoint); isMounted {
+			if err := unmountUpperImage(mountPoint); err != nil {

@@ -257,3 +257,8 @@ func CleanupRemovedExtraDiskHostFiles(containerUUID string, newDisks, prevDisks 
 		img := GetExtraDiskImageFilePath(containerUUID, d.Name)
 		if ok, _ := isMountPoint(mp); ok {
 			if err := unmountUpperImage(mp); err != nil {
+				log.Warnf("CleanupRemovedExtraDiskHostFiles umount %s err=%v", mp, err)
+			}
+		}
+		_ = os.RemoveAll(mp)
+		if err := detachLoopDevice(img); err != nil {

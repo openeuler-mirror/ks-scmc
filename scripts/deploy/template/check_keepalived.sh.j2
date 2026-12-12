@@ -43,3 +43,8 @@ fi
 if [[ ! -r "${KEEPALIVED_CONF}" ]]; then
     log_error "No read permission: ${KEEPALIVED_CONF}"
     echo "Error: No read permission for configuration file, script exiting!"
+    exit 1
+fi
+
+# 核心业务函数
+target_task() {

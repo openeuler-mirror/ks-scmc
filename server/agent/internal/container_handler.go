@@ -953,3 +953,21 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 			Target:   m.Target,
 			ReadOnly: m.ReadOnly,
 		})
+	}
+
+	// 额外挂载磁盘（需要在 ContainerCreate 前准备好 host source 目录）
+	// 磁盘镜像以 configs.Uuid 作为目录隔离，避免依赖 containerID（此时尚未生成）。
+	for _, d := range configs.Disks {
+		if d == nil {
+			continue
+		}
+		mp, err := EnsureExtraDiskMounted(configs.Uuid, d.Name, d.SizeMb)
+		if err != nil {
+			return "", status.Errorf(codes.Internal, "创建磁盘失败: %v", err)
+		}
+		hostConfig.Mounts = append(hostConfig.Mounts, mount.Mount{
+			Type:   mount.Type("bind"),
+			Source: mp,
+			Target: d.MountPoint,
+		})
+	}

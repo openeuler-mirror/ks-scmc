@@ -78,3 +78,9 @@ func disksEqual(a, b []*pb.ContainerDisk) bool {
 	aa := normalize(a)
 	bb := normalize(b)
 	if len(aa) != len(bb) {
+		return false
+	}
+	for i := range aa {
+		if aa[i].Name != bb[i].Name || aa[i].MountPoint != bb[i].MountPoint || aa[i].SizeMb != bb[i].SizeMb ||
+			aa[i].DiskRbw != bb[i].DiskRbw || aa[i].DiskWbw != bb[i].DiskWbw {
+			return false

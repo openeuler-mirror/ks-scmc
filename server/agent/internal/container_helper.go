@@ -543,3 +543,35 @@ func (dm *DockerManager) startEventLoop() {
 			case err, ok := <-errs:
 				if ok && err != nil {
 					log.Printf("Docker event error: %v", err)
+				}
+				streamOpen = false
+			case <-ctx.Done():
+				return
+			}
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(time.Second):
+		}
+	}
+}
+
+func (dm *DockerManager) Stop() {
+	if dm.cancel != nil {
+		dm.cancel()
+	}
+}
+
+func (dm *DockerManager) handleEvent(msg events.Message) {
+	if msg.Type != events.ContainerEventType {
+		return
+	}
+
+	switch msg.Action {
+	case "start", "restart":
+		// 获取限速配置
+		limit, err := db.QueryContainerLimitsByContainerId(msg.Actor.ID)
+		if err != nil {
+			log.Errorf("Events: start or restart.Can not get container limit config,err: %v", err)
+			return

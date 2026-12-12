@@ -755,3 +755,9 @@ func removeContainerDiskLimit(containerID string) error {
 
 // UpdateContainerDiskLimit 更新容器的磁盘大小限制
 func UpdateContainerDiskLimit(containerID string, newSizeMB float64) error {
+	// 检查容器状态
+	cli, err := docker.Client()
+	if err != nil {
+		return fmt.Errorf("获取 Docker 客户端失败: %v", err)
+	}
+

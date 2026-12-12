@@ -14,3 +14,10 @@ import (
 // 修改keepalived配置中的vrrp_instance VI_1的interface字段
 func modifyInterface(configPath, newInterface string) error {
 	file, err := os.Open(configPath)
+	if err != nil {
+		return fmt.Errorf("打开配置文件失败: %v", err)
+	}
+	defer file.Close()
+
+	// 获取文件信息以确定读取缓冲区大小
+	fileInfo, err := file.Stat()

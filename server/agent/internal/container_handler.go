@@ -1613,3 +1613,22 @@ func (s *ContainerServer) parallelProcessing(operate string, contaienrIds []stri
 					faileReason = s.Message()
 				}
 				lock.Lock()
+				failInfos = append(failInfos, &pb.ContainerFailInfo{
+					ContainerId: containerID,
+					FailReason:  faileReason,
+				})
+				lock.Unlock()
+				return
+			}
+			okIDs = append(okIDs, containerID)
+		}(id)
+	}
+
+	wg.Wait()
+	return okIDs, failInfos, nil
+}
+
+func (s *ContainerServer) Stop(ctx context.Context, in *pb.StopRequest) (*pb.StopReply, error) {
+	if (len(in.Ids)) <= 0 || len(in.Ids[0].ContainerIds) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}

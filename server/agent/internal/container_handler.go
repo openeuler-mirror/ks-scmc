@@ -3357,3 +3357,22 @@ func (*ContainerServer) LoadImage(in *pb.LoadRequest, stream pb.Container_LoadIm
 			currentPercent := calculatePercent(msg.Progress)
 			if currentPercent != lastPercent {
 				lastPercent = currentPercent
+				if err := stream.Send(&pb.LoadProgress{
+					Update: &pb.LoadProgress_Percent{Percent: currentPercent},
+				}); err != nil {
+					log.Errorf("image load progress update failed: %v", err)
+					return rpc.ErrInternal
+				}
+			}
+		}
+		if msg.Stream != "" {
+			if err := stream.Send(&pb.LoadProgress{
+				Update: &pb.LoadProgress_Message{Message: msg.Stream},
+			}); err != nil {
+				log.Errorf("image load message update failed: %v", err)
+				return rpc.ErrInternal
+			}
+		}
+	}
+}
+

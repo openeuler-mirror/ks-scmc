@@ -1338,3 +1338,21 @@ func (s *ContainerServer) setContainerXauthInfo(display, username, containerID, 
 	cli, err := docker.Client()
 	if err != nil {
 		return "", fmt.Errorf("Docker Clien err: %v", err)
+	}
+
+	info, err := cli.ContainerInspect(context.Background(), containerID)
+	if err != nil {
+		return "", fmt.Errorf("ContainerInspect err: %v", err)
+	}
+
+	hostname := ""
+	if info.Config != nil {
+		hostname = info.Config.Hostname
+	}
+	if hostname == "" {
+		return "", fmt.Errorf("Get %s hostname err!", containerID)
+	}
+
+	containerKey := ""
+	lines := strings.Split(xauthkey, "\n")
+	for _, line := range lines {

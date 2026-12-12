@@ -1411,3 +1411,22 @@ func (s *ContainerServer) ExecSSHAccessContainerGUI(containerID, containerName, 
 		return
 	}
 
+	display := ":0"
+	username := ""
+	sessions, err := GetActiveDesktopSessions()
+	if err == nil && len(sessions) > 0 {
+		for _, session := range sessions {
+			if session.Active {
+				display = session.Display
+				username = session.Username
+				break
+			}
+		}
+	}
+
+	env := fmt.Sprintf("-e DISPLAY=%s", display)
+	xauthpath, err := s.setContainerXauthInfo(display, username, containerID, containerName)
+	if err != nil {
+		log.Warnf("setContainerXauthInfo err: %v", err)
+		xauthpath = ""
+	} else {

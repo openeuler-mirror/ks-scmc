@@ -163,3 +163,22 @@ func toCPUShares(cpuPrio int64) int64 {
 func fromCPUShares(cpuShares int64) int64 {
 	if cpuShares <= defaultCPUShares {
 		return 1
+	}
+	for k, v := range cpuShareMap {
+		if v == cpuShares {
+			return k
+		}
+	}
+	return 1
+}
+
+func dockerResourceConfig(in *pb.ResourceLimit) container.Resources {
+	var r container.Resources
+
+	if in != nil {
+		r.NanoCPUs = int64(in.CpuLimit * 1e9)
+		if r.NanoCPUs == 0 {
+			r.NanoCPUs = int64(numCPU()) * 1e9
+		}
+		r.CPUShares = toCPUShares(in.CpuPrio)
+		r.BlkioWeight = toBlkioWeight(in.DiskPrio)

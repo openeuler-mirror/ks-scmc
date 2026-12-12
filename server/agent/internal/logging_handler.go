@@ -14,3 +14,9 @@ type LoggingServer struct {
 	pb.UnimplementedLoggingServer
 }
 
+func (s *LoggingServer) ContainerWarnEvent(ctx context.Context, in *pb.WarnLog) (*pb.WarnLogReply, error) {
+	var reply pb.WarnLogReply
+	if in != nil {
+		warnlog.Create([]*db.WarnLog{
+			{
+				NodeId:        in.NodeId,

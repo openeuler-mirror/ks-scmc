@@ -245,3 +245,9 @@ func CleanupRemovedExtraDiskHostFiles(containerUUID string, newDisks, prevDisks 
 		}
 		kept[sanitizeExtraDiskName(d.Name)] = struct{}{}
 	}
+	for _, d := range prevDisks {
+		if d == nil {
+			continue
+		}
+		san := sanitizeExtraDiskName(d.Name)
+		if _, ok := kept[san]; ok {

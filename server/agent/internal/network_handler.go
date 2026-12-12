@@ -346,3 +346,42 @@ func (s *NetworkServer) EnableIPtables(ctx context.Context, in *pb.EnableIPtable
 		}
 	}
 
+	return &pb.EnableIPtablesReply{}, nil
+}
+
+func (s *NetworkServer) CreateIPtables(ctx context.Context, in *pb.CreateIPtablesRequest) (*pb.CreateIPtablesReply, error) {
+	if in.Rule == nil {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	who := iptables.OperateNode
+	pid := 0
+	chain := defaultNodeChain
+
+	if in.ContainerId != "" {
+		cli, err := docker.Client()
+		if err != nil {
+			return nil, rpc.ErrInternal
+		}
+
+		info, err := cli.ContainerInspect(context.Background(), in.ContainerId)
+		if err != nil || info.State.Pid == 0 {
+			log.Warnf("ContainerInspect err(%v) or container not start", err)
+			return nil, transDockerError(err)
+		}
+		who = iptables.OperateContainer
+		pid = info.State.Pid
+		chain = defaultContainerChain
+	}
+
+	if in.Chain != "" {
+		chain = in.Chain
+	}
+	policy := defaultPolicy
+	if in.Rule.Policy != "" {
+		policy = in.Rule.Policy
+	}
+	rule := iptables.RuleInfo{
+		Source:       in.Rule.Source,
+		Destination:  in.Rule.Destination,
+		Protocol:     in.Rule.Protocol,

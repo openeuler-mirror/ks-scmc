@@ -32,7 +32,7 @@ virtual-ip = "{{ cluster.virtual_ip | default('') }}"
 image-dir = "{{ image_dir }}"
 
 [mysql]
-addr = "{{ lookup('env', 'cluster.virtual_ip') | default('127.0.0.1', true) }}:3306"
+addr = "{{ cluster.virtual_ip | default('127.0.0.1', true) }}:3306"
 user = "ks-scmc"
 password = "{{ MYSQL_SCMC_PASSWORD_EN.stderr }}"
 db = "ks-scmc"

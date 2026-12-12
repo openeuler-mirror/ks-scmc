@@ -1742,3 +1742,21 @@ func (s *ContainerServer) disklimit(containerName string, in *pb.UpdateRequest) 
 			}
 		}
 	}
+}
+
+func (s *ContainerServer) compareEnvSlices(a, b []*pb.EnvVar) bool {
+	if a == nil && b == nil {
+		return true
+	}
+	if a == nil || b == nil {
+		return false
+	}
+	if len(a) != len(b) {
+		return false
+	}
+
+	for i := range a {
+		if a[i] == nil && b[i] == nil {
+			continue
+		}
+		if a[i] == nil || b[i] == nil {

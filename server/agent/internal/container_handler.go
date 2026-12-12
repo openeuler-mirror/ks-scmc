@@ -1558,3 +1558,22 @@ func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.S
 
 			reply.FailInfos = append(reply.FailInfos, &pb.ContainerFailInfo{
 				ContainerId: id,
+				FailReason:  failReason,
+			})
+			continue
+		}
+
+		reply.OkIds = append(reply.OkIds, id)
+	}
+
+	if len(reply.OkIds) > 0 {
+		// 容器启动成功，要通知所有容器更新 iptables 规则
+		file, err := os.OpenFile(updateContainerFlagFile, os.O_RDONLY|os.O_CREATE, 0o644)
+		if err != nil {
+			log.Warnf("create flag failed when start contain: %v", updateContainerFlagFile)
+		}
+		defer file.Close()
+	}
+
+	return &reply, nil
+}

@@ -339,3 +339,9 @@ func expandFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 	// resize2fs 要求先运行 e2fsck -fp 检查并自动修复文件系统
 	cmd = exec.Command("e2fsck", "-fp", loopDev)
 	output, err = cmd.CombinedOutput()
+	if err != nil {
+		// e2fsck -p 可能返回非零退出码（如发现并修复了错误），但这不是致命错误
+		// 退出码含义：0=无错误，1=已修复错误，2=需要重启，4=未修复错误，8=操作错误，16=用法错误
+		// 只有退出码 >= 4 才是真正的错误
+		if exitErr, ok := err.(*exec.ExitError); ok {
+			exitCode := exitErr.ExitCode()

@@ -50,3 +50,9 @@ func initUpperImageBaseDir() error {
 	return nil
 }
 
+// GetUpperImageFilePath 获取容器的 upper 镜像文件路径
+func GetUpperImageFilePath(containerID string) string {
+	return filepath.Join(upperImageBaseDir, containerID+".img")
+}
+
+// GetUpperImageMountPoint 获取容器的 upper 镜像文件挂载点路径（host path）

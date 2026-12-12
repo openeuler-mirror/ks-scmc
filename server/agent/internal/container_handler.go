@@ -751,3 +751,21 @@ func (s *ContainerServer) setSecurityConfig(nodeid int64, id, uuid, name string,
 	if err != nil {
 		log.Warnf("get host ips failed, %v", err)
 		return rpc.ErrContainerSecurityLevel
+	}
+
+	containerips, err := s.getContainerIps(id)
+	if err != nil {
+		log.Warnf("get container ips failed, %v", err)
+		return rpc.ErrContainerSecurityLevel
+	}
+
+	// 0:白名单 1:黑名单 2:黑白名单，白名单优先级高
+	listType := 0
+	var downloadRules []*litedb.NetworkRule
+
+	switch sec.SecurityLevelTemplate {
+	case 5:
+		// 5 级模板策略，全部可访问，配置了白名单，就按照白名单的规则走，无需处理
+		downloadRules = sec.NetworkRule.Rules
+	case 4:
+		// 4 级模板策略，全部不可访问，除非在白名单中，等效于强制开启白名单

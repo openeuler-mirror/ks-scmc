@@ -14,3 +14,19 @@ host = "0.0.0.0"
 port = 19091
 
 [tls]
+enable = false
+ca = ""
+server_cert = ""
+server_key = ""
+
+[agent]
+host = "0.0.0.0"
+port = 10051
+
+[controller]
+host = "0.0.0.0"
+port = 10050
+super-user = true
+
+[mysql]
+addr = "127.0.0.1:3306"

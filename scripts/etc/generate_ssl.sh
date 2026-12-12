@@ -62,3 +62,8 @@ COMMON_NAME="Common Name"
 EMAIL="NA"
 SUBJECT="/C=${COUNTRY_NAME}/ST=${STATE}/L=${LOCALITY}/O=${ORGNAIZATION}/CN=${COMMON_NAME}/emailAddress=${EMAIL}"
 
+# 服务端和客户端的Common Name最好和CA证书的是不同的，否则SSL handshake很可能会报错
+
+COMMON_NAME="KS SCMC SERVER"
+SUB_SRV="/C=${COUNTRY_NAME}/ST=${STATE}/L=${LOCALITY}/O=${ORGNAIZATION}/CN=${COMMON_NAME}/emailAddress=${EMAIL}"
+

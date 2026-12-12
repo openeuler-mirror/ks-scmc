@@ -72,3 +72,9 @@ func disksEqual(a, b []*pb.ContainerDisk) bool {
 			})
 		}
 		sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
+		return out
+	}
+
+	aa := normalize(a)
+	bb := normalize(b)
+	if len(aa) != len(bb) {

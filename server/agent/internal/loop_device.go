@@ -431,3 +431,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 
 	loopDev, createdLoop, err := ensureLoopDevice(imageFile)
 	if err != nil {
+		if wasMounted {
+			mountUpperImage(imageFile, mountPoint)
+		}
+		return err
+	}
+

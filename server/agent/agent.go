@@ -187,3 +187,35 @@ func Server() (*grpc.Server, error) {
 	s := grpc.NewServer(opts...)
 
 	container.RegisterContainerServer(s, &internal.ContainerServer{})
+	image.RegisterImageServer(s, &internal.ImageServer{})
+	network.RegisterNetworkServer(s, &internal.NetworkServer{})
+	node.RegisterNodeServer(s, &internal.NodeServer{})
+	ipc.RegisterIpcBaseServer(s, &internal.IpcBaseServer{})
+	logging.RegisterLoggingServer(s, &internal.LoggingServer{})
+
+	// Restore disk limit mounts before resuming configs (fixes --restart=always after host reboot)
+	internal.EnsureDiskLimitMountedForAll()
+	// Restore extra data disk loop mounts (/var/lib/ks-scmc/extra-disks/<uuid>/*.img -> *.mnt) after host reboot
+	internal.EnsureExtraDiskImagesMountedForAll()
+	resumeContainerConfigs()
+	resumeNodeConfigs()
+	go internal.StartAllIpcContainer() // 自动启动IPC容器
+
+	go updateVirtualNicMacAddr()
+
+	go internal.NodeWhitelistConfig()
+	go internal.ContainerWhiteConfig()
+	go internal.CPUUsageProbe()
+	go internal.NodeNetworkControlConfig()
+	go internal.RuntimeLogWriter()
+	go kysec.GetAuditLog()
+	go kysec.FetchKernelLogs()
+
+	// 注册后台任务
+	tasks.AddTask(
+		agenttasks.NewDiskResizeTask(),
+		agenttasks.NewContainerDiskUsageInfluxTask(),
+	)
+
+	return s, nil
+}

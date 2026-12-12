@@ -2072,3 +2072,22 @@ func (s *ContainerServer) UpdateContainerVersion(ctx context.Context, in *pb.Upd
 	// inspect container
 	configs, _, err := s.inspect(containerId, true)
 	if err != nil {
+		log.Warnf("inspect container=%v err=%v", containerId, err)
+		return nil, rpc.ErrInternal
+	}
+
+	// remove old container
+	if err := s.remove(cli, containerId, true, false); err != nil {
+		log.Warnf("remove container=%v err=%v", containerId, err)
+		return nil, rpc.ErrInternal
+	}
+
+	// create new contaienr
+	configs.Image = in.ImgName + ":" + in.ImgVersion
+
+	configs.SecurityConfig = cfgs.SecurityConfig
+	id, err := s.create(in.NodeId, configs, nil) // netlog
+	if err != nil {
+		log.Warnf("create container err=%v", err)
+		return nil, rpc.ErrInternal
+	}

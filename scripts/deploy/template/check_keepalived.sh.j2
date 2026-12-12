@@ -99,3 +99,8 @@ target_task() {
                     log_info "${SVC} started successfully (with unicast_src_ip: ${UNICAST_SRC_IP})"
                 else
                     log_error "${SVC} start command executed successfully, but service is still not running normally (possible configuration error)"
+                fi
+            else
+                log_error "${SVC} service start failed! Please check configuration file or system logs"
+            fi
+        fi

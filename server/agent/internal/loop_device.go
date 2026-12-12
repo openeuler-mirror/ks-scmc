@@ -449,3 +449,8 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 			return fmt.Errorf("卸载磁盘镜像失败: %v", err)
 		}
 	}
+
+	if newSizeMB == fsTotalMB {
+		log.Infof("Disk size not changed")
+		cleanupResizeResources(imageFile, mountPoint, wasMounted, createdLoop)
+		return nil

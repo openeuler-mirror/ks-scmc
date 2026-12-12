@@ -1209,3 +1209,22 @@ func (s *ContainerServer) CheckFileInContainer(containerID, filePath string) boo
 	}
 
 	f, stat, err := cli.CopyFromContainer(context.Background(), containerID, filePath)
+	if err != nil {
+		log.Warnf("CopyFromContainer container=%v path=%v, err=%v", containerID, filePath, err)
+		return false
+	}
+	defer f.Close()
+
+	if stat.Mode.IsDir() {
+		log.Warnf("%v is directory", filePath)
+		return false
+	}
+	return true
+}
+
+type DesktopSession struct {
+	Username string
+	UID      string
+	Display  string
+	Active   bool
+}

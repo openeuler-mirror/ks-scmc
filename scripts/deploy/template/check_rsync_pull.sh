@@ -49,3 +49,8 @@ init_log() {
         mkdir -p "${LOCAL_SYNC_DIR}"
         chmod 755 "${LOCAL_SYNC_DIR}"
         log_print "本地同步目录不存在，已自动创建：${LOCAL_SYNC_DIR}"
+    fi
+}
+
+# 前置校验：检查关键命令与配置文件是否存在
+pre_check() {

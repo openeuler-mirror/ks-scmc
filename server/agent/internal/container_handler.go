@@ -1834,3 +1834,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 	resForUpdate := in.ResourceLimit
 	if resForUpdate == nil {
 		resForUpdate = inspectConfigs.ResourceLimit
+	}
+	config := container.UpdateConfig{
+		Resources: dockerResourceConfig(resForUpdate),
+	}
+
+	if in.RestartPolicy != nil {
+		config.RestartPolicy = container.RestartPolicy{
+			Name:              in.RestartPolicy.Name,
+			MaximumRetryCount: int(in.RestartPolicy.MaxRetry),
+		}
+	}
+
+	body, err := cli.ContainerUpdate(context.Background(), in.ContainerId, config)
+	if err != nil {
+		log.Warnf("ContainerUpdate: %v", err)
+		return nil, transDockerError(err)
+	}
+

@@ -402,3 +402,21 @@ func (s *ContainerServer) List(ctx context.Context, in *pb.ListRequest) (*pb.Lis
 		// 尝试从容器配置中获取CPU限制（若有）
 		containerInfo, err := cli.ContainerInspect(inspectCtx, c.ID)
 		if err == nil && containerInfo.HostConfig != nil && containerInfo.HostConfig.NanoCPUs > 0 {
+			cpuBase = float64(containerInfo.HostConfig.NanoCPUs) / 1e9
+			memoryLimit = containerInfo.HostConfig.Memory // 单位为字节
+		}
+
+		// 计算内存使用
+		if memoryLimit > 0 {
+			memoryUsageRatio = memoryUsage / float64(memoryLimit/megaBytes)
+			if memoryUsageRatio > 1.0 {
+				memoryUsageRatio = 1.0
+			}
+		}
+
+		// 计算CPU核心使用率（相对于基准值）并限制上限为100%
+		cpuUsage := info.ResourceStat.CpuStat.CoreUsed / cpuBase
+		if cpuUsage > 1.0 {
+			cpuUsage = 1.0
+		}
+

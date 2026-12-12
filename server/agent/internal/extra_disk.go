@@ -159,3 +159,9 @@ func EnsureExtraDiskImagesMountedForUUID(containerUUID string) error {
 			continue
 		}
 		diskStem := strings.TrimSuffix(e.Name(), ".img")
+		imageFile := filepath.Join(dir, e.Name())
+		mountPoint := GetExtraDiskMountPoint(containerUUID, diskStem)
+		if err := mountUpperImage(imageFile, mountPoint); err != nil {
+			log.Warnf("EnsureExtraDiskImagesMounted uuid=%s img=%s err=%v", containerUUID, imageFile, err)
+			lastErr = err
+		}

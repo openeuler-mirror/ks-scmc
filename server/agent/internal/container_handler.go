@@ -90,3 +90,21 @@ var defaultShellPaths = []string{
 
 // buildProcProtectionHashes 根据 ExeList 与 defaultShellPaths 中不在 ExeList 的路径，计算容器内可执行文件的 MD5 白名单 hash。
 // strictExeList 为 true 时，ExeList 中任一路径取 MD5 失败则返回错误；为 false 时仅跳过该路径并打日志。
+func buildProcProtectionHashes(containerID string, exeList []string, strictExeList bool) ([]string, error) {
+	var hashes []string
+	exeSet := make(map[string]struct{}, len(exeList))
+	for _, p := range exeList {
+		exeSet[p] = struct{}{}
+		h, err := docker.ContainerFileMD5(containerID, p)
+		if err != nil {
+			log.Warnf("ContainerFileMD5 path=%v err=%v", p, err)
+			if strictExeList {
+				return nil, err
+			}
+			continue
+		}
+		hashes = append(hashes, h)
+	}
+	for _, p := range defaultShellPaths {
+		if _, exists := exeSet[p]; exists {
+			continue

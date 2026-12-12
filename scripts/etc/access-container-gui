@@ -26,3 +26,31 @@ fi
 
 xauth -f ${AUTH_FILE} add ${HOSTNAME}/unix:${DISPLAY_NUMBER} MIT-MAGIC-COOKIE-1 ${AUTH_COOKIE}
 
+mkdir -p /tmp/.xauth/${DISPLAY_NUMBER}/
+cp ${AUTH_FILE} /tmp/.xauth/${DISPLAY_NUMBER}/
+
+#SOCK_FILE=${SOCK_DIR}/X${DISPLAY_NUMBER}
+SOCK_FILE=/tmp/.X11-unix/X${DISPLAY_NUMBER}
+if [[ -e "${SOCK_FILE}" ]]; then
+	rm -f "${SOCK_FILE}"
+fi
+
+# Proxy with the :0 DISPLAY
+socat UNIX-LISTEN:"${SOCK_FILE}",fork TCP4:localhost:60${DISPLAY_NUMBER} 2>/dev/null &
+
+cat > ${BASE_DIR}/config.json << EOF
+{
+    "HttpHeaders": {
+        "Authz-User": "KS-SCMC-SERVICE"
+    }
+}
+EOF
+export DOCKER_CONFIG=${BASE_DIR}
+
+# make sure container is running
+IS_RUNNING=$(docker inspect -f '{{ .State.Running }}' ${CONTAINER_NAME})
+if [[ "${IS_RUNNING}" == "false" ]]; then
+    docker start ${CONTAINER_NAME}
+fi
+
+docker exec -it -e DISPLAY=:${DISPLAY_NUMBER}.0 -e XAUTHORITY=/tmp/.xauth/${DISPLAY_NUMBER}/Xauthority ${CONTAINER_NAME} ${CONTAINER_CMD}

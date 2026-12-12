@@ -749,3 +749,9 @@ func removeContainerDiskLimit(containerID string) error {
 		return fmt.Errorf("删除 upper 镜像文件失败: %v", err)
 	}
 
+	log.Infof("Remote disk limit succeed: %s", containerID)
+	return nil
+}
+
+// UpdateContainerDiskLimit 更新容器的磁盘大小限制
+func UpdateContainerDiskLimit(containerID string, newSizeMB float64) error {

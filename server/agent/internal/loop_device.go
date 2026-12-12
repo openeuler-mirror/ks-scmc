@@ -506,3 +506,9 @@ func resizeUpperImage(containerID string, newSizeMB float64) error {
 	imageFile := GetUpperImageFilePath(containerID)
 	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
 		return fmt.Errorf("磁盘限制镜像文件不存在: %s", imageFile)
+	}
+	mountPoint := GetUpperImageMountPoint(containerID)
+	return resizeLoopbackExt4Image(imageFile, mountPoint, newSizeMB)
+}
+
+// ensureLoopDevice 确保给定镜像文件有可用的 loop device

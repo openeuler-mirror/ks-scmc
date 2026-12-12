@@ -205,3 +205,9 @@ func RemoveContainerExtraDisksData(containerUUID string) {
 		log.Warnf("RemoveContainerExtraDisksData read dir=%s err=%v", dir, err)
 		return
 	}
+	for _, e := range entries {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".mnt") {
+			continue
+		}
+		mp := filepath.Join(dir, e.Name())
+		if ok, _ := isMountPoint(mp); ok {

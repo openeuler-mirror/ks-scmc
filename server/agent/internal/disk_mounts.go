@@ -89,3 +89,9 @@ func disksEqual(a, b []*pb.ContainerDisk) bool {
 	return true
 }
 
+func mountsFromDisks(containerUUID string, disks []*pb.ContainerDisk) ([]*pb.Mount, error) {
+	if len(disks) == 0 {
+		return nil, nil
+	}
+	out := make([]*pb.Mount, 0, len(disks))
+	for _, d := range disks {

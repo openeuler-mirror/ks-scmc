@@ -25,3 +25,9 @@ CREATE TABLE IF NOT EXISTS `user_login_fails` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin COMMENT='用户登录失败记录表（按用户+来源维度锁定）';
 
 -- ---------------------------------------------------------------------
+-- user_sessions：若登录报 Error 1062 Duplicate entry for key 'user_sessions.user_id'
+-- 说明线上表被加了「仅 user_id」唯一索引，与仓库 database.sql 不一致（标准结构无该唯一键）。
+-- 请先执行：SHOW INDEX FROM `user_sessions`;
+-- 确认索引名后删除，例如（名称以实际查询为准）：
+--   ALTER TABLE `user_sessions` DROP INDEX `user_id`;
+-- ---------------------------------------------------------------------

@@ -43,3 +43,9 @@ init_log() {
         touch "${LOG_FILE}"
         chmod 644 "${LOG_FILE}"  # 安全权限：所有者读写，其他仅可读，移除777
     fi
+
+    # 初始化本地同步目录，避免rsync因目录不存在失败
+    if [ ! -d "${LOCAL_SYNC_DIR}" ]; then
+        mkdir -p "${LOCAL_SYNC_DIR}"
+        chmod 755 "${LOCAL_SYNC_DIR}"
+        log_print "本地同步目录不存在，已自动创建：${LOCAL_SYNC_DIR}"

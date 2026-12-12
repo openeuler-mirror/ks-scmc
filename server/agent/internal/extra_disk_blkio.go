@@ -20,3 +20,9 @@ func mbpsToBpsBytes(mbps int64) int64 {
 
 func loopDeviceMajorMinorKey(loopDevPath string) (string, error) {
 	var st syscall.Stat_t
+	if err := syscall.Stat(loopDevPath, &st); err != nil {
+		return "", err
+	}
+	rd := uint64(st.Rdev)
+	maj := (rd & 0x00000000000fff00) >> 8
+	maj |= (rd & 0xfffff00000000000) >> 32

@@ -15,3 +15,9 @@ func isOfflineStatus(status string) bool {
 	}
 }
 
+// disksStructureEqual 仅比较名称、挂载点、容量；读写限速变更不要求离线。
+func disksStructureEqual(a, b []*pb.ContainerDisk) bool {
+	normalize := func(in []*pb.ContainerDisk) []pb.ContainerDisk {
+		out := make([]pb.ContainerDisk, 0, len(in))
+		for _, d := range in {
+			if d == nil {

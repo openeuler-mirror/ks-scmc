@@ -76,3 +76,9 @@ target_task() {
                 fi                
                 NOIP_START_TIME=""
                 return
+            else
+                log_info "Network interface ${UNICAST_SRC_IP} has no IP address, consecutive ${elapsed_time} seconds (timeout: ${TIMEOUT} s)"
+            fi
+        else
+            # 第一次检测到没有IP，记录开始时间
+            NOIP_START_TIME="${current_time}"

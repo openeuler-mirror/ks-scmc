@@ -136,3 +136,9 @@ func runCmd(name string, args ...string) error {
 	if err != nil {
 		return fmt.Errorf("run %s %v failed: %v, output=%s", name, args, err, string(output))
 	}
+	return nil
+}
+
+// EnsureExtraDiskImagesMountedForUUID 将指定容器 UUID 目录下所有 *.img 挂回对应 *.mnt（宿主机重启后 loop 丢失）
+func EnsureExtraDiskImagesMountedForUUID(containerUUID string) error {
+	containerUUID = strings.TrimSpace(containerUUID)

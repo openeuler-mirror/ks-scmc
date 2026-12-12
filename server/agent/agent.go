@@ -93,3 +93,34 @@ func resumeNodeConfigs() {
 			// 去重逻辑（保留首次出现的元素）
 			seen := make(map[string]struct{})
 			uniquePaths := make([]string, 0, len(mergedPaths))
+			for _, path := range mergedPaths {
+				if _, exists := seen[path]; !exists {
+					seen[path] = struct{}{}
+					uniquePaths = append(uniquePaths, path)
+				}
+			}
+			mergedPaths = uniquePaths
+			ExeList := mergedPaths
+			// 设置网络进程白名单
+			if err := kysec.UpdateNprocProtection("localhost", IsOn, ExeList, []string{}); err != nil {
+				log.Warnf("UpdateNprocProtection %v err: %v", "localhost", err)
+			}
+		}
+	}
+}
+
+func resumeContainerConfigs() {
+	cfgs, err := litedb.ContainerConfigList()
+	if err != nil {
+		log.Warnf("ContainerConfigList err=%v", err)
+		return
+	}
+
+	for _, c := range cfgs {
+		if c.SecurityConfig == nil {
+			continue
+		}
+
+		kysec.CleanAll(c.ContainerID, true)
+		if c.SecurityConfig.FileProtection != nil {
+			fp := c.SecurityConfig.FileProtection

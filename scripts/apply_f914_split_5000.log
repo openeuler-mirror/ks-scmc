@@ -40,3 +40,4 @@
 [10:00:47] [1800/5000] last=8cf3b297c72d path=scripts/deploy/steps/99_print_vars.yml part=2/4
 [10:01:23] [1850/5000] last=ab462f794098 path=scripts/deploy/template/check_service.sh.j2 part=2/10
 [10:01:59] [1900/5000] last=ea34d71b4a3d path=scripts/etc/gpg-key.sh part=10/10
+[10:02:43] [1950/5000] last=679bde50192f path=server/agent/internal/container_handler.go part=20/191

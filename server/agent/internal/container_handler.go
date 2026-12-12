@@ -1375,3 +1375,21 @@ func (s *ContainerServer) setContainerXauthInfo(display, username, containerID, 
 		return "", fmt.Errorf("Get xauth key error!")
 	}
 
+	displayNum := display[1:]
+	xauthFilePath := filepath.Join("/tmp", ".xauth", containerName, displayNum)
+	if err := os.MkdirAll(xauthFilePath, 0o755); err != nil {
+		return "", err
+	}
+	xauthFilePath = filepath.Join(xauthFilePath, "Xauthority")
+	ioutil.WriteFile(xauthFilePath, []byte{}, 0o600)
+
+	cmdArgs := []string{
+		"-f", xauthFilePath,
+		"add",
+		keys[0],
+		keys[1],
+		keys[2],
+	}
+
+	log.Warnf("xauthFilePath = %s", xauthFilePath)
+

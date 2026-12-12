@@ -96,3 +96,9 @@ func getLoopDevices(imageFile string) ([]string, error) {
 		}
 		devices = append(devices, loopDev)
 	}
+
+	return devices, nil
+}
+
+// getLoopDeviceInfo 获取单个 loop device 信息
+// 如果存在多个 loop device 关联到同一个镜像文件，返回第一条，并打印告警日志。

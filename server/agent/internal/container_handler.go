@@ -971,3 +971,21 @@ func (s *ContainerServer) create(nodeid int64, configs *pb.ContainerConfigs, net
 			Target: d.MountPoint,
 		})
 	}
+
+	// configs.EnableGraphic 默认开启，后面应用里有图形化选项
+	if err := containerGraphicSetup(configs.Name, &config, &hostConfig); err != nil {
+		log.Infof("containerGraphicSetup err=%v", err)
+		return "", rpc.ErrInternal
+	}
+
+	if configs.RestartPolicy != nil {
+		hostConfig.RestartPolicy.Name = configs.RestartPolicy.Name
+		hostConfig.RestartPolicy.MaximumRetryCount = int(configs.RestartPolicy.MaxRetry)
+	}
+
+	if configs.ResourceLimit != nil {
+		hostConfig.Resources = dockerResourceConfig(configs.ResourceLimit)
+	}
+
+	networkConfig := &network.NetworkingConfig{
+		EndpointsConfig: make(map[string]*network.EndpointSettings, len(configs.Networks)),

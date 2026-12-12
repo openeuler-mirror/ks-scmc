@@ -10,3 +10,8 @@
       - "{{ '  - 虚拟IP: ' ~ cluster.virtual_ip | default('未配置！请检查cluster.virtual_ip变量') if cluster.enabled else '' }}"
       - "{{ '  - 虚拟IP网卡: ' ~ cluster.virtual_ip_nic | default('未配置！请检查cluster.virtual_ip_nic变量') if cluster.enabled else '' }}"
       - "【MySQL配置】:"
+      - "  - root密码: {{ mysql.root_password }}"
+      - "  - scmc服务密码: {{ mysql.scmc_password }}"
+      - "【安装包配置】:"
+      - "  - 安装包路径: {{ install.dest }}"
+      - "  - 是否下载安装包: {{ '是' if install.download_url != '' else '否（使用本地安装包）' }}"

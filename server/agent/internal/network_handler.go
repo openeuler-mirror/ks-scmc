@@ -307,3 +307,42 @@ func (s *NetworkServer) ListIPtables(ctx context.Context, in *pb.ListIPtablesReq
 
 		reply.ChainRules = append(reply.ChainRules, &chainRule)
 	}
+
+	return &reply, nil
+}
+
+func (s *NetworkServer) EnableIPtables(ctx context.Context, in *pb.EnableIPtablesRequest) (*pb.EnableIPtablesReply, error) {
+	if in.ContainerId != "" {
+		cli, err := docker.Client()
+		if err != nil {
+			return nil, rpc.ErrInternal
+		}
+
+		info, err := cli.ContainerInspect(context.Background(), in.ContainerId)
+		if err != nil || info.State.Pid == 0 {
+			log.Warnf("ContainerInspect err(%v) or container not start", err)
+			return nil, transDockerError(err)
+		}
+
+		var name string
+		if strings.HasPrefix(info.Name, "/") && len(strings.Split(info.Name[1:], "/")) == 1 {
+			name = info.Name[1:]
+		}
+		fileName := info.ID + "-" + name
+
+		if in.Enable {
+			iptables.EnableContainer(fileName, info.State.Pid)
+		} else {
+			iptables.DisableContainer(fileName, info.State.Pid)
+		}
+	} else {
+		if in.Enable {
+			linkifs := getLinkIfs()
+			for _, ifs := range linkifs {
+				iptables.EnableNode(ifs)
+			}
+		} else {
+			iptables.DisableNode()
+		}
+	}
+

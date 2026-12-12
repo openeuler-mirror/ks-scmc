@@ -2329,3 +2329,22 @@ func (s *ContainerServer) Remove(ctx context.Context, in *pb.RemoveRequest) (*pb
 		litedb.RemoveContainerConfig([]string{id})
 		litedb.DeleteContainerOutConfigByIDs([]string{id})
 
+		reply.OkIds = append(reply.OkIds, id)
+	}
+
+	litedb.RemoveContainerConfig(reply.OkIds)
+	litedb.DeleteContainerOutConfigByIDs(reply.OkIds)
+
+	go s.removeContainerBackups(reply.OkIds)
+	return &reply, nil
+}
+
+func (s *ContainerServer) removeContainerBackups(ids []string) error {
+	backups, err := litedb.QueryContainerBackupByContainer(ids)
+	if err != nil {
+		log.Warnf("QueryContainerBackupByContainer err=%v", err)
+		return err
+	}
+
+	for _, b := range backups {
+		docker.RemoveImage(context.Background(), b.ImageRef, false)

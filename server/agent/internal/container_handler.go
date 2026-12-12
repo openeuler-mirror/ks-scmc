@@ -3137,3 +3137,21 @@ func (*ContainerServer) ListAppEntry(ctx context.Context, in *pb.ListAppEntryReq
 		return nil, rpc.ErrDatabaseFail
 	}
 
+	var reply pb.ListAppEntryReply
+	for _, e := range entries {
+		reply.Apps = append(reply.Apps, &pb.AppEntry{
+			Id:          e.ID,
+			ContainerId: e.ContainerID,
+			Name:        e.Name,
+			ExePath:     e.ExePath,
+			IsGui:       e.IsGUI,
+			IsRunning:   appIsRunning(ctx, e.IDResponse),
+		})
+	}
+
+	return &reply, nil
+}
+
+func (*ContainerServer) RunAppEntry(ctx context.Context, in *pb.RunAppEntryRequest) (*pb.RunAppEntryReply, error) {
+	app, err := litedb.GetAppEntryByID(in.AppId)
+	if err != nil {

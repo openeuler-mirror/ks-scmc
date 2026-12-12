@@ -131,3 +131,9 @@ func createUpperImage(containerID string, sizeMB float64) (string, error) {
 		// 文件已存在，检查是否已关联 loop device
 		loopDev, err := getLoopDeviceInfo(imageFile)
 		if err != nil {
+			log.Errorf("Get related loop device failed: %v", err)
+			return "", err
+		}
+		if loopDev != "" {
+			log.Infof("Disk image existed: %s", imageFile)
+			return imageFile, nil

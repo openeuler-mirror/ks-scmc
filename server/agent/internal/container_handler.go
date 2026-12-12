@@ -2494,3 +2494,22 @@ func (s *ContainerServer) inspectConfig(cli *client.Client, config *container.Co
 		// */
 	}
 
+	// 返回容器主机名
+	ret.Hostname = config.Hostname
+}
+
+func (s *ContainerServer) inspectNetwork(id string, backup bool, settings *types.NetworkSettings, ret *pb.ContainerConfigs) {
+	for iface, m := range settings.Networks {
+		if isPredefinedNetwork(iface) {
+			continue // 需要忽略默认创建的网络连接
+		}
+		var nwbw, nrbw float64 = 0, 0
+		data, err := litedb.GetNetworkLimitByNic(id, iface)
+		if err == nil {
+			nwbw = data.NetWbw
+			nrbw = data.NetRbw
+		}
+
+		var ipAddr string
+		if m.IPAMConfig != nil {
+			ipAddr = m.IPAMConfig.IPv4Address // 返回用户填的IP地址

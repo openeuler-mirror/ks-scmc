@@ -281,3 +281,9 @@ func unmountUpperImage(mountPoint string) error {
 	return nil
 }
 
+// detachLoopDevice 分离 loop device
+func detachLoopDevice(imageFile string) error {
+	devices, err := getLoopDevices(imageFile)
+	if err != nil {
+		return err
+	}

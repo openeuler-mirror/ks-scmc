@@ -84,3 +84,11 @@ func parseUnicastSrcIP(configPath string) (string, error) {
 			return "", fmt.Errorf("unicast_src_ip配置格式错误: %s", line)
 		}
 	}
+
+	// 检查scanner是否出错
+	if err := scanner.Err(); err != nil {
+		return "", fmt.Errorf("读取配置文件失败: %w", err)
+	}
+
+	// 未找到unicast_src_ip配置
+	return "", fmt.Errorf("未找到unicast_src_ip配置")

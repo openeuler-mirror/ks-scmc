@@ -21,3 +21,9 @@ const (
 )
 
 var extraDiskNameRe = regexp.MustCompile(`[^a-zA-Z0-9._-]`)
+
+func sanitizeExtraDiskName(name string) string {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return "disk"
+	}

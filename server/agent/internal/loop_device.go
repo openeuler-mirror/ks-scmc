@@ -674,3 +674,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 		log.Warnf("Delete image upper file failed: %v", err)
 	}
 
+	// 创建软链接：upper_dir/diff -> mnt_point/diff
+	if err := os.Symlink(diffDir, upperDiffDir); err != nil {
+		unmountUpperImage(mountPoint)
+		detachLoopDevice(imageFile)
+		return fmt.Errorf("创建磁盘镜像配置链接失败: %v", err)
+	}

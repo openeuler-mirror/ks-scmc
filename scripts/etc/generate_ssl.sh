@@ -33,3 +33,8 @@ DNS.1 = "vip"
 DNS.2 = "kssec1"
 DNS.3 = "kssec2" 
 DNS.4 = "kssec3"
+DNS.5 = "kssec4"
+DNS.6 = "localhost"
+IP.1 = "127.0.0.1"
+EOF
+

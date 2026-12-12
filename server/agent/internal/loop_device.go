@@ -374,3 +374,8 @@ func shrinkFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 		// e2fsck -p 可能返回非零退出码（如发现并修复了错误），但这不是致命错误
 		// 退出码含义：0=无错误，1=已修复错误，2=需要重启，4=未修复错误，8=操作错误，16=用法错误
 		// 只有退出码 >= 4 才是真正的错误
+		if exitErr, ok := err.(*exec.ExitError); ok {
+			exitCode := exitErr.ExitCode()
+			if exitCode >= 4 {
+				log.Errorf("Run e2fsck check failed: cmd=e2fsck -fp %s exitCode=%d output=%s", loopDev, exitCode, string(output))
+				return fmt.Errorf("e2fsck 检查文件系统失败: exit code %d, output: %s", exitCode, string(output))

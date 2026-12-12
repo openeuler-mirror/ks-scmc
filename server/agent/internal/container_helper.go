@@ -447,3 +447,35 @@ func getCommonIPNet(addr1, addr2 string) (*net.IPNet, bool) {
 		return ipNet1, true // ipNet1是子网
 	}
 	return nil, false
+}
+
+// --- 端口处理逻辑 ---
+func getCommonPort(p1, p2 uint32) uint32 {
+	if p1 == 0 {
+		return p2
+	}
+	if p2 == 0 {
+		return p1
+	}
+	if p1 == p2 {
+		return p1
+	}
+	return ^uint32(0) // 无效标记
+}
+
+// --- 协议处理逻辑 ---
+func getCommonProtocols(p1, p2 []string) []string {
+	set := make(map[string]struct{})
+	for _, p := range p1 {
+		set[p] = struct{}{}
+	}
+	common := make([]string, 0)
+	for _, p := range p2 {
+		if _, ok := set[p]; ok {
+			common = append(common, p)
+		}
+	}
+	sort.Strings(common) // 排序保证特征码一致
+	return common
+}
+

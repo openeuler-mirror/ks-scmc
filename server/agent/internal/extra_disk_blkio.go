@@ -70,3 +70,9 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 		if _, ok := newNames[diskNameNorm(d.Name)]; ok {
 			continue
 		}
+		key, err := extraDiskLoopDeviceKey(containerUUID, d.Name)
+		if err != nil || key == "" {
+			log.Warnf("applyExtraDiskBlkioLimits prevDiskKey empty name=%s uuid=%s err=%v", d.Name, containerUUID, err)
+			continue
+		}
+		log.Infof("applyExtraDiskBlkioLimits removeDisk name=%s key=%s", d.Name, key)

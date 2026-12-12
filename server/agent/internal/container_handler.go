@@ -2384,3 +2384,22 @@ func (s *ContainerServer) inspect(id string, backup bool) (*pb.ContainerConfigs,
 		s.inspectConfig(cli, info.Config, configs)
 	}
 
+	for _, m := range info.Mounts {
+		configs.Mounts = append(configs.Mounts, &pb.Mount{
+			Type:     string(m.Type),
+			Source:   m.Source,
+			Target:   m.Destination,
+			ReadOnly: !m.RW,
+		})
+	}
+
+	var w, r int64 = 0, 0
+	var AppRun bool
+	var disks []*pb.ContainerDisk
+	outCfg, err := litedb.GetContainerOutConfig(info.ID)
+	if err != nil {
+		w = 0
+		r = 0
+	} else {
+		w = outCfg.Config.DiskWbw
+		r = outCfg.Config.DiskRbw

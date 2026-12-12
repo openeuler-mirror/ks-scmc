@@ -115,3 +115,11 @@ func parseInterface(configPath string) (string, error) {
 		}
 
 		if strings.HasPrefix(line, "interface") {
+			parts := strings.Fields(line)
+			if len(parts) >= 2 {
+				return strings.TrimSpace(parts[1]), nil
+			}
+			return "", fmt.Errorf("interface 配置格式错误: %s", line)
+		}
+	}
+

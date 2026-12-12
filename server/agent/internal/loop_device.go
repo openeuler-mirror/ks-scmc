@@ -761,3 +761,8 @@ func UpdateContainerDiskLimit(containerID string, newSizeMB float64) error {
 		return fmt.Errorf("获取 Docker 客户端失败: %v", err)
 	}
 
+	ctx := context.Background()
+	info, err := cli.ContainerInspect(ctx, containerID)
+	if err != nil {
+		return fmt.Errorf("获取容器信息失败: %v", err)
+	}

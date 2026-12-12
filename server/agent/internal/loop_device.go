@@ -38,3 +38,9 @@ func CheckAvailableSpace(path string, requiredMB float64) (float64, error) {
 	if availableMB < requiredMB {
 		return availableMB, fmt.Errorf("底层文件系统空间不足: 可用 %.2f MB, 需要 %.2f MB", availableMB, requiredMB)
 	}
+
+	return availableMB, nil
+}
+
+// initUpperImageBaseDir 初始化 upper 镜像文件基础目录
+func initUpperImageBaseDir() error {

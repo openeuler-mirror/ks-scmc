@@ -2146,3 +2146,21 @@ func (s *ContainerServer) updateNetwork(ctx context.Context, cli *client.Client,
 			dockerNetworkConnect(ctx, cli, containerID, v)
 			if v.IpAddress != "" {
 				addNetworkLog = append(addNetworkLog, v.IpAddress)
+			}
+		}
+		return nil
+	}
+
+	m := make(map[string]bool, len(networks))
+	for _, v := range networks {
+		m[v.Interface] = true
+	}
+
+	for k := range info.NetworkSettings.Networks {
+		if _, ok := m[k]; ok {
+			continue
+		}
+		dockerNetworkDisconnect(ctx, cli, containerID, k) // 被删除的连接
+		ipstr := info.NetworkSettings.Networks[k].IPAddress
+		if ipstr != "" {
+			delNetworkLog = append(delNetworkLog, ipstr)

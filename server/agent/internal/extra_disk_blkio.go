@@ -76,3 +76,9 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 			continue
 		}
 		log.Infof("applyExtraDiskBlkioLimits removeDisk name=%s key=%s", d.Name, key)
+		readPatch[key] = 0
+		writePatch[key] = 0
+	}
+
+	for _, d := range newDisks {
+		if d == nil {

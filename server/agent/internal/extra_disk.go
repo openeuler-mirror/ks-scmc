@@ -142,3 +142,8 @@ func runCmd(name string, args ...string) error {
 // EnsureExtraDiskImagesMountedForUUID 将指定容器 UUID 目录下所有 *.img 挂回对应 *.mnt（宿主机重启后 loop 丢失）
 func EnsureExtraDiskImagesMountedForUUID(containerUUID string) error {
 	containerUUID = strings.TrimSpace(containerUUID)
+	if containerUUID == "" {
+		return nil
+	}
+	dir := getExtraDiskDir(containerUUID)
+	entries, err := ioutil.ReadDir(dir)

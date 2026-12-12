@@ -127,3 +127,68 @@ CREATE TABLE IF NOT EXISTS `container_templates` (
   `name` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '容器名',
   `node_id` bigint(20) NOT NULL DEFAULT '0' COMMENT '节点ID',
   `config_json` text COLLATE utf8mb4_bin  NOT NULL COMMENT '配置参数 以JSON形式存储',
+  `created_at` bigint(20) NOT NULL DEFAULT '0',
+  `updated_at` bigint(20) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `security_switches` (
+  `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `is_on` TINYINT NOT NULL UNIQUE DEFAULT 0 COMMENT '安全开关状态 0:关 1:开',
+  `created_at` bigint(20) NOT NULL DEFAULT 0,
+  `updated_at` bigint(20) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `api_tokens` (
+  `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT '客户端标识',
+  `token` varchar(255) COLLATE utf8mb4_bin  NOT NULL DEFAULT '' COMMENT 'API token',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+-- CREATE TABLE container_hosts (
+--     `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+--     `node_id` bigint(20) UNSIGNED NOT NULL COMMENT '节点id',
+--     `container_id` VARCHAR(255) NOT NULL COMMENT '容器ID',
+--     `hosts_config` JSON NOT NULL COMMENT 'Hosts配置(JSON格式)',
+--     `created_at` bigint(20) NOT NULL DEFAULT '0',
+--     `updated_at` bigint(20) NOT NULL DEFAULT '0',
+--      PRIMARY KEY (id),
+--      UNIQUE KEY `node_id` (`node_id`),
+--      UNIQUE KEY `container_id` (`container_id`)
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `container_limits` (
+    `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+    `node_id` bigint(20) UNSIGNED NOT NULL COMMENT '节点id',
+    `container_id` VARCHAR(255) NOT NULL COMMENT '容器ID',
+    `upload_speed` decimal(20,1) NOT NULL DEFAULT '0.0' COMMENT '网络上传速度',
+    `download_speed` decimal(20,1) NOT NULL DEFAULT '0.0' COMMENT '网络下载速度',
+    `created_at` bigint(20) NOT NULL DEFAULT '0',
+    `updated_at` bigint(20) NOT NULL DEFAULT '0',
+     PRIMARY KEY (id),
+     UNIQUE KEY `node_id` (`node_id`),
+     UNIQUE KEY `container_id` (`container_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `session` (
+    `session_id` VARCHAR(255) NOT NULL,
+    `created_at` bigint(20) NOT NULL DEFAULT 0,
+    `updated_at` bigint(20) NOT NULL DEFAULT 0,
+    `last_used` bigint(20) NOT NULL DEFAULT 0,
+    `node_ip` VARCHAR(255) DEFAULT NULL,
+    PRIMARY KEY (session_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ;
+
+CREATE TABLE IF NOT EXISTS `user_login_fails` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `user_id` bigint NOT NULL COMMENT '用户ID（关联user_infos表的id）',
+  `source` varchar(255) NOT NULL COMMENT '登录来源（如IP地址/客户端标识，用于维度锁定）',
+  `fail_cnt` int NOT NULL DEFAULT '0' COMMENT '登录失败次数',
+  `lock_until` bigint NOT NULL DEFAULT '0' COMMENT '锁定截止时间（毫秒级时间戳，0表示未锁定）',
+  `created_at` bigint NOT NULL DEFAULT '0' COMMENT '创建时间（毫秒级时间戳，GORM自动填充）',
+  `updated_at` bigint NOT NULL DEFAULT '0' COMMENT '更新时间（毫秒级时间戳，GORM自动填充）',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin COMMENT='用户登录失败记录表（按用户+来源维度锁定）';

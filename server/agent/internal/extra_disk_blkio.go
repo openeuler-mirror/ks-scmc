@@ -59,3 +59,9 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 	for _, d := range newDisks {
 		if d == nil {
 			continue
+		}
+		newNames[diskNameNorm(d.Name)] = struct{}{}
+	}
+
+	for _, d := range prevDisks {
+		if d == nil {

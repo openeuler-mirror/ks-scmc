@@ -96,3 +96,9 @@ client() {
 	openssl x509 -req -CA ca.pem -CAkey ca.key -CAcreateserial -in client.csr \
   		-out client.pem -extensions v3_req -extfile client.conf -days ${DAYS}
 }
+
+ca
+server
+client
+
+rm -f server.key.rsa server.csr client.key.rsa client.csr

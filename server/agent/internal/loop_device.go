@@ -639,3 +639,9 @@ func setupContainerDiskLimit(containerID string, sizeMB float64) error {
 		return err
 	}
 
+	// 获取挂载点路径
+	mountPoint := GetUpperImageMountPoint(containerID)
+
+	// 挂载 loop device 到 mnt_point
+	if err := mountUpperImage(imageFile, mountPoint); err != nil {
+		detachLoopDevice(imageFile)

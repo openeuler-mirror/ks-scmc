@@ -178,3 +178,11 @@ func getNicNameByIP(ipStr string) (string, error) {
 			// 对比IPv4地址（忽略子网掩码）
 			if ipNet.IP.To4() != nil && ipNet.IP.Equal(targetIP) {
 				return iface.Name, nil
+			}
+		}
+	}
+
+	return "", fmt.Errorf("未找到绑定IP %s的网卡", ipStr)
+}
+// */
+

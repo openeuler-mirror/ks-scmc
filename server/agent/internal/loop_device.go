@@ -420,3 +420,8 @@ func getFSSizeMBForMountOrImage(mountPoint, imageFile string) (totalMB, usedMB f
 
 // resizeLoopbackExt4Image 调整 loop 挂载的 ext4 镜像大小（根盘 upper 与额外数据盘共用逻辑）。
 func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) error {
+	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
+		return fmt.Errorf("磁盘镜像文件不存在: %s", imageFile)
+	}
+
+	wasMounted, err := isMountPoint(mountPoint)

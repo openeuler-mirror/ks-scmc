@@ -43,3 +43,8 @@ func extraDiskLoopDeviceKey(containerUUID, diskName string) (string, error) {
 func diskNameNorm(name string) string {
 	return sanitizeExtraDiskName(name)
 }
+
+// applyExtraDiskBlkioLimits 按数据盘 loop 块设备写入 blkio throttle；与根盘 ResourceLimit 的全局限速合并共存。
+// prevDisks 可为 nil；用于删除已移除数据盘对应条目。
+func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prevDisks []*pb.ContainerDisk) error {
+	if containerID == "" || containerUUID == "" {

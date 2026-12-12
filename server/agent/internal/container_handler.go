@@ -512,3 +512,21 @@ const defaultDiskLimitMB = 5 * 1024.0
 // maxDiskLimitMB 最大磁盘限制大小（1000GB，对应单位 MB）
 const maxDiskLimitMB = 1000 * 1024.0
 
+// setDiskLimit 根据资源限制为容器设置磁盘大小限制：
+// - 后端内部单位统一为 MB
+// - 如果 resourceLimit 为空或 DiskLimit <= 0，则使用默认值 5GB
+// - 同时会把最终使用的值写回 resourceLimit，保证配置持久化并可在前端 Inspect 到
+func (s *ContainerServer) setDiskLimit(nodeid int64, containerID string, resourceLimit *pb.ResourceLimit) error {
+	if resourceLimit == nil {
+		resourceLimit = &pb.ResourceLimit{}
+	}
+
+	if resourceLimit.DiskLimit <= 0 {
+		resourceLimit.DiskLimit = defaultDiskLimitMB
+	}
+
+	// 验证最大值：1000GB
+	if resourceLimit.DiskLimit > maxDiskLimitMB {
+		return fmt.Errorf("磁盘限制大小超过最大值: %.2f MB (最大允许: %.2f MB)", resourceLimit.DiskLimit, maxDiskLimitMB)
+	}
+

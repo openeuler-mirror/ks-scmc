@@ -60,3 +60,8 @@ target_task() {
     cnt=$(ip addr | grep -wc "${UNICAST_SRC_IP}")
     if [ "${cnt}" -eq 0 ]; then
         # 检测到网卡没有IP
+        current_time=$(date +%s)
+        
+        # 检查是否已有记录的开始时间
+        if [[ -n "${NOIP_START_TIME}" ]]; then
+            elapsed_time=$((current_time - NOIP_START_TIME))

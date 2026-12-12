@@ -62,3 +62,8 @@ func GetUpperImageMountPoint(containerID string) string {
 
 // getLoopDevices 获取与指定镜像文件关联的所有 loop device
 func getLoopDevices(imageFile string) ([]string, error) {
+	cmd := exec.Command("losetup", "-j", imageFile)
+	output, err := cmd.Output()
+	if err != nil {
+		// 如果没有找到 loop device，返回空字符串
+		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {

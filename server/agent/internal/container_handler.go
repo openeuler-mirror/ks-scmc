@@ -1577,3 +1577,21 @@ func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.S
 
 	return &reply, nil
 }
+
+func (s *ContainerServer) parallelProcessing(operate string, contaienrIds []string) ([]string, []*pb.ContainerFailInfo, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, nil, rpc.ErrInternal
+	}
+
+	var (
+		timeout   = time.Second
+		wg        sync.WaitGroup
+		lock      sync.Mutex
+		okIDs     []string
+		failInfos []*pb.ContainerFailInfo
+	)
+
+	for _, id := range contaienrIds {
+		wg.Add(1)
+		go func(containerID string) {

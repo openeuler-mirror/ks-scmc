@@ -71,3 +71,9 @@ pre_check() {
         log_print "前置校验失败：SCMC配置文件不存在：${SCMC_CONFIG_PATH}" "ERROR"
         exit 1
     fi
+
+    log_print "前置校验通过，所有必要命令与配置文件均存在" "INFO"
+}
+
+get_vip() {
+    local vip

@@ -235,3 +235,9 @@ func isMountPoint(path string) (bool, error) {
 	}
 	return strings.TrimSpace(string(output)) != "", nil
 }
+
+// EnsureDiskLimitMounted 确保指定容器的磁盘限制挂载已恢复（用于宿主机重启后 loop device 丢失的场景）
+func EnsureDiskLimitMounted(containerID string) error {
+	imageFile := GetUpperImageFilePath(containerID)
+	if _, err := os.Stat(imageFile); os.IsNotExist(err) {
+		return nil // 无磁盘限制，无需处理

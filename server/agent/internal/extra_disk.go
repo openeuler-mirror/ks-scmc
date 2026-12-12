@@ -27,3 +27,8 @@ func sanitizeExtraDiskName(name string) string {
 	if name == "" {
 		return "disk"
 	}
+	return extraDiskNameRe.ReplaceAllString(name, "_")
+}
+
+func getExtraDiskDir(containerUUID string) string {
+	return filepath.Join(extraDiskBaseDir, containerUUID)

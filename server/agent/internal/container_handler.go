@@ -1191,3 +1191,21 @@ func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb
 		data := &litedb.NetworkLimit{
 			ContainerID:         id,
 			DockerInterfaceName: ifs.Interface,
+			NetWbw:              ifs.NetWbw,
+			NetRbw:              ifs.NetRbw,
+		}
+		litedb.CreateNetworkLimit(data)
+	}
+
+	return &pb.CreateReply{ContainerId: id}, err
+}
+
+// 判断容器里面文件是否存在
+func (s *ContainerServer) CheckFileInContainer(containerID, filePath string) bool {
+	cli, err := docker.Client()
+	if err != nil {
+		log.Warnf("CheckFileInContainer client err: %v", err)
+		return false
+	}
+
+	f, stat, err := cli.CopyFromContainer(context.Background(), containerID, filePath)

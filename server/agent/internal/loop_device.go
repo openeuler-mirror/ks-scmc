@@ -333,3 +333,9 @@ func expandFilesystem(imageFile, loopDev string, newSizeMB float64) error {
 	output, err = cmd.CombinedOutput()
 	if err != nil {
 		log.Errorf("Refresh loop device size failed: cmd=losetup -c %s err=%v output=%s", loopDev, err, string(output))
+		return fmt.Errorf("刷新 loop 设备大小失败: %v", err)
+	}
+
+	// resize2fs 要求先运行 e2fsck -fp 检查并自动修复文件系统
+	cmd = exec.Command("e2fsck", "-fp", loopDev)
+	output, err = cmd.CombinedOutput()

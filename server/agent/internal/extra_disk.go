@@ -211,3 +211,8 @@ func RemoveContainerExtraDisksData(containerUUID string) {
 		}
 		mp := filepath.Join(dir, e.Name())
 		if ok, _ := isMountPoint(mp); ok {
+			if err := unmountUpperImage(mp); err != nil {
+				log.Warnf("RemoveContainerExtraDisksData umount %s err=%v", mp, err)
+			}
+		}
+		_ = os.RemoveAll(mp)

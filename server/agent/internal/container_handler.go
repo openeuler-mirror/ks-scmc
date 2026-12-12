@@ -1925,3 +1925,22 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 			log.Debugf("%v envs change, %+v, %+v", inspectConfigs.ContainerId, in.Envs, envs)
 		}
 	*/
+
+	// 额外数据盘容量变更：与根盘相同走 loop+ext4 扩容/缩容（须已离线，见 diskLayoutChanged 校验）
+	if len(effectiveDisks) > 0 {
+		if err := doExtraDiskCapacityResizes(in.ContainerId, cfgs.ContainerName, inspectConfigs.Uuid, inspectConfigs.Disks, effectiveDisks); err != nil {
+			return nil, status.Errorf(codes.Internal, "调整额外磁盘大小失败: %v", err)
+		}
+	}
+
+	// 共享目录 mounts 与 额外挂载磁盘 disks 需要合并后再对比，否则会误删磁盘挂载
+	mergedMounts := make([]*pb.Mount, 0, len(in.Mounts)+len(effectiveDisks))
+	mergedMounts = append(mergedMounts, in.Mounts...)
+	diskMounts, err := mountsFromDisks(inspectConfigs.Uuid, effectiveDisks)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "准备磁盘挂载失败: %v", err)
+	}
+	mergedMounts = append(mergedMounts, diskMounts...)
+
+	mountMap, equal := docker.CompareMounts(inspectConfigs.Mounts, mergedMounts)
+	if !equal {

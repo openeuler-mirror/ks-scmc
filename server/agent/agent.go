@@ -61,3 +61,35 @@ func resumeNodeConfigs() {
 			}
 		}
 		if c.SecurityConfig.ProcProtection != nil {
+			pp := c.SecurityConfig.ProcProtection
+
+			var hashes []string
+			for _, rawPath := range pp.ExeList {
+
+				fileHash, err := getFileMD5(rawPath)
+				if err != nil {
+					log.Warnf("获取文件哈希失败 path=%v err=%v", rawPath, err)
+					continue
+				}
+
+				log.Debugf("添加白名单条目 path=%s hash=%s", rawPath, fileHash)
+				hashes = append(hashes, fileHash)
+			}
+
+			if err := kysec.UpdateWhiteList("localhost", pp.IsOn, hashes, nil); err != nil {
+				log.Warnf("UpdateWhiteList container=%v err=%v", "localhost", err)
+			}
+		}
+
+		if c.SecurityConfig.NprocProtection != nil {
+			IsOn := c.SecurityConfig.NprocProtection.IsOn
+
+			defaultNetProList := common.GetNetworkProcWhitelist()
+			// 合并用户列表和默认列表（保留顺序：用户列表在前，默认列表在后）
+			mergedPaths := make([]string, 0, len(c.SecurityConfig.NprocProtection.ExeList)+len(defaultNetProList))
+			mergedPaths = append(mergedPaths, c.SecurityConfig.NprocProtection.ExeList...)
+			mergedPaths = append(mergedPaths, defaultNetProList...)
+
+			// 去重逻辑（保留首次出现的元素）
+			seen := make(map[string]struct{})
+			uniquePaths := make([]string, 0, len(mergedPaths))

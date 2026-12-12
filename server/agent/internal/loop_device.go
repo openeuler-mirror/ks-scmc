@@ -605,3 +605,8 @@ func getExt4FSSizeMB(loopDev string) (totalMB, usedMB float64, err error) {
 	}
 	if freeBlocks < 0 {
 		freeBlocks = 0
+	}
+
+	totalBytes := blockCount * blockSize
+	usedBlocks := blockCount - freeBlocks
+	if usedBlocks < 0 {

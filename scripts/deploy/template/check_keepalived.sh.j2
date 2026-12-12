@@ -104,3 +104,9 @@ target_task() {
                 log_error "${SVC} service start failed! Please check configuration file or system logs"
             fi
         fi
+    fi
+}
+
+# 启动日志
+log_info "====================================="
+log_info "keepalived service monitoring script started, checking every 3 seconds"

@@ -1815,3 +1815,22 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 		log.Warnf("inspect container=%v err=%v", in.ContainerId, err)
 		return nil, rpc.ErrInternal
 	}
+
+	effectiveDisks := in.Disks
+	if len(effectiveDisks) == 0 {
+		effectiveDisks = inspectConfigs.Disks
+	}
+	// 仅名称/挂载点/容量变更要求离线；读写限速可在运行中生效（与根分区一致）
+	diskLayoutChanged := !disksStructureEqual(inspectConfigs.Disks, effectiveDisks)
+	if diskLayoutChanged && !isOfflineStatus(inspectConfigs.Status) {
+		return nil, status.Errorf(codes.FailedPrecondition, "容器处于在线状态，无法创建或修改磁盘")
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	resForUpdate := in.ResourceLimit
+	if resForUpdate == nil {
+		resForUpdate = inspectConfigs.ResourceLimit

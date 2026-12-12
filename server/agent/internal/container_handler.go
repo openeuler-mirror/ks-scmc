@@ -1283,3 +1283,21 @@ func getSessionDetails(sessionID, username, userID string) (DesktopSession, erro
 				session.Display = parts[1]
 			} else if parts[1] == "yes" {
 				session.Active = true
+			}
+		}
+	}
+
+	if session.Display == "" {
+		session.Display = ":0"
+	}
+
+	return session, nil
+}
+
+// 获取xauth list 的数据
+// 3.4 默认在: /run/lightdm/{username}/xauthority
+func (s *ContainerServer) getXauthCert(display, username string) (xauthList string, err error) {
+	if username == "" {
+		return "", fmt.Errorf("用户名不能为空")
+	}
+

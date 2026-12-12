@@ -483,3 +483,9 @@ func resizeLoopbackExt4Image(imageFile, mountPoint string, newSizeMB float64) er
 	}
 
 	if wasMounted {
+		if err := mountUpperImage(imageFile, mountPoint); err != nil {
+			if createdLoop {
+				detachLoopDevice(imageFile)
+			}
+			return fmt.Errorf("重新挂载磁盘镜像失败: %v", err)
+		}

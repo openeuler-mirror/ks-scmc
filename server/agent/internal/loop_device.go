@@ -512,3 +512,9 @@ func resizeUpperImage(containerID string, newSizeMB float64) error {
 }
 
 // ensureLoopDevice 确保给定镜像文件有可用的 loop device
+// 返回：loopDev 路径、是否临时创建的 loop 设备、错误
+func ensureLoopDevice(imageFile string) (string, bool, error) {
+	// 优先使用已存在的 loop device
+	loopDev, err := getLoopDeviceInfo(imageFile)
+	if err != nil {
+		return "", false, err

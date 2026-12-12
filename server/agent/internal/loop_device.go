@@ -709,3 +709,8 @@ func removeContainerDiskLimit(containerID string) error {
 	upperDir, err := getContainerUpperDir(containerID)
 	if err == nil {
 		upperDiffDir := filepath.Join(upperDir, "diff")
+		upperWorkDir := filepath.Join(upperDir, "work")
+
+		// 删除软链接
+		if err := os.Remove(upperDiffDir); err != nil {
+			log.Warnf("Delete diff soft link failed: %v", err)

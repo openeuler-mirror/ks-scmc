@@ -50,3 +50,9 @@ req_extensions     = v3_req
 basicConstraints = CA:FALSE
 keyUsage = digitalSignature, keyEncipherment  # 客户端证书至少需要数字签名用途
 extendedKeyUsage = clientAuth  # 明确指定用于客户端认证
+EOF
+
+
+# 证书签发者的信息 根据情况修改; 不要改SUBJECT
+COUNTRY_NAME=CN
+STATE=Hunan

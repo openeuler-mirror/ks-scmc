@@ -212,3 +212,9 @@ func mountUpperImage(imageFile, mountPoint string) error {
 	cmd := exec.Command("mount", "-t", "ext4", loopDev, mountPoint)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
+		// 输出详细的错误信息以便调试
+		errMsg := fmt.Sprintf("Mount disk image failed: loopDev=%s, mountPoint=%s, err=%v, output=%s",
+			loopDev, mountPoint, err, string(output))
+		log.Errorf(errMsg)
+		return fmt.Errorf("挂载磁盘限制镜像失败: %v", err)
+	}

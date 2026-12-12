@@ -200,3 +200,21 @@ func ensureImage(imageRef string) error {
 	return nil
 }
 
+type ContainerServer struct {
+	pb.UnimplementedContainerServer
+}
+
+// 确认是否为 IPC 容器, 如果为 IPC 容器就不展示出来
+func (s *ContainerServer) isIpcContainer(id string) bool {
+	cfg, err := litedb.GetIpcConfigByID(id)
+	if err != nil {
+		return false
+	}
+	// 记录不存在的时候 cfg 和 err 都为 nil
+	if cfg == nil {
+		return false
+	}
+
+	return true
+}
+

@@ -68,3 +68,11 @@ func parseUnicastSrcIP(configPath string) (string, error) {
 	}
 	defer file.Close()
 
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		line := scanner.Text()
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+

@@ -1889,3 +1889,21 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 	}
 
 	var change int
+	var envs []string
+
+	if !s.compareEnvSlices(inspectConfigs.Envs, in.Envs) {
+		change |= docker.EnvBit
+		for _, env := range in.Envs {
+			if env == nil {
+				continue
+			}
+			k := env.Key
+			v := env.Value
+			envs = append(envs, k+"="+v)
+			// 磁盘读写速度、磁盘读写频率
+			if k == "disk_wio" || k == "disk_rio" || k == "disk_rbw" || k == "disk_wbw" {
+				if err := docker.SetContainerDiskLimit(k, in.ContainerId, v); err != nil {
+					return nil, err
+				}
+			}
+		}

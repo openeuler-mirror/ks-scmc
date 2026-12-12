@@ -2678,3 +2678,21 @@ func (*ContainerServer) RemoveBackup(ctx context.Context, in *pb.RemoveBackupReq
 			return nil, rpc.ErrNotFound
 		}
 		return nil, rpc.ErrInternal
+	}
+
+	cfgs, err := litedb.GetContainerConfigByUUID(b.UUID)
+	if err != nil {
+		log.Infof("db.GetContainerConfigsByUUID err=%v", err)
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrInternal
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	ci, err := cli.ContainerInspect(ctx, cfgs.ContainerID)
+	if err != nil {

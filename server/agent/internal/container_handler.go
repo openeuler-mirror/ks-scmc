@@ -255,3 +255,21 @@ func (s *ContainerServer) appEntrySync(app_run bool, name string) {
 func (s *ContainerServer) runAppCnt(ctx context.Context, containerID string) int {
 	if containerID == "" {
 		return 0
+	}
+
+	entries, err := litedb.ListAppEntry(containerID)
+	if err != nil {
+		return 0
+	}
+
+	var cnt int
+	for _, e := range entries {
+		if appIsRunning(ctx, e.IDResponse) {
+			cnt = cnt + 1
+		}
+	}
+	return cnt
+}
+
+func containerListStateOverride(containerID, dockerState string) string {
+	if litedb.HasPendingDiskResizeTask(containerID) {

@@ -2274,3 +2274,22 @@ func (s *ContainerServer) remove(cli *client.Client, containerID string, force b
 
 	if delapp { // 更新容器版本的时候不能删
 		appEntry, err := litedb.ListAppEntry(containerID)
+		if err == nil {
+			var ids []int64
+			for _, app := range appEntry {
+				ids = append(ids, app.ID)
+			}
+			litedb.RemoveAppEntry(ids)
+		}
+
+		// 删除容器的网卡限速配置
+		litedb.DelNetworkLimit(containerID)
+	}
+
+	fileName := containerID + "-" + configs.Name
+	iptables.ContainerRemveIPtables(fileName)
+
+	if err := authz.DelSensitiveContainers(configs.Name, containerID); err != nil {
+		log.Warnf("DelSensitiveContainers err=%v", err)
+	}
+

@@ -82,3 +82,8 @@ func applyExtraDiskBlkioLimits(containerID, containerUUID string, newDisks, prev
 
 	for _, d := range newDisks {
 		if d == nil {
+			continue
+		}
+		key, err := extraDiskLoopDeviceKey(containerUUID, d.Name)
+		if err != nil || key == "" {
+			log.Debugf("extra disk blkio skip name=%s uuid=%s err=%v", d.Name, containerUUID, err)

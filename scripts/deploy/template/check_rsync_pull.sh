@@ -110,3 +110,9 @@ check_vip() {
 }
 
 run_rsync_pull() {
+    local vip="$1"
+    log_print "开始执行rsync同步：从${vip}::scmc-images到${LOCAL_SYNC_DIR}"
+    if rsync -avz --progress  "${vip}"::scmc-images "${LOCAL_SYNC_DIR}" 2>>"${LOG_FILE}"; then
+        log_print "rsync同步操作执行成功!"
+    else
+        log_print "rsync同步操作执行失败! 错误详情请查看：${LOG_FILE}"

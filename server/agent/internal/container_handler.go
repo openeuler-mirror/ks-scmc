@@ -604,3 +604,21 @@ func (s *ContainerServer) updateDiskLimit(cli *client.Client, in *pb.UpdateReque
 	if err == nil && existingTask != nil {
 		// 存在任务，根据任务状态处理
 		switch existingTask.Status {
+		case litedb.DiskResizeTaskStatusPending, litedb.DiskResizeTaskStatusRunning:
+			// 有正在执行或待执行的任务，返回错误
+			return fmt.Errorf("容器已有磁盘调整任务正在执行中，请等待任务完成后再修改")
+		case litedb.DiskResizeTaskStatusFailed:
+			// 失败的任务直接返回错误，提示人工介入
+			errorMsg := existingTask.ErrorMessage
+			if errorMsg == "" {
+				errorMsg = "未知错误"
+			}
+			return fmt.Errorf("上次磁盘调整任务失败，请人工介入处理。失败原因: %s", errorMsg)
+		case litedb.DiskResizeTaskStatusCompleted:
+			// 已完成的任务应该已经删除，但如果存在则删除后继续
+			if err := litedb.DeleteDiskResizeTask(existingTask.ID); err != nil {
+				log.Warnf("Failed to delete completed task: taskID=%d err=%v", existingTask.ID, err)
+			}
+			// 继续执行后续逻辑
+		}
+	}

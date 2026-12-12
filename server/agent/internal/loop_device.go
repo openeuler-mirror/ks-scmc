@@ -720,3 +720,9 @@ func removeContainerDiskLimit(containerID string) error {
 		}
 
 		// 重新创建空的 diff 和 work 目录（Docker 会使用这些目录）
+		if err := os.MkdirAll(upperDiffDir, 0755); err != nil {
+			log.Warnf("Create diff dir failed: %v", err)
+		}
+		if err := os.MkdirAll(upperWorkDir, 0755); err != nil {
+			log.Warnf("Create work dir failed: %v", err)
+		}

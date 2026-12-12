@@ -2641,3 +2641,22 @@ func (*ContainerServer) CreateBackup(ctx context.Context, in *pb.CreateBackupReq
 		return nil, rpc.ErrInternal
 	}
 
+	b.ContainerID = in.ContainerId
+	go addBackupJob(b)
+
+	return &pb.CreateBackupReply{}, nil
+}
+
+func (*ContainerServer) UpdateBackup(ctx context.Context, in *pb.UpdateBackupRequest) (*pb.UpdateBackupReply, error) {
+	if !args.BackupDesc.Check(in.BackupDesc) {
+		return nil, status.Errorf(codes.InvalidArgument, "参数错误：备份描述无效")
+	}
+
+	b, err := litedb.QueryContainerBackupByID(in.Id)
+	if err != nil {
+		log.Infof("db.QueryContainerBackupByID err=%v", err)
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrInternal
+	}

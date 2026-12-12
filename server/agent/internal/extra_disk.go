@@ -38,3 +38,9 @@ func GetExtraDiskImageFilePath(containerUUID string, diskName string) string {
 	diskName = sanitizeExtraDiskName(diskName)
 	return filepath.Join(getExtraDiskDir(containerUUID), diskName+".img")
 }
+
+// GetExtraDiskMountPoint 获取额外磁盘镜像挂载点路径（host path）
+func GetExtraDiskMountPoint(containerUUID string, diskName string) string {
+	diskName = sanitizeExtraDiskName(diskName)
+	return filepath.Join(getExtraDiskDir(containerUUID), diskName+".mnt")
+}

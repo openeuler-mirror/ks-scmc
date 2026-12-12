@@ -101,3 +101,9 @@ func ResizeExtraDiskImage(containerID, containerUUID, diskName string, newSizeMB
 	return resizeLoopbackExt4Image(imageFile, mountPoint, newSizeMB)
 }
 
+func createDiskImageFile(imageFile string, sizeMB float64) (string, error) {
+	// 复用 loop_device.go 的 createUpperImage 思路，但不依赖 containerID 规则。
+	if sizeMB <= 0 {
+		return "", fmt.Errorf("invalid disk size: %.2f", sizeMB)
+	}
+

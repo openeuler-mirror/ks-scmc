@@ -310,3 +310,8 @@ func ReadWriteI16(t testing.TB, p TProtocol, trans TTransport) {
 	err = p.ReadListEnd()
 	if err != nil {
 		t.Errorf("%s: %T %T Unable to read list end: %q", "ReadWriteI16", p, trans, err)
+	}
+}
+
+func ReadWriteI32(t testing.TB, p TProtocol, trans TTransport) {
+	thetype := TType(I32)

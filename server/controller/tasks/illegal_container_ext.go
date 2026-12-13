@@ -32,3 +32,9 @@ type IllegalContainerExt struct{}
 func (i *IllegalContainerExt) Interval() time.Duration {
 	return time.Second
 }
+
+func (i *IllegalContainerExt) RunAtInit() bool {
+	return true
+}
+
+func (i *IllegalContainerExt) isIpcContainer(id string) bool {

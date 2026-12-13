@@ -606,3 +606,124 @@ func (h *KsScmcHandler) updateContainerInternal(nodeName string, containerName s
 			{
 				ContainerIds: []string{containerInfo.Id},
 			},
+		},
+	}
+
+	_, err = cli.Stop(ctx_, stopRequest)
+	if err != nil {
+		logrus.Error(err)
+		return 6, nil
+	}
+
+	// remove container
+	removeRequest := &containerPB.RemoveRequest{
+		Ids: []*containerPB.ContainerIdList{
+			{
+				ContainerIds: []string{containerInfo.Id},
+			},
+		},
+	}
+	_, err = cli.Remove(ctx_, removeRequest)
+	if err != nil {
+		logrus.Error(err)
+		return 7, nil
+	}
+
+	// create container
+	oldImage := inspectReply.Configs.Image
+	imageArr := strings.Split(oldImage, ":")
+	inspectReply.Configs.Image = imageArr[0] + ":" + newVer
+	createRequest := &containerPB.CreateRequest{
+		NodeId:  nodeInfo.ID,
+		Configs: inspectReply.Configs,
+	}
+
+	containerServer := &internal.ContainerServer{}
+	_, err = containerServer.Create(ctx_, createRequest)
+	if err != nil {
+		logrus.Error(err)
+		return 8, nil
+	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) GetAlarmList(nodeName string) (string, error) {
+	alarmList := AlarmResponse{
+		Status:  1,
+		Message: "failed",
+		CAlarms: []CAlarm{},
+		HAlarms: []HAlarm{},
+	}
+	alarmListJson, _ := json.Marshal(alarmList)
+	nodeInfo, err := GetNodeId(nodeName)
+	if err != nil {
+		logrus.Error(err)
+		return string(alarmListJson), nil
+	}
+	// 容器告警 未读
+	containerAlarm, err := db.GetUnreadWarnLog(50, 0, nodeInfo.ID, 2)
+	if err != nil {
+		return string(alarmListJson), nil
+	}
+	var readContainerAlarm, readNodeAlarm []*db.WarnLog
+	if len(containerAlarm) < 50 {
+		readSize := 50 - len(containerAlarm)
+		readContainerAlarm, err = db.GetUnreadWarnLog(readSize, 1, nodeInfo.ID, 2)
+		if err != nil {
+			return string(alarmListJson), nil
+		}
+	}
+	containerAlarm = append(containerAlarm, readContainerAlarm...)
+	// 节点告警
+	nodeAlarm, err := db.GetUnreadWarnLog(50, 0, nodeInfo.ID, 1)
+	if err != nil {
+		return string(alarmListJson), nil
+	}
+	if len(nodeAlarm) < 50 {
+		nodeReadSize := 50 - len(nodeAlarm)
+		readNodeAlarm, err = db.GetUnreadWarnLog(nodeReadSize, 1, nodeInfo.ID, 1)
+		if err != nil {
+			return string(alarmListJson), nil
+		}
+	}
+	nodeAlarm = append(nodeAlarm, readNodeAlarm...)
+	var hAlarms []HAlarm
+	var cAlarms []CAlarm
+	for _, item := range containerAlarm {
+		t := time.Unix(item.CreatedAt, 0)
+		cAlarm := CAlarm{
+			ID:      item.ID,
+			Status:  boolToInt(item.HaveRead) ^ 1,
+			Message: item.Detail,
+			CTime:   t.Format("2006-01-02 15:04:05"),
+			CName:   item.ContainerName,
+		}
+		cAlarms = append(cAlarms, cAlarm)
+	}
+	for _, h := range nodeAlarm {
+		t := time.Unix(h.CreatedAt, 0)
+		hAlarm := HAlarm{
+			ID:      h.ID,
+			Status:  boolToInt(h.HaveRead) ^ 1,
+			Message: h.Detail,
+			CTime:   t.Format("2006-01-02 15:04:05"),
+		}
+		hAlarms = append(hAlarms, hAlarm)
+	}
+	alarmList.Status = 0
+	alarmList.Message = "success"
+	alarmList.HAlarms = hAlarms
+	alarmList.CAlarms = cAlarms
+	alarmListJson, _ = json.Marshal(alarmList)
+	return string(alarmListJson), nil
+}
+
+func (h *KsScmcHandler) GetAllNodeList() (*ksscmc.GetAllNodeListResponse, error) {
+	response := &ksscmc.GetAllNodeListResponse{
+		Nodelist: []*ksscmc.NodeStatus{},
+		RetCode:  1, // 成功码
+	}
+
+	nodes, err := db.ListNodes()
+	if err != nil {

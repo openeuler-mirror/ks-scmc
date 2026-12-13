@@ -834,3 +834,16 @@ func (c *ContainerResourceMonitor) fireUsageAlertIfNeeded(usage float64, alertKe
 				}()
 			} else {
 				log.Warnf("Failed to get agent conn for VIP %s:%v", vip, err)
+			}
+		} else {
+			log.Warnf("Failed to forward warn log: VIP address is empty!")
+		}
+	}
+
+	c.lastAlertTime.Store(alertKey, time.Now())
+	log.Infof("Resource alert triggered: %s", detail)
+}
+
+func (c *ContainerResourceMonitor) checkAndAlert(usage float64, resourceType string, ifaceName string, container types.Container, node *db.NodeInfo, limit *container.ResourceLimit, netLimit *struct{ RxLimit, TxLimit float64 }, alertMsg string) {
+	hasValidLimit := false
+	// var limitValue float64

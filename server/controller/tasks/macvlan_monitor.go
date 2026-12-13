@@ -110,3 +110,9 @@ func IsVirtualNicExists(macvlan, nicName string) bool {
 
 func ReadEncryptedFile(filePath string) ([]string, error) {
 	encContent, err := ioutil.ReadFile(filePath)
+	if err != nil {
+		return nil, err
+	}
+
+	encStr := strings.TrimSpace(string(encContent))
+	if encStr == "" {

@@ -170,3 +170,37 @@ func (s *UserServer) Logout(ctx context.Context, in *pb.LogoutRequest) (*pb.Logo
 
 	cip := s.ExtractClientIP(ctx)
 
+	err := db.RemoveSession(userID, sessionKey, cip)
+	if err != nil && err != db.ErrRecordNotFound {
+		log.Infof("database error=%v", err)
+		return nil, rpc.ErrInternal
+	} else if err == db.ErrRecordNotFound {
+		return nil, rpc.ErrNotFound
+	}
+
+	return &pb.LogoutReply{}, nil
+}
+
+func (s *UserServer) Signup(ctx context.Context, in *pb.SignupRequest) (*pb.SignupReply, error) {
+	// check inputs, TODO(check character set)
+	if len(in.Username) < 4 || len(in.Password) < 8 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	// pre-process: bcrypt password
+	passwordEn, err := generatePassword(in.Password)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	// database operations
+	userInfo, err := db.QueryUser(ctx, in.Username)
+	if err != nil && err != db.ErrRecordNotFound {
+		return nil, rpc.ErrInternal
+	} else if userInfo != nil {
+		return nil, rpc.ErrAlreadyExists
+	}
+
+	var newUserInfo *db.UserInfo = &db.UserInfo{
+		Username:   in.Username,
+		RealName:   in.Username,

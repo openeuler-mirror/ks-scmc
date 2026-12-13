@@ -124,3 +124,8 @@ func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerN
 
 	influxCli, err := t.getInfluxClient()
 	if err != nil {
+		return err
+	}
+
+	points, err := client.NewBatchPoints(client.BatchPointsConfig{
+		Database:  influxDatabaseCadvisor,

@@ -478,3 +478,100 @@ func (s *NodeServer) UpdateProcessWhiteList(ctx context.Context, in *pb.UpdatePr
 		}
 
 		log.Debugf("添加白名单条目 path=%s hash=%s", target, fileHash)
+		hashes = append(hashes, fileHash)
+	}
+
+	if len(hashes) == 0 {
+		log.Warn("有效白名单条目为空")
+		return nil, rpc.ErrNodeProcProtection
+	}
+
+	if err := kysec.UpdateWhiteList(
+		"localhost",
+		in.SecurityConfig.ProcProtection.IsOn,
+		hashes,
+		[]string{},
+	); err != nil {
+		log.Errorf("更新内核白名单失败: %v", err)
+		return nil, rpc.ErrNodeProcProtection
+	}
+
+	cfgs, err := litedb.GetNodeConfig("localhost")
+	if err != nil {
+		if err := s.nodeConfigDataTableCreate("", ""); err != nil {
+			return nil, err
+		}
+		if cfgs, err = litedb.GetNodeConfig("localhost"); err != nil {
+			log.Errorf("获取节点配置失败: %v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+	}
+
+	cfgs.SecurityConfig.ProcProtection = in.SecurityConfig.ProcProtection
+	cfgs.SecurityConfig.ProcProtection.ExeList = mergedPaths
+
+	if err := litedb.UpdateNodeConfig(cfgs); err != nil {
+		log.Errorf("更新节点配置失败: %v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	log.Info("进程白名单更新成功")
+	return &pb.UpdateProcessWhiteListReply{}, nil
+}
+
+func (s *NodeServer) UpdateNetworkProcessWhiteList(ctx context.Context, in *pb.UpdateNetworkProcessWhiteListRequest) (*pb.UpdateNetworkProcessWhiteListReply, error) {
+	log.Debugf("UpdateNetworkProcessWhiteList called: node_id=%v  at agent ", in.NodeId)
+
+	if in.SecurityConfig.NprocProtection == nil {
+		return nil, rpc.ErrNodeNetworkProcProtection
+	}
+
+	cfgs, err := litedb.GetNodeConfig("localhost")
+	if err != nil {
+		err = s.nodeConfigDataTableCreate("", "")
+		if err != nil {
+			return nil, err
+		}
+		cfgs, err = litedb.GetNodeConfig("localhost")
+		if err != nil {
+			log.Errorf("GetContainerConfig err=%v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+	}
+
+	nodeInfo, err := litedb.GetNodeInfo(1)
+	if err != nil {
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	uuid := nodeInfo.UUID
+
+	defaultNetProList := common.GetNetworkProcWhitelist()
+
+	// 合并用户列表和默认列表（保留顺序：用户列表在前，默认列表在后）
+	mergedPaths := make([]string, 0, len(in.SecurityConfig.NprocProtection.ExeList)+len(defaultNetProList))
+	mergedPaths = append(mergedPaths, in.SecurityConfig.NprocProtection.ExeList...)
+	mergedPaths = append(mergedPaths, defaultNetProList...)
+
+	// 去重逻辑（保留首次出现的元素）
+	seen := make(map[string]struct{})
+	uniquePaths := make([]string, 0, len(mergedPaths))
+	for _, path := range mergedPaths {
+		if _, exists := seen[path]; !exists {
+			seen[path] = struct{}{}
+			uniquePaths = append(uniquePaths, path)
+		}
+	}
+	mergedPaths = uniquePaths
+
+	log.Debugf("UpdateNetworkProcessWhiteList mergedPaths = %v ", mergedPaths)
+
+	inRule := &litedb.ProcProtection{
+		IsOn:    in.SecurityConfig.NprocProtection.IsOn,
+		ExeList: mergedPaths,
+	}
+
+	{
+		// 设置网络进程白名单
+		IsOn := in.SecurityConfig.NprocProtection.IsOn
+		ExeList := mergedPaths

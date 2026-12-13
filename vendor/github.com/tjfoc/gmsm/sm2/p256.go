@@ -338,3 +338,9 @@ func sm2P256SelectJacobianPoint(xOut, yOut, zOut *sm2P256FieldElement, table *[1
 	}
 }
 
+// sm2P256GetBit returns the bit'th bit of scalar.
+func sm2P256GetBit(scalar *[32]uint8, bit uint) uint32 {
+	return uint32(((scalar[bit>>3]) >> (bit & 7)) & 1)
+}
+
+// sm2P256ScalarBaseMult sets {xOut,yOut,zOut} = scalar*G where scalar is a

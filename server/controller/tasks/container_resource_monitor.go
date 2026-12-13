@@ -230,3 +230,15 @@ func (c *ContainerResourceMonitor) monitorNodeResources(node *db.NodeInfo) {
 		cntID := key.(string)
 		if !runningContainerIDs[cntID] {
 			c.blkioHistory.Delete(cntID)
+			log.Debugf("Clean Blkio history for stopped container: %s", cntID[:12])
+		}
+		return true
+	})
+
+	c.extraBlkioHistory.Range(func(key, _ interface{}) bool {
+		keyStr := key.(string)
+		idx := strings.Index(keyStr, ":extraBlkio:")
+		if idx < 0 {
+			return true
+		}
+		cid := keyStr[:idx]

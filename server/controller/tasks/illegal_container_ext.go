@@ -163,3 +163,8 @@ func (i *IllegalContainerExt) Run() {
 		if _, isLocal := localIPMap[nodeIP]; isLocal {
 			localNode = node
 			break
+		}
+	}
+
+	if localNode == nil {
+		return

@@ -152,3 +152,9 @@ func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerN
 
 		points.AddPoint(rxPoint)
 		points.AddPoint(txPoint)
+	}
+
+	if err := influxCli.Write(points); err != nil {
+		return err
+	}
+

@@ -733,3 +733,42 @@ func (s *NetworkServer) createNetwork(name, subnet, gateway, parent string) erro
 
 	cli, err := docker.Client()
 	if err != nil {
+		return rpc.ErrInternal
+	}
+
+	macvlan_ip, masklen, _ := parseSubnet(subnet)
+	_, sb, _ := net.ParseCIDR(subnet)
+	subnet = sb.String()
+
+	data := types.NetworkCreate{
+		Driver: driver,
+		IPAM: &network.IPAM{
+			Config: []network.IPAMConfig{
+				{
+					Subnet:  subnet,
+					Gateway: macvlan_ip,
+				},
+			},
+		},
+		Options: map[string]string{
+			"parent":                         parent,
+			"com.docker.network.bridge.name": brgName,
+		},
+	}
+
+	_, err = cli.NetworkCreate(context.Background(), name, data)
+	if err != nil {
+		log.Warnf("NetworkCreate name=%v err=%v", name, err)
+		return fmt.Errorf("容器创建网卡[%s] 失败", name)
+	}
+
+	if parent == "" {
+		brgName := "scmc-" + name
+		setVirtualNicMac(brgName)
+		return nil
+	}
+
+	path, _ := getNicFileName(parent)
+	beginFlag := "# ks-scmc config begin, donot modify"
+	endFlag := "# ks-scmc config end, donot modify"
+

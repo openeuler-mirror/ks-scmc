@@ -198,3 +198,31 @@ func runAppEntry(containerId string) {
 		return
 	}
 
+	if !outCfg.Config.AppRun {
+		return
+	}
+
+	allApp, err := litedb.ListAppEntry(containerId)
+	if err != nil || len(allApp) == 0 {
+		return
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return
+	}
+
+	if !containerIsRunning(context.Background(), cli, containerId) {
+		return
+	}
+
+	for _, app := range allApp {
+		if app.IsGUI {
+			continue
+		}
+
+		if appIsRunningWithCli(context.Background(), cli, app.IDResponse) {
+			continue
+		}
+
+		idRes, err := cli.ContainerExecCreate(context.Background(), containerId, types.ExecConfig{

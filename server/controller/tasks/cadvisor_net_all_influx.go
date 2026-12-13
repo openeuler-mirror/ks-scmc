@@ -15,3 +15,9 @@ import (
 )
 
 const influxDatabaseCadvisor = "cadvisor"
+const machineName = "ks-scmc-controller-collection"
+
+// cadvisorCollectTimeout must be >= http client timeout used for subcontainers bulk stats.
+const cadvisorCollectTimeout = 130 * time.Second
+
+type CadvisorNetAllInflux struct {

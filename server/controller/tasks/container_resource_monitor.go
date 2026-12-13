@@ -757,3 +757,16 @@ func (c *ContainerResourceMonitor) calculateDiskIORates(containerID string, v *t
 		LastReadBytes:  currentRead,
 		LastWriteBytes: currentWrite,
 		LastTime:       currentTime,
+	})
+
+	log.Debugf("Container %s IO rate: read=%.2f MB/s, write=%.2f MB/s", containerID[:12], readRate, writeRate)
+	return readRate, writeRate
+}
+
+func (c *ContainerResourceMonitor) calculateDiskIOMonitorUsage(ioRate float64, ioLimit int64) float64 {
+	if ioLimit <= 0 || ioRate <= 0 {
+		return 0.0
+	}
+	usage := (ioRate / float64(ioLimit)) * 100.0
+	log.Debugf("Container IO usage: %.2f%%（rate: %.2f MB/s, limit: %d MB/s）", usage, ioRate, ioLimit)
+	return usage

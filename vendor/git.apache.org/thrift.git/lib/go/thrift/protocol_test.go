@@ -102,3 +102,9 @@ func HttpClientSetupForHeaderTest(t *testing.T) (net.Listener, net.Addr) {
 	if err != nil {
 		t.Fatalf("Unable to find available tcp port addr: %s", err)
 		return nil, addr
+	}
+	l, err := net.Listen(addr.Network(), addr.String())
+	if err != nil {
+		t.Fatalf("Unable to setup tcp listener on %s: %s", addr.String(), err)
+		return l, addr
+	}

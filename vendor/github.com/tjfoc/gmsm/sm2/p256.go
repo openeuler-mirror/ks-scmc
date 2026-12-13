@@ -44,3 +44,9 @@ import (
  *　　　　┗┻┛ ┗┻┛
  *
  * ━━━━━Kawaii ━━━━━━
+ */
+
+type sm2P256Curve struct {
+	RInverse *big.Int
+	*elliptic.CurveParams
+	a, b, gx, gy sm2P256FieldElement

@@ -1578,3 +1578,124 @@ func (h *KsScmcHandler) setContainerQuotaInternal(nodeName string, containerName
 	// upRsp, err := cli.Update(ctx_, up)
 	// 更新配置, 容器运行中，更新配置会失败
 	_, err = containerServer.Update(ctx_, up)
+	if err != nil {
+		logrus.Error(err)
+		return 5, nil
+	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) SetContainerPrivileged(nodeIp string, containerName string, isPrivileged bool) (int32, error) {
+	return 0, nil
+}
+
+func (h *KsScmcHandler) SetContainerSysctls(nodeIp string, containerName string, sysctlName string, sysctlValue string) (int32, error) {
+	return 0, nil
+}
+
+func (h *KsScmcHandler) SetContainerExtraHosts(nodeIp string, containerName string, containerExtrahosts []string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeIp)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+	hostsRequest := &containerPB.SetHostsRequest{
+		NodeId:              nodeInfo.ID,
+		ContainerId:         containerId,
+		ContainerExtrahosts: containerExtrahosts,
+	}
+	_, err = cli.SetContainerExtraHosts(ctx_, hostsRequest)
+	if err != nil {
+		logrus.Error(err)
+		return 10, nil
+	}
+	return 0, nil
+}
+
+func (h *KsScmcHandler) GetImagesList(nodeIp string) (*ksscmc.GetImagesListResponse, error) {
+	ctx_, _ := context.WithTimeout(context.Background(), time.Second*5)
+	imageListResponse := &ksscmc.GetImagesListResponse{
+		ImageList: []string{},
+		RetCode:   1,
+	}
+	nodeInfo, err := GetNodeId(nodeIp)
+	if err != nil {
+		logrus.Error(err)
+		return imageListResponse, nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return imageListResponse, nil
+	}
+	imageListRequest := &imagePB.ListRequest{
+		NodeId: nodeInfo.ID,
+	}
+	cli := imagePB.NewImageClient(conn)
+	resp, err := cli.List(ctx_, imageListRequest)
+	if err != nil {
+		logrus.Infof("get image list error: %v", err)
+	}
+	for _, item := range resp.Images {
+		imageListResponse.ImageList = append(imageListResponse.ImageList, item.Name)
+	}
+	imageListResponse.RetCode = 0
+
+	return imageListResponse, nil
+}
+
+func (h *KsScmcHandler) LoadImage(nodeIp string, tarPath string) (int32, error) {
+	ctx_, _ := context.WithTimeout(context.Background(), time.Second*5)
+	nodeInfo, err := GetNodeId(nodeIp)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+	loadRequest := &containerPB.LoadRequest{
+		TarPath: tarPath,
+	}
+	stream, err := cli.LoadImage(ctx_, loadRequest)
+	if err != nil {
+		logrus.Error(err)
+		return 9, nil
+	}
+	start := time.Now()
+	for {
+		resp, err := stream.Recv()
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			logrus.Error(err)
+			return 9, nil
+		}
+
+		switch update := resp.Update.(type) {
+		case *containerPB.LoadProgress_Percent:
+			logrus.Infof("[进度] %.1f%% | 已用时间: %v\n",
+				update.Percent,
+				time.Since(start).Round(time.Second))
+		case *containerPB.LoadProgress_Message:
+			logrus.Infof("[日志] %s\n", update.Message)

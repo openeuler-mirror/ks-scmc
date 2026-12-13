@@ -312,3 +312,31 @@ func ContainerWhiteConfig() error {
 							for i := 0; i < maxRetries; i++ {
 								err := iptables.UpdateContainerIPtablesFromFile(fPath, pid)
 								if err == nil {
+									log.Infof("Successfully updated iptables for PID %d", pid)
+									return
+								}
+
+								if i < maxRetries-1 {
+									log.Warnf("Attempt %d/%d failed for PID %d: %v. Retrying in 5s...",
+										i+1, maxRetries, pid, err)
+									time.Sleep(5 * time.Second)
+								}
+							}
+							log.Errorf("Failed to update iptables for PID %d after %d attempts", pid, maxRetries)
+						}(info.State.Pid, fileName)
+					}
+				}
+			}
+		}
+	}
+
+	// 单条 Events() 流上持续读取；仅在流结束或出错时重新订阅。
+	// 禁止在每条事件后再次调用 Events()，否则会泄漏 /events 连接与 FD（too many open files）。
+reconnect:
+	for {
+		cli, err := docker.Client()
+		if err != nil {
+			return err
+		}
+
+		options := types.EventsOptions{}

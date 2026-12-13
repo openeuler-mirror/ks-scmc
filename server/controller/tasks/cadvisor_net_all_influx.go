@@ -204,3 +204,8 @@ func normalizeContainerName(info *v1.ContainerInfo) string {
 
 func sumAllNetworkInterfaces(stats *v1.ContainerStats) (uint64, uint64) {
 	if stats == nil {
+		return 0, 0
+	}
+
+	var rxTotal uint64
+	var txTotal uint64

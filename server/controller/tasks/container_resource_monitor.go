@@ -744,3 +744,16 @@ func (c *ContainerResourceMonitor) calculateDiskIORates(containerID string, v *t
 		log.Warnf("Negative read delta for container %s（current: %d, last: %d）", containerID[:12], currentRead, lastRead)
 		readDelta = 0
 	}
+	writeDelta := currentWrite - lastWrite
+	if writeDelta < 0 {
+		log.Warnf("Negative write delta for container %s（current: %d, last: %d）", containerID[:12], currentWrite, lastWrite)
+		writeDelta = 0
+	}
+
+	readRate := (float64(readDelta) / timeDelta) / (1024 * 1024)
+	writeRate := (float64(writeDelta) / timeDelta) / (1024 * 1024)
+
+	c.blkioHistory.Store(containerID, &BlkioHistory{
+		LastReadBytes:  currentRead,
+		LastWriteBytes: currentWrite,
+		LastTime:       currentTime,

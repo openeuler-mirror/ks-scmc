@@ -21,3 +21,8 @@ import (
 	"scmc/server/controller/internal"
 
 	"github.com/docker/docker/api/types"
+	log "github.com/sirupsen/logrus"
+	pb "scmc/rpc/pb/logging"
+)
+
+var checkSyncGuard sync.Mutex

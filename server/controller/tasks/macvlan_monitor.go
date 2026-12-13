@@ -150,3 +150,9 @@ func create_macvlan(macvlan, parent string) {
 		runCmd := exec.Command("sh", "-c", cmd)
 		if err := runCmd.Run(); err != nil {
 			log.Warnf("Failed to run cmd: %s: %v", cmd, err)
+		}
+	}
+}
+
+func check_macvlan(macvlan, parent string) {
+	if IsPhysicalNicExists(parent) { // 物理网卡存在

@@ -362,3 +362,31 @@ func (s *ImageServer) ListDBEx(Address string) (*pb.ListDBReply, error) {
 func (s *ImageServer) ListDB(ctx context.Context, in *pb.ListDBRequest) (*pb.ListDBReply, error) {
 	uid, ok := auth.UserIDFromContext(ctx)
 	if ok {
+		u, err := db.QueryUserByID(uid)
+		if err != nil {
+			log.Warnf("query user_id=%v err=%v", uid, err)
+			return nil, rpc.ErrDatabaseFail
+		} else if u == nil {
+			log.Warnf("query user_id=%v not exist", uid)
+			return nil, rpc.ErrInternal
+		}
+
+		if strings.TrimSpace(u.Username) == "secadm" {
+			return s.ListDBSec(ctx, in)
+		}
+	}
+
+	nodes, err := db.ListNodes()
+	if err != nil {
+		log.Warnf("Failed to list node images: %v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	if len(nodes) == 0 {
+		return &pb.ListDBReply{}, nil
+	}
+
+	var wg sync.WaitGroup
+	resultCh := make(chan *pb.ListDBReply, len(nodes))
+	errCh := make(chan error, len(nodes))
+

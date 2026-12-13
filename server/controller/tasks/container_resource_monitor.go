@@ -281,3 +281,16 @@ func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.C
 		return
 	}
 	defer stats.Body.Close()
+
+	var v types.StatsJSON
+	if err := json.NewDecoder(stats.Body).Decode(&v); err != nil {
+		log.Warnf("Failed to decode stats for container %s: %v", cntID[:12], err)
+		return
+	}
+
+	resourceLimit, err := c.getContainerResourceLimit(cntID)
+	if err != nil {
+		log.Warnf("Failed to get resource limit for container %s: %v", cntID[:12], err)
+		return
+	}
+

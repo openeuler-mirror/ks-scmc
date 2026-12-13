@@ -278,3 +278,31 @@ func (s *ImageServer) receiveImageFile(securitySwitch bool, img *db.ImageInfo, s
 
 func (s *ImageServer) List(ctx context.Context, in *pb.ListRequest) (*pb.ListReply, error) {
 	if in.NodeId <= 0 {
+		images, err := db.ListImages()
+		if err != nil {
+			log.Warnf("Failed to get images list: %v", err)
+			return nil, rpc.ErrInternal
+		}
+
+		var reply pb.ListReply
+		for _, i := range images {
+			if i.ApprovalStatus != db.ApprovalPass {
+				continue
+			}
+			reply.Images = append(reply.Images, &pb.ImageInfo{
+				Name: i.Name + ":" + i.Version,
+				Repo: i.Name,
+				Tag:  i.Version,
+				Size: i.FileSize,
+			})
+		}
+
+		return &reply, nil
+	}
+
+	// 如果指定了 node_id，查询该节点上的实际镜像
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			log.Warnf("Node not found: nodeId=%d", in.NodeId)
+			return nil, rpc.ErrNotFound

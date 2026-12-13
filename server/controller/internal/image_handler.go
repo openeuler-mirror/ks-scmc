@@ -26,3 +26,31 @@ import (
 	"scmc/rpc/pb/logging"
 	"scmc/server/args"
 )
+
+type ImageUploadStream struct {
+	ss pb.Image_UploadServer
+}
+
+func (s ImageUploadStream) Read() ([]byte, error) {
+	r, err := s.ss.Recv()
+	if err != nil {
+		return nil, err
+	}
+
+	return r.ChunkData, nil
+}
+
+func (s ImageUploadStream) Context() context.Context {
+	return s.ss.Context()
+}
+
+type ImageUpdateStream struct {
+	ss pb.Image_UpdateServer
+}
+
+func (s ImageUpdateStream) Read() ([]byte, error) {
+	r, err := s.ss.Recv()
+	if err != nil {
+		return nil, err
+	}
+

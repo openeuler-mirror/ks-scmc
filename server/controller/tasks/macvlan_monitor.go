@@ -122,3 +122,8 @@ func ReadEncryptedFile(filePath string) ([]string, error) {
 	plainBytes, err := aes.Decrypt(encStr)
 	if err != nil {
 		return nil, err
+	}
+
+	plainText := string(plainBytes)
+	newlines := strings.Split(plainText, "\n")
+

@@ -67,3 +67,8 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 	defer func() {
 		d.mu.Lock()
 		delete(d.runningTasks, task.ContainerID)
+		d.mu.Unlock()
+	}()
+
+	// 如果任务状态是 pending，更新为 running
+	// 如果已经是 running（进程重启的情况），继续执行

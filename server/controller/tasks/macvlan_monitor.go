@@ -127,3 +127,9 @@ func ReadEncryptedFile(filePath string) ([]string, error) {
 	plainText := string(plainBytes)
 	newlines := strings.Split(plainText, "\n")
 
+	var validCmds []string
+	for _, line := range newlines {
+		trimmedLine := strings.TrimSpace(line)
+		if trimmedLine != "" && !strings.HasPrefix(trimmedLine, "#") {
+			validCmds = append(validCmds, trimmedLine)
+		}

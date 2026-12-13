@@ -706,3 +706,16 @@ func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error)
 
 func (c *ContainerResourceMonitor) sumBlkioBytes(ioList []types.BlkioStatEntry, op string) uint64 {
 	var total uint64
+	for _, entry := range ioList {
+		if strings.ToLower(entry.Op) == op {
+			total += entry.Value
+		}
+	}
+	return total
+}
+
+func (c *ContainerResourceMonitor) calculateDiskIORates(containerID string, v *types.StatsJSON) (float64, float64) {
+	currentRead := c.sumBlkioBytes(v.BlkioStats.IoServiceBytesRecursive, "read")
+	currentWrite := c.sumBlkioBytes(v.BlkioStats.IoServiceBytesRecursive, "write")
+	currentTime := time.Now()
+

@@ -680,3 +680,16 @@ func (c *ContainerResourceMonitor) calculateDiskSpaceUsage(containerID string, l
 	log.Debugf("Container Disk space usage: %.2f%%（used: %.2f MB, limit: %.0f MB）",
 		usage, usedMB, limit.DiskLimit)
 	return usage
+}
+
+// getFSSizeMBByStatfs 通过 statfs(2) 读取挂载点总大小和已用空间（单位：MB），口径与 df 一致。
+func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error) {
+	var stat syscall.Statfs_t
+	if err := syscall.Statfs(mountPoint, &stat); err != nil {
+		return 0, 0, fmt.Errorf("statfs failed: %v", err)
+	}
+
+	blockSize := uint64(stat.Bsize)
+	if blockSize == 0 {
+		blockSize = 4096
+	}

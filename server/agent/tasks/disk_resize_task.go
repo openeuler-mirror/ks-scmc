@@ -27,3 +27,8 @@ func NewDiskResizeTask() *DiskResizeTask {
 	}
 }
 
+func (d *DiskResizeTask) Interval() time.Duration {
+	return 1 * time.Second // 每 10 秒检查一次
+}
+
+func (d *DiskResizeTask) RunAtInit() bool {

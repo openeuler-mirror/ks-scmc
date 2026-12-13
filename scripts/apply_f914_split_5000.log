@@ -52,3 +52,4 @@
 [10:08:53] [2400/5000] last=be140d21d111 path=server/agent/internal/loop_device.go part=138/139
 [10:09:36] [2450/5000] last=fd70d5725a09 path=server/agent/internal/network_handler.go part=18/31
 [10:10:13] [2500/5000] last=5f0e2d57fe27 path=server/agent/tasks/container_disk_usage_influx.go part=2/47
+[10:10:50] [2550/5000] last=bc6abd6b0d5b path=server/agent/tasks/disk_resize_task.go part=5/26

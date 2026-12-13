@@ -396,3 +396,9 @@ func ReadWriteDouble(t testing.TB, p TProtocol, trans TTransport) {
 	p.Flush()
 	thetype2, thelen2, err := p.ReadListBegin()
 	if err != nil {
+		t.Errorf("%s: %T %T %q Error reading list: %q", "ReadWriteDouble", p, trans, err, DOUBLE_VALUES)
+	}
+	if thetype != thetype2 {
+		t.Errorf("%s: %T %T type %s != type %s", "ReadWriteDouble", p, trans, thetype, thetype2)
+	}
+	if thelen != thelen2 {

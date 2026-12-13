@@ -626,3 +626,31 @@ func FetchIPAndPrefix(filename string) (string, string, error) {
 	config, err := ParseIfcfg(filename)
 	if err != nil {
 		return "", "", err
+	}
+
+	var ipaddr, prefix string
+	var ipFound, prefixFound bool
+
+	if ip, ok := config["IPADDR"]; ok && ip != "" {
+		ipaddr = ip
+		ipFound = true
+	}
+
+	if p, ok := config["PREFIX"]; ok && p != "" {
+		prefix = p
+		prefixFound = true
+	} else if netmask, ok := config["NETMASK"]; ok && netmask != "" {
+		if prefixValue, err := ConvertNetmaskToPrefix(netmask); err == nil {
+			prefix = fmt.Sprintf("%d", prefixValue)
+			prefixFound = true
+		}
+	}
+
+	if ipFound && prefixFound {
+		return strings.TrimSpace(ipaddr), strings.TrimSpace(prefix), nil
+	}
+
+	return "", "", fmt.Errorf("Not found IPADDR and PREFIX")
+}
+
+// 匹配网卡是否在 map 配置里面

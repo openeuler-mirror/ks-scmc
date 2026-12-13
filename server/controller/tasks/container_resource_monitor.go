@@ -899,3 +899,16 @@ func (c *ContainerResourceMonitor) checkAndAlert(usage float64, resourceType str
 func (c *ContainerResourceMonitor) getResourceLimitStr(resourceType string, limit *container.ResourceLimit) string {
 	switch resourceType {
 	case "cpu":
+		return fmt.Sprintf("%.2f 核心", limit.CpuLimit)
+	case "memory":
+		return fmt.Sprintf("%.0f MB", limit.MemoryLimit)
+	case "disk":
+		return fmt.Sprintf("%.0f MB", limit.DiskLimit)
+	case "diskRead":
+		return fmt.Sprintf("%d MB/s", limit.DiskRbw)
+	case "diskWrite":
+		return fmt.Sprintf("%d MB/s", limit.DiskWbw)
+	default:
+		return "无限制"
+	}
+}

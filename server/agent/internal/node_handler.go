@@ -575,3 +575,99 @@ func (s *NodeServer) UpdateNetworkProcessWhiteList(ctx context.Context, in *pb.U
 		// 设置网络进程白名单
 		IsOn := in.SecurityConfig.NprocProtection.IsOn
 		ExeList := mergedPaths
+		if err := kysec.UpdateNprocProtection("localhost", IsOn, ExeList, []string{}); err != nil {
+			log.Warnf("UpdateNprocProtection %v err: %v", "localhost", err)
+		}
+	}
+
+	if err := opensnitch.SaveNodeRule(inRule, "localhost", uuid); err != nil {
+		log.Warnf("SaveRule id=%v err=%v", "localhost", err)
+		// return nil, rpc.ErrNodeNetworkProcProtection
+	}
+
+	cfgs.SecurityConfig.NprocProtection = in.SecurityConfig.NprocProtection
+
+	if err := litedb.UpdateNodeConfig(cfgs); err != nil {
+		log.Errorf("UpdateContainerConfig err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	return &pb.UpdateNetworkProcessWhiteListReply{}, nil
+}
+
+func (s *NodeServer) GetNetworkProcessWhiteList(ctx context.Context, in *pb.GetNetworkProcessWhiteListRequest) (*pb.GetNetworkProcessWhiteListReply, error) {
+	log.Debugf("GetNetworkProcessWhiteList called: node_id=%v  at agetn ", in.NodeId)
+
+	cfgs, err := litedb.GetNodeConfig("localhost")
+	if err != nil {
+		err = s.nodeConfigDataTableCreate("", "")
+		if err != nil {
+			return nil, err
+		}
+		cfgs, err = litedb.GetNodeConfig("localhost")
+		if err != nil {
+			log.Errorf("GetContainerConfig err=%v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+	}
+
+	var reply pb.GetNetworkProcessWhiteListReply
+
+	if cfgs != nil && cfgs.SecurityConfig != nil && cfgs.SecurityConfig.NprocProtection != nil {
+		reply.NprocProtection = &security.ProcProtection{
+			IsOn:    cfgs.SecurityConfig.NprocProtection.IsOn,
+			ExeList: cfgs.SecurityConfig.NprocProtection.ExeList,
+		}
+	} else {
+		reply.NprocProtection = &security.ProcProtection{
+			IsOn:    false,
+			ExeList: []string{},
+		}
+		log.Warnf("GetNetworkProcessWhiteList data not found for node_id=%v", in.NodeId)
+	}
+
+	log.Debugf("GetNetworkProcessWhiteList called: node_id=%v  at agetn reply:%v", in.NodeId, reply)
+
+	return &reply, nil
+}
+
+func (s *NodeServer) GetNodeDefaultNetProWhiteList(ctx context.Context, in *pb.GetNodeDefaultNetProWhiteListRequest) (*pb.GetNodeDefaultNetProWhiteListReply, error) {
+	log.Debugf("GetNodeDefaultNetProWhiteList called: node_id=%v  at agent ", in.NodeId)
+
+	rawPaths := common.GetNetworkProcWhitelist()
+	reply := &pb.GetNodeDefaultNetProWhiteListReply{
+		ProcessNames: make([]string, 0, len(rawPaths)),
+	}
+
+	for _, path := range rawPaths {
+		reply.ProcessNames = append(reply.ProcessNames, path)
+	}
+
+	log.Debugf("GetNodeDefaultNetProWhiteList called: node_id=%v  at agent reply:%v", in.NodeId, reply)
+
+	return reply, nil
+}
+
+func (s *NodeServer) GetNodeProcessWhiteList(ctx context.Context, in *pb.GetProcessWhiteListRequest) (*pb.GetProcessWhiteListReply, error) {
+	log.Debugf("UpdateFileProtect called: node_id=%v  at agent ", in.NodeId)
+
+	cfgs, err := litedb.GetNodeConfig("localhost")
+	if err != nil {
+		err = s.nodeConfigDataTableCreate("", "")
+		if err != nil {
+			return nil, err
+		}
+		cfgs, err = litedb.GetNodeConfig("localhost")
+		if err != nil {
+			log.Errorf("GetContainerConfig err=%v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+	}
+
+	var reply pb.GetProcessWhiteListReply
+
+	if cfgs != nil && cfgs.SecurityConfig != nil && cfgs.SecurityConfig.ProcProtection != nil {
+		reply.ProcProtection = &security.ProcProtection{
+			IsOn:    cfgs.SecurityConfig.ProcProtection.IsOn,
+			ExeList: cfgs.SecurityConfig.ProcProtection.ExeList,
+		}

@@ -538,3 +538,16 @@ func (c *ContainerResourceMonitor) calculateCPUUsage(v *types.StatsJSON, limit *
 func (c *ContainerResourceMonitor) calculateMemoryUsage(v *types.StatsJSON, limit *container.ResourceLimit) float64 {
 	if limit.MemoryLimit <= 0 || v.MemoryStats.Limit == 0 {
 		log.Debugf("Container has no valid Memory limit, skip Memory calculation")
+		return 0.0
+	}
+
+	used := v.MemoryStats.Usage
+	if cache, ok := v.MemoryStats.Stats["cache"]; ok {
+		used -= cache
+	}
+	limitBytes := limit.MemoryLimit * 1024 * 1024
+	usage := (float64(used) / limitBytes) * 100.0
+	log.Debugf("Container Memory usage: %.2f%%（used: %.0f MB, limit: %.0f MB）",
+		usage, float64(used)/(1024*1024), limit.MemoryLimit)
+	return usage
+}

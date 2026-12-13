@@ -216,3 +216,17 @@ func (c *ContainerEventMonitor) handleContainerStartEvent(event events.Message, 
 						log.Warnf("ContainerWarnEvent error: %v", err)
 					}
 				}()
+			} else {
+				log.Warnf("Failed to get agent conn for VIP %s:%v", vip, err)
+			}
+		} else {
+			log.Warnf("Failed to forward warn log: VIP address is empty!")
+		}
+	}
+}
+
+func (c *ContainerEventMonitor) Run() {
+	log.Debugf("ContainerEventMonitor Run start ")
+
+	// 获取 Docker 客户端
+	if c.cli == nil {

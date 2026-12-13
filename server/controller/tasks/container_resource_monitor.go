@@ -435,3 +435,16 @@ func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *
 
 	return netRates
 }
+
+// 获取网卡的限速信息
+func (c *ContainerResourceMonitor) getContainerResourceLimitNic(containerID string) (ContainerNetLimitMap, error) {
+	netLimitMap := make(ContainerNetLimitMap)
+
+	netLimitList, err := litedb.ListNetworkLimit(containerID)
+	if err != nil {
+		log.Warnf("Get network limits for container %s err: %v", containerID[:12], err)
+		return netLimitMap, nil
+	}
+
+	if len(netLimitList) == 0 {
+		log.Debugf("Container %s has no network limit config", containerID[:12])

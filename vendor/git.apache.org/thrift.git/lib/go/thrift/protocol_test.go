@@ -390,3 +390,9 @@ func ReadWriteDouble(t testing.TB, p TProtocol, trans TTransport) {
 	thelen := len(DOUBLE_VALUES)
 	p.WriteListBegin(thetype, thelen)
 	for _, v := range DOUBLE_VALUES {
+		p.WriteDouble(v)
+	}
+	p.WriteListEnd()
+	p.Flush()
+	thetype2, thelen2, err := p.ReadListBegin()
+	if err != nil {

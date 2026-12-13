@@ -460,3 +460,8 @@ func ReadWriteString(t testing.TB, p TProtocol, trans TTransport) {
 }
 
 func ReadWriteBinary(t testing.TB, p TProtocol, trans TTransport) {
+	v := protocol_bdata
+	p.WriteBinary(v)
+	p.Flush()
+	value, err := p.ReadBinary()
+	if err != nil {

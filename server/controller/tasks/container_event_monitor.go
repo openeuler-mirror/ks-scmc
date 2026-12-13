@@ -189,3 +189,16 @@ func (c *ContainerEventMonitor) handleContainerStartEvent(event events.Message, 
 				EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
 				ContainerName: fmt.Sprintf("容器 %s", containerName),
 				Detail:        detail,
+			},
+		})
+	} else {
+		req := pb.WarnLog{
+			NodeId:        node.ID,
+			NodeInfo:      fmt.Sprintf("%s (%s)", node.Name, node.Address),
+			EventType:     int64(logging.EVENT_TYPE_START_CONTAINER),
+			EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
+			ContainerName: fmt.Sprintf("容器 %s", containerName),
+			Detail:        detail,
+		}
+
+		// 获取 VIP 地址

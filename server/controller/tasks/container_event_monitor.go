@@ -134,3 +134,17 @@ func (c *ContainerEventMonitor) handleContainerDieEvent(event events.Message, no
 }
 
 /*
+func (c *ContainerEventMonitor) handleContainerRestartEvent(event events.Message, node *db.NodeInfo) {
+	log.Debugf("Container %s restarted on node %s (%s)", event.Actor.ID, node.Name, node.Address)
+
+	// 创建告警日志
+	warnlog.Create([]*db.WarnLog{
+		{
+			NodeId:        node.ID,
+			NodeInfo:      fmt.Sprintf("%s (%s)", node.Name, node.Address),
+			EventType:     int64(logging.EVENT_TYPE_RESTART_CONTAINER),
+			EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
+			ContainerName: fmt.Sprintf("Container %.12s ", event.Actor.ID),
+			Detail:        fmt.Sprintf("Container %s was restarted", event.Actor.ID),
+		},
+	})

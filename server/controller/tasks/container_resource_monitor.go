@@ -140,3 +140,15 @@ func (c *ContainerResourceMonitor) Run() {
 			log.Errorf("Failed to create Docker client: %v", err)
 			return
 		}
+		c.cli = cli
+	}
+
+	nodes, err := db.ListNodes()
+	if err != nil {
+		log.Errorf("Failed to list nodes: %v", err)
+		return
+	}
+
+	localIPMap, err := getLocalIPs()
+	if err != nil {
+		log.Errorf("Failed to get local IPs: %v", err)

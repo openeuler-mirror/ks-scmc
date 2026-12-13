@@ -1053,3 +1053,9 @@ func sm2P256ToBig(X *sm2P256FieldElement) *big.Int {
 		r.Add(r, tm)
 	}
 	r.Mul(r, sm2P256.RInverse)
+	r.Mod(r, sm2P256.P)
+	return r
+}
+func WNafReversed(wnaf []int8) []int8 {
+	wnafRev := make([]int8, len(wnaf), len(wnaf))
+	for i, v := range wnaf {

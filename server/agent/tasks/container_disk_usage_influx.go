@@ -159,3 +159,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 
 func (t *ContainerDiskUsageInfluxTask) getInfluxClient() (client.Client, error) {
 	t.influxMutex.Lock()
+	defer t.influxMutex.Unlock()
+
+	if t.influxClient != nil {
+		return t.influxClient, nil
+	}
+	password, err := common.Config.InfluxDB.DecryptPassword()

@@ -144,3 +144,9 @@ func create_macvlan(macvlan, parent string) {
 	if err != nil {
 		log.Warnf("Decrypt file: %s err: %v", fileName, err)
 		return
+	}
+
+	for _, cmd := range cmds {
+		runCmd := exec.Command("sh", "-c", cmd)
+		if err := runCmd.Run(); err != nil {
+			log.Warnf("Failed to run cmd: %s: %v", cmd, err)

@@ -649,3 +649,166 @@ func (s *ContainerServer) CreateTemplate(ctx context.Context, in *pb.CreateTempl
 		if err == db.ErrDuplicateKey {
 			return nil, rpc.ErrAlreadyExists
 		}
+		log.Warnf("db.CreateTemplate err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	return &pb.CreateTemplateReply{
+		Id: id,
+	}, nil
+}
+
+func (s *ContainerServer) UpdateTemplate(ctx context.Context, in *pb.UpdateTemplateRequest) (*pb.UpdateTemplateReply, error) {
+	if in.Data == nil || in.Data.Conf == nil || in.Data.NodeId <= 0 || in.Data.Id <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	} else if !args.ContainerName.Check(in.Data.Conf.Name) {
+		return nil, status.Errorf(codes.InvalidArgument, "模板名参数错误")
+	} else if !args.ContainerDesc.Check(in.Data.Conf.Desc) {
+		return nil, status.Errorf(codes.InvalidArgument, "模板描述参数错误")
+	}
+	if in.Data.Conf.ResourceLimit != nil {
+		r := in.Data.Conf.ResourceLimit
+		if !args.Float64Resource.Check(r.CpuLimit, r.DiskLimit, r.MemoryLimit, r.MemorySoftLimit) ||
+			!args.Int64Resource.Check(r.CpuPrio) {
+			return nil, rpc.ErrContainerResourceArgs
+		}
+	}
+
+	data, err := db.FindTemplate(in.Data.Id)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	data.Name = in.Data.Conf.Name
+	data.ConfigJSON = in.Data.Conf
+	data.NodeId = in.Data.NodeId
+	if err := db.UpdateTemplate(ctx, data); err != nil {
+		log.Infof("db.UpdateTemplate err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.UpdateTemplateReply{}, nil
+}
+
+func (s *ContainerServer) RemoveTemplate(ctx context.Context, in *pb.RemoveTemplateRequest) (*pb.RemoveTemplateReply, error) {
+	var reply pb.RemoveTemplateReply
+	if ids := in.GetIds(); ids != nil {
+		err := db.RemoveTemplate(ctx, in.Ids)
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		return nil, errors.New("request is null")
+	}
+
+	return &reply, nil
+}
+
+func (*ContainerServer) InspectTemplate(ctx context.Context, in *pb.InspectTemplateRequest) (*pb.InspectTemplateReply, error) {
+	if in.Id <= 0 {
+		log.Infof("InspectTemplate invalid id=%v", in.Id)
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	data, err := db.FindTemplate(in.Id)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		log.Infof("db.FindTemplate err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	return &pb.InspectTemplateReply{
+		Data: &pb.ContainerTemplate{
+			Id:     data.Id,
+			Conf:   data.ConfigJSON,
+			NodeId: data.NodeId,
+		},
+	}, nil
+}
+
+func (*ContainerServer) CreateBackup(ctx context.Context, in *pb.CreateBackupRequest) (*pb.CreateBackupReply, error) {
+	if in.NodeId <= 0 || in.ContainerId == "" {
+		log.Infof("CreateBackup invalid input: %+v", in)
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	return pb.NewContainerClient(conn).CreateBackup(ctx, in)
+}
+
+func (*ContainerServer) UpdateBackup(ctx context.Context, in *pb.UpdateBackupRequest) (*pb.UpdateBackupReply, error) {
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	return pb.NewContainerClient(conn).UpdateBackup(ctx, in)
+}
+
+func (*ContainerServer) RemoveBackup(ctx context.Context, in *pb.RemoveBackupRequest) (*pb.RemoveBackupReply, error) {
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	return pb.NewContainerClient(conn).RemoveBackup(ctx, in)
+}
+
+func (*ContainerServer) ResumeBackup(ctx context.Context, in *pb.ResumeBackupRequest) (*pb.ResumeBackupReply, error) {
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	return pb.NewContainerClient(conn).ResumeBackup(ctx, in)
+}
+
+func (*ContainerServer) ListBackup(ctx context.Context, in *pb.ListBackupRequest) (*pb.ListBackupReply, error) {
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}

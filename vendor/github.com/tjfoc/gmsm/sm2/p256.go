@@ -84,3 +84,9 @@ func P256Sm2() elliptic.Curve {
 	initonce.Do(initP256Sm2)
 	return sm2P256
 }
+
+func (curve sm2P256Curve) Params() *elliptic.CurveParams {
+	return sm2P256.CurveParams
+}
+
+// y^2 = x^3 + ax + b

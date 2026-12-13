@@ -1213,3 +1213,125 @@ func (h *KsScmcHandler) AddContainerReqIpPort(nodeName string, containerName str
 	if err != nil {
 		logrus.Error(err)
 		return 4, nil
+	}
+	securityCfg := inspect.Configs.SecurityConfig
+	if securityCfg == nil {
+		securityCfg = &containerPB.SecurityConfig{
+			NetworkRule: &securityPB.NetworkRuleList{},
+		}
+	}
+	securityCfg.NetworkRule.IsOn = true
+	isExist := false
+	isContainProtocol := false
+	for _, rule := range securityCfg.NetworkRule.Rules {
+		if rule.Addr == ipAddr && rule.Port == uint32(port) {
+			isExist = true
+			for _, prot := range rule.Protocols {
+				if prot == netProto {
+					isContainProtocol = true
+				}
+			}
+			if !isContainProtocol {
+				rule.Protocols = append(rule.Protocols, netProto)
+			}
+		}
+	}
+	if !isExist {
+		securityCfg.NetworkRule.Rules = append(securityCfg.NetworkRule.Rules, &securityPB.NetworkRule{
+			Protocols: []string{netProto},
+			Addr:      ipAddr,
+			Port:      uint32(port),
+		})
+	}
+
+	updateReq := containerPB.UpdateRequest{
+		NodeId:         nodeInfo.ID,
+		ContainerId:    containerId,
+		ResourceLimit:  inspect.Configs.ResourceLimit,
+		RestartPolicy:  inspect.Configs.RestartPolicy,
+		Networks:       inspect.Configs.Networks,
+		SecurityConfig: securityCfg,
+		Mounts:         inspect.Configs.Mounts,
+		Envs:           inspect.Configs.Envs,
+		Cmd:            inspect.Configs.Cmd,
+	}
+	_, err = containerServer.Update(ctx_, &updateReq)
+	if err != nil {
+		logrus.Error(err)
+		return 5, nil
+	}
+	return 0, nil
+}
+
+func (h *KsScmcHandler) AddContainerEnv(nodeNameorip string, containerName string, envName string, envValue string) (r string, err error) {
+	retCode, err := h.addContainerEnvInternal(nodeNameorip, containerName, envName, envValue)
+	if err != nil {
+		logrus.Error(err)
+		return fmt.Sprintf("{\"status\": %d, \"message\": %s}", retCode, "failed"), nil
+	}
+	return fmt.Sprintf("{\"status\": %d, \"message\": %s}", retCode, "success"), nil
+}
+
+func (h *KsScmcHandler) addContainerEnvInternal(nodeNameorip string, containerName string, envName string, envValue string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+	/*
+		envs := map[string]string{
+			envName: envValue,
+		}
+	*/
+	newEnv := &containerPB.EnvVar{
+		Key:   envName,
+		Value: envValue,
+	}
+
+	containerServer := internal.ContainerServer{}
+	inspectReq := containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+	inspect, err := containerServer.Inspect(ctx_, &inspectReq)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	oldEnvs := inspect.Configs.Envs
+	if oldEnvs == nil {
+		// oldEnvs = map[string]string{}
+		oldEnvs = make([]*containerPB.EnvVar, 0)
+	}
+
+	var hasSameKey bool
+	for i, env := range oldEnvs {
+		if env == nil {
+			continue
+		}
+		if env.Key == envName {
+			oldEnvs[i].Value = envValue
+			hasSameKey = true
+			break
+		}
+	}
+	if !hasSameKey {
+		oldEnvs = append(oldEnvs, newEnv)
+	}
+	/*
+		for k, v := range envs {

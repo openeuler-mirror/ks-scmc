@@ -20,3 +20,9 @@ type MacvlanMonitor struct{}
 func (c *MacvlanMonitor) Interval() time.Duration {
 	return 3 * time.Second
 }
+
+func (c *MacvlanMonitor) RunAtInit() bool {
+	return true
+}
+
+func getMacvlanFiles(dirPath string) ([]string, error) {

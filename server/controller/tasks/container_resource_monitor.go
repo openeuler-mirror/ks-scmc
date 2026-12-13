@@ -590,3 +590,16 @@ func (c *ContainerResourceMonitor) extraDiskBlkioRates(cntID, san string, v *typ
 	return readRate, writeRate
 }
 
+// checkExtraDiskResources 额外数据盘：空间占用率（对配置 size_mb）、读写速率（对每盘 disk_rbw/disk_wbw）超阈值告警
+func (c *ContainerResourceMonitor) checkExtraDiskResources(cntID string, v *types.StatsJSON, container types.Container, node *db.NodeInfo, thresholdPercent float64) {
+	outCfg, err := litedb.GetContainerOutConfig(cntID)
+	if err != nil || outCfg == nil || len(outCfg.Config.Disks) == 0 {
+		return
+	}
+	cc, err := litedb.GetContainerConfig(cntID)
+	if err != nil || cc == nil || strings.TrimSpace(cc.UUID) == "" {
+		log.Debugf("Container %s: extra disk monitor skip, no uuid", cntID[:12])
+		return
+	}
+	uuid := strings.TrimSpace(cc.UUID)
+

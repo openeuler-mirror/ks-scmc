@@ -632,3 +632,9 @@ func sm2P256Sub(c, a, b *sm2P256FieldElement) {
 		carry = c[i] >> 29
 		c[i] &= bottom29Bits
 		i++
+		if i == 9 {
+			break
+		}
+		c[i] = a[i] - b[i]
+		c[i] += sm2P256Zero31[i]
+		c[i] += carry

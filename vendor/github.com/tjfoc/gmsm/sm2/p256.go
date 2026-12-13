@@ -811,3 +811,9 @@ func sm2P256ReduceCarry(a *sm2P256FieldElement, carry uint32) {
 	a[0] += sm2P256Carry[carry*9+0]
 	a[2] += sm2P256Carry[carry*9+2]
 	a[3] += sm2P256Carry[carry*9+3]
+	a[7] += sm2P256Carry[carry*9+7]
+}
+
+
+func sm2P256ReduceDegree(a *sm2P256FieldElement, b *sm2P256LargeFieldElement) {
+	var tmp [18]uint32

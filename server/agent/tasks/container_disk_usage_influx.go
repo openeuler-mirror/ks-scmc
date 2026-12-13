@@ -148,3 +148,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 	}
 
 	influxCli, err := t.getInfluxClient()
+	if err != nil {
+		log.Warnf("ContainerDiskUsageInfluxTask getInfluxClient: %v", err)
+		return
+	}
+	if err := influxCli.Write(points); err != nil {
+		log.Warnf("ContainerDiskUsageInfluxTask influx write: %v", err)

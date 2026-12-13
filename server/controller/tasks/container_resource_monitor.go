@@ -500,3 +500,16 @@ func (c *ContainerResourceMonitor) getContainerResourceLimit(containerID string)
 				log.Debugf("Container %s Disk space limit: %.0f MB  (from StorageOpt)", containerID[:12], sizeMB)
 			}
 		}
+	}
+
+	cntLimit, err := litedb.GetContainerOutConfig(containerID)
+	if err == nil && cntLimit != nil {
+		limit.DiskRbw = cntLimit.Config.DiskRbw
+		limit.DiskWbw = cntLimit.Config.DiskWbw
+		log.Debugf("Container %s Disk IO limit: read=%.0f MB/s, write=%.0f MB/s",
+			containerID[:12], float64(limit.DiskRbw), float64(limit.DiskWbw))
+		if cntLimit.Config.DiskLimit > 0 {
+			limit.DiskLimit = cntLimit.Config.DiskLimit
+			log.Debugf("Container %s Disk space limit: %.0f MB (from outConfig)", containerID[:12], limit.DiskLimit)
+		}
+	}

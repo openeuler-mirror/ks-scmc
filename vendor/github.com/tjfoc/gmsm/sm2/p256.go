@@ -148,3 +148,9 @@ func (curve sm2P256Curve) ScalarMult(x1, y1 *big.Int, k []byte) (*big.Int, *big.
 	scalarReversed := WNafReversed(scalar)
 	sm2P256ScalarMult(&X, &Y, &Z, &X1, &Y1, scalarReversed)
 	return sm2P256ToAffine(&X, &Y, &Z)
+}
+
+func (curve sm2P256Curve) ScalarBaseMult(k []byte) (*big.Int, *big.Int) {
+	var scalarReversed [32]byte
+	var X, Y, Z sm2P256FieldElement
+

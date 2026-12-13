@@ -1105,3 +1105,9 @@ func sm2GenrateWNaf(b []byte) []int8 {
 		copy(t, wnaf[0:length+1])
 		wnaf = t
 	}
+	return wnaf
+}
+func boolToUint(b bool) uint {
+	if b {
+		return 1
+	}

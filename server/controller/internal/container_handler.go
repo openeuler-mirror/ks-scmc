@@ -323,3 +323,166 @@ func (s *ContainerServer) Stop(ctx context.Context, in *pb.StopRequest) (*pb.Sto
 	return &reply, nil
 }
 
+func (s *ContainerServer) Restart(ctx context.Context, in *pb.RestartRequest) (*pb.RestartReply, error) {
+	if len(in.Ids) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	var reply pb.RestartReply
+	for _, c := range in.Ids {
+		containerIDs := uniqueString(c.ContainerIds)
+		if c.NodeId <= 0 || len(containerIDs) <= 0 {
+			log.Warnf("restart container ErrInvalidArgument")
+			continue
+		}
+
+		n, err := db.QueryNodeByID(c.NodeId)
+		if err != nil {
+			if err == db.ErrRecordNotFound {
+				log.Warnf("restart container ErrRecordNotFound")
+				continue
+			}
+			log.Warnf("restart container ErrInternal")
+			continue
+		}
+
+		conn, err := getAgentConn(n.Address)
+		if err != nil {
+			log.Warnf("restart container ErrInternal")
+			continue
+		}
+
+		cli := pb.NewContainerClient(conn)
+		ctx_, cancel := context.WithTimeout(context.Background(), time.Second*10)
+		defer cancel()
+
+		request := pb.RestartRequest{
+			Ids: []*pb.ContainerIdList{
+				{
+					ContainerIds: containerIDs,
+				},
+			},
+		}
+
+		subReply, err := cli.Restart(ctx_, &request)
+		if err != nil {
+			log.Warnf("restart container ErrInternal: %v", err)
+			continue
+		}
+
+		for i := range subReply.FailInfos {
+			subReply.FailInfos[i].NodeInfo = n.Address
+		}
+		reply.FailInfos = append(reply.FailInfos, subReply.FailInfos...)
+		reply.OkIds = append(reply.OkIds, subReply.OkIds...)
+	}
+
+	// 操作对象只有一个出错时确保返回错误码
+	if len(in.Ids) == 1 && len(reply.OkIds) == 0 {
+		if len(reply.FailInfos) == 0 {
+			return nil, rpc.ErrInternal
+		}
+
+		return nil, status.Errorf(codes.Internal, reply.FailInfos[0].FailReason)
+	}
+
+	return &reply, nil
+}
+
+func (s *ContainerServer) Remove(ctx context.Context, in *pb.RemoveRequest) (*pb.RemoveReply, error) {
+	if len(in.Ids) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	var reply pb.RemoveReply
+	for _, c := range in.Ids {
+		containerIDs := uniqueString(c.ContainerIds)
+		if c.NodeId <= 0 || len(containerIDs) <= 0 {
+			log.Warnf("remove container ErrInvalidArgument")
+			continue
+		}
+
+		n, err := db.QueryNodeByID(c.NodeId)
+		if err != nil {
+			if err == db.ErrRecordNotFound {
+				log.Warnf("remove container ErrRecordNotFound")
+				continue
+			}
+			log.Warnf("remove container ErrInternal")
+			continue
+		}
+
+		conn, err := getAgentConn(n.Address)
+		if err != nil {
+			log.Warnf("remove container ErrInternal")
+			continue
+		}
+
+		cli := pb.NewContainerClient(conn)
+		ctx_, cancel := context.WithTimeout(context.Background(), time.Second*10)
+		defer cancel()
+
+		request := pb.RemoveRequest{
+			Ids: []*pb.ContainerIdList{
+				{
+					ContainerIds: containerIDs,
+				},
+			},
+		}
+
+		subReply, err := cli.Remove(ctx_, &request)
+		if err != nil {
+			log.Warnf("remove container ErrInternal: %v", err)
+			continue
+		}
+
+		if len(subReply.OkIds) > 0 {
+			_ = db.MarkRuntimeAuditContainersDeleted(c.NodeId, subReply.OkIds)
+		}
+
+		for i := range subReply.FailInfos {
+			subReply.FailInfos[i].NodeInfo = n.Address
+		}
+		reply.FailInfos = append(reply.FailInfos, subReply.FailInfos...)
+		reply.OkIds = append(reply.OkIds, subReply.OkIds...)
+	}
+
+	// 操作对象只有一个出错时确保返回错误码
+	if len(in.Ids) == 1 && len(reply.OkIds) == 0 {
+		if len(reply.FailInfos) == 0 {
+			return nil, rpc.ErrInternal
+		}
+
+		return nil, status.Errorf(codes.Internal, reply.FailInfos[0].FailReason)
+	}
+
+	return &reply, nil
+}
+
+func (s *ContainerServer) Inspect(ctx context.Context, in *pb.InspectRequest) (*pb.InspectReply, error) {
+	if in.NodeId <= 0 || in.ContainerId == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	return pb.NewContainerClient(conn).Inspect(ctx, in)
+}
+
+func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb.UpdateReply, error) {
+	if in.NodeId <= 0 || in.ContainerId == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+	if in.ResourceLimit != nil {
+		r := in.ResourceLimit

@@ -138,3 +138,31 @@ func (s *ImageServer) uploadCheckMetadata(md *pb.UploadInfo) error {
 
 func (s *ImageServer) updateCheckMetadata(md *pb.UploadInfo) error {
 	if md == nil {
+		return rpc.ErrInvalidArgument
+	} else if !args.ImageDesc.Check(md.Description) {
+		return status.Errorf(codes.InvalidArgument, "镜像描述参数错误")
+	}
+
+	if md.Size > 0 && md.Size > imageMaxSize() {
+		return rpc.ErrImageSize(float64(imageMaxSize()))
+	}
+
+	return nil
+}
+
+func isLocalIP(targetIP string) bool {
+	targetIP = strings.ToLower(targetIP)
+	localIPs, err := common.GetAllIPs()
+	if err != nil {
+		return false
+	}
+	for _, ip := range localIPs {
+		if strings.ToLower(ip) == targetIP {
+			return true
+		}
+	}
+	return false
+}
+
+func (s *ImageServer) insertAlarmLog(detail string) {
+	var r []*db.WarnLog

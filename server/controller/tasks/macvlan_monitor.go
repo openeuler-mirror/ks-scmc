@@ -88,3 +88,9 @@ func parseMacvlanFilename(fileName string) (MacvlanParts, error) {
 }
 
 // 检查物理网卡是否存在
+func IsPhysicalNicExists(nicName string) bool {
+	sysPath := filepath.Join("/sys/class/net", nicName, "device")
+	_, err := os.Stat(sysPath)
+	if err != nil {
+		return false
+	}

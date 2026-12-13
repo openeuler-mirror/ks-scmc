@@ -61,3 +61,9 @@ func (t *CadvisorNetAllInflux) Run() {
 	}
 }
 
+func (t *CadvisorNetAllInflux) runCollectAndWriteAsync() {
+	defer func() { <-t.collectSem }()
+
+	samples, err := t.collectContainerNetworkSamples()
+	if err != nil {
+		log.Warnf("Cadvisor network collect failed: %v", err)

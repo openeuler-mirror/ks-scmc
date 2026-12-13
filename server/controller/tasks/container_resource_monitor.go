@@ -924,3 +924,16 @@ func (c *ContainerResourceMonitor) getThresholdStr(resourceType string, limitVal
 		return fmt.Sprintf("%.2f MB", threshold)
 	case "disk":
 		return fmt.Sprintf("%.2f MB", threshold)
+	case "diskRead", "diskWrite":
+		return fmt.Sprintf("%.2f MB/s", threshold)
+	default:
+		return "未知"
+	}
+}
+// */
+
+/*
+func (c *ContainerResourceMonitor) fromCPUShares(cpuShares int64) int64 {
+	if cpuShares <= 1280 {
+		return 1
+	} else if cpuShares <= 1536 {

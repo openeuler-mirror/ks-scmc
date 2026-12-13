@@ -198,3 +198,9 @@ func normalizeContainerName(info *v1.ContainerInfo) string {
 	}
 	if len(info.Aliases) == 0 {
 		return ""
+	}
+	return strings.TrimSpace(info.Aliases[0])
+}
+
+func sumAllNetworkInterfaces(stats *v1.ContainerStats) (uint64, uint64) {
+	if stats == nil {

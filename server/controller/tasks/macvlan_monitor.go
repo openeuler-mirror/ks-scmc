@@ -37,3 +37,9 @@ func getMacvlanFiles(dirPath string) ([]string, error) {
 
 	if !dirInfo.IsDir() {
 		return nil, fmt.Errorf("%s not DIR!", dirPath)
+	}
+
+	entries, err := ioutil.ReadDir(dirPath)
+	if err != nil {
+		return nil, err
+	}

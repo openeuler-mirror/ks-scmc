@@ -419,3 +419,9 @@ func ReadWriteDouble(t testing.TB, p TProtocol, trans TTransport) {
 	}
 	err = p.ReadListEnd()
 	if err != nil {
+		t.Errorf("%s: %T %T Unable to read list end: %q", "ReadWriteDouble", p, trans, err)
+	}
+}
+
+func ReadWriteString(t testing.TB, p TProtocol, trans TTransport) {
+	thetype := TType(STRING)

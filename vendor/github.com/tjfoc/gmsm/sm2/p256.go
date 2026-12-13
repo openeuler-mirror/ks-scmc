@@ -142,3 +142,9 @@ func (curve sm2P256Curve) Double(x1, y1 *big.Int) (*big.Int, *big.Int) {
 
 func (curve sm2P256Curve) ScalarMult(x1, y1 *big.Int, k []byte) (*big.Int, *big.Int) {
 	var X, Y, Z, X1, Y1 sm2P256FieldElement
+	sm2P256FromBig(&X1, x1)
+	sm2P256FromBig(&Y1, y1)
+	scalar := sm2GenrateWNaf(k)
+	scalarReversed := WNafReversed(scalar)
+	sm2P256ScalarMult(&X, &Y, &Z, &X1, &Y1, scalarReversed)
+	return sm2P256ToAffine(&X, &Y, &Z)

@@ -49,3 +49,9 @@ func (t *CadvisorNetAllInflux) RunAtInit() bool {
 }
 
 func (t *CadvisorNetAllInflux) Run() {
+	t.collectSemOnce.Do(func() {
+		t.collectSem = make(chan struct{}, 1)
+	})
+
+	select {
+	case t.collectSem <- struct{}{}:

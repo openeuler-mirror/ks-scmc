@@ -540,3 +540,32 @@ func getAllifcfgFile() ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
+	return links, nil
+}
+
+// 读取网卡的配置文件
+func ParseIfcfg(fileName string) (map[string]string, error) {
+	config := make(map[string]string)
+	file, err := os.Open(fileName)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" {
+			continue
+		}
+		if strings.HasPrefix(line, "#") {
+			continue
+		}
+		hashIndex := strings.Index(line, "#")
+		if hashIndex != -1 {
+			line := line[:hashIndex]
+			line = strings.TrimSpace(line)
+			if line == "" {
+				continue
+			}
+		}

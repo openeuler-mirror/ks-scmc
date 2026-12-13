@@ -1065,3 +1065,8 @@ func WNafReversed(wnaf []int8) []int8 {
 }
 func sm2GenrateWNaf(b []byte) []int8 {
 	n:= new(big.Int).SetBytes(b)
+	var k *big.Int
+	if n.Cmp(sm2P256.N) >= 0 {
+		n.Mod(n, sm2P256.N)
+		k = n
+	} else {

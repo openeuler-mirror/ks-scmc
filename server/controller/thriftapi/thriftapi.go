@@ -241,3 +241,125 @@ func (h *KsScmcHandler) stopContainerInternal(nodeNameorip string, containerName
 	}
 
 	cli := containerPB.NewContainerClient(conn)
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	// 停止容器
+	request := containerPB.StopRequest{
+		Ids: []*containerPB.ContainerIdList{
+			{
+				ContainerIds: []string{containerId},
+			},
+		},
+	}
+
+	_, err = cli.Stop(ctx_, &request)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) UninstallContainer(nodeName string, name string) (string, error) {
+	code, _ := h.uninstallContainerInternal(nodeName, name)
+	return Response2String(code), nil
+}
+
+func (h *KsScmcHandler) uninstallContainerInternal(nodeNameorip string, containerName string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	// 停止容器
+	stopRequest := &containerPB.StopRequest{
+		Ids: []*containerPB.ContainerIdList{
+			{
+				ContainerIds: []string{containerId},
+			},
+		},
+	}
+
+	_, err = cli.Stop(ctx_, stopRequest)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	removeRequest := &containerPB.RemoveRequest{
+		Ids: []*containerPB.ContainerIdList{
+			{
+				ContainerIds: []string{containerId},
+			},
+		},
+	}
+
+	_, err = cli.Remove(ctx_, removeRequest)
+	if err != nil {
+		logrus.Error(err)
+		return 5, nil
+	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) GetContainerStatus(nodeNameorip string, containerName string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+	r, err := cli.List(ctx_, &containerPB.ListRequest{})
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	var containerInfo *containerPB.ContainerInfo
+	for i := range r.Containers {
+		if r.Containers[i].Info.Name == containerName {
+			containerInfo = r.Containers[i].Info
+		}
+	}
+
+	if containerInfo == nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	if containerInfo.State != "running" {
+		logrus.Error(err)
+		return 5, nil
+	}

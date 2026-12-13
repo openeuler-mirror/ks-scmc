@@ -204,3 +204,38 @@ func (s *UserServer) Signup(ctx context.Context, in *pb.SignupRequest) (*pb.Sign
 	var newUserInfo *db.UserInfo = &db.UserInfo{
 		Username:   in.Username,
 		RealName:   in.Username,
+		PasswordEn: passwordEn,
+	}
+	if err := db.CreateUser(ctx, newUserInfo); err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	// retrive user info
+
+	// finish
+	return &pb.SignupReply{}, nil
+}
+
+func isLegalUserPasswd(username, passwd string) error {
+	if len(passwd) < 8 {
+		return status.Error(codes.InvalidArgument, "密码长度不足")
+	} else if username == passwd {
+		return status.Error(codes.InvalidArgument, "密码不能与用户名相同")
+	}
+
+	var hasLower, hasUpper, hasNumber, hasSpecial uint8
+
+	for i := 0; i < len(passwd); i++ {
+		c := rune(passwd[i])
+		if unicode.IsLower(c) {
+			hasLower = 1
+		} else if unicode.IsUpper(c) {
+			hasUpper = 1
+		} else if unicode.IsNumber(c) {
+			hasNumber = 1
+		} else if unicode.IsPunct(c) || unicode.IsSymbol(c) || c == rune(' ') {
+			hasSpecial = 1
+		} else {
+			return status.Errorf(codes.InvalidArgument, "不支持的字符%#U", c)
+		}
+	}

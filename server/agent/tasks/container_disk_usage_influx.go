@@ -27,3 +27,9 @@ const (
 // Interval is aligned with cAdvisor housekeeping (20s).
 type ContainerDiskUsageInfluxTask struct {
 	influxMutex  sync.Mutex
+	influxClient client.Client
+
+	collectSem     chan struct{}
+	collectSemOnce sync.Once
+}
+

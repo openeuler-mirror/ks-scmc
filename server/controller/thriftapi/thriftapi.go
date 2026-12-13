@@ -1092,3 +1092,124 @@ func (h *KsScmcHandler) GetContainerNetRules(nodeName string, containerName stri
 	conn, err := internal.GetAgentConn(nodeInfo.Address)
 	if err != nil {
 		logrus.Error(err)
+		return response, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	containerServer := internal.ContainerServer{}
+	inspectReq := containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+
+	inspect, err := containerServer.Inspect(ctx_, &inspectReq)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	for _, rule := range inspect.Configs.SecurityConfig.NetworkRule.Rules {
+		response.ContainerNetRules = append(response.ContainerNetRules, &ksscmc.ContainerNetRule{
+			Protocol: strings.Join(rule.Protocols, " "),
+			IP:       rule.Addr,
+			Port:     int32(rule.Port),
+		})
+	}
+
+	response.RetCode = 0
+	return response, nil
+}
+
+func (h *KsScmcHandler) AddContainerIpPort(nodeNameorip string, containerName string, ipAddr string, port int32, net_proto string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	containerServer := internal.ContainerServer{}
+	inspectReq := containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+
+	inspect, err := containerServer.Inspect(ctx_, &inspectReq)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+	updateReq := containerPB.UpdateRequest{
+		NodeId:         nodeInfo.ID,
+		ContainerId:    containerId,
+		ResourceLimit:  inspect.Configs.ResourceLimit,
+		RestartPolicy:  inspect.Configs.RestartPolicy,
+		Networks:       inspect.Configs.Networks,
+		SecurityConfig: inspect.Configs.SecurityConfig,
+		Mounts:         inspect.Configs.Mounts,
+		Envs:           inspect.Configs.Envs,
+		Cmd:            inspect.Configs.Cmd,
+	}
+	networkSettings := inspect.Configs.Networks
+	networkSettings[0].IpAddress = ipAddr
+	updateReq.Networks = append(updateReq.Networks, networkSettings...)
+	_, err = cli.Update(ctx_, &updateReq)
+	if err != nil {
+		logrus.Error(err)
+		return 5, nil
+	}
+	return 0, nil
+}
+
+func (h *KsScmcHandler) AddContainerReqIpPort(nodeName string, containerName string, ipAddr string, port int32, netProto string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeName)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+	containerServer := internal.ContainerServer{}
+	inspectReq := containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+	inspect, err := containerServer.Inspect(ctx_, &inspectReq)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil

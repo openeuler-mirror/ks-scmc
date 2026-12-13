@@ -1047,3 +1047,9 @@ func sm2P256ToBig(X *sm2P256FieldElement) *big.Int {
 		if (i & 1) == 0 {
 			r.Lsh(r, 29)
 		} else {
+			r.Lsh(r, 28)
+		}
+		tm.SetInt64(int64(X[i]))
+		r.Add(r, tm)
+	}
+	r.Mul(r, sm2P256.RInverse)

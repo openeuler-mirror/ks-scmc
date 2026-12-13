@@ -32,3 +32,38 @@ func generatePassword(input string) (string, error) {
 		log.Warnf("bcrypt.GenerateFromPassword err=%v", err)
 		return "", err
 	}
+	return string(raw), nil
+}
+
+type UserServer struct {
+	pb.UnimplementedUserServer
+}
+
+// ExtractClientIP 从gRPC上下文(ctx)中提取客户端的IP地址
+// 参数：ctx - gRPC请求上下文
+// 返回值：客户端IP字符串（提取失败返回空字符串）
+func (s *UserServer) ExtractClientIP(ctx context.Context) string {
+	pr, ok := peer.FromContext(ctx)
+	if !ok {
+		return ""
+	}
+
+	addr := pr.Addr.String()
+	if addr == "" {
+		return ""
+	}
+
+	parts := strings.SplitN(addr, ":", 2)
+	if len(parts) >= 1 {
+		return parts[0]
+	}
+
+	return addr
+}
+
+func (s *UserServer) Login(ctx context.Context, in *pb.LoginRequest) (*pb.LoginReply, error) {
+	// check inputs
+	if len(in.Username) < 4 || len(in.Password) < 8 {
+		return nil, rpc.ErrWrongPassword
+	}
+

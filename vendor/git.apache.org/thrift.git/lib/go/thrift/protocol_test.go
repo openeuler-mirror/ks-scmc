@@ -27,3 +27,9 @@ import (
 	"net/http"
 	"testing"
 )
+
+const PROTOCOL_BINARY_DATA_SIZE = 155
+
+var (
+	data           string // test data for writing
+	protocol_bdata []byte // test data for writing; same as data

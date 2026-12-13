@@ -268,3 +268,16 @@ func (c *ContainerResourceMonitor) monitorNodeResources(node *db.NodeInfo) {
 
 func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.Container, node *db.NodeInfo) {
 	thresholdPercent := common.Config.Alert.ResourceUsageThreshold
+	if thresholdPercent < 0 || thresholdPercent > 100 {
+		thresholdPercent = 80.0
+	}
+	cntID := container.ID
+	cntName := strings.TrimPrefix(container.Names[0], "/")
+	log.Debugf("Check resource for container: %s（%s）", cntName, cntID[:12])
+
+	stats, err := c.cli.ContainerStats(context.Background(), cntID, false)
+	if err != nil {
+		log.Warnf("Failed to get stats for container %s: %v", cntID[:12], err)
+		return
+	}
+	defer stats.Body.Close()

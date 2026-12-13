@@ -1158,3 +1158,42 @@ func (s *NetworkServer) CreateNic(ctx context.Context, in *pb.CreateNicRequest) 
 	if err := s.checkCreateNetwork(in.Name, in.Subnet, in.Gateway, in.Parent); err != nil {
 		return nil, err
 	}
+
+	if err := s.createNetwork(in.Name, in.Subnet, in.Gateway, in.Parent); err != nil {
+		return nil, err
+	}
+
+	return &pb.CreateNicReply{}, nil
+}
+
+func (s *NetworkServer) RemoveNic(ctx context.Context, in *pb.RemoveNicRequest) (*pb.RemoveNicReply, error) {
+	if err := s.checkRemoveNetwork(in.Name); err != nil {
+		return nil, err
+	}
+
+	if err := s.removeNetwork(in.Name); err != nil {
+		return nil, err
+	}
+
+	return &pb.RemoveNicReply{}, nil
+}
+
+func (s *NetworkServer) UpdateNic(ctx context.Context, in *pb.UpdateNicRequest) (*pb.UpdateNicReply, error) {
+	if err := s.checkRemoveNetwork(in.Name); err != nil {
+		return nil, err
+	}
+
+	if err := s.checkCreateNetwork(in.Name, in.Subnet, in.Gateway, in.Parent); err != nil {
+		return nil, err
+	}
+
+	if err := s.removeNetwork(in.Name); err != nil {
+		return nil, err
+	}
+
+	if err := s.createNetwork(in.Name, in.Subnet, in.Gateway, in.Parent); err != nil {
+		return nil, err
+	}
+
+	return &pb.UpdateNicReply{}, nil
+}

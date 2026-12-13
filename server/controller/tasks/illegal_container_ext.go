@@ -100,3 +100,9 @@ func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 					cli := pb.NewLoggingClient(conn)
 					ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
 					defer cancel()
+					_, err := cli.ContainerWarnEvent(ctx, &req)
+					if err != nil {
+						log.Warnf("ContainerWarnEvent error: %v", err)
+					}
+				}()
+			} else {

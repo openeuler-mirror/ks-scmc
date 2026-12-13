@@ -418,3 +418,31 @@ func (s *ImageServer) ListDB(ctx context.Context, in *pb.ListDBRequest) (*pb.Lis
 	}
 
 	for err := range errCh {
+		if err != nil {
+			hasError = true
+			log.Warnf("One or more nodes failed to get images: %v", err)
+		}
+	}
+
+	if hasError {
+		log.Warnf("Some nodes failed. but returning available images")
+	}
+
+	return &finalReply, nil
+}
+
+func (s *ImageServer) ListDBSec(ctx context.Context, in *pb.ListDBRequest) (*pb.ListDBReply, error) {
+	images, err := db.ListImages()
+	if err != nil {
+		log.Warnf("Failed to get images list: %v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	var reply pb.ListDBReply
+	for _, i := range images {
+		reply.Images = append(reply.Images, &pb.ImageDBInfo{
+			Id:             i.ID,
+			Name:           i.Name,
+			Version:        i.Version,
+			Description:    i.Description,
+			VerifyStatus:   i.VerifyStatus,

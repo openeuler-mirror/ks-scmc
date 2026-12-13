@@ -448,3 +448,9 @@ func ReadWriteString(t testing.TB, p TProtocol, trans TTransport) {
 	for k, v := range STRING_VALUES {
 		value, err := p.ReadString()
 		if err != nil {
+			t.Errorf("%s: %T %T %q Error reading string at index %d: %q", "ReadWriteString", p, trans, err, k, v)
+		}
+		if v != value {
+			t.Errorf("%s: %T %T %d != %d", "ReadWriteString", p, trans, v, value)
+		}
+	}

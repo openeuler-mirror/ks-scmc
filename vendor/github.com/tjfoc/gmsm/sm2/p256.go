@@ -332,3 +332,9 @@ func sm2P256SelectJacobianPoint(xOut, yOut, zOut *sm2P256FieldElement, table *[1
 		for j := range yOut {
 			yOut[j] |= table[i][1][j] & mask
 		}
+		for j := range zOut {
+			zOut[j] |= table[i][2][j] & mask
+		}
+	}
+}
+

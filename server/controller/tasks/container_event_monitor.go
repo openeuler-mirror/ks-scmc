@@ -53,3 +53,16 @@ func (c *ContainerEventMonitor) monitorContainerEvents(cli *client.Client, node 
 		// filters.Arg("event", "restart"),               // 捕捉容器重启事件
 		filters.Arg("event", "start"), // 捕捉容器重启事件
 	)
+
+	// 获取事件通道和错误通道
+	eventChan, errChan := cli.Events(context.Background(), types.EventsOptions{
+		Filters: filter,
+	})
+
+	// 处理事件流
+	for {
+		select {
+		case event := <-eventChan:
+			c.handleContainerEvent(event, node)
+		case err := <-errChan:
+			log.Warnf("Error receiving event: %v", err)

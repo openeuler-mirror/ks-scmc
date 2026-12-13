@@ -886,3 +886,16 @@ func (c *ContainerResourceMonitor) checkAndAlert(usage float64, resourceType str
 	}
 
 	if usage < thresholdPercent {
+		log.Debugf("Container %s %s: usage %.2f%% < %.1f%% threshold, skip alert",
+			container.ID[:12], resourceType, usage, thresholdPercent)
+		return
+	}
+
+	alertKey := fmt.Sprintf("%s-%s-%s", container.ID, node.Address, resourceType)
+	c.fireUsageAlertIfNeeded(usage, alertKey, resourceType, container, node, alertMsg)
+}
+
+/*
+func (c *ContainerResourceMonitor) getResourceLimitStr(resourceType string, limit *container.ResourceLimit) string {
+	switch resourceType {
+	case "cpu":

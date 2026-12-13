@@ -61,3 +61,9 @@ func (d *DiskResizeTask) processPendingTasks() {
 		go d.executeTask(task)
 	}
 }
+
+// executeTask 执行单个磁盘调整任务
+func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
+	defer func() {
+		d.mu.Lock()
+		delete(d.runningTasks, task.ContainerID)

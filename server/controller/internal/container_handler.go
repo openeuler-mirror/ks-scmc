@@ -486,3 +486,166 @@ func (s *ContainerServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb
 	}
 	if in.ResourceLimit != nil {
 		r := in.ResourceLimit
+		if r.DiskPrio == 0 {
+			r.DiskPrio = 5 // 当前客户端无这个值的接口，提供默认值做兼容处理
+		}
+
+		if !args.Float64Resource.Check(r.CpuLimit, r.DiskLimit, r.MemoryLimit, r.MemorySoftLimit) ||
+			!args.Int64Resource.Check(r.CpuPrio, r.DiskPrio) {
+			return nil, rpc.ErrContainerResourceArgs
+		}
+	}
+
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	// user_id 传递到 agent
+	uid, ok := auth.UserIDFromContext(ctx)
+	if ok {
+		md := metadata.New(map[string]string{
+			"user_id": fmt.Sprintf("%d", uid),
+		})
+		ctx = metadata.NewOutgoingContext(ctx, md)
+	}
+
+	return pb.NewContainerClient(conn).Update(ctx, in)
+}
+
+func (s *ContainerServer) UpdateContainerVersion(ctx context.Context, in *pb.UpdateContainerVersionRequest) (*pb.UpdateContainerVersionReply, error) {
+	if in.NodeId <= 0 || in.ContainerId == "" || in.ImgName == "" || in.ImgVersion == "" {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	return pb.NewContainerClient(conn).UpdateContainerVersion(ctx, in)
+}
+
+func (s *ContainerServer) MonitorHistory(ctx context.Context, in *pb.MonitorHistoryRequest) (*pb.MonitorHistoryReply, error) {
+	n, err := db.QueryNodeByID(in.NodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	return pb.NewContainerClient(conn).MonitorHistory(ctx, in)
+}
+
+func (s *ContainerServer) ListTemplate(ctx context.Context, in *pb.ListTemplateRequest) (*pb.ListTemplateReply, error) {
+	page, data, err := db.ListTemplate(ctx, in.PerPage, in.NextPage)
+	if err != nil {
+		log.Infof("db.ListTemplate err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	reply := pb.ListTemplateReply{
+		CurPage:    page.CurPage,
+		PerPage:    page.PerPage,
+		TotalPages: page.TotalPages,
+		TotalRows:  page.TotalRows,
+	}
+
+	for _, t := range data {
+		reply.Data = append(reply.Data, &pb.ContainerTemplate{
+			Id:     t.Id,
+			Conf:   t.ConfigJSON,
+			NodeId: t.NodeId,
+		})
+	}
+
+	return &reply, nil
+}
+
+func CheckImageLegal(nodeId int64, image string) error {
+	images, err := db.GetImageMap()
+	if err != nil {
+		return rpc.ErrDatabaseFail
+	}
+
+	n, err := db.QueryNodeByID(nodeId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return rpc.ErrNotFound
+		}
+		return rpc.ErrDatabaseFail
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return rpc.ErrInternal
+	}
+
+	backupImages, err := ListBackupImage(conn)
+	if err != nil {
+		log.Warnf("ListBackupImage err=%v", err)
+		return rpc.ErrInternal
+	}
+	if images[image] == nil && !backupImages[image] {
+		return status.Errorf(codes.InvalidArgument, "容器镜像非法")
+	}
+
+	return nil
+}
+
+func (s *ContainerServer) CreateTemplate(ctx context.Context, in *pb.CreateTemplateRequest) (*pb.CreateTemplateReply, error) {
+	if in.Data == nil || in.Data.Conf == nil || in.Data.NodeId <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	} else if !args.ContainerName.Check(in.Data.Conf.Name) {
+		return nil, status.Errorf(codes.InvalidArgument, "模板名参数错误")
+	} else if !args.ContainerDesc.Check(in.Data.Conf.Desc) {
+		return nil, status.Errorf(codes.InvalidArgument, "模板描述参数错误")
+	}
+
+	if err := CheckImageLegal(in.Data.NodeId, in.Data.Conf.Image); err != nil {
+		return nil, err
+	}
+
+	if in.Data.Conf.ResourceLimit != nil {
+		r := in.Data.Conf.ResourceLimit
+		if r.CpuLimit == 0 {
+			r.CpuLimit = 1
+		}
+
+		if !args.Float64Resource.Check(r.CpuLimit, r.DiskLimit, r.MemoryLimit, r.MemorySoftLimit) ||
+			!args.Int64Resource.Check(r.CpuPrio) {
+			return nil, rpc.ErrContainerResourceArgs
+		}
+	}
+
+	id, err := db.CreateTemplate(ctx, &db.ContainerTemplates{
+		Name:       in.Data.Conf.Name,
+		ConfigJSON: in.Data.Conf,
+		NodeId:     in.Data.NodeId,
+	})
+	if err != nil {
+		if err == db.ErrDuplicateKey {
+			return nil, rpc.ErrAlreadyExists
+		}

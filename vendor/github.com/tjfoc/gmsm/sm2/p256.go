@@ -644,3 +644,9 @@ func sm2P256Sub(c, a, b *sm2P256FieldElement) {
 	sm2P256ReduceCarry(c, carry)
 }
 
+// c = a * b
+func sm2P256Mul(c, a, b *sm2P256FieldElement) {
+	var tmp sm2P256LargeFieldElement
+
+	tmp[0] = uint64(a[0]) * uint64(b[0])
+	tmp[1] = uint64(a[0])*(uint64(b[1])<<0) +

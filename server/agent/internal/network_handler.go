@@ -656,3 +656,41 @@ func writeLines(filePath string, lines []string) error {
 func firstUsableIP(network string) (net.IP, error) {
 	// 将CIDR表示法转换为IPNet结构
 	_, ipnet, err := net.ParseCIDR(network)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse network: %v", network)
+	}
+
+	// 获取网络的第一个IP地址（通常是网络地址）
+	firstIP := ipnet.IP
+
+	// 将IP地址转换为可增加的切片形式
+	ipv4 := firstIP.To4()
+	if ipv4 == nil {
+		return nil, fmt.Errorf("failed to get first ip of network: %v", network)
+	}
+
+	// 增加1以得到第一个可用的IP地址
+	incrementIP(ipv4)
+
+	return ipv4, nil
+}
+// */
+
+/*
+// incrementIP 将IP地址增加1
+func incrementIP(ip net.IP) {
+	for i := len(ip) - 1; i >= 0; i-- {
+		ip[i]++
+		if ip[i] != 0 {
+			break
+		}
+	}
+}
+// */
+
+// 设置虚拟网卡的 MAC 地址
+func setVirtualNicMac(nicName string) {
+	nicMAC := getMacJSON(nicName)
+	if nicMAC == "" {
+		updateJSON(nicName, getMacAddr(nicName))
+	} else {

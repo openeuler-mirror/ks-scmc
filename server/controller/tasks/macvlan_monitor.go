@@ -161,3 +161,9 @@ func check_macvlan(macvlan, parent string) {
 		} else {
 			// 创建 macvlan
 			create_macvlan(macvlan, parent)
+		}
+	}
+}
+
+func (c *MacvlanMonitor) Run() {
+	fileNames, err := getMacvlanFiles(common.Config.Network.IPtablesPath)

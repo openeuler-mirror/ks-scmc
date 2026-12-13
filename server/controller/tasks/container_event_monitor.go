@@ -80,3 +80,16 @@ func (c *ContainerEventMonitor) handleContainerEvent(event events.Message, node 
 	switch event.Action {
 	case "die":
 		// c.handleContainerDieEvent(event, node)
+		exitCode, ok := event.Actor.Attributes["exitCode"]
+		if !ok {
+			log.Debugf("Exit code not found for container %.12s", event.Actor.ID)
+			return
+		}
+
+		if exitCode == "0" {
+			log.Debugf("Container %.12s died  normallyat %s code:%s ", event.Actor.ID, time.Unix(event.Time, 0), exitCode)
+		} else {
+			log.Debugf("Container %.12s died  abnormallyat %s code:%s ", event.Actor.ID, time.Unix(event.Time, 0), exitCode)
+			// 容器异常退出，记录告警日志，前端（如 audadm 用户）可以看到
+			c.handleContainerDieEvent(event, node, exitCode)
+			lastDieTime = time.Unix(event.Time, 0)

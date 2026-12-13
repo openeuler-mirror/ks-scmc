@@ -116,3 +116,9 @@ func ReadEncryptedFile(filePath string) ([]string, error) {
 
 	encStr := strings.TrimSpace(string(encContent))
 	if encStr == "" {
+		return nil, fmt.Errorf("File: %s empty!", filePath)
+	}
+
+	plainBytes, err := aes.Decrypt(encStr)
+	if err != nil {
+		return nil, err

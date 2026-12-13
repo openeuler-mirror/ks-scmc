@@ -292,3 +292,9 @@ func ReadWriteI16(t testing.TB, p TProtocol, trans TTransport) {
 	_, ok := p.(*TSimpleJSONProtocol)
 	if !ok {
 		if thetype != thetype2 {
+			t.Errorf("%s: %T %T type %s != type %s", "ReadWriteI16", p, trans, thetype, thetype2)
+		}
+		if thelen != thelen2 {
+			t.Errorf("%s: %T %T len %s != len %s", "ReadWriteI16", p, trans, thelen, thelen2)
+		}
+	}

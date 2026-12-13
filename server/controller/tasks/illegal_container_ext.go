@@ -112,3 +112,8 @@ func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 			log.Warnf("Failed to forward warn log: VIP address is empty!")
 		}
 	}
+}
+
+func (i *IllegalContainerExt) checkContainers(node *db.NodeInfo) {
+	cli, err := docker.Client()
+	if err != nil {

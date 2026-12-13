@@ -89,3 +89,9 @@ func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 			EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
 			ContainerName: cntName,
 			Detail:        "容器镜像非法",
+		}
+
+		// 获取 VIP 地址
+		vip := common.GetVIPAddr()
+		if vip != "" {
+			conn, err := internal.GetAgentConn(vip)

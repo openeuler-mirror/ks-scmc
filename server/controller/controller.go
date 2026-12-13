@@ -28,3 +28,17 @@ import (
 	"scmc/server/controller/thriftapi"
 )
 
+func Server() (*grpc.Server, error) {
+	tlsCredentials, err := common.LoadTLSCredentials()
+	if err != nil {
+		return nil, fmt.Errorf("cannot load TLS credentials: %w", err)
+	}
+
+	s := grpc.NewServer(
+		grpc.StatsHandler(&vip.StatsHandler{}),
+		grpc.ChainUnaryInterceptor(vip.UnaryInterceptor(), debug.UnaryInterceptor(), auth.UnaryInterceptor(), audit.UnaryInterceptor()),
+		grpc.ChainStreamInterceptor(vip.StreamInterceptor(), debug.StreamInterceptor(), auth.StreamInterceptor(), audit.StreamInterceptor()),
+		grpc.KeepaliveEnforcementPolicy(keepalive.EnforcementPolicy{
+			MinTime:             20 * time.Second, // If a client pings more than once every 10 seconds, terminate the connection
+			PermitWithoutStream: true,             // Allow pings even when there are no active streams
+		}),

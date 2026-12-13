@@ -390,3 +390,31 @@ func (s *ImageServer) ListDB(ctx context.Context, in *pb.ListDBRequest) (*pb.Lis
 	resultCh := make(chan *pb.ListDBReply, len(nodes))
 	errCh := make(chan error, len(nodes))
 
+	wg.Add(len(nodes))
+	for _, n := range nodes {
+		node := n
+		go func() {
+			defer wg.Done()
+			reply, err := s.ListDBEx(node.Address)
+			if err != nil {
+				log.Warnf("ListDBEx for node %s err: %v", node.Address, err)
+				errCh <- err
+				return
+			}
+			resultCh <- reply
+		}()
+	}
+
+	go func() {
+		wg.Wait()
+		close(resultCh)
+		close(errCh)
+	}()
+
+	var finalReply pb.ListDBReply
+	var hasError bool
+	for reply := range resultCh {
+		finalReply.Images = append(finalReply.Images, reply.Images...)
+	}
+
+	for err := range errCh {

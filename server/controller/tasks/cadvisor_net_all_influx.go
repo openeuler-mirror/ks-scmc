@@ -129,3 +129,9 @@ func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerN
 
 	points, err := client.NewBatchPoints(client.BatchPointsConfig{
 		Database:  influxDatabaseCadvisor,
+		Precision: "s",
+	})
+	if err != nil {
+		return err
+	}
+

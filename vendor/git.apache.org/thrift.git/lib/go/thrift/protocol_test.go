@@ -79,3 +79,9 @@ func (p *HTTPHeaderEchoServer) ServeHTTP(w http.ResponseWriter, req *http.Reques
 	} else {
 		w.WriteHeader(http.StatusOK)
 		w.Write(buf)
+	}
+}
+
+func HttpClientSetupForTest(t *testing.T) (net.Listener, net.Addr) {
+	addr, err := FindAvailableTCPServerPort(40000)
+	if err != nil {

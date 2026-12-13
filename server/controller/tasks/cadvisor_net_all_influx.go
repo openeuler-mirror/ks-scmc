@@ -169,3 +169,9 @@ func (t *CadvisorNetAllInflux) getInfluxClient() (client.Client, error) {
 		return t.influxClient, nil
 	}
 
+	password, err := common.Config.InfluxDB.DecryptPassword()
+	if err != nil {
+		return nil, err
+	}
+
+	cli, err := client.NewHTTPClient(client.HTTPConfig{

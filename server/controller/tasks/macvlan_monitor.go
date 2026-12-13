@@ -26,3 +26,9 @@ func (c *MacvlanMonitor) RunAtInit() bool {
 }
 
 func getMacvlanFiles(dirPath string) ([]string, error) {
+	if dirPath == "" {
+		return nil, fmt.Errorf("parameter empty!")
+	}
+
+	dirInfo, err := os.Stat(dirPath)
+	if err != nil {

@@ -229,3 +229,8 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 		// No extra disks recorded; accept root disk only.
 		if totalBytes > 0 {
 			return usedBytes, totalBytes, nil
+		}
+		if outErr != nil {
+			return 0, 0, outErr
+		}
+		return 0, 0, fmt.Errorf("container out config missing")

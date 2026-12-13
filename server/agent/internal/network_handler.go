@@ -694,3 +694,42 @@ func setVirtualNicMac(nicName string) {
 	if nicMAC == "" {
 		updateJSON(nicName, getMacAddr(nicName))
 	} else {
+		setMACcmd := exec.Command("ifconfig", nicName, "hw", "ether", nicMAC)
+		setMACcmd.Run()
+	}
+}
+
+func (s *NetworkServer) GetDefaultRouteStr(parent string) string {
+	cmd := exec.Command("ip", "route", "show", "default")
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		log.Warnf("Get default Route err: %v, output: %s", err, string(output))
+		return ""
+	}
+
+	lines := strings.Split(string(output), "\n")
+	for _, line := range lines {
+		line = strings.TrimSpace(line)
+
+		if line == "" || !strings.HasPrefix(line, "default") {
+			continue
+		}
+
+		if strings.Contains(line, fmt.Sprintf("dev %s", parent)) {
+			return line
+		}
+	}
+
+	return ""
+}
+
+func (s *NetworkServer) createNetwork(name, subnet, gateway, parent string) error {
+	driver := "bridge"
+	brgName := "scmc-" + name
+	if parent != "" {
+		driver = "macvlan"
+		brgName = name + "-host"
+	}
+
+	cli, err := docker.Client()
+	if err != nil {

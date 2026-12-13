@@ -342,3 +342,37 @@ func (s *UserServer) ListUser(ctx context.Context, in *pb.ListUserRequest) (*pb.
 		}
 		reply.Users = append(reply.Users, user)
 	}
+
+	return &reply, nil
+}
+
+// 创建新用户
+func (s *UserServer) CreateUser(ctx context.Context, in *pb.CreateUserRequest) (*pb.CreateUserReply, error) {
+	if in.UserInfo == nil {
+		return nil, rpc.ErrInvalidArgument
+	} else if len(in.UserInfo.LoginName) < 4 || len(in.UserInfo.Password) < 8 || in.UserInfo.RoleId <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+	roleInfo, err := db.QueryRoleById(ctx, in.UserInfo.RoleId)
+	if err != nil {
+		log.Warnf("QueryRoleById: %v", err)
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrInvalidArgument
+		}
+		return nil, rpc.ErrInternal
+	}
+
+	passwordEn, err := generatePassword(in.UserInfo.Password)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	userInfo := &db.UserInfo{
+		Username:   in.UserInfo.LoginName,
+		RealName:   in.UserInfo.RealName,
+		PasswordEn: passwordEn,
+		IsActive:   in.UserInfo.IsActive,
+		IsEditable: in.UserInfo.IsEditable,
+		RoleID:     in.UserInfo.RoleId,
+	}
+	err = db.CreateUser(ctx, userInfo)

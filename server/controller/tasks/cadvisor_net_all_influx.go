@@ -21,3 +21,9 @@ const machineName = "ks-scmc-controller-collection"
 const cadvisorCollectTimeout = 130 * time.Second
 
 type CadvisorNetAllInflux struct {
+	cadvisorClient *cadvisorclient.CAdvisorMetricsClient
+	machine        string
+
+	influxMutex  sync.Mutex
+	influxClient client.Client
+

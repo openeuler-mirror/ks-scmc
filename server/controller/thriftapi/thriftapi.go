@@ -1456,3 +1456,125 @@ func (h *KsScmcHandler) setContainerQuotaInternal(nodeName string, containerName
 		return 1, nil
 	}
 
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+	containerServer := internal.ContainerServer{}
+
+	// 通过 nodeid 和 容器 ID 获取容器的配置信息
+	in := &containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+
+	// 获取配置信息
+	rep, err := containerServer.Inspect(ctx_, in)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	// logrus.Error(rep.Configs)
+	if !args.Float64Resource.Check(containerLimit.DiskRbw, containerLimit.DiskWbw) {
+		logrus.Error("disk_rbw or disk_wbw arg error")
+		return 6, nil
+	}
+	if !args.Int32Resource.Check(containerLimit.DiskRio, containerLimit.DiskWio) {
+		logrus.Error("disk_rio or disk_wio arg error")
+		return 6, nil
+	}
+
+	/*
+		envs := rep.Configs.Envs
+		envs["disk_rbw"] = fmt.Sprintf("%v", containerLimit.DiskRbw)
+		envs["disk_wbw"] = fmt.Sprintf("%v", containerLimit.DiskWbw)
+		envs["disk_rio"] = fmt.Sprintf("%v", containerLimit.DiskRio)
+		envs["disk_wio"] = fmt.Sprintf("%v", containerLimit.DiskWio)
+	*/
+
+	// 1. 获取原有 Envs 切片，处理 nil 场景（初始化为空切片）
+	envs := rep.Configs.Envs
+	if envs == nil {
+		envs = make([]*containerPB.EnvVar, 0)
+	}
+
+	// 2. 定义需要设置的磁盘环境变量键值对（批量处理，避免重复代码）
+	diskEnvs := map[string]string{
+		"disk_rbw": fmt.Sprintf("%v", containerLimit.DiskRbw),
+		"disk_wbw": fmt.Sprintf("%v", containerLimit.DiskWbw),
+		"disk_rio": fmt.Sprintf("%v", containerLimit.DiskRio),
+		"disk_wio": fmt.Sprintf("%v", containerLimit.DiskWio),
+	}
+
+	// 3. 遍历每个磁盘环境变量，覆盖原有值（有则改，无则加）
+	for key, value := range diskEnvs {
+		var found bool
+		// 遍历原有切片，查找对应键
+		for i, env := range envs {
+			if env == nil { // 容错：跳过空指针
+				continue
+			}
+			if env.Key == key {
+				// 找到对应键，覆盖值
+				envs[i].Value = value
+				found = true
+				break
+			}
+		}
+		// 未找到对应键，追加新的环境变量到切片末尾
+		if !found {
+			envs = append(envs, &containerPB.EnvVar{
+				Key:   key,
+				Value: value,
+			})
+		}
+	}
+
+	// 更新配置的请求数据
+	up := &containerPB.UpdateRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+		ResourceLimit: &containerPB.ResourceLimit{
+			CpuLimit:        containerLimit.CPU,
+			CpuPrio:         int64(containerLimit.CPUPrio),
+			MemoryLimit:     float64(containerLimit.MemHard),
+			MemorySoftLimit: float64(containerLimit.MemSoft),
+			DiskPrio:        int64(containerLimit.DiskPrio),
+		},
+		RestartPolicy:  rep.Configs.RestartPolicy,
+		Networks:       rep.Configs.Networks,
+		SecurityConfig: rep.Configs.SecurityConfig,
+		Mounts:         rep.Configs.Mounts,
+		Envs:           envs,
+		Cmd:            rep.Configs.Cmd,
+	}
+
+	logrus.Error(up)
+	// 网络限速
+	limit := &containerPB.ContainerLimit{
+		NetRbw: containerLimit.NetRbw,
+		NetWbw: containerLimit.NetWbw,
+	}
+	quotaRequest := &containerPB.SetQuotaRequest{
+		ContainerId:    containerId,
+		ContainerLimit: limit,
+	}
+	_, err = cli.SetContainerQuota(ctx_, quotaRequest)
+	if err != nil {
+		return 6, nil
+	}
+	// upRsp, err := cli.Update(ctx_, up)
+	// 更新配置, 容器运行中，更新配置会失败
+	_, err = containerServer.Update(ctx_, up)

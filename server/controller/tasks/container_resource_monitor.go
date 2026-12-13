@@ -693,3 +693,16 @@ func getFSSizeMBByStatfs(mountPoint string) (totalMB, usedMB float64, err error)
 	if blockSize == 0 {
 		blockSize = 4096
 	}
+
+	totalBytes := stat.Blocks * blockSize
+	usedBytes := (stat.Blocks - stat.Bavail) * blockSize
+	const mb = 1024 * 1024
+	totalMB = float64(totalBytes) / mb
+	usedMB = float64(usedBytes) / mb
+	log.Debugf("statfs(%s): blocks=%d, bsize=%d, bavail=%d, totalMB=%.2f, usedMB=%.2f",
+		mountPoint, stat.Blocks, blockSize, stat.Bavail, totalMB, usedMB)
+	return totalMB, usedMB, nil
+}
+
+func (c *ContainerResourceMonitor) sumBlkioBytes(ioList []types.BlkioStatEntry, op string) uint64 {
+	var total uint64

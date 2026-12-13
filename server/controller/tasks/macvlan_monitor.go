@@ -71,3 +71,9 @@ func parseMacvlanFilename(fileName string) (MacvlanParts, error) {
 
 	rest := strings.TrimPrefix(fileName, "macvlan-")
 	lastAtIdx := strings.LastIndex(rest, "@")
+	if lastAtIdx == -1 {
+		return parts, fmt.Errorf("parameter error!")
+	}
+
+	macvlan := rest[:lastAtIdx]
+	parent := rest[lastAtIdx+1:]

@@ -38,3 +38,8 @@ func (i *IllegalContainerExt) RunAtInit() bool {
 }
 
 func (i *IllegalContainerExt) isIpcContainer(id string) bool {
+	cfg, err := litedb.GetIpcConfigByID(id)
+	if err != nil {
+		return false
+	}
+

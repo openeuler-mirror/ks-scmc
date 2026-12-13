@@ -234,8 +234,8 @@ func getNodeIdAddress() (int64, string, error) {
 		return 0, "", err
 	}
 
-	var nodeid int64 = 0
-	var address string = ""
+	var nodeid int64
+	var address string
 	for _, n := range nodes {
 		for _, ip := range ips {
 			if n.Address == ip {

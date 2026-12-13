@@ -548,3 +548,38 @@ func (s *UserServer) RemoveUser(ctx context.Context, in *pb.RemoveUserRequest) (
 		log.Infof("RemoveUser user_ids=%v db err=%v", in.UserIds, err)
 		return nil, rpc.ErrInternal
 	}
+
+	return &pb.RemoveUserReply{}, nil
+}
+
+// 用户角色列表
+func (s *UserServer) ListRole(ctx context.Context, in *pb.ListRoleRequest) (*pb.ListRoleReply, error) {
+	roles, err := db.ListRole()
+	if err != nil {
+		log.Errorf("ListUser err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	var reply pb.ListRoleReply
+	for _, r := range roles {
+		reply.Roles = append(reply.Roles, &pb.UserRole{
+			Id:         r.ID,
+			Name:       r.Name,
+			IsEditable: r.IsEditable,
+			Perms:      convertPerms(r.PermsJSON),
+			CreatedAt:  r.CreatedAt,
+			UpdatedAt:  r.UpdatedAt,
+		})
+	}
+
+	return &reply, nil
+}
+
+// 创建新角色
+func (s *UserServer) CreateRole(ctx context.Context, in *pb.CreateRoleRequest) (*pb.CreateRoleReply, error) {
+	if in.RoleInfo == nil {
+		return nil, rpc.ErrInvalidArgument
+	} else if in.RoleInfo.Id < 0 || len(in.RoleInfo.Name) < 4 || len(in.RoleInfo.Perms) == 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+

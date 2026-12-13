@@ -108,3 +108,8 @@ func HttpClientSetupForHeaderTest(t *testing.T) (net.Listener, net.Addr) {
 		t.Fatalf("Unable to setup tcp listener on %s: %s", addr.String(), err)
 		return l, addr
 	}
+	go http.Serve(l, &HTTPHeaderEchoServer{})
+	return l, addr
+}
+
+func ReadWriteProtocolTest(t *testing.T, protocolFactory TProtocolFactory) {

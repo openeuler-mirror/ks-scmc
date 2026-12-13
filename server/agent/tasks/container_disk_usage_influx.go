@@ -102,3 +102,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 	for _, c := range containers {
 		containerID := strings.TrimSpace(c.ID)
 		if containerID == "" {
+			continue
+		}
+
+		containerName := normalizeDockerContainerName(c.Names)
+		if containerName == "" {
+			// As a fallback, use short ID; keeps the point queryable for debugging.

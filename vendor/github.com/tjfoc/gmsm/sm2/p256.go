@@ -765,3 +765,9 @@ func sm2P256Square(b, a *sm2P256FieldElement) {
 		uint64(a[2])*(uint64(a[6])<<1) +
 		uint64(a[3])*(uint64(a[5])<<2) +
 		uint64(a[4])*uint64(a[4])
+	tmp[9] = uint64(a[1])*(uint64(a[8])<<1) +
+		uint64(a[2])*(uint64(a[7])<<1) +
+		uint64(a[3])*(uint64(a[6])<<1) +
+		uint64(a[4])*(uint64(a[5])<<1)
+	tmp[10] = uint64(a[2])*(uint64(a[8])<<1) +
+		uint64(a[3])*(uint64(a[7])<<2) +

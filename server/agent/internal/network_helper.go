@@ -483,3 +483,32 @@ func getNicMac(nicName string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("Unsupported interface %v, err %v", nicName, err)
 	}
+	mac := intf.HardwareAddr
+	if mac == nil {
+		return "", fmt.Errorf("Unsupported interface %v, mac is nil", nicName)
+	}
+
+	return mac.String(), nil
+}
+
+// 通过网卡名称，返回网卡对应的配置文件路径
+func getNicFileName(nicName string) (string, error) {
+	ifcfgPath := "/etc/sysconfig/network-script/" + "ifcfg-" + nicName
+	if nicFileExists(ifcfgPath) {
+		return ifcfgPath, nil
+	}
+
+	mac, err := getNicMac(nicName)
+	if err != nil {
+		log.Warnf("Get %s Mac Address err: %v", nicName, err)
+		mac = ""
+	}
+
+	// 网卡名称与配置文件名称不匹配
+	links, err := getAllifcfgFile()
+	if err != nil {
+		return ifcfgPath, err
+	}
+
+	for _, filePath := range links {
+		config, err := ParseIfcfg(filePath)

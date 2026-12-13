@@ -283,3 +283,32 @@ func ContainerWhiteConfig() error {
 	eventProcessor := func(cli *client.Client, e events.Message) {
 		switch e.Status {
 		case "start":
+			{
+				info, err := cli.ContainerInspect(context.Background(), e.ID)
+				if err != nil || info.State.Pid == 0 {
+					log.Warnf("%v call ContainerInspect err(%v) or container not start", e.ID, err)
+				} else {
+					if common.IsMaster() { // 主设备，同步启动 app
+						go runAppEntry(e.ID)
+					}
+					go setdisklimit(e.ID)
+					go setnetworklimit(e.ID)
+					go runGui(e.ID)
+					var name string
+					if e.Actor.Attributes != nil {
+						name = e.Actor.Attributes["name"]
+					}
+					log.Infof("%v-%v: pid(%v)", e.ID, name, info.State.Pid)
+					fileName := e.ID + "-" + name
+					if os.Stat(fileName); os.IsNotExist(err) {
+						iptables.ContainerWhitelistInitialization(fileName, info.State.Pid)
+					} else {
+						// fileName = "/var/lib/ks-scmc/networks/iptables/" + fileName
+						fileName = filepath.Join(common.Config.Network.IPtablesPath, fileName)
+						go func(pid int, fPath string) {
+							log.Infof("Scheduling delayed iptables update for PID %d", pid)
+							time.Sleep(10 * time.Second)
+							maxRetries := 3
+							for i := 0; i < maxRetries; i++ {
+								err := iptables.UpdateContainerIPtablesFromFile(fPath, pid)
+								if err == nil {

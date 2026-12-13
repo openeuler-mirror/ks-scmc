@@ -340,3 +340,32 @@ reconnect:
 		}
 
 		options := types.EventsOptions{}
+		eventq, errq := cli.Events(context.Background(), options)
+
+		for {
+			select {
+			case evt := <-eventq:
+				eventProcessor(cli, evt)
+			case err, ok := <-errq:
+				if ok && err != nil {
+					log.Infof("error getting events from daemon: %v", err)
+				}
+				time.Sleep(time.Second)
+				continue reconnect
+			}
+		}
+	}
+}
+
+func getLinkIfs() []string {
+	var linkIfs []string
+	cli, err := docker.Client()
+	if err != nil {
+		return linkIfs
+	}
+
+	list, err := cli.NetworkList(context.Background(), types.NetworkListOptions{})
+	if err != nil {
+		log.Warnf("NetworkList: %v", err)
+		return linkIfs
+	}

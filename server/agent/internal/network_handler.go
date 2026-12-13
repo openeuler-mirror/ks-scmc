@@ -965,3 +965,42 @@ func getParentInterface(virtualNicName string) (string, error) {
 // 没有绑定物理网卡的   scmc-<virtualNicName>
 func getPhysicalInterfaceName(virtualNicName string) (string, error) {
 	// 执行 ip link show 命令
+	cmd := exec.Command("ip", "link", "show", virtualNicName+"-host")
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		// return "", fmt.Errorf("failed to execute command: %v", cmd)
+		// 测试没有绑定物理网卡的情况
+		cmd = exec.Command("ip", "link", "show", "scmc-"+virtualNicName)
+		output, err = cmd.CombinedOutput()
+		if err == nil {
+			return "", nil
+		}
+		return "", fmt.Errorf("failed to execute command: %v", cmd)
+	}
+
+	// 解析输出，查找物理接口名称
+	scanner := bufio.NewScanner(strings.NewReader(string(output)))
+	for scanner.Scan() {
+		line := scanner.Text()
+		if strings.Contains(line, "@") {
+			// 提取物理接口名称
+			physicalNicName := strings.Split(line, "@")[1]
+			if strings.Contains(physicalNicName, ":") {
+				physicalNicName = strings.Split(physicalNicName, ":")[0]
+			}
+			// 去除物理接口名称前后的空白字符和冒号
+			physicalNicName = strings.TrimSpace(physicalNicName)
+			return physicalNicName, nil
+		}
+	}
+
+	return "", nil
+}
+
+func (s *NetworkServer) removeNetwork(name string) error {
+	// parent_nic, err_res := getPhysicalInterfaceName(name)
+	parent_nic, errRes := getParentInterface(name)
+	if errRes != nil {
+		log.Warnf("NetworkRemove name=%v err=%v", name, errRes)
+		// 这里不退出了，继续下面的操作
+		parent_nic = ""

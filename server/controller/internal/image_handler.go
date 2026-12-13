@@ -530,3 +530,31 @@ func (s *ImageServer) Update(stream pb.Image_UpdateServer) error {
 		return status.Error(codes.InvalidArgument, "镜像不存在")
 	}
 
+	img.Description = req.Info.Description
+	if req.Info.Size <= 0 {
+		if err = db.UpdateImage(img); err != nil {
+			log.Errorf("db.UpdateImage data=%+v err=%v", img, err)
+			return rpc.ErrDatabaseFail
+		}
+		_ = db.UpsertRuntimeAuditImageTarget(img.ID, db.ImageAuditDisplay(img.Name, img.Version))
+		stream.SendAndClose(&pb.UpdateReply{})
+		return nil
+	}
+
+	// update image file
+	ss, err := db.GetSecuritySwitch()
+	if err != nil {
+		log.Errorf("Get security switch status, err=%v", err)
+		return rpc.ErrInternal
+	}
+	if ss && img.ApprovalStatus == db.ApprovalPass {
+		return status.Error(codes.InvalidArgument, "镜像已审批，禁止更新镜像文件")
+	}
+
+	oldFile := img.FilePath
+	img.FileSize = req.Info.Size
+	img.CheckSum = req.Info.Checksum
+
+	f, err := s.receiveImageFile(ss, img, ImageUpdateStream{stream})
+	if err != nil {
+		return err

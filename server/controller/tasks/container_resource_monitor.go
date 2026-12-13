@@ -410,3 +410,16 @@ func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *
 		}
 		txDelta := currentTx - lastTx
 		if txDelta < 0 {
+			log.Warnf("Negative Tx delta for container %s interface %s (current: %d, last: %d)", containerID[:12], ifaceName, currentTx, lastTx)
+			txDelta = 0
+		}
+		// 转换为 MB/s
+		rxRate := (float64(rxDelta) / timeDelta) / (1024 * 1024)
+		txRate := (float64(txDelta) / timeDelta) / (1024 * 1024)
+
+		// 更新当前网卡的历史数据
+		c.netHistory.Store(historyKey, &NetworkHistory{
+			LastRxBytes: currentRx,
+			LastTxBytes: currentTx,
+			LastTime:    currentTime,
+		})

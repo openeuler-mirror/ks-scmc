@@ -112,3 +112,9 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 			Timestamp:     timestamp,
 		})
 	}
+
+	return samples, nil
+}
+
+func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerNetworkSample) error {
+	if len(samples) == 0 {

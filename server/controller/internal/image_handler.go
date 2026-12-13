@@ -446,3 +446,31 @@ func (s *ImageServer) ListDBSec(ctx context.Context, in *pb.ListDBRequest) (*pb.
 			Version:        i.Version,
 			Description:    i.Description,
 			VerifyStatus:   i.VerifyStatus,
+			ApprovalStatus: i.ApprovalStatus,
+			Size:           i.FileSize,
+			UpdateAt:       i.UpdatedAt,
+			RejectReason:   i.RejectReason,
+		})
+	}
+
+	return &reply, nil
+}
+
+func (s *ImageServer) Upload(stream pb.Image_UploadServer) error {
+	// 镜像大小 版本 描述 签名(如果有)等信息在第一个数据包
+	req, err := stream.Recv()
+	if err != nil {
+		log.Errorf("Receive image metadata, err=%v", err)
+		return status.Error(codes.InvalidArgument, "读取参数失败")
+	}
+
+	if err := s.uploadCheckMetadata(req.Info); err != nil {
+		log.Warnf("uploadCheckMetadata req: %+v, err: %v", req, err)
+		return err
+	}
+
+	i, err := db.QueryImageByNameVersion(req.Info.Name, req.Info.Version)
+	if err != nil {
+		log.Errorf("Check duplicate image, err=%v", err)
+		return rpc.ErrDatabaseFail
+	} else if i != nil {

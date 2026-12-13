@@ -796,3 +796,16 @@ func (c *ContainerResourceMonitor) fireUsageAlertIfNeeded(usage float64, alertKe
 		}
 	}
 
+	cntName := strings.TrimPrefix(container.Names[0], "/")
+	detail := fmt.Sprintf("容器%s %s", cntName, alertMsg)
+
+	if common.IsMaster() {
+		warnlog.Create([]*db.WarnLog{
+			{
+				NodeId:        node.ID,
+				NodeInfo:      fmt.Sprintf("%s（%s）", node.Name, node.Address),
+				EventType:     int64(logging.EVENT_TYPE_TYPE_NONE),
+				EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
+				ContainerName: cntName,
+				Detail:        detail,
+			},

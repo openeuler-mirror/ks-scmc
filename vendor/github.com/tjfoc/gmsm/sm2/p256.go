@@ -1117,3 +1117,8 @@ func abs(a int8) uint32{
 	if a<0 {
 		return uint32(-a)
 	}
+	return uint32(a)
+}
+
+func sm2P256ScalarMult(xOut, yOut, zOut, x, y *sm2P256FieldElement, scalar []int8) {
+	var precomp [16][3]sm2P256FieldElement

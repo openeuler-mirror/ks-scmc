@@ -255,3 +255,31 @@ func setnetworklimit(containerID string) {
 	if err != nil {
 		return
 	}
+	info, _, err := cli.ContainerInspectWithRaw(context.Background(), containerID, true)
+	if err != nil {
+		return
+	}
+	if info.NetworkSettings == nil {
+		return
+	}
+	s := &ContainerServer{}
+	for iface := range info.NetworkSettings.Networks {
+		if isPredefinedNetwork(iface) {
+			continue
+		}
+		s.ContainerTCConfig(containerID, iface)
+	}
+}
+
+func runGui(id string) {
+	s := &ContainerServer{}
+	cfg, err := litedb.GetContainerConfig(id)
+	if err == nil {
+		s.ExecSSHAccessContainerGUI(id, cfg.ContainerName, "/do.sh")
+	}
+}
+
+func ContainerWhiteConfig() error {
+	eventProcessor := func(cli *client.Client, e events.Message) {
+		switch e.Status {
+		case "start":

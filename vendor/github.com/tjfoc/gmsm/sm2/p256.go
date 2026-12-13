@@ -90,3 +90,9 @@ func (curve sm2P256Curve) Params() *elliptic.CurveParams {
 }
 
 // y^2 = x^3 + ax + b
+func (curve sm2P256Curve) IsOnCurve(X, Y *big.Int) bool {
+	var a, x, y, y2, x3 sm2P256FieldElement
+
+	sm2P256FromBig(&x, X)
+	sm2P256FromBig(&y, Y)
+

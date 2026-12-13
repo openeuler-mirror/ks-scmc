@@ -90,3 +90,8 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)
 		return
 	}
+
+	info, err := cli.ContainerInspect(context.Background(), task.ContainerID)
+	if err != nil {
+		errMsg := fmt.Sprintf("获取容器信息失败: %v", err)
+		log.Errorf("Failed to get container info: %v", err)

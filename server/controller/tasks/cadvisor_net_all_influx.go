@@ -55,3 +55,9 @@ func (t *CadvisorNetAllInflux) Run() {
 
 	select {
 	case t.collectSem <- struct{}{}:
+		go t.runCollectAndWriteAsync()
+	default:
+		log.Infof("Skipped cadvisor network collect because previous run is still in progress")
+	}
+}
+

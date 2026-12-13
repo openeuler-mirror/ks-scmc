@@ -240,3 +240,9 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 		mp := internal.GetExtraDiskMountPoint(uuid, d.Name)
 		if t, u, e := statfsUsageBytes(mp); e == nil && t > 0 {
 			totalBytes += t
+			usedBytes += u
+		}
+	}
+
+	if totalBytes <= 0 {
+		return 0, 0, fmt.Errorf("no managed mounts available")

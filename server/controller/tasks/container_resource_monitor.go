@@ -62,3 +62,16 @@ type ContainerResourceMonitor struct {
 	extraBlkioHistory  sync.Map // 额外数据盘按设备的 Blkio 历史（key: containerID:extraBlkio:sanitizedName）
 	netHistory         sync.Map // 网络历史数据
 }
+
+const extraDiskMonitorBaseDir = "/var/lib/ks-scmc/extra-disks"
+
+var extraDiskMonitorNameRe = regexp.MustCompile(`[^a-zA-Z0-9._-]`)
+
+func sanitizeExtraDiskNameForMonitor(name string) string {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return "disk"
+	}
+	return extraDiskMonitorNameRe.ReplaceAllString(name, "_")
+}
+

@@ -363,3 +363,124 @@ func (h *KsScmcHandler) GetContainerStatus(nodeNameorip string, containerName st
 		logrus.Error(err)
 		return 5, nil
 	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) GetContainerMetrics(nodeNameorip string, containerName string) (*ksscmc.GetContainerMetricsResponse, error) {
+	containerMetricResponse := &ksscmc.ContainerMetric{}
+	response := &ksscmc.GetContainerMetricsResponse{
+		ContainerMetric: containerMetricResponse,
+		RetCode:         1, // 成功码
+	}
+
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+	r, err := cli.List(ctx_, &containerPB.ListRequest{})
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	var containerInfo *containerPB.ContainerInfo
+	for i := range r.Containers {
+		if r.Containers[i].Info.Name == containerName {
+			containerInfo = r.Containers[i].Info
+		}
+	}
+
+	if containerInfo == nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	ContainerMetric := &ksscmc.ContainerMetric{
+		ContainerName:   containerInfo.Name,
+		ContainerID:     containerInfo.Id,
+		NodeName:        nodeInfo.Name,
+		ContainerStatus: 1,
+	}
+
+	if containerInfo.State == "running" {
+		ContainerMetric.ContainerStatus = 0
+	}
+
+	if containerInfo.ResourceStat.CpuStat != nil {
+		ContainerMetric.CPUUsage = containerInfo.ResourceStat.CpuStat.CoreUsed
+	}
+
+	if containerInfo.ResourceStat.MemStat != nil {
+		ContainerMetric.MemUsage = int32(containerInfo.ResourceStat.MemStat.Used)
+	}
+
+	if containerInfo.ResourceStat.DiskStat != nil {
+		ContainerMetric.DiskUsage = containerInfo.ResourceStat.DiskStat.Used
+	}
+
+	if containerInfo.ResourceStat.NetStat != nil {
+		ContainerMetric.NetUpload = containerInfo.ResourceStat.NetStat.Tx
+		ContainerMetric.NetDownload = containerInfo.ResourceStat.NetStat.Rx
+	}
+
+	response.ContainerMetric = ContainerMetric
+	response.RetCode = 0
+	return response, nil
+}
+
+func (h *KsScmcHandler) GetContainerImageVers(nodeNameorip string, name string) (r string, err error) {
+	res, _ := h.GetImageVer4Container(nodeNameorip, name)
+	retData := make(map[string]interface{})
+	retData["status"] = res.RetCode
+	retData["message"] = "failed"
+	retData["image"] = ""
+	retData["c_ver"] = ""
+	retData["vers"] = ""
+	if res.RetCode == 0 {
+		retData["message"] = "success"
+		retData["image"] = res.ContainerImage.ImageName
+		retData["c_ver"] = res.ContainerImage.InuseVersion
+		retData["vers"] = []string{
+			res.ContainerImage.InuseVersion,
+		}
+	}
+	jsonData, err := json.Marshal(retData)
+	if err != nil {
+		logrus.Error(err)
+	}
+	return string(jsonData), nil
+	// return fmt.Sprintf("{\"image_name\":\"%s\",\"inuse_version\":\"%s\"}", res.ContainerImage.ImageName, res.ContainerImage.InuseVersion), nil
+}
+
+func (h *KsScmcHandler) GetImageVer4Container(nodeNameorip string, containerName string) (*ksscmc.GetImageVer4ContainerResponse, error) {
+	response := &ksscmc.GetImageVer4ContainerResponse{
+		ContainerImage: &ksscmc.ContainerImage{},
+		RetCode:        1, // 成功码
+	}
+
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+

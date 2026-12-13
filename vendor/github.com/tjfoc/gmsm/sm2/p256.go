@@ -56,3 +56,8 @@ var initonce sync.Once
 var sm2P256 sm2P256Curve
 
 type sm2P256FieldElement [9]uint32
+type sm2P256LargeFieldElement [17]uint64
+
+const (
+	bottom28Bits = 0xFFFFFFF
+	bottom29Bits = 0x1FFFFFFF

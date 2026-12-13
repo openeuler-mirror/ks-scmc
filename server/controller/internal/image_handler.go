@@ -558,3 +558,31 @@ func (s *ImageServer) Update(stream pb.Image_UpdateServer) error {
 	f, err := s.receiveImageFile(ss, img, ImageUpdateStream{stream})
 	if err != nil {
 		return err
+	}
+
+	if err := db.UpdateImage(img); err != nil {
+		log.Errorf("db.UpdateImage data=%+v err=%v", img, err)
+		f.Destroy()
+		return rpc.ErrDatabaseFail
+	}
+	_ = db.UpsertRuntimeAuditImageTarget(img.ID, db.ImageAuditDisplay(img.Name, img.Version))
+
+	os.Remove(oldFile) // remove old image file
+	s.noticeNewImage(img)
+	stream.SendAndClose(&pb.UpdateReply{})
+	return nil
+}
+
+func (s *ImageServer) Download(in *pb.DownloadRequest, stream pb.Image_DownloadServer) error {
+	img, err := db.QueryImageByID(in.ImageId)
+	if err != nil {
+		return rpc.ErrInternal
+	} else if img == nil {
+		return rpc.ErrNotFound
+	}
+
+	f, err := os.Open(img.FilePath)
+	if err != nil {
+		log.Errorf("Open file=%v err=%v", img.FilePath, err)
+		return rpc.ErrInternal
+	}

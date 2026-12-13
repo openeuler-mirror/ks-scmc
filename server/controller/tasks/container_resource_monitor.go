@@ -75,3 +75,16 @@ func sanitizeExtraDiskNameForMonitor(name string) string {
 	return extraDiskMonitorNameRe.ReplaceAllString(name, "_")
 }
 
+func loopDevicePathForImage(imageFile string) (string, error) {
+	cmd := exec.Command("losetup", "-j", imageFile)
+	output, err := cmd.Output()
+	if err != nil {
+		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {
+			return "", nil
+		}
+		return "", err
+	}
+	out := strings.TrimSpace(string(output))
+	if out == "" {
+		return "", nil
+	}

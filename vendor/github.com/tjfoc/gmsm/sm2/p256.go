@@ -15,3 +15,9 @@ limitations under the License.
 
 package sm2
 
+import (
+	"crypto/elliptic"
+	"math/big"
+	"sync"
+)
+

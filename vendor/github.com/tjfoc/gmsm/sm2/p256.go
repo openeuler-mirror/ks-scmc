@@ -1076,3 +1076,9 @@ func sm2GenrateWNaf(b []byte) []int8 {
 	if k.Sign() == 0 {
 		return wnaf
 	}
+	var width, pow2, sign int
+	width, pow2, sign = 4, 16, 8
+	var mask int64 = 15
+	var carry bool
+	var length, pos int
+	for pos <= k.BitLen() {

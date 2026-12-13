@@ -95,3 +95,8 @@ func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 		vip := common.GetVIPAddr()
 		if vip != "" {
 			conn, err := internal.GetAgentConn(vip)
+			if err == nil {
+				go func() {
+					cli := pb.NewLoggingClient(conn)
+					ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
+					defer cancel()

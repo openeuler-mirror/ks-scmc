@@ -1036,3 +1036,9 @@ func sm2P256FromBig(X *sm2P256FieldElement, a *big.Int) {
 		}
 		x.Rsh(x, 28)
 	}
+}
+
+// X = r * R mod P
+// r = X * R' mod P
+func sm2P256ToBig(X *sm2P256FieldElement) *big.Int {
+	r, tm := new(big.Int), new(big.Int)

@@ -95,3 +95,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 	if err != nil {
 		errMsg := fmt.Sprintf("获取容器信息失败: %v", err)
 		log.Errorf("Failed to get container info: %v", err)
+		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)
+		return
+	}
+
+	if info.State != nil && info.State.Running {
+		errMsg := "容器正在运行中，无法调整磁盘大小"

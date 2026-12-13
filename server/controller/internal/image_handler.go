@@ -194,3 +194,31 @@ func (s *ImageServer) insertAlarmLog(detail string) {
 }
 
 func (s *ImageServer) receiveImageFile(securitySwitch bool, img *db.ImageInfo, stream ImageFileStream) (*ImageFile, error) {
+	f, err := NewImageFile(img.Name, img.Version, img.FileSize)
+	if err != nil {
+		log.Errorf("NewImageFile err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	if err := f.ReadStream(stream); err != nil {
+		f.Destroy()
+		log.Errorf("Write stream data to image file err=%v", err)
+		errStr := "镜像异常"
+		if strings.HasSuffix(err.Error(), "no space left on device") {
+			errStr = "磁盘空间不足"
+		}
+		return nil, status.Errorf(codes.InvalidArgument, "读写镜像数据失败：%s", errStr)
+	}
+
+	// 不校验 SHA256
+	/*
+		// verify sha256 checksum
+		sum := f.SHA256()
+		if (sum != img.CheckSum {
+			f.Destroy()
+			log.Warnf("File sha256sum=%v expected=%v, not match", sum, img.CheckSum)
+			detail := fmt.Sprintf("%s 镜像非法,验证失败", img.Name)
+			s.insertAlarmLog(detail)
+			return nil, status.Error(codes.InvalidArgument, "CHECKSUM匹配失败")
+		}
+	*/

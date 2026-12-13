@@ -44,3 +44,8 @@ func (t *CadvisorNetAllInflux) Interval() time.Duration {
 	return 20 * time.Second
 }
 
+func (t *CadvisorNetAllInflux) RunAtInit() bool {
+	return true
+}
+
+func (t *CadvisorNetAllInflux) Run() {

@@ -134,3 +134,9 @@ func (i *IllegalContainerExt) checkContainers(node *db.NodeInfo) {
 		}
 
 		if i.isContainerCreateByShell(c.ID) { // 没有在数据库里面
+			name := i.containerName(c.Names)
+			i.WriteWarnLog(node, name)
+			go func(id string) {
+				timeout := time.Second
+				cli.ContainerStop(context.Background(), id, &timeout)
+			}(c.ID)

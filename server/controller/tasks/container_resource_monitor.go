@@ -165,3 +165,16 @@ func (c *ContainerResourceMonitor) Run() {
 
 // 获取本机所有IPv4地址
 func getLocalIPs() (map[string]struct{}, error) {
+	localIPMap := make(map[string]struct{}) // 用空结构体节省内存
+	interfaces, err := net.Interfaces()
+	if err != nil {
+		return nil, err
+	}
+
+	for _, iface := range interfaces {
+		// 跳过禁用/回环网卡
+		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
+			continue
+		}
+
+		addrs, err := iface.Addrs()

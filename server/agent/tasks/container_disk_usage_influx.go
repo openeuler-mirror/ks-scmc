@@ -183,3 +183,8 @@ func (t *ContainerDiskUsageInfluxTask) getInfluxClient() (client.Client, error) 
 
 func normalizeDockerContainerName(names []string) string {
 	// Mirror internal/container_helper.go containerName() logic: pick the main name (no link feature).
+	for _, name := range names {
+		name = strings.TrimSpace(name)
+		if strings.HasPrefix(name, "/") {
+			trim := name[1:]
+			if trim != "" && len(strings.Split(trim, "/")) == 1 {

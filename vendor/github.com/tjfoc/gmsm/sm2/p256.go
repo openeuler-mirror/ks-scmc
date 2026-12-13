@@ -275,3 +275,9 @@ func sm2P256CopyConditional(out, in *sm2P256FieldElement, mask uint32) {
 		tmp := mask & (in[i] ^ out[i])
 		out[i] ^= tmp
 	}
+}
+
+// sm2P256SelectAffinePoint sets {out_x,out_y} to the index'th entry of table.
+// On entry: index < 16, table[0] must be zero.
+func sm2P256SelectAffinePoint(xOut, yOut *sm2P256FieldElement, table []uint32, index uint32) {
+	for i := range xOut {

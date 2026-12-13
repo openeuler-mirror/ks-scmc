@@ -76,3 +76,81 @@ func NewImageFile(name, version string, size int64) (*ImageFile, error) {
 		wsize: 0,
 		sha2:  sha256.New(),
 	}, nil
+}
+
+func (i *ImageFile) Path() string {
+	if i.f != nil {
+		return i.f.Name()
+	}
+	return ""
+}
+
+func (i *ImageFile) Size() int64 {
+	return i.wsize
+}
+
+func (i *ImageFile) ReadStream(s ImageFileStream) error {
+	for {
+		if err := s.Context().Err(); err != nil {
+			log.Errorf("Context err=%v", err)
+			return err
+		}
+
+		b, err := s.Read()
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			log.Errorf("Receive chunk data err=%v", err)
+			return err
+		}
+
+		i.wsize += int64(len(b))
+		if i.wsize > i.size || i.wsize > imageMaxSize() {
+			log.Errorf("Image too large, size=%v", i.wsize)
+			return fmt.Errorf("Image too large, size=%v, expected=%v", i.wsize, i.size)
+		}
+
+		if _, err = i.f.Write(b); err != nil {
+			log.Errorf("Write image file=%v err=%v", i.f, err)
+			return err
+		}
+
+		if _, err = i.sha2.Write(b); err != nil {
+			log.Errorf("Write image data to sha256 hash calculator, err=%v", err)
+			return err
+		}
+	}
+
+	return i.parseDockerID()
+}
+
+func (i *ImageFile) VerifySignature(signature []byte) (bool, error) {
+	if _, err := i.f.Seek(0, 0); err != nil {
+		log.Warnf("File=%+v seek to position 0, err=%v", i.f, err)
+		return false, err
+	}
+
+	kr, err := os.Open(imageSigner())
+	if err != nil {
+		log.Warnf("Open GPG keyring file=%v err=%v", imageSigner(), err)
+		return false, err
+	}
+	defer kr.Close()
+
+	k, err := openpgp.ReadKeyRing(kr)
+	if err != nil {
+		log.Warnf("Read GPG keyring err=%v", err)
+		return false, err
+	}
+
+	_, err = openpgp.CheckDetachedSignature(k, i.f, bytes.NewBuffer(signature))
+	if err != nil {
+		log.Infof("Check signature tar=%v err=%v", i.f, err)
+		return false, nil
+	}
+
+	return true, nil
+}
+
+func (i *ImageFile) parseDockerID() error {

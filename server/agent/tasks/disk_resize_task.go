@@ -130,3 +130,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 	if err == nil {
 		outCfg.Config.DiskLimit = task.NewSizeMB
 		if err := litedb.UpdateContainerOutConfig(outCfg); err != nil {
+			log.Warnf("Failed to update disk limit in database: container=%s err=%v", task.ContainerID, err)
+		}
+	}
+
+	// 更新任务状态为已完成
+	if err := litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusCompleted, ""); err != nil {

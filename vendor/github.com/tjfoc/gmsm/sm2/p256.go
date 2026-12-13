@@ -108,3 +108,8 @@ func (curve sm2P256Curve) IsOnCurve(X, Y *big.Int) bool {
 
 func zForAffine(x, y *big.Int) *big.Int {
 	z := new(big.Int)
+	if x.Sign() != 0 || y.Sign() != 0 {
+		z.SetInt64(1)
+	}
+	return z
+}

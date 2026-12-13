@@ -652,3 +652,37 @@ func (s *UserServer) RemoveRole(ctx context.Context, in *pb.RemoveRoleRequest) (
 	}
 
 	err := db.RemoveRole(ctx, in.RoleId)
+	if err != nil {
+		log.Warnf("db remove role: %v", err)
+		return nil, err
+	}
+	return &pb.RemoveRoleReply{}, nil
+}
+
+func convertPerms(dbPerms []*db.Perm) []*pb.Permission {
+	perms := make([]*pb.Permission, 0, len(dbPerms))
+	for _, perm := range dbPerms {
+		if perm == nil {
+			continue
+		}
+		perms = append(perms, &pb.Permission{
+			Id:    perm.ID,
+			Allow: perm.Allow,
+		})
+	}
+	return perms
+}
+
+func restorePerms(pbPerms []*pb.Permission) []*db.Perm {
+	perms := make([]*db.Perm, 0, len(pbPerms))
+	for _, perm := range pbPerms {
+		if perm == nil {
+			continue
+		}
+		perms = append(perms, &db.Perm{
+			ID:    perm.Id,
+			Allow: perm.Allow,
+		})
+	}
+	return perms
+}

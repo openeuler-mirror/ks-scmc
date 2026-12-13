@@ -135,3 +135,9 @@ func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerN
 		return err
 	}
 
+	for _, sample := range samples {
+		tags := map[string]string{
+			"container_name": sample.ContainerName,
+			"machine":        sample.Machine,
+		}
+

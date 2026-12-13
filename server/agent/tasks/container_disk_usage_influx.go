@@ -246,3 +246,9 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 
 	if totalBytes <= 0 {
 		return 0, 0, fmt.Errorf("no managed mounts available")
+	}
+	return usedBytes, totalBytes, nil
+}
+
+func statfsUsageBytes(path string) (total uint64, used uint64, err error) {
+	path = strings.TrimSpace(path)

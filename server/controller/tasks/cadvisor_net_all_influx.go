@@ -181,3 +181,8 @@ func (t *CadvisorNetAllInflux) getInfluxClient() (client.Client, error) {
 		Timeout:  10 * time.Second,
 	})
 	if err != nil {
+		return nil, err
+	}
+
+	t.influxClient = cli
+	return t.influxClient, nil

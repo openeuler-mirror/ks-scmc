@@ -569,3 +569,9 @@ func sm2P256PointDouble(x3, y3, z3, x, y, z *sm2P256FieldElement) {
 	sm2P256Square(&z4, z)   // z4 = z ^ 2
 	sm2P256Mul(&z4, &z4, z) // z4 = z ^ 3
 	sm2P256Mul(&z4, &z4, z) // z4 = z ^ 4
+
+	sm2P256Square(&y4, y)   // y4 = y ^ 2
+	sm2P256Mul(&y4, &y4, y) // y4 = y ^ 3
+	sm2P256Mul(&y4, &y4, y) // y4 = y ^ 4
+	sm2P256Scalar(&y4, 8)   // y4 = 8 * y ^ 4
+

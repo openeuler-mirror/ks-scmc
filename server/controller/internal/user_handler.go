@@ -136,3 +136,37 @@ func (s *UserServer) Login(ctx context.Context, in *pb.LoginRequest) (*pb.LoginR
 	}
 
 	if old != nil {
+		session.Timers.TriggerAndRemove(old.SessionKey)
+	}
+
+	authKey := fmt.Sprintf("%d%c%s", u.ID, common.UserSessionySeprator, sessionKey)
+
+	// set authorizatio key in headers, for client interceptors' convenience
+	if err := grpc.SetHeader(ctx, metadata.Pairs("authorization", authKey)); err != nil {
+		log.Warnf("set rpc header 'authorization': %v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.LoginReply{
+		UserId:  u.ID,
+		AuthKey: authKey,
+		UserRole: &pb.UserRole{
+			Id:         role.ID,
+			Name:       role.Name,
+			IsEditable: role.IsEditable,
+			CreatedAt:  role.CreatedAt,
+			UpdatedAt:  role.UpdatedAt,
+			Perms:      convertPerms(role.PermsJSON),
+		},
+	}, nil
+}
+
+func (s *UserServer) Logout(ctx context.Context, in *pb.LogoutRequest) (*pb.LogoutReply, error) {
+	userID, sessionKey, ok := auth.UserSessionFromContext(ctx)
+	if !ok {
+		log.Warnf("context no user session, ctx=%+v", ctx)
+		return nil, rpc.ErrInternal
+	}
+
+	cip := s.ExtractClientIP(ctx)
+

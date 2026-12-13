@@ -20,3 +20,9 @@ func (i *CleanAuditRuntimeMappings) RunAtInit() bool {
 	return true
 }
 
+func (i *CleanAuditRuntimeMappings) Run() {
+	value, err := db.GetLog("saveLogDays")
+	if err != nil {
+		log.Warnf("CleanAuditRuntimeMappings err=%v", err)
+		return
+	}

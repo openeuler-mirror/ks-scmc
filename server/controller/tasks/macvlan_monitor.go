@@ -82,3 +82,9 @@ func parseMacvlanFilename(fileName string) (MacvlanParts, error) {
 	}
 
 	parts.macvlan = macvlan
+	parts.parent = parent
+
+	return parts, nil
+}
+
+// 检查物理网卡是否存在

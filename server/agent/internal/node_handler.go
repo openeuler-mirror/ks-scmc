@@ -382,3 +382,99 @@ func resolveSymlinkRecursive(path string, visited map[string]bool) (string, erro
 		}
 
 		if !filepath.IsAbs(target) {
+			target = filepath.Join(filepath.Dir(absPath), target)
+		}
+		target = filepath.Clean(target)
+
+		return resolveSymlinkRecursive(target, visited)
+	}
+
+	return absPath, nil
+}
+
+func getCyclePath(visited map[string]bool, current string) []string {
+	var path []string
+	for k := range visited {
+		path = append(path, k)
+	}
+	path = append(path, current)
+	return path
+}
+
+func getFileMD5(filePath string) (string, error) {
+	file, err := os.Open(filePath)
+	if err != nil {
+		return "", err
+	}
+
+	defer file.Close()
+
+	hasher := md5.New()
+	if _, err := io.Copy(hasher, file); err != nil {
+		return "", err
+	}
+
+	return hex.EncodeToString(hasher.Sum(nil)), nil
+}
+
+func mergeAndDeduplicatePaths(defaultPaths, exeList []string) []string {
+	pathSet := make(map[string]struct{})
+
+	addPath := func(rawPath string) {
+		target, err := ResolveSymlink(rawPath)
+		if err != nil {
+			log.Warnf("路径解析失败 [%s]: %v", rawPath, err)
+			return
+		}
+
+		cleanPath := filepath.Clean(target)
+		pathSet[cleanPath] = struct{}{}
+	}
+
+	for _, p := range defaultPaths {
+		addPath(p)
+	}
+
+	for _, p := range exeList {
+		addPath(p)
+	}
+
+	return mapKeysToSlice(pathSet)
+}
+
+func mapKeysToSlice(m map[string]struct{}) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+
+	sort.Strings(keys)
+	return keys
+}
+
+func (s *NodeServer) UpdateProcessWhiteList(ctx context.Context, in *pb.UpdateProcessWhiteListRequest) (*pb.UpdateProcessWhiteListReply, error) {
+	if in.SecurityConfig.ProcProtection == nil {
+		return nil, rpc.ErrNodeProcProtection
+	}
+
+	mergedPaths := mergeAndDeduplicatePaths(
+		common.GetNodeProWhiteListPaths(),
+		in.SecurityConfig.ProcProtection.ExeList,
+	)
+
+	var hashes []string
+	for _, rawPath := range mergedPaths {
+
+		target, err := ResolveSymlink(rawPath)
+		if err != nil {
+			log.Errorf("[%s] 符号链接解析失败: %v", rawPath, err)
+			continue
+		}
+
+		fileHash, err := getFileMD5(target)
+		if err != nil {
+			log.Warnf("获取文件哈希失败 path=%v err=%v", target, err)
+			continue
+		}
+
+		log.Debugf("添加白名单条目 path=%s hash=%s", target, fileHash)

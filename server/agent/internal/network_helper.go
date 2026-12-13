@@ -597,3 +597,32 @@ func ParseIfcfg(fileName string) (map[string]string, error) {
 
 // ConvertNetmaskToPrefix 将子网掩码转换为前缀长度
 // 支持 IPv4 和 IPv6
+func ConvertNetmaskToPrefix(maskStr string) (int, error) {
+	// 解析 IP
+	ip := net.ParseIP(maskStr)
+	if ip == nil {
+		return 0, fmt.Errorf("无效的 IP 地址: %s", maskStr)
+	}
+
+	// 创建 IPMask
+	var mask net.IPMask
+	if ip.To4() != nil {
+		mask = net.IPMask(ip.To4())
+	} else {
+		mask = net.IPMask(ip)
+	}
+
+	// 使用标准库的 Size() 方法
+	prefix, bits := mask.Size()
+	if bits == 0 {
+		return 0, fmt.Errorf("无效的子网掩码: %s", maskStr)
+	}
+
+	return prefix, nil
+}
+
+// 返回网卡配置文件里面的 IPADDR 和 PREFIX 值
+func FetchIPAndPrefix(filename string) (string, string, error) {
+	config, err := ParseIfcfg(filename)
+	if err != nil {
+		return "", "", err

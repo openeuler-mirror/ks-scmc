@@ -113,3 +113,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 			} else {
 				containerName = containerID
 			}
+		}
+
+		usedBytes, totalBytes, err := collectManagedLoopDiskUsageBytes(containerID)
+		if err != nil {
+			log.Debugf("collectManagedLoopDiskUsageBytes container=%s name=%s err=%v", containerID, containerName, err)
+			continue

@@ -26,3 +26,8 @@ func (i *CleanAuditRuntimeMappings) Run() {
 		log.Warnf("CleanAuditRuntimeMappings err=%v", err)
 		return
 	}
+
+	num, err := strconv.ParseInt(value, 10, 64)
+	if err != nil || num < 1 || num > 999 {
+		log.Warnf("CleanAuditRuntimeMappings invalid value, err: %v value: %v", err, value)
+		return

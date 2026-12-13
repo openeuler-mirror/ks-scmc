@@ -350,3 +350,9 @@ func ReadWriteI32(t testing.TB, p TProtocol, trans TTransport) {
 }
 
 func ReadWriteI64(t testing.TB, p TProtocol, trans TTransport) {
+	thetype := TType(I64)
+	thelen := len(INT64_VALUES)
+	p.WriteListBegin(thetype, thelen)
+	for _, v := range INT64_VALUES {
+		p.WriteI64(v)
+	}

@@ -849,3 +849,42 @@ func (s *NetworkServer) createNetwork(name, subnet, gateway, parent string) erro
 		nicMAC := getMacJSON(hostName)
 		if nicMAC != "" {
 			add = fmt.Sprintf("ip link set dev %s address %s", hostName, nicMAC)
+			newlines = append(newlines, add)
+		} else {
+			nicMAC := getMacAddr(hostName)
+			if nicMAC != "" { // 如果没有老的 MAC 地址就用当前自动生成的 MAC 地址
+				add = fmt.Sprintf("ip link set dev %s address %s", hostName, nicMAC)
+				newlines = append(newlines, add)
+			}
+		}
+
+		add = fmt.Sprintf("ip link set dev %s up", hostName)
+		newlines = append(newlines, add)
+
+		add = fmt.Sprintf("ip addr add %s/%d dev %s", macvlan_ip, masklen, hostName)
+		newlines = append(newlines, add)
+
+		add = fmt.Sprintf("ip route add %s dev %s", subnet, hostName)
+		newlines = append(newlines, add)
+
+		newlines = append(newlines, endFlag)
+	}
+
+	// 写入文件
+	if len(newlines) > 1 {
+		content := strings.Join(newlines, "\n")
+		encStr, err := aes.Encrypt([]byte(content))
+		if err == nil {
+			filePath := filepath.Join(common.Config.Network.IPtablesPath, fmt.Sprintf("macvlan-%s@%s", hostName, parent))
+			if err := ioutil.WriteFile(filePath, []byte(encStr), 0o600); err != nil {
+				return fmt.Errorf("Write file[%s] err: %v", filePath, err)
+			}
+		} else {
+			log.Warnf("Aes encrypt err: %v", err)
+		}
+	}
+
+	err = insertAndDeleteLines(parent, path, beginFlag, endFlag, newlines)
+	if err != nil {
+		log.Warnf("insertAndDeleteLines name=%v err=%v", name, err)
+		return fmt.Errorf("配置网卡文件失败")

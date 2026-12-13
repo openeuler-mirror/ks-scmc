@@ -1070,3 +1070,9 @@ func sm2GenrateWNaf(b []byte) []int8 {
 		n.Mod(n, sm2P256.N)
 		k = n
 	} else {
+		k = n
+	}
+	wnaf := make([]int8, k.BitLen()+1, k.BitLen()+1)
+	if k.Sign() == 0 {
+		return wnaf
+	}

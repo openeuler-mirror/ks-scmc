@@ -67,3 +67,8 @@ func (t *CadvisorNetAllInflux) runCollectAndWriteAsync() {
 	samples, err := t.collectContainerNetworkSamples()
 	if err != nil {
 		log.Warnf("Cadvisor network collect failed: %v", err)
+		return
+	}
+	if err := t.writeContainerNetworkSamples(samples); err != nil {
+		log.Warnf("Cadvisor network sync failed: %v", err)
+	}

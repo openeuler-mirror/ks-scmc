@@ -222,3 +222,31 @@ func (s *ImageServer) receiveImageFile(securitySwitch bool, img *db.ImageInfo, s
 			return nil, status.Error(codes.InvalidArgument, "CHECKSUM匹配失败")
 		}
 	*/
+	// verify signature if neccessary
+	// 签名已内置于镜像文件中
+	err = f.VerifyEmbeddedSignature()
+	if err != nil {
+		if err == tarsign.ErrNoFooter || err == tarsign.ErrMagicMismatch {
+			img.VerifyStatus = db.VerifyFail
+			log.Warnf("镜像未包含签名，请使用 ks-scmc-sign 签名后上传")
+		} else if err == tarsign.ErrDigestMismatch || err == tarsign.ErrBadStructure || err == tarsign.ErrVerifyFailed {
+			img.VerifyStatus = db.VerifyFail
+		} else {
+			img.VerifyStatus = db.VerifyAbnormal
+		}
+		log.Warnf("Verify embedded signature err=%v", err)
+	} else {
+		img.VerifyStatus = db.VerifyPass
+	}
+
+	// 若验签通过，尝试读取镜像内嵌签名元数据中的 BinaryHashes 并落到 ImageInfo 中持久化
+	if img.VerifyStatus == db.VerifyPass {
+		meta, err := tarsign.Info(f.Path())
+		if err == nil && meta != nil && len(meta.BinaryHashes) > 0 {
+			if b, e := json.Marshal(meta.BinaryHashes); e == nil {
+				img.BinaryHashes = string(b)
+			} else {
+				log.Warnf("marshal BinaryHashes failed: %v", e)
+			}
+		}
+	}

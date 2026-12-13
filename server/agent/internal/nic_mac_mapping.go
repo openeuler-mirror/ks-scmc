@@ -92,6 +92,7 @@ func updateJSON(who string, address string) error {
 	return writeJSON(info)
 }
 
+/*
 func delJSON(who string) error {
 	info, _ := readJSON()
 	if info != nil {
@@ -102,6 +103,7 @@ func delJSON(who string) error {
 	}
 	return nil
 }
+// */
 
 func getMacJSON(who string) string {
 	info, _ := readJSON()

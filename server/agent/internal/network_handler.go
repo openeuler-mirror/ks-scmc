@@ -772,3 +772,41 @@ func (s *NetworkServer) createNetwork(name, subnet, gateway, parent string) erro
 	beginFlag := "# ks-scmc config begin, donot modify"
 	endFlag := "# ks-scmc config end, donot modify"
 
+	newlines := []string{}
+	add := ""
+	hostName := name + "-host"
+
+	// macvlan 和 parent 是同一个网段的时候
+	flag := CheckNicSameSubnet(subnet, parent)
+	if flag { // 同一个网段
+		newlines = append(newlines, beginFlag)
+
+		// 设置混杂模式
+		add = fmt.Sprintf("ip link set %s promisc on", parent)
+		newlines = append(newlines, add)
+
+		// 创建 macvlan
+		add = fmt.Sprintf("ip link add link %s %s type macvlan mode bridge", parent, hostName)
+		newlines = append(newlines, add)
+
+		ethip, ethprefix, err := FetchIPAndPrefix(path)
+		if err == nil && ethip != strings.TrimSpace(macvlan_ip) {
+			// 设置 parent 上的 IP 地址到 macvlan 上面
+			add = fmt.Sprintf("ip addr add %s/%s dev %s", ethip, ethprefix, hostName)
+			newlines = append(newlines, add)
+		}
+
+		// 设置 IP 地址
+		add = fmt.Sprintf("ip addr add %s/%d dev %s", macvlan_ip, masklen, hostName)
+		newlines = append(newlines, add)
+
+		// 设置 MAC 地址
+		nicMAC := getMacJSON(hostName)
+		if nicMAC != "" { // 有老的MAC 地址就用老的MAC地址
+			add = fmt.Sprintf("ip link set dev %s address %s", hostName, nicMAC)
+			newlines = append(newlines, add)
+		} else {
+			nicMAC := getMacAddr(hostName)
+			if nicMAC != "" { // 如果没有老的 MAC 地址就用当前自动生成的 MAC 地址
+				add = fmt.Sprintf("ip link set dev %s address %s", hostName, nicMAC)
+				newlines = append(newlines, add)

@@ -60,3 +60,4 @@
 [10:14:07] [2800/5000] last=7e33006ce216 path=server/controller/tasks/illegal_container_ext.go part=28/31
 [10:14:49] [2850/5000] last=4cd42c7b4d35 path=server/controller/thriftapi/thriftapi.go part=11/17
 [10:15:41] [2900/5000] last=67581730d0f0 path=vendor/git.apache.org/thrift.git/lib/go/thrift/protocol_test.go part=44/83
+[10:16:37] [2950/5000] last=c0a2ec731cfb path=vendor/github.com/tjfoc/gmsm/LICENSE part=11/35

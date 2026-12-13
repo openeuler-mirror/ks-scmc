@@ -96,3 +96,9 @@ func (curve sm2P256Curve) IsOnCurve(X, Y *big.Int) bool {
 	sm2P256FromBig(&x, X)
 	sm2P256FromBig(&y, Y)
 
+	sm2P256Square(&x3, &x)       // x3 = x ^ 2
+	sm2P256Mul(&x3, &x3, &x)     // x3 = x ^ 2 * x
+	sm2P256Mul(&a, &curve.a, &x) // a = a * x
+	sm2P256Add(&x3, &x3, &a)
+	sm2P256Add(&x3, &x3, &curve.b)
+

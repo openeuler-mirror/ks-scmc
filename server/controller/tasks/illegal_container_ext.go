@@ -49,3 +49,9 @@ func (i *IllegalContainerExt) isIpcContainer(id string) bool {
 	}
 
 	return true
+}
+
+func (i *IllegalContainerExt) isContainerCreateByShell(id string) bool {
+	_, err := litedb.GetContainerConfig(id)
+	if err != nil {
+		return true

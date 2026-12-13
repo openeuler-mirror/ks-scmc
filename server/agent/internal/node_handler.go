@@ -767,3 +767,99 @@ func (s *NodeServer) GetNetworkRule(ctx context.Context, in *pb.GetNetworkRuleRe
 	}
 
 	log.Debugf("GetNetworkRule called: node_id=%v reply:%v at agent ", in.NodeId, reply)
+
+	return &reply, nil
+}
+
+func (s *NodeServer) GetNodeSecurityConfig(ctx context.Context, in *pb.GetNodeSecurityConfigRequest) (*pb.GetNodeSecurityConfigReply, error) {
+	log.Debugf("UpdateFileProtect called: node_id=%v  at agent ", in.NodeId)
+
+	cfgs, err := litedb.GetNodeConfig("localhost")
+	if err != nil {
+		log.Errorf("GetContainerConfig err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	var reply pb.GetNodeSecurityConfigReply
+
+	if cfgs != nil && cfgs.SecurityConfig != nil {
+		reply.SecurityConfig = cfgs.SecurityConfig
+	} else {
+		return nil, rpc.ErrNotFound
+	}
+
+	log.Debugf("GetNetworkRule called: node_id=%v reply:%v at agent ", in.NodeId, reply)
+
+	return &reply, nil
+}
+
+func (s *NodeServer) GetNodeDefaultPort(ctx context.Context, in *pb.GetNodeDefaultPortRequest) (*pb.GetNodeDefaultPortReply, error) {
+	var portStatusList []*pb.PortStatus
+	for port, blocked := range blockedPorts {
+		portStatusList = append(portStatusList, &pb.PortStatus{
+			Port:    port,
+			Blocked: blocked,
+		})
+	}
+
+	return &pb.GetNodeDefaultPortReply{
+		BlockedPorts: portStatusList,
+		SshdPort:     detectNodeSSHPort(),
+	}, nil
+}
+
+func (s *NodeServer) Update(ctx context.Context, in *pb.UpdateRequest) (*pb.UpdateReply, error) {
+	if in.RscLimit == nil {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	if memInfo, err := mem.VirtualMemory(); err != nil {
+		log.Warnf("VirtualMemory err=%v", err)
+		return nil, rpc.ErrInternal
+	} else {
+		memTotal := float64(memInfo.Total / megaBytes)
+		if memTotal < in.RscLimit.MemoryLimit {
+			return nil, status.Errorf(codes.InvalidArgument, "内存参数超过上限%.0f", memTotal)
+		}
+	}
+
+	cpuNum := float64(numCPU())
+	if cpuNum < in.RscLimit.CpuLimit {
+		return nil, status.Errorf(codes.InvalidArgument, "CPU参数超过上限%.0f", cpuNum)
+	}
+
+	if diskUsage, err := disk.Usage("/"); err != nil {
+		log.Warnf("disk.Usage err=%v", err)
+		return nil, rpc.ErrInternal
+	} else {
+		label := "GB"
+		diskTotal := float64(diskUsage.Total / gigaBytes)
+		if diskUsage.Total < gigaBytes {
+			label = "MB"
+			diskTotal = float64(diskUsage.Total / megaBytes)
+		}
+
+		if float64(diskUsage.Total/megaBytes) < in.RscLimit.DiskLimit {
+			return nil, status.Errorf(codes.InvalidArgument, "磁盘参数超过上限%.0f%s", diskTotal, label)
+		}
+	}
+
+	return &pb.UpdateReply{}, nil
+}
+
+func (s *NodeServer) nodeConfigDataTableCreate(uuid string, nodeName string) error {
+	if uuid == "" {
+		nodeInfo, err := litedb.GetNodeInfo(1)
+		if err != nil {
+			return err
+		}
+
+		uuid = nodeInfo.UUID
+	}
+
+	cfgs := litedb.NodeConfig{
+		ID:             1, // 强制设置id=1，表只能有一条记录
+		UUID:           uuid,
+		NodeID:         "localhost",
+		NodeName:       nodeName,
+		SecurityConfig: &pb.SecurityConfig{},

@@ -106,3 +106,9 @@ func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 					}
 				}()
 			} else {
+				log.Warnf("Failed to get agent conn for VIP %s:%v", vip, err)
+			}
+		} else {
+			log.Warnf("Failed to forward warn log: VIP address is empty!")
+		}
+	}

@@ -615,3 +615,9 @@ func sm2P256Add(c, a, b *sm2P256FieldElement) {
 		}
 		c[i] = a[i] + b[i]
 		c[i] += carry
+		carry = c[i] >> 28
+		c[i] &= bottom28Bits
+	}
+	sm2P256ReduceCarry(c, carry)
+}
+

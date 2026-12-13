@@ -21,3 +21,9 @@ package thrift
 
 import (
 	"bytes"
+	"io/ioutil"
+	"math"
+	"net"
+	"net/http"
+	"testing"
+)

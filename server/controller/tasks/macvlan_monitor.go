@@ -94,3 +94,8 @@ func IsPhysicalNicExists(nicName string) bool {
 	if err != nil {
 		return false
 	}
+	return true
+}
+
+// 检查虚拟网卡是否存在
+func IsVirtualNicExists(macvlan, nicName string) bool {

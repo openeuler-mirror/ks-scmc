@@ -167,3 +167,8 @@ func check_macvlan(macvlan, parent string) {
 
 func (c *MacvlanMonitor) Run() {
 	fileNames, err := getMacvlanFiles(common.Config.Network.IPtablesPath)
+	if err != nil || len(fileNames) == 0 {
+		return
+	}
+
+	for _, filename := range fileNames {

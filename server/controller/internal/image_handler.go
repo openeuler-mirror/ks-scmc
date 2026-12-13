@@ -306,3 +306,31 @@ func (s *ImageServer) List(ctx context.Context, in *pb.ListRequest) (*pb.ListRep
 		if err == db.ErrRecordNotFound {
 			log.Warnf("Node not found: nodeId=%d", in.NodeId)
 			return nil, rpc.ErrNotFound
+		}
+		log.Warnf("Failed to query node: nodeId=%d, err=%v", in.NodeId, err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	conn, err := GetAgentConn(n.Address)
+	if err != nil {
+		log.Warnf("Failed to get agent connection: nodeId=%d, address=%s, err=%v", in.NodeId, n.Address, err)
+		return nil, rpc.ErrInternal
+	}
+
+	// 调用 Agent 的 List 方法，获取该节点上的实际镜像列表
+	log.Debugf("Querying images from agent: nodeId=%d, address=%s", in.NodeId, n.Address)
+	return pb.NewImageClient(conn).List(ctx, in)
+}
+
+func (s *ImageServer) ListDBEx(Address string) (*pb.ListDBReply, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*3)
+	defer cancel()
+
+	conn, err := getAgentConn(Address)
+	if err != nil {
+		log.Warnf("ListDBEx getAgentConn err: %v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	originalReply, err := pb.NewImageClient(conn).ListDB(ctx, &pb.ListDBRequest{})
+	if err != nil {

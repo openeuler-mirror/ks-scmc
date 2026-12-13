@@ -110,3 +110,31 @@ func (s *ImageServer) noticeNewImage(i *db.ImageInfo) {
 	}
 }
 
+func (s *ImageServer) uploadCheckMetadata(md *pb.UploadInfo) error {
+	if md == nil {
+		return rpc.ErrInvalidArgument
+	} else if md.Size == 0 {
+		return rpc.ErrInvalidArgument
+	} else if md.Size > imageMaxSize() {
+		return rpc.ErrImageSize(float64(imageMaxSize()))
+	} else if !args.ImageName.Check(md.Name) {
+		return status.Errorf(codes.InvalidArgument, "镜像名参数错误")
+	} else if !args.ImageVersion.Check(md.Version) {
+		return status.Errorf(codes.InvalidArgument, "镜像版本参数错误")
+	} else if !args.ImageDesc.Check(md.Description) {
+		return status.Errorf(codes.InvalidArgument, "镜像描述参数错误")
+	}
+
+	// 检查磁盘剩余空间
+	imageDirPath := imageDir()
+	availableSpace, err := getAvailableDiskSpace(imageDirPath)
+	if err != nil {
+		log.Warnf("Get disk space failed: %v", err)
+	} else if uint64(md.Size) > availableSpace {
+		return rpc.ErrInsufficientDiskSpace(float64(md.Size), float64(availableSpace))
+	}
+	return nil
+}
+
+func (s *ImageServer) updateCheckMetadata(md *pb.UploadInfo) error {
+	if md == nil {

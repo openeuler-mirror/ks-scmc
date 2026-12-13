@@ -617,3 +617,38 @@ func (s *UserServer) UpdateRole(ctx context.Context, in *pb.UpdateRoleRequest) (
 		return nil, rpc.ErrInvalidArgument
 	}
 
+	role, err := db.QueryRoleById(ctx, in.RoleInfo.Id)
+	if err != nil && err != db.ErrRecordNotFound {
+		log.Warnf("db query role: %v", err)
+		return nil, rpc.ErrInternal
+	} else if err == db.ErrRecordNotFound {
+		return nil, rpc.ErrNotFound
+	}
+
+	role.Name = in.RoleInfo.Name
+	role.PermsJSON = restorePerms(in.RoleInfo.Perms)
+
+	if err = db.UpdateRole(ctx, role); err != nil {
+		log.Warnf("role UpdateRole err: %v", err)
+		return nil, err
+	}
+
+	return &pb.UpdateRoleReply{
+		RoleInfo: &pb.UserRole{
+			Id:         role.ID,
+			Name:       role.Name,
+			IsEditable: role.IsEditable,
+			CreatedAt:  role.CreatedAt,
+			UpdatedAt:  role.UpdatedAt,
+			Perms:      convertPerms(role.PermsJSON),
+		},
+	}, nil
+}
+
+// 删除角色
+func (s *UserServer) RemoveRole(ctx context.Context, in *pb.RemoveRoleRequest) (*pb.RemoveRoleReply, error) {
+	if in.RoleId <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	err := db.RemoveRole(ctx, in.RoleId)

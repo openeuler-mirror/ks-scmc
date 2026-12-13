@@ -84,3 +84,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 	// Host disk usage (container_name = "/") so MonitorHistory for node can keep working.
 	if total, used, e := statfsUsageBytes("/"); e == nil && total > 0 {
 		tags := map[string]string{
+			"container_name": "/",
+			"machine":        "ks-scmc-agent-collection",
+		}
+		fields := map[string]interface{}{
+			"value":       int64(used),
+			"total_bytes": int64(total),

@@ -286,3 +286,99 @@ func (s *NodeServer) UpdateNetworkRule(ctx context.Context, in *pb.UpdateNetwork
 	var mergedRules []*litedb.NetworkRule
 
 	if in.SecurityConfig.NetworkRule != nil {
+
+		for port := range blockedPorts {
+			mergedRules = append(mergedRules, &litedb.NetworkRule{
+				Protocols: []string{"tcp"},
+				Addr:      "0.0.0.0/0",
+				Port:      port,
+			})
+		}
+
+		// keepalived
+		mergedRules = append(mergedRules, &litedb.NetworkRule{
+			Protocols: []string{"112"},
+			Addr:      "0.0.0.0/0",
+			Port:      0,
+		})
+
+		for _, v := range in.SecurityConfig.NetworkRule.Rules {
+
+			if blockedPorts[v.Port] {
+				return nil, rpc.ErrContainerNetworkRulePortOccupancy
+			}
+
+			mergedRules = append(mergedRules, &litedb.NetworkRule{
+				Protocols: v.Protocols,
+				Addr:      v.Addr,
+				Port:      v.Port,
+			})
+		}
+
+		if err := iptables.UpdateNodeIPtablesFile(in.SecurityConfig.NetworkRule.IsOn, mergedRules); err != nil {
+			log.Warnf("UpdateContainerIPtablesFile err: %v", err)
+			return nil, rpc.ErrContainerNetworkRule
+		}
+
+		cfgs, err := litedb.GetNodeConfig("localhost")
+		if err != nil {
+			err = s.nodeConfigDataTableCreate("", "")
+			if err != nil {
+				return nil, err
+			}
+			cfgs, err = litedb.GetNodeConfig("localhost")
+			if err != nil {
+				log.Errorf("GetContainerConfig err=%v", err)
+				return nil, rpc.ErrDatabaseFail
+			}
+		}
+
+		var isOn bool
+		if in.SecurityConfig.NetworkRule.IsOn {
+			isOn = true
+		} else {
+			isOn = false
+		}
+
+		cfgs.SecurityConfig.NetworkRule = &security.NetworkRuleList{
+			IsOn:  isOn,
+			Rules: in.SecurityConfig.NetworkRule.Rules,
+		}
+
+		if err := litedb.UpdateNodeConfig(cfgs); err != nil {
+			log.Errorf("UpdateContainerConfig err=%v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+	}
+
+	return &pb.UpdateNetworkRuleReply{}, nil
+}
+
+func ResolveSymlink(path string) (string, error) {
+	visited := make(map[string]bool)
+	return resolveSymlinkRecursive(path, visited)
+}
+
+func resolveSymlinkRecursive(path string, visited map[string]bool) (string, error) {
+	absPath, err := filepath.Abs(path)
+	if err != nil {
+		return "", fmt.Errorf("获取绝对路径失败: %v", err)
+	}
+
+	if visited[absPath] {
+		return "", fmt.Errorf("检测到循环符号链接: %s", strings.Join(getCyclePath(visited, absPath), " → "))
+	}
+	visited[absPath] = true
+
+	fileInfo, err := os.Lstat(absPath)
+	if err != nil {
+		return "", err
+	}
+
+	if fileInfo.Mode()&os.ModeSymlink != 0 {
+		target, err := os.Readlink(absPath)
+		if err != nil {
+			return "", err
+		}
+
+		if !filepath.IsAbs(target) {

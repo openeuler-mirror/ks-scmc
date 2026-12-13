@@ -320,3 +320,16 @@ func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.C
 		return
 	}
 
+	if len(netLimitMap) == 0 {
+		log.Debugf("Container %s has no network limit config, skip network rate calculation", cntID[:12])
+		return
+	}
+
+	netRates := c.calculateNetworkRates(cntID, &v)
+	for ifaceName, rates := range netRates {
+		netLimit, hasLimit := netLimitMap[ifaceName]
+		if !hasLimit {
+			log.Debugf("Container %s interface %s: no network limit config, skip", cntID[:12], ifaceName)
+			continue
+		}
+

@@ -617,3 +617,42 @@ func insertAndDeleteLines(parentNic string, filePath string, startStr, endStr st
 		return fmt.Errorf("failed to write file %s:%v", filePath, err)
 	}
 
+	return nil
+}
+
+func readLines(file *os.File) ([]string, error) {
+	var lines []string
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		lines = append(lines, scanner.Text())
+	}
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+	return lines, nil
+}
+
+func writeLines(filePath string, lines []string) error {
+	tempFile, err := os.Create(filePath + ".tmp")
+	if err != nil {
+		return err
+	}
+	defer tempFile.Close()
+
+	writer := bufio.NewWriter(tempFile)
+	for _, line := range lines {
+		_, err := writer.WriteString(line + "\n")
+		if err != nil {
+			return err
+		}
+	}
+	writer.Flush()
+
+	// 替换原文件
+	return os.Rename(filePath+".tmp", filePath)
+}
+
+/*
+func firstUsableIP(network string) (net.IP, error) {
+	// 将CIDR表示法转换为IPNet结构
+	_, ipnet, err := net.ParseCIDR(network)

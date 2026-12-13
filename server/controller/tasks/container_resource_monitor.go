@@ -88,3 +88,16 @@ func loopDevicePathForImage(imageFile string) (string, error) {
 	if out == "" {
 		return "", nil
 	}
+	line := strings.TrimSpace(strings.Split(out, "\n")[0])
+	fields := strings.Fields(line)
+	if len(fields) == 0 {
+		return "", nil
+	}
+	loopDev := fields[0]
+	if strings.HasSuffix(loopDev, ":") {
+		loopDev = loopDev[:len(loopDev)-1]
+	}
+	return loopDev, nil
+}
+
+func majorMinorForLoopDevicePath(loopDev string) (uint64, uint64, error) {

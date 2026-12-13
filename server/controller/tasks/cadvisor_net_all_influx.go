@@ -9,3 +9,9 @@ import (
 	v1 "github.com/google/cadvisor/info/v1"
 	client "github.com/influxdata/influxdb1-client/v2"
 	log "github.com/sirupsen/logrus"
+
+	"scmc/common"
+	"scmc/common/cadvisorclient"
+)
+
+const influxDatabaseCadvisor = "cadvisor"

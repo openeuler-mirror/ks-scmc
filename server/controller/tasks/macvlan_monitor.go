@@ -60,3 +60,9 @@ func getMacvlanFiles(dirPath string) ([]string, error) {
 
 type MacvlanParts struct {
 	macvlan string
+	parent  string
+}
+
+func parseMacvlanFilename(fileName string) (MacvlanParts, error) {
+	var parts MacvlanParts
+	if !strings.HasPrefix(fileName, "macvlan-") {

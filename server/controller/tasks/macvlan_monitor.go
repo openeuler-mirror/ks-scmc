@@ -77,3 +77,8 @@ func parseMacvlanFilename(fileName string) (MacvlanParts, error) {
 
 	macvlan := rest[:lastAtIdx]
 	parent := rest[lastAtIdx+1:]
+	if macvlan == "" || parent == "" {
+		return parts, fmt.Errorf("parameter error!")
+	}
+
+	parts.macvlan = macvlan

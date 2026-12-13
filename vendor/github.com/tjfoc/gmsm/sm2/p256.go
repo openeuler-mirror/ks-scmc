@@ -1082,3 +1082,9 @@ func sm2GenrateWNaf(b []byte) []int8 {
 	var carry bool
 	var length, pos int
 	for pos <= k.BitLen() {
+		if k.Bit(pos) == boolToUint(carry) {
+			pos++
+			continue
+		}
+		k.Rsh(k, uint(pos))
+		var digit int

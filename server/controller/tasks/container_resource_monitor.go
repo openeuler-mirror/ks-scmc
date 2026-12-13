@@ -577,3 +577,16 @@ func (c *ContainerResourceMonitor) extraDiskBlkioRates(cntID, san string, v *typ
 		readDelta = 0
 	}
 	writeDelta := int64(currentWrite) - int64(history.LastWriteBytes)
+	if writeDelta < 0 {
+		writeDelta = 0
+	}
+	c.extraBlkioHistory.Store(key, &BlkioHistory{
+		LastReadBytes:  currentRead,
+		LastWriteBytes: currentWrite,
+		LastTime:       now,
+	})
+	readRate = (float64(readDelta) / timeDelta) / (1024 * 1024)
+	writeRate = (float64(writeDelta) / timeDelta) / (1024 * 1024)
+	return readRate, writeRate
+}
+

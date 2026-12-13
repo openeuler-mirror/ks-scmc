@@ -156,3 +156,8 @@ func create_macvlan(macvlan, parent string) {
 
 func check_macvlan(macvlan, parent string) {
 	if IsPhysicalNicExists(parent) { // 物理网卡存在
+		if IsVirtualNicExists(macvlan, parent) { // 虚拟网卡也存在
+			return
+		} else {
+			// 创建 macvlan
+			create_macvlan(macvlan, parent)

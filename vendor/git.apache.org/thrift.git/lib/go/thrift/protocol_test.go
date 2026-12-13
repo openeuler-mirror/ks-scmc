@@ -90,3 +90,9 @@ func HttpClientSetupForTest(t *testing.T) (net.Listener, net.Addr) {
 	}
 	l, err := net.Listen(addr.Network(), addr.String())
 	if err != nil {
+		t.Fatalf("Unable to setup tcp listener on %s: %s", addr.String(), err)
+		return l, addr
+	}
+	go http.Serve(l, &HTTPEchoServer{})
+	return l, addr
+}

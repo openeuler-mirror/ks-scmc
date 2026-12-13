@@ -569,3 +569,31 @@ func ParseIfcfg(fileName string) (map[string]string, error) {
 				continue
 			}
 		}
+		parts := strings.SplitN(line, "=", 2)
+		if len(parts) != 2 {
+			continue
+		}
+
+		key := strings.TrimSpace(parts[0])
+		value := strings.TrimSpace(parts[1])
+
+		if len(value) >= 2 {
+			first := value[0]
+			last := value[len(value)-1]
+			if (first == '"' && last == '"') || (first == '\'' && last == '\'') {
+				value = value[1 : len(value)-1]
+			}
+		}
+
+		config[key] = value
+	}
+
+	if err = scanner.Err(); err != nil {
+		return nil, err
+	}
+
+	return config, nil
+}
+
+// ConvertNetmaskToPrefix 将子网掩码转换为前缀长度
+// 支持 IPv4 和 IPv6

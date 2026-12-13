@@ -474,3 +474,31 @@ func (s *ImageServer) Upload(stream pb.Image_UploadServer) error {
 		log.Errorf("Check duplicate image, err=%v", err)
 		return rpc.ErrDatabaseFail
 	} else if i != nil {
+		return status.Error(codes.InvalidArgument, "镜像版本已存在")
+	}
+
+	ss, err := db.GetSecuritySwitch()
+	if err != nil {
+		log.Errorf("db.GetSecuritySwitch err=%v", err)
+		return rpc.ErrInternal
+	}
+
+	img := db.ImageInfo{
+		Name:        req.Info.Name,
+		Version:     req.Info.Version,
+		Description: req.Info.Description,
+		FileSize:    req.Info.Size,
+		CheckSum:    req.Info.Checksum,
+	}
+
+	f, err := s.receiveImageFile(ss, &img, ImageUploadStream{stream})
+	if err != nil {
+		return err
+	}
+
+	id, err := db.CreateImage(&img)
+	if err != nil {
+		log.Errorf("db.CreateImage data=%+v err=%v", img, err)
+		f.Destroy()
+		return rpc.ErrInternal
+	}

@@ -93,3 +93,17 @@ func (c *ContainerEventMonitor) handleContainerEvent(event events.Message, node 
 			// 容器异常退出，记录告警日志，前端（如 audadm 用户）可以看到
 			c.handleContainerDieEvent(event, node, exitCode)
 			lastDieTime = time.Unix(event.Time, 0)
+		}
+	// case "restart":
+	// 	c.handleContainerRestartEvent(event, node)
+	case "start":
+
+		if !lastDieTime.IsZero() && time.Since(lastDieTime) < 5*time.Second {
+			log.Debugf("Container %.12s auto-restarted at %s ", event.ID, time.Unix(event.Time, 0))
+
+			c.handleContainerStartEvent(event, node)
+		}
+		lastDieTime = time.Time{}
+	}
+}
+

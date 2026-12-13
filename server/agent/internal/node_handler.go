@@ -671,3 +671,99 @@ func (s *NodeServer) GetNodeProcessWhiteList(ctx context.Context, in *pb.GetProc
 			IsOn:    cfgs.SecurityConfig.ProcProtection.IsOn,
 			ExeList: cfgs.SecurityConfig.ProcProtection.ExeList,
 		}
+	} else {
+		reply.ProcProtection = &security.ProcProtection{
+			IsOn:    false,
+			ExeList: []string{},
+		}
+		log.Warnf("FileProtection data not found for node_id=%v", in.NodeId)
+	}
+
+	log.Debugf("GetFileProtect called: node_id=%v  at agent reply:%v", in.NodeId, reply.ProcProtection)
+
+	return &reply, nil
+}
+
+func (s *NodeServer) GetNodeDefaultProcessWhiteList(ctx context.Context, in *pb.GetNodeDefaultProcessWhiteListRequest) (*pb.GetNodeDefaultProcessWhiteListReply, error) {
+	log.Debugf("UpdateFileProtect called: node_id=%v  at agent ", in.NodeId)
+
+	rawPaths := common.GetNodeProWhiteListPaths()
+	reply := &pb.GetNodeDefaultProcessWhiteListReply{
+		ProcessNames: make([]string, 0, len(rawPaths)),
+	}
+
+	for _, path := range rawPaths {
+		reply.ProcessNames = append(reply.ProcessNames, path)
+	}
+
+	return reply, nil
+}
+
+func (s *NodeServer) GetFileProtect(ctx context.Context, in *pb.GetFileProtectRequest) (*pb.GetFileProtectReply, error) {
+	log.Debugf("GetFileProtect called: node_id=%v  at agent ", in.NodeId)
+
+	cfgs, err := litedb.GetNodeConfig("localhost")
+	if err != nil {
+		err = s.nodeConfigDataTableCreate("", "")
+		if err != nil {
+			return nil, err
+		}
+		cfgs, err = litedb.GetNodeConfig("localhost")
+		if err != nil {
+			log.Errorf("GetContainerConfig err=%v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+	}
+
+	var reply pb.GetFileProtectReply
+
+	if cfgs != nil && cfgs.SecurityConfig != nil && cfgs.SecurityConfig.FileProtection != nil {
+		reply.FileProtection = &security.FileProtection{
+			IsOn:     cfgs.SecurityConfig.FileProtection.IsOn,
+			FileList: cfgs.SecurityConfig.FileProtection.FileList,
+		}
+	} else {
+		reply.FileProtection = &security.FileProtection{
+			IsOn:     false,
+			FileList: []string{},
+		}
+		log.Warnf("FileProtection data not found for node_id=%v", in.NodeId)
+	}
+
+	log.Debugf("GetFileProtect called: node_id=%v  at agent reply:%v", in.NodeId, reply.FileProtection)
+
+	return &reply, nil
+}
+
+func (s *NodeServer) GetNetworkRule(ctx context.Context, in *pb.GetNetworkRuleRequest) (*pb.GetNetworkRuleReply, error) {
+	log.Debugf("GetNetworkRule called: node_id=%v  at agent ", in.NodeId)
+
+	cfgs, err := litedb.GetNodeConfig("localhost")
+	if err != nil {
+		err = s.nodeConfigDataTableCreate("", "")
+		if err != nil {
+			return nil, err
+		}
+		cfgs, err = litedb.GetNodeConfig("localhost")
+		if err != nil {
+			log.Errorf("GetContainerConfig err=%v", err)
+			return nil, rpc.ErrDatabaseFail
+		}
+	}
+
+	var reply pb.GetNetworkRuleReply
+
+	if cfgs != nil && cfgs.SecurityConfig != nil && cfgs.SecurityConfig.NetworkRule != nil {
+		reply.NetworkRule = &security.NetworkRuleList{
+			IsOn:  cfgs.SecurityConfig.NetworkRule.IsOn,
+			Rules: cfgs.SecurityConfig.NetworkRule.Rules,
+		}
+	} else {
+		reply.NetworkRule = &security.NetworkRuleList{
+			IsOn:  false,
+			Rules: nil,
+		}
+		log.Warnf("GetNetworkRule data not found for node_id=%v", in.NodeId)
+	}
+
+	log.Debugf("GetNetworkRule called: node_id=%v reply:%v at agent ", in.NodeId, reply)

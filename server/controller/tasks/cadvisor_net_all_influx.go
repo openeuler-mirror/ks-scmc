@@ -27,3 +27,8 @@ type CadvisorNetAllInflux struct {
 	influxMutex  sync.Mutex
 	influxClient client.Client
 
+	// collectSem ensures at most one collect+write runs at a time; ticks while busy are skipped (20s wall clock).
+	collectSem     chan struct{}
+	collectSemOnce sync.Once
+}
+

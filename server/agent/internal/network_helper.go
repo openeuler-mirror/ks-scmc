@@ -512,3 +512,31 @@ func getNicFileName(nicName string) (string, error) {
 
 	for _, filePath := range links {
 		config, err := ParseIfcfg(filePath)
+		if err != nil {
+			continue
+		}
+
+		if checkNicInMap(config, nicName, mac) {
+			return filePath, nil
+		}
+	}
+
+	return ifcfgPath, fmt.Errorf("Unsupported interface %v", nicName)
+}
+
+// 判断文件是否存在
+func nicFileExists(path string) bool {
+	_, err := os.Stat(path)
+	if err == nil {
+		return true
+	}
+	return false
+}
+
+// 遍历目录返回文件路径
+func getAllifcfgFile() ([]string, error) {
+	sysPath := filepath.Join("/etc/sysconfig/network-scripts", "ifcfg-*")
+	links, err := filepath.Glob(sysPath)
+	if err != nil {
+		return nil, err
+	}

@@ -731,3 +731,16 @@ func (c *ContainerResourceMonitor) calculateDiskIORates(containerID string, v *t
 	}
 	history := historyVal.(*BlkioHistory)
 	lastRead, lastWrite := history.LastReadBytes, history.LastWriteBytes
+	lastTime := history.LastTime
+
+	timeDelta := currentTime.Sub(lastTime).Seconds()
+	if timeDelta <= 0.1 {
+		log.Debugf("Time delta too small（%.2fs）for container %s, skip IO rate", timeDelta, containerID[:12])
+		return 0.0, 0.0
+	}
+
+	readDelta := currentRead - lastRead
+	if readDelta < 0 {
+		log.Warnf("Negative read delta for container %s（current: %d, last: %d）", containerID[:12], currentRead, lastRead)
+		readDelta = 0
+	}

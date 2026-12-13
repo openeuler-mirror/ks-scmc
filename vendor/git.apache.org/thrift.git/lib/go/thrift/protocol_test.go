@@ -338,3 +338,9 @@ func ReadWriteI32(t testing.TB, p TProtocol, trans TTransport) {
 	for k, v := range INT32_VALUES {
 		value, err := p.ReadI32()
 		if err != nil {
+			t.Errorf("%s: %T %T %q Error reading int32 at index %d: %q", "ReadWriteI32", p, trans, err, k, v)
+		}
+		if v != value {
+			t.Errorf("%s: %T %T %d != %d", "ReadWriteI32", p, trans, v, value)
+		}
+	}

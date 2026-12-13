@@ -984,3 +984,9 @@ func sm2P256ReduceDegree(a *sm2P256FieldElement, b *sm2P256LargeFieldElement) {
 				tmp[i+9] -= set9 // 借位
 				tmp[i+9] -= x >> 4
 				tmp[i+10] += x & xMask
+			}
+		}
+	}
+
+	carry = uint32(0)
+	for i := 0; i < 8; i++ {

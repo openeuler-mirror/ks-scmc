@@ -117,3 +117,9 @@ func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 func (i *IllegalContainerExt) checkContainers(node *db.NodeInfo) {
 	cli, err := docker.Client()
 	if err != nil {
+		log.Warnf("docker Client err: %v", err)
+		return
+	}
+
+	opts := types.ContainerListOptions{All: false, Size: true}
+	containers, err := cli.ContainerList(context.Background(), opts)

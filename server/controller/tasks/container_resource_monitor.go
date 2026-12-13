@@ -770,3 +770,16 @@ func (c *ContainerResourceMonitor) calculateDiskIOMonitorUsage(ioRate float64, i
 	usage := (ioRate / float64(ioLimit)) * 100.0
 	log.Debugf("Container IO usage: %.2f%%（rate: %.2f MB/s, limit: %d MB/s）", usage, ioRate, ioLimit)
 	return usage
+}
+
+// fireUsageAlertIfNeeded 按全局 ResourceUsageThreshold 比较 usage（百分比），防抖后写告警日志（alertKey 需全局唯一）
+func (c *ContainerResourceMonitor) fireUsageAlertIfNeeded(usage float64, alertKey string, logLabel string, container types.Container, node *db.NodeInfo, alertMsg string) {
+	thresholdPercent := common.Config.Alert.ResourceUsageThreshold
+	if thresholdPercent < 0 || thresholdPercent > 100 {
+		thresholdPercent = 80.0
+	}
+	if usage < thresholdPercent {
+		log.Debugf("Container %s %s: usage %.2f%% < %.1f%% threshold, skip alert",
+			container.ID[:12], logLabel, usage, thresholdPercent)
+		return
+	}

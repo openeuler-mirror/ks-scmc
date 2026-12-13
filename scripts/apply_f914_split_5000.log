@@ -54,3 +54,4 @@
 [10:10:13] [2500/5000] last=5f0e2d57fe27 path=server/agent/tasks/container_disk_usage_influx.go part=2/47
 [10:10:50] [2550/5000] last=bc6abd6b0d5b path=server/agent/tasks/disk_resize_task.go part=5/26
 [10:11:29] [2600/5000] last=748fd6da12b0 path=server/controller/internal/image_handler.go part=16/25
+[10:12:13] [2650/5000] last=4395a2295c36 path=server/controller/tasks/cadvisor_net_all_influx.go part=17/38

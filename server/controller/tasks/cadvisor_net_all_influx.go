@@ -101,3 +101,8 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 
 		rxBytes, txBytes := sumAllNetworkInterfaces(lastStats)
 		timestamp := lastStats.Timestamp
+		if timestamp.IsZero() {
+			timestamp = time.Now()
+		}
+		samples = append(samples, containerNetworkSample{
+			ContainerName: normalizeContainerName(info),

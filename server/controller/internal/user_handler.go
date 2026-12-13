@@ -514,3 +514,37 @@ func (s *UserServer) RemoveUser(ctx context.Context, in *pb.RemoveUserRequest) (
 	users, err := db.QueryUsers(in.UserIds)
 	if err != nil {
 		log.Infof("QueryUsers err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	for _, u := range users {
+		if u != nil && u.Username != "" {
+			removedUsernames = append(removedUsernames, u.Username)
+		}
+	}
+	// 让详情更稳定：按字典序排序、去重
+	if len(removedUsernames) > 1 {
+		// 轻量去重：先 sort，再压缩
+		sort.Strings(removedUsernames)
+		j := 0
+		for i := 1; i < len(removedUsernames); i++ {
+			if removedUsernames[i] != removedUsernames[j] {
+				j++
+				removedUsernames[j] = removedUsernames[i]
+			}
+		}
+		removedUsernames = removedUsernames[:j+1]
+	}
+
+	for _, u := range users {
+		if !u.IsEditable {
+			log.Infof("RemoveUser user_id=%v not editable", u.ID)
+			return nil, rpc.ErrInvalidArgument
+		}
+	}
+
+	err = db.RemoveUsers(users)
+	if err != nil {
+		log.Infof("RemoveUser user_ids=%v db err=%v", in.UserIds, err)
+		return nil, rpc.ErrInternal
+	}

@@ -1059,3 +1059,9 @@ func sm2P256ToBig(X *sm2P256FieldElement) *big.Int {
 func WNafReversed(wnaf []int8) []int8 {
 	wnafRev := make([]int8, len(wnaf), len(wnaf))
 	for i, v := range wnaf {
+		wnafRev[len(wnaf)-(1+i)] = v
+	}
+	return wnafRev
+}
+func sm2GenrateWNaf(b []byte) []int8 {
+	n:= new(big.Int).SetBytes(b)

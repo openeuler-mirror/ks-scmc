@@ -67,3 +67,37 @@ func (s *UserServer) Login(ctx context.Context, in *pb.LoginRequest) (*pb.LoginR
 		return nil, rpc.ErrWrongPassword
 	}
 
+	// database operations
+	u, err := db.QueryUser(ctx, in.Username)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrWrongPassword
+		}
+		return nil, rpc.ErrInternal
+	} else if u == nil {
+		return nil, rpc.ErrWrongPassword
+	}
+
+	addr := s.ExtractClientIP(ctx)
+	lockUser, err := db.CheckUserLoginFail(u.ID, addr)
+	if err == nil {
+		if lockUser != nil {
+			lockRemain := time.Until(time.Unix(lockUser.LockUntil, 0))
+			if lockRemain > 0 {
+				return nil, status.Errorf(codes.Unauthenticated, "账户已锁定，%v后重试", lockRemain.Round(time.Second))
+			}
+		}
+	}
+
+	/*
+		lockRemain := time.Until(time.Unix(u.LockUntil, 0))
+		if lockRemain > 0 {
+			return nil, status.Errorf(codes.Unauthenticated, "账户已锁定，%v后重试", lockRemain.Round(time.Second))
+		}
+	*/
+
+	// check password
+	if err := u.CheckPassword(in.Password); err != nil {
+		if err == bcrypt.ErrMismatchedHashAndPassword {
+			/*
+				if err := u.TryLock(); err != nil {

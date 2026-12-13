@@ -21,3 +21,9 @@ type DiskResizeTask struct {
 }
 
 // NewDiskResizeTask 创建新的磁盘调整任务执行器
+func NewDiskResizeTask() *DiskResizeTask {
+	return &DiskResizeTask{
+		runningTasks: make(map[string]bool),
+	}
+}
+

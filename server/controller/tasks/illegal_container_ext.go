@@ -43,3 +43,9 @@ func (i *IllegalContainerExt) isIpcContainer(id string) bool {
 		return false
 	}
 
+	// 记录不存在的时候 cfg 和 err 都为 nil
+	if cfg == nil {
+		return false
+	}
+
+	return true

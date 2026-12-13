@@ -50,3 +50,4 @@
 [10:07:37] [2300/5000] last=57afc2694780 path=server/agent/internal/loop_device.go part=38/139
 [10:08:16] [2350/5000] last=8e95c243deca path=server/agent/internal/loop_device.go part=88/139
 [10:08:53] [2400/5000] last=be140d21d111 path=server/agent/internal/loop_device.go part=138/139
+[10:09:36] [2450/5000] last=fd70d5725a09 path=server/agent/internal/network_handler.go part=18/31

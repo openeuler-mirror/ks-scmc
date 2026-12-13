@@ -57,3 +57,4 @@
 [10:12:13] [2650/5000] last=4395a2295c36 path=server/controller/tasks/cadvisor_net_all_influx.go part=17/38
 [10:12:50] [2700/5000] last=548411e55ac2 path=server/controller/tasks/container_resource_monitor.go part=3/75
 [10:13:26] [2750/5000] last=e1e8ce04e360 path=server/controller/tasks/container_resource_monitor.go part=53/75
+[10:14:07] [2800/5000] last=7e33006ce216 path=server/controller/tasks/illegal_container_ext.go part=28/31

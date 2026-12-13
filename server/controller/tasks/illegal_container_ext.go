@@ -157,3 +157,9 @@ func (i *IllegalContainerExt) Run() {
 		return
 	}
 
+	var localNode *db.NodeInfo
+	for _, node := range nodes {
+		nodeIP := strings.TrimSpace(node.Address)
+		if _, isLocal := localIPMap[nodeIP]; isLocal {
+			localNode = node
+			break

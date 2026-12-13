@@ -142,3 +142,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 		points.AddPoint(p)
 		written++
 	}
+
+	if written == 0 {
+		return
+	}
+
+	influxCli, err := t.getInfluxClient()

@@ -137,3 +137,8 @@ func ReadWriteProtocolTest(t *testing.T, protocolFactory TProtocolFactory) {
 	for _, tf := range transports {
 		trans := tf.GetTransport(nil)
 		p := protocolFactory.GetProtocol(trans)
+		ReadWriteI16(t, p, trans)
+		trans.Close()
+	}
+	for _, tf := range transports {
+		trans := tf.GetTransport(nil)

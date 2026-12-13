@@ -49,3 +49,16 @@ type NetworkHistory struct {
 	LastTime    time.Time // 上一次统计时间
 }
 
+type ContainerNetLimitMap map[string]struct {
+	RxLimit float64
+	TxLimit float64
+}
+
+type ContainerResourceMonitor struct {
+	mu                 sync.Map // 节点监控锁
+	cli                *client.Client
+	lastAlertTime      sync.Map // 告警时间锁
+	blkioHistory       sync.Map // Blkio历史数据
+	extraBlkioHistory  sync.Map // 额外数据盘按设备的 Blkio 历史（key: containerID:extraBlkio:sanitizedName）
+	netHistory         sync.Map // 网络历史数据
+}

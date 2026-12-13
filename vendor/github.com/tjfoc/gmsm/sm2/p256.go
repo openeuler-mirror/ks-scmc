@@ -500,3 +500,8 @@ func sm2P256PointAdd(x1, y1, z1, x2, y2, z2, x3, y3, z3 *sm2P256FieldElement) {
 // (x3, y3, z3) = (x1, y1, z1)- (x2, y2, z2)
 func sm2P256PointSub(x1, y1, z1, x2, y2, z2, x3, y3, z3 *sm2P256FieldElement) {
 	var u1, u2, z22, z12, z23, z13, s1, s2, h, h2, r, r2, tm sm2P256FieldElement
+	y:=sm2P256ToBig(y2)
+	zero:=new(big.Int).SetInt64(0)
+	y.Sub(zero,y)
+	sm2P256FromBig(y2,y)
+

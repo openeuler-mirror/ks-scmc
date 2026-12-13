@@ -1120,3 +1120,41 @@ func (s *NetworkServer) checkRemoveNetwork(name string) error {
 }
 
 func (s *NetworkServer) checkCreateNetwork(name, subnet, gateway, parent string) error {
+	if name == "" {
+		return rpc.ErrInvalidArgument
+	}
+
+	_, _, err := net.ParseCIDR(subnet)
+	if err != nil {
+		return status.Errorf(codes.InvalidArgument, "网段参数错误")
+	}
+
+	// ip := net.ParseIP(gateway)
+	// if ip == nil || r.Contains(ip) {
+	// 	return status.Errorf(codes.InvalidArgument, "网关参数错误")
+	// }
+
+	if parent != "" {
+		_, err = net.InterfaceByName(parent)
+		if err != nil {
+			log.Warnf("InterfaceByName(%v) err=%v", parent, err)
+			return rpc.ErrInternal
+		}
+
+		isVirtual, err := isVirtualNic(parent)
+		if err != nil {
+			return rpc.ErrInternal
+		}
+		if isVirtual {
+			log.Infof("cannot use virtual nic %v", parent)
+			return rpc.ErrInvalidArgument
+		}
+	}
+
+	return nil
+}
+
+func (s *NetworkServer) CreateNic(ctx context.Context, in *pb.CreateNicRequest) (*pb.CreateNicReply, error) {
+	if err := s.checkCreateNetwork(in.Name, in.Subnet, in.Gateway, in.Parent); err != nil {
+		return nil, err
+	}

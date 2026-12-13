@@ -72,3 +72,18 @@ func Server() (*grpc.Server, error) {
 		&coltasks.NodeStatus{},
 		&coltasks.UpdateIptables{},
 		&coltasks.CleanLogs{},
+		&coltasks.CleanAuditRuntimeMappings{},
+		&coltasks.ContainerEventMonitor{},
+		&coltasks.AppRun{},
+		&coltasks.ContainerResourceMonitor{},
+		&coltasks.CadvisorNetAllInflux{},
+		&coltasks.CleanImages{},
+		&coltasks.MacvlanMonitor{},
+		&coltasks.IllegalContainerExt{},
+	)
+
+	if os.Getenv("GRPC_REFLECTION") == "1" {
+		reflection.Register(s) // for grpc debugging tools
+	}
+	return s, nil
+}

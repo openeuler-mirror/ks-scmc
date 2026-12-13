@@ -474,3 +474,16 @@ func (c *ContainerResourceMonitor) getContainerResourceLimitNic(containerID stri
 	return netLimitMap, nil
 }
 
+func (c *ContainerResourceMonitor) getContainerResourceLimit(containerID string) (*container.ResourceLimit, error) {
+	inspect, err := c.cli.ContainerInspect(context.Background(), containerID)
+	if err != nil {
+		return nil, fmt.Errorf("inspect container failed: %v", err)
+	}
+
+	limit := &container.ResourceLimit{}
+
+	if inspect.HostConfig.Resources.NanoCPUs > 0 {
+		limit.CpuLimit = float64(inspect.HostConfig.Resources.NanoCPUs) / 1e9
+		log.Debugf("Container %s CPU limit: %.2f cores", containerID[:12], limit.CpuLimit)
+	}
+

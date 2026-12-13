@@ -667,3 +667,16 @@ func (c *ContainerResourceMonitor) calculateDiskSpaceUsage(containerID string, l
 	if mergedDir != "" {
 		if _, fsUsedMB, err := getFSSizeMBByStatfs(mergedDir); err == nil {
 			usedMB = fsUsedMB
+			log.Debugf("Container %s statfs usedMB=%.2f MB from mergedDir=%s",
+				containerID[:12], usedMB, mergedDir)
+		} else {
+			log.Warnf("Container %s statfs(%s) failed: %v", containerID[:12], mergedDir, err)
+		}
+	} else {
+		log.Warnf("Container %s has no MergedDir", containerID[:12])
+	}
+
+	usage := (usedMB / limit.DiskLimit) * 100.0
+	log.Debugf("Container Disk space usage: %.2f%%（used: %.2f MB, limit: %.0f MB）",
+		usage, usedMB, limit.DiskLimit)
+	return usage

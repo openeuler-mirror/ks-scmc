@@ -146,3 +146,8 @@ func (i *IllegalContainerExt) checkContainers(node *db.NodeInfo) {
 
 func (i *IllegalContainerExt) Run() {
 	nodes, err := db.ListNodes()
+	if err != nil {
+		log.Errorf("db.ListNodes err=%v", err)
+		return
+	}
+

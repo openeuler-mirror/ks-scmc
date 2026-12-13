@@ -223,3 +223,9 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 		}
 		return 0, 0, fmt.Errorf("container uuid empty")
 	}
+
+	outCfg, outErr := litedb.GetContainerOutConfig(containerID)
+	if outErr != nil || outCfg == nil {
+		// No extra disks recorded; accept root disk only.
+		if totalBytes > 0 {
+			return usedBytes, totalBytes, nil

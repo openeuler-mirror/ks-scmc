@@ -223,3 +223,9 @@ func ReadWriteBool(t testing.TB, p TProtocol, trans TTransport) {
 	}
 	err = p.ReadListEnd()
 	if err != nil {
+		t.Errorf("%s: %T %T Unable to read list end: %q", "ReadWriteBool", p, trans, err)
+	}
+}
+
+func ReadWriteByte(t testing.TB, p TProtocol, trans TTransport) {
+	thetype := TType(BYTE)

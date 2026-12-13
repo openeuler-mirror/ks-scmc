@@ -1081,3 +1081,42 @@ func (s *NetworkServer) removeNetwork(name string) error {
 			return rpc.ErrNotFound
 		}
 		log.Warnf("NetworkRemove name=%v err=%v", name, err)
+		return err
+	}
+
+	// 没有绑定物理网卡的情况
+	if parent_nic == "" {
+		cmd := exec.Command("ip", "link", "del", "link", "scmc-"+name)
+		_ = cmd.Run()
+	}
+
+	return nil
+}
+
+func (s *NetworkServer) checkRemoveNetwork(name string) error {
+	if name == "" {
+		return rpc.ErrInvalidArgument
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return rpc.ErrInternal
+	}
+
+	nw, err := cli.NetworkInspect(context.Background(), name, types.NetworkInspectOptions{})
+	if err != nil {
+		log.Warnf("NetworkInspect err=%v", err)
+		if client.IsErrNotFound(err) {
+			return status.Error(codes.FailedPrecondition, "网卡不存在")
+		}
+		return rpc.ErrInternal
+	}
+
+	if len(nw.Containers) > 0 {
+		return status.Error(codes.FailedPrecondition, "容器正在使用该网络，建议断开容器网络后再删除/更新")
+	}
+
+	return nil
+}
+
+func (s *NetworkServer) checkCreateNetwork(name, subnet, gateway, parent string) error {

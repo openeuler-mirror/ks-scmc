@@ -598,3 +598,8 @@ func sm2P256PointDouble(x3, y3, z3, x, y, z *sm2P256FieldElement) {
 	sm2P256Sub(y3, y3, &y4) // y' = m * (s - x') - 8 * y ^ 4
 }
 
+// p256Zero31 is 0 mod p.
+var sm2P256Zero31 = sm2P256FieldElement{0x7FFFFFF8, 0x3FFFFFFC, 0x800003FC, 0x3FFFDFFC, 0x7FFFFFFC, 0x3FFFFFFC, 0x7FFFFFFC, 0x37FFFFFC, 0x7FFFFFFC}
+
+// c = a + b
+func sm2P256Add(c, a, b *sm2P256FieldElement) {

@@ -148,3 +148,17 @@ func (c *ContainerEventMonitor) handleContainerRestartEvent(event events.Message
 			Detail:        fmt.Sprintf("Container %s was restarted", event.Actor.ID),
 		},
 	})
+}
+// */
+
+func (c *ContainerEventMonitor) handleContainerStartEvent(event events.Message, node *db.NodeInfo) {
+	log.Debugf("Container %.12s started on node %s (%s)", event.Actor.ID, node.Name, node.Address)
+
+	containerJSON, err := c.cli.ContainerInspect(context.Background(), event.Actor.ID)
+	if err != nil {
+		log.Errorf("Failed to get restart policy for container %s: %v", event.Actor.ID, err)
+		return
+	}
+
+	containerName := strings.TrimPrefix(containerJSON.Name, "/")
+

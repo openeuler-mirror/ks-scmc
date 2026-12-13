@@ -43,3 +43,9 @@ func getMacvlanFiles(dirPath string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	var macvlanFiles []string
+	for _, entry := range entries {
+		if entry.IsDir() {
+			continue
+		}

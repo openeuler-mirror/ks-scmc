@@ -1004,3 +1004,41 @@ func (s *NetworkServer) removeNetwork(name string) error {
 		log.Warnf("NetworkRemove name=%v err=%v", name, errRes)
 		// 这里不退出了，继续下面的操作
 		parent_nic = ""
+		// return err_res
+	}
+
+	if parent_nic != "" {
+		path, _ := getNicFileName(parent_nic)
+		beginFlag := "# ks-scmc config begin, donot modify"
+		endFlag := "# ks-scmc config end, donot modify"
+		newlines := []string{}
+
+		errRes = insertAndDeleteLines(parent_nic, path, beginFlag, endFlag, newlines)
+		if errRes != nil {
+			log.Warnf("NetworkCreate name=%v err=%v", name, errRes)
+		}
+
+		// 获取默认路由
+		devName := name + "-host"
+		newRoute := ""
+
+		defRoute := s.GetDefaultRouteStr(devName)
+		if defRoute != "" {
+			// 默认路由到 macvlan 网卡上去
+			oldDevStr := fmt.Sprintf("dev %s", devName)
+			newDevStr := fmt.Sprintf("dev %s", parent_nic)
+			newRoute = strings.Replace(defRoute, oldDevStr, newDevStr, -1)
+		}
+
+		cmd := exec.Command("ip", "link", "del", "link", parent_nic, name+"-host")
+		log.Infof("Delete net command: %v", cmd)
+		errRes = cmd.Run()
+		if errRes != nil {
+			log.Warnf("Failed to execute command: %v", cmd)
+		}
+
+		if newRoute != "" {
+			cmd = exec.Command("ip", "route", "add", newRoute)
+			errRes = cmd.Run()
+			if errRes != nil {
+				log.Warnf("failed to execute command: %v", errRes)

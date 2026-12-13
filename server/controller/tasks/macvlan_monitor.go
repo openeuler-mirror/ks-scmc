@@ -66,3 +66,8 @@ type MacvlanParts struct {
 func parseMacvlanFilename(fileName string) (MacvlanParts, error) {
 	var parts MacvlanParts
 	if !strings.HasPrefix(fileName, "macvlan-") {
+		return parts, fmt.Errorf("parameter error!")
+	}
+
+	rest := strings.TrimPrefix(fileName, "macvlan-")
+	lastAtIdx := strings.LastIndex(rest, "@")

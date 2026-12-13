@@ -55,3 +55,8 @@ func (i *IllegalContainerExt) isContainerCreateByShell(id string) bool {
 	_, err := litedb.GetContainerConfig(id)
 	if err != nil {
 		return true
+	}
+	return false
+}
+
+func (i *IllegalContainerExt) containerName(names []string) string {

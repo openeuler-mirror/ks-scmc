@@ -33,3 +33,8 @@ const PROTOCOL_BINARY_DATA_SIZE = 155
 var (
 	data           string // test data for writing
 	protocol_bdata []byte // test data for writing; same as data
+	BOOL_VALUES    []bool
+	BYTE_VALUES    []int8
+	INT16_VALUES   []int16
+	INT32_VALUES   []int32
+	INT64_VALUES   []int64

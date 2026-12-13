@@ -281,3 +281,9 @@ func ReadWriteI16(t testing.TB, p TProtocol, trans TTransport) {
 	thelen := len(INT16_VALUES)
 	p.WriteListBegin(thetype, thelen)
 	for _, v := range INT16_VALUES {
+		p.WriteI16(v)
+	}
+	p.WriteListEnd()
+	p.Flush()
+	thetype2, thelen2, err := p.ReadListBegin()
+	if err != nil {

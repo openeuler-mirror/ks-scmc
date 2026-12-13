@@ -345,3 +345,16 @@ func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.C
 }
 
 func (c *ContainerResourceMonitor) calculateNetworkMonitorUsage(netRate float64, netLimit float64) float64 {
+	if netLimit <= 0 || netRate <= 0 {
+		return 0.0
+	}
+	usage := (netRate / float64(netLimit)) * 100.0
+	log.Debugf("Container Network usage: %.2f%% (rate: %.2f MB/s, limit: %.2f MB/s)", usage, netRate, netLimit)
+
+	return usage
+}
+
+// 计算容器的网卡速率并且返回
+func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *types.StatsJSON) map[string]struct {
+	RxRate float64
+	TxRate float64

@@ -125,3 +125,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 		}
 
 		tags := map[string]string{
+			"container_name": containerName,
+			"machine":        "ks-scmc-agent-collection",
+		}
+		fields := map[string]interface{}{
+			// keep field name "value" consistent with existing queries style
+			"value":       int64(usedBytes),

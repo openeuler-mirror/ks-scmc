@@ -226,3 +226,32 @@ func runAppEntry(containerId string) {
 		}
 
 		idRes, err := cli.ContainerExecCreate(context.Background(), containerId, types.ExecConfig{
+			Cmd: strings.Split(app.ExePath, " "),
+		})
+
+		if err != nil || idRes.ID == "" {
+			continue
+		}
+
+		if err := cli.ContainerExecStart(context.Background(), idRes.ID, types.ExecStartCheck{
+			Detach: true,
+			Tty:    false,
+		}); err != nil {
+			log.Warnf("err = %v", err)
+			continue
+		}
+
+		app.IDResponse = idRes.ID
+		if err := litedb.UpdateAppEntry(app); err != nil {
+			log.Warnf("err = %v", err)
+			continue
+		}
+	}
+}
+
+// 容器网卡限速
+func setnetworklimit(containerID string) {
+	cli, err := docker.Client()
+	if err != nil {
+		return
+	}

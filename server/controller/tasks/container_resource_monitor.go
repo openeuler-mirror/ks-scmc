@@ -333,3 +333,15 @@ func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.C
 			continue
 		}
 
+		rxUsage := c.calculateNetworkMonitorUsage(rates.RxRate, netLimit.RxLimit)
+		txUsage := c.calculateNetworkMonitorUsage(rates.TxRate, netLimit.TxLimit)
+		if rates.RxRate > 0 && netLimit.RxLimit > 0 {
+			c.checkAndAlert(rxUsage, "netRx", ifaceName, container, node, resourceLimit, &netLimit, fmt.Sprintf("网卡[%s]接收速率达到%.1f%%阈值", ifaceName, thresholdPercent))
+		}
+		if rates.TxRate > 0 && netLimit.TxLimit > 0 {
+			c.checkAndAlert(txUsage, "netTx", ifaceName, container, node, resourceLimit, &netLimit, fmt.Sprintf("网卡[%s]发送速率达到%.1f%%阈值", ifaceName, thresholdPercent))
+		}
+	}
+}
+
+func (c *ContainerResourceMonitor) calculateNetworkMonitorUsage(netRate float64, netLimit float64) float64 {

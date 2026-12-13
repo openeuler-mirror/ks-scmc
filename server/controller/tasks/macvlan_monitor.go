@@ -139,3 +139,8 @@ func ReadEncryptedFile(filePath string) ([]string, error) {
 }
 
 func create_macvlan(macvlan, parent string) {
+	fileName := filepath.Join(common.Config.Network.IPtablesPath, fmt.Sprintf("macvlan-%s@%s", macvlan, parent))
+	cmds, err := ReadEncryptedFile(fileName)
+	if err != nil {
+		log.Warnf("Decrypt file: %s err: %v", fileName, err)
+		return

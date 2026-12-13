@@ -39,3 +39,17 @@ func (c *ContainerEventMonitor) RunAtInit() bool {
 }
 
 func (c *ContainerEventMonitor) monitorContainerEvents(cli *client.Client, node *db.NodeInfo) {
+	if _, loaded := c.mu.LoadOrStore(node.Address, struct{}{}); loaded {
+		log.Debugf("Node %s (%s) is already being monitored.", node.Name, node.Address)
+		return
+	}
+
+	log.Debugf("Monitoring container events on node: %s (%s)", node.Name, node.Address)
+
+	// 创建事件过滤器
+	filter := filters.NewArgs(
+		filters.Arg("type", events.ContainerEventType), // 仅监听容器事件
+		filters.Arg("event", "die"),                    // 捕捉容器停止事件
+		// filters.Arg("event", "restart"),               // 捕捉容器重启事件
+		filters.Arg("event", "start"), // 捕捉容器重启事件
+	)

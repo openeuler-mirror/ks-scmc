@@ -38,3 +38,9 @@ func (d *DiskResizeTask) RunAtInit() bool {
 func (d *DiskResizeTask) Run() {
 	d.processPendingTasks()
 }
+
+// processPendingTasks 处理待执行和执行中的任务
+func (d *DiskResizeTask) processPendingTasks() {
+	tasks, err := litedb.GetPendingDiskResizeTasks()
+	if err != nil {
+		log.Warnf("Failed to get pending disk resize tasks: %v", err)

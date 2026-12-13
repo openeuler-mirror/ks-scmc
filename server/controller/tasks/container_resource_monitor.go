@@ -551,3 +551,16 @@ func (c *ContainerResourceMonitor) calculateMemoryUsage(v *types.StatsJSON, limi
 		usage, float64(used)/(1024*1024), limit.MemoryLimit)
 	return usage
 }
+
+func (c *ContainerResourceMonitor) extraDiskBlkioRates(cntID, san string, v *types.StatsJSON, major, minor uint64) (readRate, writeRate float64) {
+	key := cntID + ":extraBlkio:" + san
+	currentRead := sumBlkioBytesForDevice(v.BlkioStats.IoServiceBytesRecursive, "read", major, minor)
+	currentWrite := sumBlkioBytesForDevice(v.BlkioStats.IoServiceBytesRecursive, "write", major, minor)
+	now := time.Now()
+
+	historyVal, exists := c.extraBlkioHistory.Load(key)
+	if !exists {
+		c.extraBlkioHistory.Store(key, &BlkioHistory{
+			LastReadBytes:  currentRead,
+			LastWriteBytes: currentWrite,
+			LastTime:       now,

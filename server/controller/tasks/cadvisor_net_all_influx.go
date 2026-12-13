@@ -32,3 +32,9 @@ type CadvisorNetAllInflux struct {
 	collectSemOnce sync.Once
 }
 
+type containerNetworkSample struct {
+	ContainerName string
+	Machine       string
+	RxBytes       uint64
+	TxBytes       uint64
+	Timestamp     time.Time

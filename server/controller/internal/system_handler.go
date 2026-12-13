@@ -11,7 +11,7 @@ import (
 	"scmc/rpc/middleware/auth"
 	pbnode "scmc/rpc/pb/node"
 	pb "scmc/rpc/pb/system"
-	pbuser "scmc/rpc/pb/user"
+	// pbuser "scmc/rpc/pb/user"
 )
 
 type SystemServer struct {
@@ -82,6 +82,7 @@ func (s *SystemServer) SetSecuritySwitch(ctx context.Context, in *pb.SetSecurity
 	}, nil
 }
 
+/*
 func (s *SystemServer) hasPerm(target pbuser.PERMISSION, perms []*db.Perm) bool {
 	isOn, _ := db.GetSecuritySwitch()
 	if !isOn {
@@ -90,6 +91,7 @@ func (s *SystemServer) hasPerm(target pbuser.PERMISSION, perms []*db.Perm) bool 
 
 	return auth.HasPerm(target, perms)
 }
+*/
 
 // Dashboard resturn system dashboard based on user permssion
 func (o *SystemServer) Dashboard(ctx context.Context, in *pb.DashboardRequest) (*pb.DashboardReply, error) {

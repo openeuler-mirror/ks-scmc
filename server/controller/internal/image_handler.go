@@ -670,3 +670,31 @@ func (s *ImageServer) Remove(ctx context.Context, in *pb.RemoveRequest) (*pb.Rem
 	for _, i := range images {
 		if i != nil {
 			_ = db.UpsertRuntimeAuditImageTarget(i.ID, db.ImageAuditDisplay(i.Name, i.Version))
+		}
+	}
+
+	imgs, err := db.RemoveImages(in.ImageIds)
+	if err != nil {
+		return nil, rpc.ErrDatabaseFail
+	}
+	for _, id := range in.ImageIds {
+		_ = db.MarkRuntimeAuditImageDeleted(id)
+	}
+
+	for _, i := range imgs {
+		if len(i.FilePath) > 0 {
+			err := os.Remove(i.FilePath)
+			log.Infof("Remove image file path=%v err=%v", i.FilePath, err)
+		}
+	}
+
+	go func() {
+		var toRemove []string
+		for _, i := range images {
+			toRemove = append(toRemove, i.Name+":"+i.Version)
+		}
+		s.noticeAgentSync(toRemove, nil)
+	}()
+
+	return &pb.RemoveReply{}, nil
+}

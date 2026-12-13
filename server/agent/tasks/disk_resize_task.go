@@ -72,3 +72,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 
 	// 如果任务状态是 pending，更新为 running
 	// 如果已经是 running（进程重启的情况），继续执行
+	if task.Status == litedb.DiskResizeTaskStatusPending {
+		if err := litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusRunning, ""); err != nil {
+			log.Errorf("Failed to update disk resize task status: taskID=%d err=%v", task.ID, err)
+			return
+		}
+		log.Infof("Starting disk resize task: container=%s newSize=%.2fMB", task.ContainerID, task.NewSizeMB)

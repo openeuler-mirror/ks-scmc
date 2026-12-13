@@ -133,3 +133,9 @@ func ReadEncryptedFile(filePath string) ([]string, error) {
 		if trimmedLine != "" && !strings.HasPrefix(trimmedLine, "#") {
 			validCmds = append(validCmds, trimmedLine)
 		}
+	}
+
+	return validCmds, nil
+}
+
+func create_macvlan(macvlan, parent string) {

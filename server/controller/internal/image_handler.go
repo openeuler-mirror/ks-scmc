@@ -250,3 +250,31 @@ func (s *ImageServer) receiveImageFile(securitySwitch bool, img *db.ImageInfo, s
 			}
 		}
 	}
+
+	// 根据安全开关判断是否需要审批
+	if securitySwitch {
+		img.ApprovalStatus = db.ApprovalWait
+	} else {
+		img.ApprovalStatus = db.ApprovalPass
+	}
+
+	// 校验不通过, 审批默认设置为不通过
+	if img.VerifyStatus != db.VerifyPass {
+		img.RejectReason = "镜像校验未通过，未进入审批环节"
+		img.ApprovalStatus = db.ApprovalReject
+	}
+
+	if img.VerifyStatus != db.VerifyPass {
+		detail := fmt.Sprintf("%s 镜像非法,验证失败", img.Name)
+		s.insertAlarmLog(detail)
+	}
+
+	img.FilePath = f.Path()
+	img.ImageId = f.DockerID()
+
+	f.Close()
+	return f, nil
+}
+
+func (s *ImageServer) List(ctx context.Context, in *pb.ListRequest) (*pb.ListReply, error) {
+	if in.NodeId <= 0 {

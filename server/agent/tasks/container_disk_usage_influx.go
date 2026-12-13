@@ -44,3 +44,9 @@ func (t *ContainerDiskUsageInfluxTask) Run() {
 	t.collectSemOnce.Do(func() { t.collectSem = make(chan struct{}, 1) })
 	select {
 	case t.collectSem <- struct{}{}:
+		go t.runCollectAndWriteAsync()
+	default:
+		log.Infof("Skipped container disk collect because previous run is still in progress")
+	}
+}
+

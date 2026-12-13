@@ -54,3 +54,9 @@ func getMacvlanFiles(dirPath string) ([]string, error) {
 			macvlanFiles = append(macvlanFiles, fileName)
 		}
 	}
+
+	return macvlanFiles, nil
+}
+
+type MacvlanParts struct {
+	macvlan string

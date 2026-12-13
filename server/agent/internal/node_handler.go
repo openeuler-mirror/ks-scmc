@@ -863,3 +863,99 @@ func (s *NodeServer) nodeConfigDataTableCreate(uuid string, nodeName string) err
 		NodeID:         "localhost",
 		NodeName:       nodeName,
 		SecurityConfig: &pb.SecurityConfig{},
+	}
+
+	if err := litedb.CreateNodeConfig(&cfgs); err != nil {
+		log.Infof("CreateNodeConfig err=%v", err)
+		return rpc.ErrDatabaseFail
+	}
+
+	return nil
+}
+
+func isLocalIP(targetIP string) bool {
+	targetIP = strings.ToLower(targetIP)
+	localIPs, err := common.GetAllIPs()
+	if err != nil {
+		return false
+	}
+	for _, ip := range localIPs {
+		if strings.ToLower(ip) == targetIP {
+			return true
+		}
+	}
+	return false
+}
+
+// 判断当前机器是否已经加入了集群
+func checkInCluster() bool {
+	dbs, err := db.ListNodes()
+	if err != nil {
+		return false
+	}
+
+	for _, db := range dbs {
+		if !db.Deleted && isLocalIP(db.Address) {
+			return true
+		}
+	}
+
+	return false
+}
+
+func (s *NodeServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb.CreateReply, error) {
+	if len(in.Uuid) == 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	if checkInCluster() {
+		return nil, status.Error(codes.Internal, "节点已加入其他集群")
+	}
+
+	if common.GetVIPAddr() == in.Address {
+		return nil, status.Error(codes.Internal, "VIP地址不能加入集群")
+	}
+
+	n, err := db.QueryNodeByAddr(in.Address)
+	if err == db.ErrRecordNotFound || n.Deleted == true {
+		litedb.RemoveNodeInfoByID(1)
+		litedb.RemoveNodeConfigByID(1)
+		opensnitch.RemoveRule("localhost")
+	}
+
+	err = litedb.CreateNodeInfo(1, in.Uuid) // 强制设置id=1，表只能有一条记录
+	if err != nil {
+		log.Warnf("Node.Create uuid=%s err=%v", in.Uuid, err)
+		if strings.HasPrefix(err.Error(), "UNIQUE constraint failed") {
+			return nil, status.Error(codes.Internal, "节点已加入其他集群")
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	err = s.nodeConfigDataTableCreate(in.Uuid, in.Name)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.CreateReply{}, nil
+}
+
+func (s *NodeServer) Remove(ctx context.Context, in *pb.RemoveRequest) (*pb.RemoveReply, error) {
+	err := litedb.RemoveNodeInfo(1, in.Uuid) // 强制设置id=1，表只能有一条记录
+
+	res := litedb.RemoveNodeConfigByID(1) // 强制设置id=1，表只能有一条记录
+
+	if err := opensnitch.RemoveRule("localhost"); err != nil {
+		log.Warnf("RemoveRule container=%v err=%v", "localhost", err)
+	}
+
+	if err != nil && res == nil {
+		log.Warnf("Node.Remove uuid=%s err=%v", in.Uuid, err)
+		if err == gorm.ErrRecordNotFound {
+			goto success
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+success:
+	return &pb.RemoveReply{}, nil
+}

@@ -1042,3 +1042,8 @@ func sm2P256FromBig(X *sm2P256FieldElement, a *big.Int) {
 // r = X * R' mod P
 func sm2P256ToBig(X *sm2P256FieldElement) *big.Int {
 	r, tm := new(big.Int), new(big.Int)
+	r.SetInt64(int64(X[8]))
+	for i := 7; i >= 0; i-- {
+		if (i & 1) == 0 {
+			r.Lsh(r, 29)
+		} else {

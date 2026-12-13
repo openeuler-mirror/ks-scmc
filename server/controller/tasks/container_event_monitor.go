@@ -175,3 +175,17 @@ func (c *ContainerEventMonitor) handleContainerStartEvent(event events.Message, 
 		detail = fmt.Sprintf("容器 %s 异常退出重启（策略：%s，当前次数：%d）",
 			containerName, restartPolicy, restartCount)
 	default:
+		detail = fmt.Sprintf("容器 %s 手动启动（策略：%s）",
+			containerName, restartPolicy)
+	}
+
+	if common.IsMaster() {
+		// 创建告警日志
+		warnlog.Create([]*db.WarnLog{
+			{
+				NodeId:        node.ID,
+				NodeInfo:      fmt.Sprintf("%s (%s)", node.Name, node.Address),
+				EventType:     int64(logging.EVENT_TYPE_START_CONTAINER),
+				EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
+				ContainerName: fmt.Sprintf("容器 %s", containerName),
+				Detail:        detail,

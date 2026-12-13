@@ -753,3 +753,9 @@ func sm2P256Square(b, a *sm2P256FieldElement) {
 	tmp[6] = uint64(a[0])*(uint64(a[6])<<1) +
 		uint64(a[1])*(uint64(a[5])<<2) +
 		uint64(a[2])*(uint64(a[4])<<1) +
+		uint64(a[3])*(uint64(a[3])<<1)
+	tmp[7] = uint64(a[0])*(uint64(a[7])<<1) +
+		uint64(a[1])*(uint64(a[6])<<1) +
+		uint64(a[2])*(uint64(a[5])<<1) +
+		uint64(a[3])*(uint64(a[4])<<1)
+	// tmp[8] has the greatest value of 2**61 + 2**60 + 2**61 + 2**60 + 2**60,

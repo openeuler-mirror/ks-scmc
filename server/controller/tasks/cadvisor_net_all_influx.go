@@ -192,3 +192,9 @@ func normalizeContainerName(info *v1.ContainerInfo) string {
 	if info == nil {
 		return ""
 	}
+	name := strings.TrimSpace(info.Name)
+	if name != "" {
+		return name
+	}
+	if len(info.Aliases) == 0 {
+		return ""

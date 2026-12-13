@@ -358,3 +358,16 @@ func (c *ContainerResourceMonitor) calculateNetworkMonitorUsage(netRate float64,
 func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *types.StatsJSON) map[string]struct {
 	RxRate float64
 	TxRate float64
+} {
+	netRates := make(map[string]struct {
+		RxRate float64
+		TxRate float64
+	})
+	currentTime := time.Now()
+
+	// 遍历容器所有网卡，逐个计算速率
+	for ifaceName, netStats := range v.Networks {
+		currentRx := netStats.RxBytes
+		currentTx := netStats.TxBytes
+
+		// 构建网卡维度的历史key: 容器ID:网卡名

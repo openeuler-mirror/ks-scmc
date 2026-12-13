@@ -72,3 +72,9 @@ func (t *CadvisorNetAllInflux) runCollectAndWriteAsync() {
 	if err := t.writeContainerNetworkSamples(samples); err != nil {
 		log.Warnf("Cadvisor network sync failed: %v", err)
 	}
+}
+
+func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetworkSample, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), cadvisorCollectTimeout)
+	defer cancel()
+

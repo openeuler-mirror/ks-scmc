@@ -106,3 +106,9 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 		}
 		samples = append(samples, containerNetworkSample{
 			ContainerName: normalizeContainerName(info),
+			Machine:       machineName,
+			RxBytes:       rxBytes,
+			TxBytes:       txBytes,
+			Timestamp:     timestamp,
+		})
+	}

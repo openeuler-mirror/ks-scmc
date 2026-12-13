@@ -172,3 +172,9 @@ func (c *MacvlanMonitor) Run() {
 	}
 
 	for _, filename := range fileNames {
+		parts, err := parseMacvlanFilename(filename)
+		if err == nil {
+			go check_macvlan(parts.macvlan, parts.parent)
+		}
+	}
+}

@@ -108,3 +108,8 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 		containerName := normalizeDockerContainerName(c.Names)
 		if containerName == "" {
 			// As a fallback, use short ID; keeps the point queryable for debugging.
+			if len(containerID) > 12 {
+				containerName = containerID[:12]
+			} else {
+				containerName = containerID
+			}

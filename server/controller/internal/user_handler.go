@@ -101,3 +101,38 @@ func (s *UserServer) Login(ctx context.Context, in *pb.LoginRequest) (*pb.LoginR
 		if err == bcrypt.ErrMismatchedHashAndPassword {
 			/*
 				if err := u.TryLock(); err != nil {
+					log.Errorf("try lock user=%s: %v", u.Username, err)
+				}
+			*/
+			if err := db.UpdateLoginFailCount(u.ID, addr); err != nil {
+				log.Errorf("try lock user=%s: %v", u.Username, err)
+			}
+			time.Sleep(time.Second * 5)
+			return nil, rpc.ErrWrongPassword
+		}
+		log.Errorf("check password for user=%s: %v", u.Username, err)
+		return nil, rpc.ErrInternal
+	}
+
+	/*
+		var addr string
+		if pr, ok := peer.FromContext(ctx); ok {
+			addr = pr.Addr.String()
+		}
+	*/
+
+	// get user role info
+	role, err := db.QueryRoleById(ctx, u.RoleID)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	// UUID create session
+	sessionKey := uuid.New().String()
+	old, err := db.CreateSession(u, sessionKey, addr)
+	if err != nil {
+		log.Error("create session: ", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	if old != nil {

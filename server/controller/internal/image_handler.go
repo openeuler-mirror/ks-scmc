@@ -166,3 +166,31 @@ func isLocalIP(targetIP string) bool {
 
 func (s *ImageServer) insertAlarmLog(detail string) {
 	var r []*db.WarnLog
+
+	nameStr := "vip"
+	ipStr := common.GetVIPAddr()
+	id := int64(0)
+
+	nodes, err := db.ListNodes()
+	if err == nil {
+		for _, n := range nodes {
+			if isLocalIP(n.Address) {
+				id = n.ID
+				nameStr = n.Name
+				ipStr = n.Address
+			}
+		}
+	}
+
+	r = append(r, &db.WarnLog{
+		NodeId:      id,
+		NodeInfo:    fmt.Sprintf("%s (%s)", nameStr, ipStr),
+		EventType:   int64(logging.EVENT_TYPE_UPLOAD_IMAGE),
+		EventModule: int64(logging.EVENT_MODULE_NODE),
+		Detail:      detail,
+	})
+
+	warnlog.Create(r)
+}
+
+func (s *ImageServer) receiveImageFile(securitySwitch bool, img *db.ImageInfo, stream ImageFileStream) (*ImageFile, error) {

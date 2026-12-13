@@ -204,3 +204,16 @@ func getLocalIPs() (map[string]struct{}, error) {
 func (c *ContainerResourceMonitor) monitorNodeResources(node *db.NodeInfo) {
 	nodeAddr := node.Address
 	log.Debugf("Monitor container resources on node: %s（%s）", node.Name, nodeAddr)
+
+	if _, loaded := c.mu.LoadOrStore(nodeAddr, struct{}{}); loaded {
+		log.Debugf("Node %s is already monitored", nodeAddr)
+		return
+	}
+	defer c.mu.Delete(nodeAddr)
+
+	containers, err := c.cli.ContainerList(context.Background(), types.ContainerListOptions{All: false})
+	if err != nil {
+		log.Errorf("Failed to list containers on node %s: %v", nodeAddr, err)
+		return
+	}
+

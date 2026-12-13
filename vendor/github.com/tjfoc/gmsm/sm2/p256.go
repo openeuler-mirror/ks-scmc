@@ -50,3 +50,9 @@ type sm2P256Curve struct {
 	RInverse *big.Int
 	*elliptic.CurveParams
 	a, b, gx, gy sm2P256FieldElement
+}
+
+var initonce sync.Once
+var sm2P256 sm2P256Curve
+
+type sm2P256FieldElement [9]uint32

@@ -583,3 +583,37 @@ func (s *UserServer) CreateRole(ctx context.Context, in *pb.CreateRoleRequest) (
 		return nil, rpc.ErrInvalidArgument
 	}
 
+	role := &db.UserRole{
+		Name:       in.RoleInfo.Name,
+		IsEditable: in.RoleInfo.IsEditable,
+		PermsJSON:  restorePerms(in.RoleInfo.Perms),
+	}
+
+	if err := db.CreateRole(ctx, role); err != nil {
+		log.Warnf("createUser: %v", err)
+		if err == db.ErrDuplicateKey {
+			return nil, rpc.ErrAlreadyExists
+		}
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.CreateRoleReply{
+		RoleInfo: &pb.UserRole{
+			Id:         role.ID,
+			Name:       role.Name,
+			IsEditable: role.IsEditable,
+			CreatedAt:  role.CreatedAt,
+			UpdatedAt:  role.UpdatedAt,
+			Perms:      convertPerms(role.PermsJSON),
+		},
+	}, nil
+}
+
+// 更新角色信息
+func (s *UserServer) UpdateRole(ctx context.Context, in *pb.UpdateRoleRequest) (*pb.UpdateRoleReply, error) {
+	if in.RoleInfo == nil {
+		return nil, rpc.ErrInvalidArgument
+	} else if in.RoleInfo.Id < 0 || len(in.RoleInfo.Name) < 4 || len(in.RoleInfo.Perms) == 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+

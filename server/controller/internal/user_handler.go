@@ -480,3 +480,37 @@ func (s *UserServer) UpdateUser(ctx context.Context, in *pb.UpdateUserRequest) (
 
 // 删除用户
 func (s *UserServer) RemoveUser(ctx context.Context, in *pb.RemoveUserRequest) (*pb.RemoveUserReply, error) {
+	uid, _ := auth.UserIDFromContext(ctx)
+	var removedUsernames []string
+	defer func() {
+		var reqIDs []int64
+		if in != nil {
+			reqIDs = in.UserIds
+		}
+		target := fmt.Sprintf("%v", reqIDs)
+		if len(removedUsernames) > 0 {
+			target = strings.Join(removedUsernames, ",")
+		}
+		_ = db.CreateRuntimeLog([]*db.RuntimeLog{{
+			EventType:   int64(logging.EVENT_TYPE_REMOVE_USER),
+			EventModule: int64(logging.EVENT_MODULE_USER),
+			UserID:      uid,
+			Target:      target,
+		}})
+	}()
+
+	if len(in.UserIds) <= 0 {
+		log.Info("RemoveUser no input user_ids")
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	for _, i := range in.UserIds {
+		if i <= 0 {
+			log.Infof("RemoveUser get invalid user_id=%v", i)
+			return nil, rpc.ErrInvalidArgument
+		}
+	}
+
+	users, err := db.QueryUsers(in.UserIds)
+	if err != nil {
+		log.Infof("QueryUsers err=%v", err)

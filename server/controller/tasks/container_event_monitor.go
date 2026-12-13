@@ -162,3 +162,16 @@ func (c *ContainerEventMonitor) handleContainerStartEvent(event events.Message, 
 
 	containerName := strings.TrimPrefix(containerJSON.Name, "/")
 
+	restartPolicy := containerJSON.HostConfig.RestartPolicy.Name
+	maxRetryCount := containerJSON.HostConfig.RestartPolicy.MaximumRetryCount
+	restartCount := containerJSON.RestartCount
+
+	var detail string
+	switch restartPolicy {
+	case "on-failure":
+		detail = fmt.Sprintf("容器 %s 异常退出重启（策略：%s，当前次数：%d，最大允许：%d）",
+			containerName, restartPolicy, restartCount, maxRetryCount)
+	case "always", "unless-stopped":
+		detail = fmt.Sprintf("容器 %s 异常退出重启（策略：%s，当前次数：%d）",
+			containerName, restartPolicy, restartCount)
+	default:

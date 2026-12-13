@@ -151,3 +151,9 @@ func (i *IllegalContainerExt) Run() {
 		return
 	}
 
+	localIPMap, err := getLocalIPs()
+	if err != nil {
+		log.Errorf("Failed to get local IPs: %v", err)
+		return
+	}
+

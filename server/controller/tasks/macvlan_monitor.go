@@ -99,3 +99,9 @@ func IsPhysicalNicExists(nicName string) bool {
 
 // 检查虚拟网卡是否存在
 func IsVirtualNicExists(macvlan, nicName string) bool {
+	sysPath := filepath.Join("/sys/class/net", macvlan, fmt.Sprintf("lower_%s", nicName))
+	_, err := os.Stat(sysPath)
+	if err != nil {
+		log.Warnf("sysPath = %s, err: %v", sysPath, err)
+		return false
+	}

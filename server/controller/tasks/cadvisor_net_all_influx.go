@@ -209,3 +209,9 @@ func sumAllNetworkInterfaces(stats *v1.ContainerStats) (uint64, uint64) {
 
 	var rxTotal uint64
 	var txTotal uint64
+	for _, iface := range stats.Network.Interfaces {
+		rxTotal += iface.RxBytes
+		txTotal += iface.TxBytes
+	}
+	return rxTotal, txTotal
+}

@@ -308,3 +308,37 @@ func (s *UserServer) ListUser(ctx context.Context, in *pb.ListUserRequest) (*pb.
 		log.Errorf("ListUser err=%v", err)
 		return nil, rpc.ErrInternal
 	}
+
+	roles, err := db.ListRole()
+	if err != nil {
+		log.Errorf("ListRole err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	rolesMap := make(map[int64]*db.UserRole, len(roles))
+	for i := 0; i < len(roles); i++ {
+		r := roles[i]
+		rolesMap[r.ID] = r
+	}
+
+	var reply pb.ListUserReply
+	for _, u := range users {
+		user := &pb.UserInfo{
+			Id:         u.ID,
+			LoginName:  u.Username,
+			RealName:   u.RealName,
+			IsActive:   u.IsActive,
+			IsEditable: u.IsEditable,
+			RoleId:     u.RoleID,
+			CreatedAt:  u.CreatedAt,
+			UpdatedAt:  u.UpdatedAt,
+		}
+
+		if r, ok := rolesMap[user.RoleId]; ok {
+			user.RoleInfo = &pb.UserRole{
+				Id:   r.ID,
+				Name: r.Name,
+			}
+		}
+		reply.Users = append(reply.Users, user)
+	}

@@ -66,3 +66,17 @@ func (c *ContainerEventMonitor) monitorContainerEvents(cli *client.Client, node 
 			c.handleContainerEvent(event, node)
 		case err := <-errChan:
 			log.Warnf("Error receiving event: %v", err)
+			c.mu.Delete((node.Address))
+			return
+			// case <-ctx.Done():
+			// 	return
+		}
+	}
+}
+
+func (c *ContainerEventMonitor) handleContainerEvent(event events.Message, node *db.NodeInfo) {
+	log.Debugf("ContainerEventMonitor handleContainerEvent event.Action:%s", event.Action)
+
+	switch event.Action {
+	case "die":
+		// c.handleContainerDieEvent(event, node)

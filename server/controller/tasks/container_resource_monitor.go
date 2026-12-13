@@ -461,3 +461,16 @@ func (c *ContainerResourceMonitor) getContainerResourceLimitNic(containerID stri
 			RxLimit float64
 			TxLimit float64
 		}{
+			RxLimit: netLimit.NetRbw, // 下行(接收):MB/s
+			TxLimit: netLimit.NetWbw, // 上行(发送):MB/s
+		}
+
+		log.Debugf("Container %s interface %s limit: rx=%.2f MB/s (%.2f MB), tx=%.2f MB/s (%.2f MB)",
+			containerID[:12], netLimit.ContainerInterfaceName,
+			netLimitMap[netLimit.ContainerInterfaceName].RxLimit, netLimit.NetRbw,
+			netLimitMap[netLimit.ContainerInterfaceName].TxLimit, netLimit.NetWbw)
+	}
+
+	return netLimitMap, nil
+}
+

@@ -67,3 +67,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 	if err != nil {
 		log.Warnf("ContainerDiskUsageInfluxTask ContainerList: %v", err)
 		return
+	}
+
+	now := time.Now()
+	points, err := client.NewBatchPoints(client.BatchPointsConfig{
+		Database:  influxDatabaseCadvisor,
+		Precision: "s",

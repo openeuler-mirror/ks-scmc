@@ -255,3 +255,16 @@ func (c *ContainerResourceMonitor) monitorNodeResources(node *db.NodeInfo) {
 		if len(parts) != 2 {
 			c.netHistory.Delete(keyStr)
 			return true
+		}
+
+		cntID := parts[0]
+		if !runningContainerIDs[cntID] {
+			c.netHistory.Delete(cntID)
+			log.Debugf("Clean Network history for stopped container %s, interface %s", cntID[:12], parts[1])
+		}
+		return true
+	})
+}
+
+func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.Container, node *db.NodeInfo) {
+	thresholdPercent := common.Config.Alert.ResourceUsageThreshold

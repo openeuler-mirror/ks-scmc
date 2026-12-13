@@ -32,3 +32,9 @@ func (d *DiskResizeTask) Interval() time.Duration {
 }
 
 func (d *DiskResizeTask) RunAtInit() bool {
+	return true // 启动时立即执行一次
+}
+
+func (d *DiskResizeTask) Run() {
+	d.processPendingTasks()
+}

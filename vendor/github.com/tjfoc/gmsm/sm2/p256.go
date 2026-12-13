@@ -730,3 +730,9 @@ func sm2P256Mul(c, a, b *sm2P256FieldElement) {
 		uint64(a[8])*(uint64(b[6])<<0)
 	tmp[15] = uint64(a[7])*(uint64(b[8])<<0) +
 		uint64(a[8])*(uint64(b[7])<<0)
+	tmp[16] = uint64(a[8]) * (uint64(b[8]) << 0)
+	sm2P256ReduceDegree(c, &tmp)
+}
+
+// b = a * a
+func sm2P256Square(b, a *sm2P256FieldElement) {

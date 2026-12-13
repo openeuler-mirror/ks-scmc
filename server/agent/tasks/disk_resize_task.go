@@ -124,3 +124,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)
 		return
 	}
+
+	// 更新数据库中的磁盘限制值
+	outCfg, err := litedb.GetContainerOutConfig(task.ContainerID)
+	if err == nil {
+		outCfg.Config.DiskLimit = task.NewSizeMB
+		if err := litedb.UpdateContainerOutConfig(outCfg); err != nil {

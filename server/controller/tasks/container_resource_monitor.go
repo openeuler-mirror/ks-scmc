@@ -912,3 +912,15 @@ func (c *ContainerResourceMonitor) getResourceLimitStr(resourceType string, limi
 		return "无限制"
 	}
 }
+// */
+
+/*
+func (c *ContainerResourceMonitor) getThresholdStr(resourceType string, limitValue float64) string {
+	threshold := limitValue * 0.90
+	switch resourceType {
+	case "cpu":
+		return fmt.Sprintf("%.2f 核心", threshold)
+	case "memory":
+		return fmt.Sprintf("%.2f MB", threshold)
+	case "disk":
+		return fmt.Sprintf("%.2f MB", threshold)

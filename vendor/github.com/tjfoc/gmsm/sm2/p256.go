@@ -1094,3 +1094,8 @@ func sm2GenrateWNaf(b []byte) []int8 {
 		}
 		carry = (digit & sign) != 0
 		if carry {
+			digit -= pow2
+		}
+		length += pos
+		wnaf[length] = int8(digit)
+		pos = int(width)

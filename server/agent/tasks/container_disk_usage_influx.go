@@ -177,3 +177,9 @@ func (t *ContainerDiskUsageInfluxTask) getInfluxClient() (client.Client, error) 
 	if err != nil {
 		return nil, err
 	}
+	t.influxClient = cli
+	return t.influxClient, nil
+}
+
+func normalizeDockerContainerName(names []string) string {
+	// Mirror internal/container_helper.go containerName() logic: pick the main name (no link feature).

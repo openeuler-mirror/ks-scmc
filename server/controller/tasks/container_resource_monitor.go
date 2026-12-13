@@ -860,3 +860,16 @@ func (c *ContainerResourceMonitor) checkAndAlert(usage float64, resourceType str
 	case "diskRead":
 		hasValidLimit = limit.DiskRbw > 0
 		// limitValue = float64(limit.DiskRbw)
+	case "diskWrite":
+		hasValidLimit = limit.DiskWbw > 0
+		// limitValue = float64(limit.DiskWbw)
+	case "netRx":
+		hasValidLimit = (netLimit != nil && netLimit.RxLimit > 0)
+		// if hasValidLimit {
+		// 	limitValue = netLimit.RxLimit
+		// }
+	case "netTx":
+		hasValidLimit = (netLimit != nil && netLimit.TxLimit > 0)
+		// if hasValidLimit {
+		// 	limitValue = netLimit.TxLimit
+		// }

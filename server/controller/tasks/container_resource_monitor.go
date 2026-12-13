@@ -371,3 +371,16 @@ func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *
 		currentTx := netStats.TxBytes
 
 		// 构建网卡维度的历史key: 容器ID:网卡名
+		historyKey := fmt.Sprintf("%s:%s", containerID, ifaceName)
+		historyVal, exists := c.netHistory.Load(historyKey)
+		if !exists {
+			c.netHistory.Store(historyKey, &NetworkHistory{
+				LastRxBytes: currentRx,
+				LastTxBytes: currentTx,
+				LastTime:    currentTime,
+			})
+			log.Debugf("Init Network history for container %s interface %s", containerID[:12], ifaceName)
+			netRates[ifaceName] = struct {
+				RxRate float64
+				TxRate float64
+			}{0, 0}

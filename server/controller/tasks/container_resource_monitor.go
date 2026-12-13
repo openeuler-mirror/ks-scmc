@@ -719,3 +719,15 @@ func (c *ContainerResourceMonitor) calculateDiskIORates(containerID string, v *t
 	currentWrite := c.sumBlkioBytes(v.BlkioStats.IoServiceBytesRecursive, "write")
 	currentTime := time.Now()
 
+	historyVal, exists := c.blkioHistory.Load(containerID)
+	if !exists {
+		c.blkioHistory.Store(containerID, &BlkioHistory{
+			LastReadBytes:  currentRead,
+			LastWriteBytes: currentWrite,
+			LastTime:       currentTime,
+		})
+		log.Debugf("Init Blkio history for container %s", containerID[:12])
+		return 0.0, 0.0
+	}
+	history := historyVal.(*BlkioHistory)
+	lastRead, lastWrite := history.LastReadBytes, history.LastWriteBytes

@@ -191,3 +191,16 @@ func getLocalIPs() (map[string]struct{}, error) {
 			if ip4 := ipNet.IP.To4(); ip4 != nil {
 				localIPMap[ip4.String()] = struct{}{} // 存入map
 			}
+		}
+	}
+
+	if len(localIPMap) == 0 {
+		return nil, fmt.Errorf("no valid local IPv4 address found")
+	}
+
+	return localIPMap, nil
+}
+
+func (c *ContainerResourceMonitor) monitorNodeResources(node *db.NodeInfo) {
+	nodeAddr := node.Address
+	log.Debugf("Monitor container resources on node: %s（%s）", node.Name, nodeAddr)

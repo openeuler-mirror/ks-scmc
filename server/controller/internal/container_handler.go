@@ -161,3 +161,165 @@ func (s *ContainerServer) Create(ctx context.Context, in *pb.CreateRequest) (*pb
 				}
 				for k, v := range m {
 					in.Configs.SecurityConfig.ImageBinaryHashes[k] = v
+				}
+			} else if e != nil {
+				log.Warnf("unmarshal image BinaryHashes failed image=%v err=%v", in.Configs.Image, e)
+			}
+		}
+	} else {
+		log.Warnf("GetImageMap failed: %v", err)
+	}
+
+	conn, err := getAgentConn(n.Address)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	// user_id 传递到 agent
+	uid, ok := auth.UserIDFromContext(ctx)
+	if ok {
+		md := metadata.New(map[string]string{
+			"user_id": fmt.Sprintf("%d", uid),
+		})
+		ctx = metadata.NewOutgoingContext(ctx, md)
+	}
+
+	reply, err := pb.NewContainerClient(conn).Create(ctx, in)
+	if err == nil && reply != nil && reply.ContainerId != "" && in.Configs != nil {
+		_ = db.UpsertRuntimeAuditContainerName(in.NodeId, reply.ContainerId, in.Configs.Name)
+	}
+	return reply, err
+}
+
+func (s *ContainerServer) Start(ctx context.Context, in *pb.StartRequest) (*pb.StartReply, error) {
+	if len(in.Ids) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	var reply pb.StartReply
+	for _, c := range in.Ids {
+		containerIDs := uniqueString(c.ContainerIds)
+		if c.NodeId <= 0 || len(containerIDs) <= 0 {
+			log.Warnf("start container ErrInvalidArgument")
+			continue
+		}
+
+		n, err := db.QueryNodeByID(c.NodeId)
+		if err != nil {
+			if err == db.ErrRecordNotFound {
+				log.Warnf("start container ErrRecordNotFound")
+				continue
+			}
+			log.Warnf("start container ErrInternal")
+			continue
+		}
+
+		conn, err := getAgentConn(n.Address)
+		if err != nil {
+			log.Warnf("start container ErrInternal")
+			continue
+		}
+
+		cli := pb.NewContainerClient(conn)
+		ctx_, cancel := context.WithTimeout(context.Background(), time.Second*10)
+		defer cancel()
+
+		request := pb.StartRequest{
+			Ids: []*pb.ContainerIdList{
+				{
+					ContainerIds: containerIDs,
+				},
+			},
+		}
+
+		subReply, err := cli.Start(ctx_, &request)
+		if err != nil {
+			log.Warnf("start container ErrInternal: %v", err)
+			continue
+		}
+
+		for i := range subReply.FailInfos {
+			subReply.FailInfos[i].NodeInfo = n.Address
+		}
+		reply.FailInfos = append(reply.FailInfos, subReply.FailInfos...)
+		reply.OkIds = append(reply.OkIds, subReply.OkIds...)
+	}
+
+	// 操作对象只有一个出错时确保返回错误码
+	if len(in.Ids) == 1 && len(reply.OkIds) == 0 {
+		if len(reply.FailInfos) == 0 {
+			return nil, rpc.ErrInternal
+		}
+
+		return nil, status.Errorf(codes.Internal, reply.FailInfos[0].FailReason)
+	}
+
+	return &reply, nil
+}
+
+func (s *ContainerServer) Stop(ctx context.Context, in *pb.StopRequest) (*pb.StopReply, error) {
+	if len(in.Ids) <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	var reply pb.StopReply
+	for _, c := range in.Ids {
+		containerIDs := uniqueString(c.ContainerIds)
+		if c.NodeId <= 0 || len(containerIDs) <= 0 {
+			log.Warnf("stop container ErrInvalidArgument")
+			continue
+		}
+
+		n, err := db.QueryNodeByID(c.NodeId)
+		if err != nil {
+			if err == db.ErrRecordNotFound {
+				log.Warnf("stop container ErrRecordNotFound")
+				continue
+			}
+			log.Warnf("stop container ErrInternal")
+			continue
+		}
+
+		conn, err := getAgentConn(n.Address)
+		if err != nil {
+			log.Warnf("stop container ErrInternal")
+			continue
+		}
+
+		cli := pb.NewContainerClient(conn)
+		ctx_, cancel := context.WithTimeout(context.Background(), time.Second*10)
+		defer cancel()
+
+		request := pb.StopRequest{
+			Ids: []*pb.ContainerIdList{
+				{
+					ContainerIds: containerIDs,
+				},
+			},
+		}
+
+		subReply, err := cli.Stop(ctx_, &request)
+		if err != nil {
+			log.Warnf("stop container ErrInternal: %v", err)
+			continue
+		}
+
+		for i := range subReply.FailInfos {
+			subReply.FailInfos[i].NodeInfo = n.Address
+		}
+		reply.FailInfos = append(reply.FailInfos, subReply.FailInfos...)
+		reply.OkIds = append(reply.OkIds, subReply.OkIds...)
+	}
+
+	// 操作对象只有一个出错时确保返回错误码
+	if len(in.Ids) == 1 && len(reply.OkIds) == 0 {
+		if len(reply.FailInfos) == 0 {
+			return nil, rpc.ErrInternal
+		}
+
+		return nil, status.Errorf(codes.Internal, reply.FailInfos[0].FailReason)
+	}
+
+	return &reply, nil
+}
+

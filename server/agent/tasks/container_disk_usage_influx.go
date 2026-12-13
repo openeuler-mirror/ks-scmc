@@ -56,3 +56,8 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 	cli, err := docker.ClientWithTimeout(5 * time.Second)
 	if err != nil {
 		log.Warnf("ContainerDiskUsageInfluxTask docker client: %v", err)
+		return
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()

@@ -239,3 +239,37 @@ func isLegalUserPasswd(username, passwd string) error {
 			return status.Errorf(codes.InvalidArgument, "不支持的字符%#U", c)
 		}
 	}
+
+	if hasLower+hasUpper+hasNumber+hasSpecial < 2 {
+		return status.Error(codes.InvalidArgument, "密码复杂度不满足要求")
+	}
+	return nil
+}
+
+func (s *UserServer) UpdatePassword(ctx context.Context, in *pb.UpdatePasswordRequest) (*pb.UpdatePasswordReply, error) {
+	// userID, session, ok := auth.UserSessionFromContext(ctx)
+	userID, _, ok := auth.UserSessionFromContext(ctx)
+	if !ok {
+		log.Warnf("context no user session, ctx=%+v", ctx)
+		return nil, rpc.ErrInternal
+	}
+
+	u, err := db.QueryUserByID(userID)
+	if err != nil {
+		log.Warnf("query user_id=%v err=%v", userID, err)
+		return nil, rpc.ErrDatabaseFail
+	} else if u == nil {
+		log.Warnf("UpdatePassword user_id=%v not exist", userID)
+		return nil, rpc.ErrInternal
+	}
+
+	if in.OldPassword == "" {
+		return nil, status.Error(codes.InvalidArgument, "未输入原密码")
+	}
+
+	if err := u.CheckPassword(in.OldPassword); err != nil {
+		log.Infof("check password: %v", err)
+		return nil, rpc.ErrWrongPassword
+	}
+
+	if in.NewPassword == in.OldPassword {

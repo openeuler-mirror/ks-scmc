@@ -242,3 +242,16 @@ func (c *ContainerResourceMonitor) monitorNodeResources(node *db.NodeInfo) {
 			return true
 		}
 		cid := keyStr[:idx]
+		if !runningContainerIDs[cid] {
+			c.extraBlkioHistory.Delete(keyStr)
+			log.Debugf("Clean extra disk Blkio history: %s", keyStr)
+		}
+		return true
+	})
+
+	c.netHistory.Range(func(key, value interface{}) bool {
+		keyStr := key.(string)
+		parts := strings.Split(keyStr, ":")
+		if len(parts) != 2 {
+			c.netHistory.Delete(keyStr)
+			return true

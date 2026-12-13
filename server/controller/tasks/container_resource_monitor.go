@@ -397,3 +397,16 @@ func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *
 			log.Debugf("Time delta too small(%.2fs) for container %s interface %s, skip network rate", timeDelta, containerID[:12], ifaceName)
 			netRates[ifaceName] = struct {
 				RxRate float64
+				TxRate float64
+			}{0, 0}
+			continue
+		}
+
+		// 处理字节数重置(容器/网卡重启导致的负数差值)
+		rxDelta := currentRx - lastRx
+		if rxDelta < 0 {
+			log.Warnf("Negative Rx delta for container %s interface %s (current: %d, last: %d)", containerID[:12], ifaceName, currentRx, lastRx)
+			rxDelta = 0
+		}
+		txDelta := currentTx - lastTx
+		if txDelta < 0 {

@@ -175,3 +175,9 @@ func (t *CadvisorNetAllInflux) getInfluxClient() (client.Client, error) {
 	}
 
 	cli, err := client.NewHTTPClient(client.HTTPConfig{
+		Addr:     "http://" + strings.TrimSpace(common.Config.InfluxDB.Addr),
+		Username: common.Config.InfluxDB.Username,
+		Password: password,
+		Timeout:  10 * time.Second,
+	})
+	if err != nil {

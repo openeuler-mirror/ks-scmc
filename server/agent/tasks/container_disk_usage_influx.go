@@ -217,3 +217,9 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 	}
 
 	uuid := strings.TrimSpace(cfg.UUID)
+	if uuid == "" {
+		if totalBytes > 0 {
+			return usedBytes, totalBytes, nil
+		}
+		return 0, 0, fmt.Errorf("container uuid empty")
+	}

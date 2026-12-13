@@ -141,3 +141,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 	}
 
 	log.Infof("Disk resize task completed: container=%s newSize=%.2fMB", task.ContainerID, task.NewSizeMB)
+
+	// 删除已完成的任务
+	if err := litedb.DeleteDiskResizeTask(task.ID); err != nil {
+		log.Warnf("Failed to delete completed task: taskID=%d err=%v", task.ID, err)
+	}
+}

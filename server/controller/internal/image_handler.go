@@ -614,3 +614,31 @@ func (s *ImageServer) Download(in *pb.DownloadRequest, stream pb.Image_DownloadS
 		n, err := r.Read(buf)
 		if err != nil {
 			if err == io.EOF {
+				break
+			}
+			log.Infof("Read image file=%+v err=%v", f, err)
+			return rpc.ErrInternal
+		}
+
+		if err = stream.Send(&pb.DownloadReply{ChunkData: buf[:n]}); err != nil {
+			log.Infof("Send image file chunk err=%v", err)
+			return rpc.ErrInternal
+		}
+	}
+
+	return nil
+}
+
+func (s *ImageServer) Approve(ctx context.Context, in *pb.ApproveRequest) (*pb.ApproveReply, error) {
+	i, err := db.QueryImageByID(in.ImageId)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, status.Errorf(codes.NotFound, "镜像不存在")
+		}
+		return nil, rpc.ErrDatabaseFail
+	}
+
+	if in.Approve {
+		if i.VerifyStatus != db.VerifyPass {
+			return nil, status.Errorf(codes.FailedPrecondition, "镜像校验未通过，无法审批通过")
+		}

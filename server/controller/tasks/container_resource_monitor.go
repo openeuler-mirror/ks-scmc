@@ -603,3 +603,16 @@ func (c *ContainerResourceMonitor) checkExtraDiskResources(cntID string, v *type
 	}
 	uuid := strings.TrimSpace(cc.UUID)
 
+	for _, d := range outCfg.Config.Disks {
+		san := sanitizeExtraDiskNameForMonitor(d.Name)
+		if san == "" {
+			continue
+		}
+		mountPath := filepath.Join(extraDiskMonitorBaseDir, uuid, san+".mnt")
+
+		if d.SizeMB > 0 {
+			if _, err := os.Stat(mountPath); err == nil {
+				_, usedMB, err := getFSSizeMBByStatfs(mountPath)
+				if err == nil && usedMB >= 0 {
+					usagePct := (usedMB / d.SizeMB) * 100.0
+					alertKey := fmt.Sprintf("%s-%s-diskExtra-%s", cntID, node.Address, san)

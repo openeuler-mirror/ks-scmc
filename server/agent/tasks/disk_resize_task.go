@@ -50,3 +50,8 @@ func (d *DiskResizeTask) processPendingTasks() {
 	for _, task := range tasks {
 		// 检查是否已经在执行
 		d.mu.Lock()
+		if d.runningTasks[task.ContainerID] {
+			d.mu.Unlock()
+			continue
+		}
+		d.runningTasks[task.ContainerID] = true

@@ -654,3 +654,16 @@ func (c *ContainerResourceMonitor) calculateDiskSpaceUsage(containerID string, l
 	}
 
 	inspect, err := c.cli.ContainerInspect(context.Background(), containerID)
+	if err != nil {
+		log.Warnf("Failed to inspect container %s: %v", containerID[:12], err)
+		return 0.0
+	}
+
+	// 优先使用 statfs 读取 merged 挂载点（与 df 一致）
+	mergedDir := inspect.GraphDriver.Data["MergedDir"]
+	log.Debugf("Container %s disk calc start: diskLimit=%.2f MB, mergedDir=%s",
+		containerID[:12], limit.DiskLimit, mergedDir)
+	var usedMB float64
+	if mergedDir != "" {
+		if _, fsUsedMB, err := getFSSizeMBByStatfs(mergedDir); err == nil {
+			usedMB = fsUsedMB

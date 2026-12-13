@@ -152,3 +152,16 @@ func (c *ContainerResourceMonitor) Run() {
 	localIPMap, err := getLocalIPs()
 	if err != nil {
 		log.Errorf("Failed to get local IPs: %v", err)
+		return
+	}
+
+	for _, node := range nodes {
+		nodeIP := strings.TrimSpace(node.Address)
+		if _, isLocal := localIPMap[nodeIP]; isLocal {
+			go c.monitorNodeResources(node)
+		}
+	}
+}
+
+// 获取本机所有IPv4地址
+func getLocalIPs() (map[string]struct{}, error) {

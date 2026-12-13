@@ -701,3 +701,9 @@ func sm2P256Mul(c, a, b *sm2P256FieldElement) {
 		uint64(a[4])*(uint64(b[5])<<0) +
 		uint64(a[5])*(uint64(b[4])<<0) +
 		uint64(a[6])*(uint64(b[3])<<0) +
+		uint64(a[7])*(uint64(b[2])<<0) +
+		uint64(a[8])*(uint64(b[1])<<0)
+	tmp[10] = uint64(a[2])*(uint64(b[8])<<0) +
+		uint64(a[3])*(uint64(b[7])<<1) +
+		uint64(a[4])*(uint64(b[6])<<0) +
+		uint64(a[5])*(uint64(b[5])<<1) +

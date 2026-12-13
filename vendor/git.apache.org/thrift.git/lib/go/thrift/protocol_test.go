@@ -263,3 +263,9 @@ func ReadWriteByte(t testing.TB, p TProtocol, trans TTransport) {
 	}
 	for k, v := range BYTE_VALUES {
 		value, err := p.ReadByte()
+		if err != nil {
+			t.Errorf("%s: %T %T %q Error reading byte at index %d: %q", "ReadWriteByte", p, trans, err, k, v)
+		}
+		if v != value {
+			t.Errorf("%s: %T %T %d != %d", "ReadWriteByte", p, trans, v, value)
+		}

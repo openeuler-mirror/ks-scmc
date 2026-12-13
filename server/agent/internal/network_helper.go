@@ -654,3 +654,32 @@ func FetchIPAndPrefix(filename string) (string, string, error) {
 }
 
 // 匹配网卡是否在 map 配置里面
+func checkNicInMap(kv map[string]string, nicName string, mac string) bool {
+	if kv == nil || len(kv) == 0 {
+		return false
+	}
+
+	mac = strings.TrimSpace(strings.ToLower(mac))
+	if value, ok := kv["DEVICE"]; ok {
+		if strings.TrimSpace(value) == strings.TrimSpace(nicName) {
+			return true
+		}
+	}
+
+	if value, ok := kv["NAME"]; ok {
+		if strings.TrimSpace(value) == strings.TrimSpace(nicName) {
+			return true
+		}
+	}
+
+	if value, ok := kv["HWADDR"]; ok {
+		hw := strings.TrimSpace(strings.ToLower(value))
+		if hw == mac {
+			return true
+		}
+	}
+
+	return false
+}
+
+// 通过网卡名称，返回网卡对应的配置文件路径

@@ -107,3 +107,17 @@ func (c *ContainerEventMonitor) handleContainerEvent(event events.Message, node 
 	}
 }
 
+// 处理容器异常退出事件（退出码非 0）
+func (c *ContainerEventMonitor) handleContainerDieEvent(event events.Message, node *db.NodeInfo, exitCode string) {
+	log.Debugf("Container %s died abnormally on node %s (%s), exitCode=%s", event.Actor.ID, node.Name, node.Address, exitCode)
+
+	// 优先使用容器名称标签；若不存在则回退到 ID 前 12 位
+	containerName := event.Actor.Attributes["name"]
+	if containerName == "" {
+		containerName = fmt.Sprintf("%.12s", event.Actor.ID)
+	}
+
+	// 告警详情按需求展示为：“容器名称 容器异常离线”
+	detail := fmt.Sprintf("%s 容器异常离线", containerName)
+
+	// 创建告警日志：事件模块为容器，事件类型使用 STOP_CONTAINER 以便前端统一分类展示

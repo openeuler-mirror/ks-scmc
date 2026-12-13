@@ -384,3 +384,16 @@ func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *
 				RxRate float64
 				TxRate float64
 			}{0, 0}
+			continue
+		}
+
+		// 读取历史数据计算速率
+		history := historyVal.(*NetworkHistory)
+		lastRx, lastTx := history.LastRxBytes, history.LastTxBytes
+		lastTime := history.LastTime
+
+		timeDelta := currentTime.Sub(lastTime).Seconds()
+		if timeDelta <= 0.1 { // 时间差过小，跳过计算
+			log.Debugf("Time delta too small(%.2fs) for container %s interface %s, skip network rate", timeDelta, containerID[:12], ifaceName)
+			netRates[ifaceName] = struct {
+				RxRate float64

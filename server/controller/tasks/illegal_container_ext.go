@@ -83,3 +83,9 @@ func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 		})
 	} else { // 如该是备机，转发到主数据库
 		req := pb.WarnLog{
+			NodeId:        node.ID,
+			NodeInfo:      fmt.Sprintf("%s（%s）", node.Name, node.Address),
+			EventType:     int64(logging.EVENT_TYPE_WARN_ILLEGAL_CONTAINER),
+			EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
+			ContainerName: cntName,
+			Detail:        "容器镜像非法",

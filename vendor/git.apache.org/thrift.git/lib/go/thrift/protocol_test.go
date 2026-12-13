@@ -373,3 +373,9 @@ func ReadWriteI64(t testing.TB, p TProtocol, trans TTransport) {
 	}
 	for k, v := range INT64_VALUES {
 		value, err := p.ReadI64()
+		if err != nil {
+			t.Errorf("%s: %T %T %q Error reading int64 at index %d: %q", "ReadWriteI64", p, trans, err, k, v)
+		}
+		if v != value {
+			t.Errorf("%s: %T %T %q != %q", "ReadWriteI64", p, trans, v, value)
+		}

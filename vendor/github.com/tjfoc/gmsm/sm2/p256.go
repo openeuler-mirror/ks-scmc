@@ -609,3 +609,9 @@ func sm2P256Add(c, a, b *sm2P256FieldElement) {
 		c[i] += carry
 		carry = c[i] >> 29
 		c[i] &= bottom29Bits
+		i++
+		if i == 9 {
+			break
+		}
+		c[i] = a[i] + b[i]
+		c[i] += carry

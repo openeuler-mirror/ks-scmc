@@ -136,3 +136,8 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 
 	// 更新任务状态为已完成
 	if err := litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusCompleted, ""); err != nil {
+		log.Errorf("Failed to update disk resize task status: taskID=%d err=%v", task.ID, err)
+		return
+	}
+
+	log.Infof("Disk resize task completed: container=%s newSize=%.2fMB", task.ContainerID, task.NewSizeMB)

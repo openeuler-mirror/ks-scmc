@@ -112,3 +112,32 @@ func checkIPConflict(iface types.NetworkResource, containerId string, ipAddr *st
 			return false // ip不在子网段内
 		}
 
+		// 判断IP是否已使用
+		ip := ipStrToUint(*ipAddr)
+		if _, ok := containerIPs[ip]; ok {
+			log.Warnf("ip=%v is used by other container", *ipAddr)
+			return false // ip已被其他容器使用
+		}
+		return true
+	}
+
+	// 没有输入IP，分配IP
+	for i := ipv4ToUint(subnet.IP) + uint32(2); ; i++ {
+		if _, ok := containerIPs[i]; ok {
+			continue
+		}
+
+		ip := uintToIPv4(i)
+		if !subnet.Contains(ip) {
+			break
+		}
+		*ipAddr = ip.String()
+		return true
+	}
+
+	log.Warnf("subnet=%v has no free ips", subnet)
+	return false
+}
+
+func checkNetworkInfo(ifaceName, containerId string, ipAddr *string, masklen int) error {
+	cli, err := docker.Client()

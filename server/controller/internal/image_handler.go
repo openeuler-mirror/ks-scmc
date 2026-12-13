@@ -586,3 +586,31 @@ func (s *ImageServer) Download(in *pb.DownloadRequest, stream pb.Image_DownloadS
 		log.Errorf("Open file=%v err=%v", img.FilePath, err)
 		return rpc.ErrInternal
 	}
+	defer f.Close()
+
+	/* 获取扩展名, 否则下载的文件无扩展名 */
+	trimmed := strings.TrimSpace(img.FilePath)
+	ext := filepath.Ext(trimmed)
+
+	reply := pb.DownloadReply{
+		Info: &pb.UploadInfo{
+			Name:     img.Name,
+			Version:  img.Version,
+			Type:     ext,
+			Checksum: img.CheckSum,
+			Size:     img.FileSize,
+		},
+		ChunkData: img.Signature, // 如果有 签名数据一起返回
+	}
+
+	if err := stream.Send(&reply); err != nil {
+		log.Errorf("Send image metadata, err=%v", err)
+		return rpc.ErrInternal
+	}
+
+	r := bufio.NewReader(f)
+	buf := make([]byte, 64*1024)
+	for {
+		n, err := r.Read(buf)
+		if err != nil {
+			if err == io.EOF {

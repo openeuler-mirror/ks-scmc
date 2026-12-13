@@ -484,3 +484,125 @@ func (h *KsScmcHandler) GetImageVer4Container(nodeNameorip string, containerName
 		return response, nil
 	}
 
+	cli := containerPB.NewContainerClient(conn)
+	r, err := cli.List(ctx_, &containerPB.ListRequest{})
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	var containerInfo *containerPB.ContainerInfo
+	for i := range r.Containers {
+		if r.Containers[i].Info.Name == containerName {
+			containerInfo = r.Containers[i].Info
+		}
+	}
+
+	if containerInfo == nil {
+		logrus.Errorf("Failed to find container: %s", containerName)
+		return response, nil
+	}
+
+	imageInfo := strings.Split(containerInfo.Image, ":")
+	containerImage := &ksscmc.ContainerImage{
+		ImageName:    imageInfo[0],
+		InuseVersion: imageInfo[1],
+	}
+
+	response.ContainerImage = containerImage
+	response.RetCode = 0
+	return response, nil
+}
+
+func (h *KsScmcHandler) GetContainer(nodeName string, containerName string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeName)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+	r, err := cli.List(ctx_, &containerPB.ListRequest{})
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	var containerInfo *containerPB.ContainerInfo
+	for i := range r.Containers {
+		if r.Containers[i].Info.Name == containerName {
+			containerInfo = r.Containers[i].Info
+		}
+	}
+
+	if containerInfo == nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) UpdateContainer(nodeName string, containerName string, newVer string) (string, error) {
+	code, _ := h.updateContainerInternal(nodeName, containerName, newVer)
+	return Response2String(code), nil
+}
+
+func (h *KsScmcHandler) updateContainerInternal(nodeName string, containerName string, newVer string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeName)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+	r, err := cli.List(ctx_, &containerPB.ListRequest{})
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	var containerInfo *containerPB.ContainerInfo
+	for i := range r.Containers {
+		if r.Containers[i].Info.Name == containerName {
+			containerInfo = r.Containers[i].Info
+		}
+	}
+
+	if containerInfo == nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	// inspect
+	inspectReply, err := cli.Inspect(ctx_, &containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerInfo.Id,
+	})
+	if err != nil {
+		logrus.Error(err)
+		return 5, nil
+	}
+
+	// stop container
+	stopRequest := &containerPB.StopRequest{
+		Ids: []*containerPB.ContainerIdList{
+			{
+				ContainerIds: []string{containerInfo.Id},
+			},

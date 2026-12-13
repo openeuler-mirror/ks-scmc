@@ -38,3 +38,9 @@ type containerNetworkSample struct {
 	RxBytes       uint64
 	TxBytes       uint64
 	Timestamp     time.Time
+}
+
+func (t *CadvisorNetAllInflux) Interval() time.Duration {
+	return 20 * time.Second
+}
+

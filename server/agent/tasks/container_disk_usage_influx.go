@@ -61,3 +61,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
+
+	// Only running containers are meaningful for disk usage curves.
+	containers, err := cli.ContainerList(ctx, types.ContainerListOptions{All: false, Size: false})
+	if err != nil {
+		log.Warnf("ContainerDiskUsageInfluxTask ContainerList: %v", err)
+		return

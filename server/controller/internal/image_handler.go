@@ -502,3 +502,31 @@ func (s *ImageServer) Upload(stream pb.Image_UploadServer) error {
 		f.Destroy()
 		return rpc.ErrInternal
 	}
+	_ = db.UpsertRuntimeAuditImageTarget(id, db.ImageAuditDisplay(img.Name, img.Version))
+
+	s.noticeNewImage(&img)
+	stream.SendAndClose(&pb.UploadReply{ImageId: id})
+	return nil
+}
+
+// 更新镜像文件 文件签名信息 描述信息
+func (s *ImageServer) Update(stream pb.Image_UpdateServer) error {
+	req, err := stream.Recv()
+	if err != nil {
+		log.Errorf("Receive image metadata, err=%v", err)
+		return status.Error(codes.InvalidArgument, "读取参数失败")
+	}
+
+	if err := s.updateCheckMetadata(req.Info); err != nil {
+		log.Warnf("updateCheckMetadata req: %+v, err: %v", req, err)
+		return err
+	}
+
+	img, err := db.QueryImageByID(req.ImageId)
+	if err != nil {
+		log.Errorf("Query image id=%v err=%v", req.ImageId, err)
+		return rpc.ErrDatabaseFail
+	} else if img == nil {
+		return status.Error(codes.InvalidArgument, "镜像不存在")
+	}
+

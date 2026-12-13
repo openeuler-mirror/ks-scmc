@@ -628,3 +628,16 @@ func (c *ContainerResourceMonitor) checkExtraDiskResources(cntID string, v *type
 			continue
 		}
 		maj, min, err := majorMinorForLoopDevicePath(loopDev)
+		if err != nil {
+			continue
+		}
+		readRate, writeRate := c.extraDiskBlkioRates(cntID, san, v, maj, min)
+		if d.DiskRbw > 0 && readRate > 0 {
+			readUsage := (readRate / float64(d.DiskRbw)) * 100.0
+			alertKey := fmt.Sprintf("%s-%s-diskExtraRead-%s", cntID, node.Address, san)
+			c.fireUsageAlertIfNeeded(readUsage, alertKey, "diskExtraRead:"+san, container, node,
+				fmt.Sprintf("额外数据盘[%s]磁盘读速率达到%.1f%%阈值", d.Name, thresholdPercent))
+		}
+		if d.DiskWbw > 0 && writeRate > 0 {
+			writeUsage := (writeRate / float64(d.DiskWbw)) * 100.0
+			alertKey := fmt.Sprintf("%s-%s-diskExtraWrite-%s", cntID, node.Address, san)

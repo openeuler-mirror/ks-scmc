@@ -1042,3 +1042,42 @@ func (s *NetworkServer) removeNetwork(name string) error {
 			errRes = cmd.Run()
 			if errRes != nil {
 				log.Warnf("failed to execute command: %v", errRes)
+			}
+		}
+
+		// 删除配置文件
+		filePath := filepath.Join(common.Config.Network.IPtablesPath, fmt.Sprintf("macvlan-%s@%s", devName, parent_nic))
+		os.Remove(filePath)
+
+		go func() {
+			_, err := GetInterfaceIPs(parent_nic) // err != nil 说明 parent_nic 没有 IP 地址
+			if err != nil {
+				restartCmd := exec.Command("sh", "-c", fmt.Sprintf("ifdown %s --force && ifup %s --force", parent_nic, parent_nic))
+				log.Infof("restart command: %v", restartCmd)
+				if err := restartCmd.Run(); err != nil {
+					log.Warnf("Failed to restart interface %s: %v", parent_nic, err)
+				}
+			}
+
+			kaInterface := GetKAInterface()
+			log.Warnf("keepalive interface: %s", kaInterface)
+			upFlag := (strings.TrimSpace(kaInterface) == strings.TrimSpace(devName))
+			if upFlag && strings.TrimSpace(common.Config.Controller.VirtualIP) != "" {
+				ModifyInterface(parent_nic)
+				cmd = exec.Command("systemctl", "reload", "keepalived.service")
+				cmd.Run()
+			}
+		}()
+	}
+
+	cli, err := docker.Client()
+	if err != nil {
+		return rpc.ErrInternal
+	}
+
+	err = cli.NetworkRemove(context.Background(), name)
+	if err != nil {
+		if client.IsErrNotFound(err) {
+			return rpc.ErrNotFound
+		}
+		log.Warnf("NetworkRemove name=%v err=%v", name, err)

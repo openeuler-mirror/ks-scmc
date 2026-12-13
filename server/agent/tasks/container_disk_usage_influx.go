@@ -21,3 +21,9 @@ import (
 const (
 	influxDatabaseCadvisor  = "cadvisor"
 	measurementFSUsageSCMC = "fs_usage_scmc"
+)
+
+// ContainerDiskUsageInfluxTask writes accurate container disk usage based on ks-scmc managed loop mounts.
+// Interval is aligned with cAdvisor housekeeping (20s).
+type ContainerDiskUsageInfluxTask struct {
+	influxMutex  sync.Mutex

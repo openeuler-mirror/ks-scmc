@@ -526,3 +526,15 @@ func (c *ContainerResourceMonitor) calculateCPUUsage(v *types.StatsJSON, limit *
 	cpuDelta := float64(v.CPUStats.CPUUsage.TotalUsage) - float64(v.PreCPUStats.CPUUsage.TotalUsage)
 	systemDelta := float64(v.CPUStats.SystemUsage) - float64(v.PreCPUStats.SystemUsage)
 	if systemDelta == 0 {
+		return 0.0
+	}
+
+	hostUsage := (cpuDelta / systemDelta) * float64(v.CPUStats.OnlineCPUs) * 100.0
+	cntUsage := hostUsage / limit.CpuLimit
+	log.Debugf("Container CPU usage: %.2f%%（limit: %.2f cores）", cntUsage, limit.CpuLimit)
+	return cntUsage
+}
+
+func (c *ContainerResourceMonitor) calculateMemoryUsage(v *types.StatsJSON, limit *container.ResourceLimit) float64 {
+	if limit.MemoryLimit <= 0 || v.MemoryStats.Limit == 0 {
+		log.Debugf("Container has no valid Memory limit, skip Memory calculation")

@@ -186,3 +186,9 @@ func (t *CadvisorNetAllInflux) getInfluxClient() (client.Client, error) {
 
 	t.influxClient = cli
 	return t.influxClient, nil
+}
+
+func normalizeContainerName(info *v1.ContainerInfo) string {
+	if info == nil {
+		return ""
+	}

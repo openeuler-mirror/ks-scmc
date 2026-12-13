@@ -821,3 +821,16 @@ func (c *ContainerResourceMonitor) fireUsageAlertIfNeeded(usage float64, alertKe
 		}
 		vip := common.GetVIPAddr()
 		if vip != "" {
+			conn, err := internal.GetAgentConn(vip)
+			if err == nil {
+				go func() {
+					cli := pb.NewLoggingClient(conn)
+					ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
+					defer cancel()
+					_, err := cli.ContainerWarnEvent(ctx, &req)
+					if err != nil {
+						log.Warnf("ContainerWarnEvent error: %v", err)
+					}
+				}()
+			} else {
+				log.Warnf("Failed to get agent conn for VIP %s:%v", vip, err)

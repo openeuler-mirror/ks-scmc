@@ -94,3 +94,99 @@ func isContainerCreateByShell(id string) bool {
 	_, err := litedb.GetContainerConfig(id)
 	if err != nil { // 不存在数据库记录，说明非我们客户端创建
 		return true
+	}
+	return false
+}
+
+func nodeStatus() (*pb.NodeStatus, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return &pb.NodeStatus{State: int64(pb.NodeState_Unknown)}, nil
+	}
+
+	ret := pb.NodeStatus{
+		State: int64(pb.NodeState_Online),
+	}
+
+	if memInfo, err := mem.VirtualMemory(); err != nil {
+		log.Infof("VirtualMemory err=%v", err)
+	} else {
+		ret.MemStat = &pb.MemoryStat{
+			Total:          memInfo.Total / megaBytes,
+			Used:           memInfo.Used / megaBytes,
+			Free:           memInfo.Free / megaBytes,
+			UsedPercentage: memInfo.UsedPercent,
+		}
+	}
+
+	if cpuUsage, err := globalCPUUsage.get(); err != nil {
+		log.Infof("cpuUsage err=%v", err)
+	} else {
+		total := float64(numCPU())
+		used := cpuUsage
+		if total > 0 {
+			used = math.Min(used, total)
+		}
+		ret.CpuStat = &pb.CpuStat{
+			Used:  used,
+			Total: total,
+		}
+		ret.CpuStat.UsedPercentage = ret.CpuStat.Used / ret.CpuStat.Total
+	}
+
+	if diskUsage, err := disk.Usage("/"); err != nil {
+		log.Infof("disk.Usage err=%v", err)
+	} else {
+		ret.DiskStat = &pb.DiskStat{
+			Total:          diskUsage.Total / megaBytes,
+			Free:           diskUsage.Free / megaBytes,
+			Used:           diskUsage.Used / megaBytes,
+			UsedPercentage: diskUsage.UsedPercent,
+		}
+	}
+
+	containers, err := cli.ContainerList(context.Background(), types.ContainerListOptions{All: true, Size: true})
+	if err == nil {
+		runnings := 0
+		ipcCnt := 0
+		for _, c := range containers {
+			if isIpcContainer(c.ID) || isContainerCreateByShell(c.ID) { // 过滤掉 IPC 容器 和 非我们客户端创建的
+				ipcCnt = ipcCnt + 1
+				continue
+			}
+
+			if c.State == "running" {
+				runnings = runnings + 1
+			}
+		}
+
+		ret.ContainerStat = &pb.ContainerStat{
+			Running: int64(runnings),
+			Total:   int64(len(containers) - ipcCnt),
+		}
+	}
+
+	return &ret, nil
+}
+
+func (*NodeServer) Status(ctx context.Context, in *pb.StatusRequest) (*pb.StatusReply, error) {
+	s, err := nodeStatus()
+	if err != nil {
+		log.Infof("nodeStatus err=%v", err)
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.StatusReply{
+		StatusList: []*pb.NodeStatus{s},
+	}, nil
+}
+
+func (*NodeServer) Usage(ctx context.Context, in *pb.UsageRequest) (*pb.UsageReply, error) {
+	_, err := docker.Client()
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	data, err := influxdbQueryNodeMax(in.StartTime, in.EndTime)
+	if err != nil {
+		return nil, rpc.ErrInternal

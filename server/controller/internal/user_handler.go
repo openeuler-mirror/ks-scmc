@@ -376,3 +376,38 @@ func (s *UserServer) CreateUser(ctx context.Context, in *pb.CreateUserRequest) (
 		RoleID:     in.UserInfo.RoleId,
 	}
 	err = db.CreateUser(ctx, userInfo)
+	if err != nil {
+		log.Warnf("createUser: %v", err)
+		if err == db.ErrDuplicateKey {
+			return nil, rpc.ErrAlreadyExists
+		}
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.CreateUserReply{
+		UserInfo: &pb.UserInfo{
+			Id:         userInfo.ID,
+			LoginName:  userInfo.Username,
+			RealName:   userInfo.RealName,
+			IsActive:   userInfo.IsActive,
+			IsEditable: userInfo.IsEditable,
+			RoleId:     userInfo.RoleID,
+			CreatedAt:  userInfo.CreatedAt,
+			UpdatedAt:  userInfo.UpdatedAt,
+			RoleInfo: &pb.UserRole{
+				Id:         roleInfo.ID,
+				Name:       roleInfo.Name,
+				IsEditable: roleInfo.IsEditable,
+				CreatedAt:  roleInfo.CreatedAt,
+				UpdatedAt:  roleInfo.UpdatedAt,
+				Perms:      convertPerms(roleInfo.PermsJSON),
+			},
+		},
+	}, nil
+}
+
+// 更新用户信息
+func (s *UserServer) UpdateUser(ctx context.Context, in *pb.UpdateUserRequest) (*pb.UpdateUserReply, error) {
+	if in.UserInfo == nil {
+		return nil, rpc.ErrInvalidArgument
+	} else if len(in.UserInfo.LoginName) < 4 || in.UserInfo.RoleId <= 0 {

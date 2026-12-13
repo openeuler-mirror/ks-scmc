@@ -15,3 +15,9 @@ import (
 )
 
 // DiskResizeTask 磁盘调整任务执行器
+type DiskResizeTask struct {
+	runningTasks map[string]bool // 正在执行的任务，key 为 containerID
+	mu           sync.Mutex
+}
+
+// NewDiskResizeTask 创建新的磁盘调整任务执行器

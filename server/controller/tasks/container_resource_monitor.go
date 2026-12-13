@@ -641,3 +641,16 @@ func (c *ContainerResourceMonitor) checkExtraDiskResources(cntID string, v *type
 		if d.DiskWbw > 0 && writeRate > 0 {
 			writeUsage := (writeRate / float64(d.DiskWbw)) * 100.0
 			alertKey := fmt.Sprintf("%s-%s-diskExtraWrite-%s", cntID, node.Address, san)
+			c.fireUsageAlertIfNeeded(writeUsage, alertKey, "diskExtraWrite:"+san, container, node,
+				fmt.Sprintf("额外数据盘[%s]磁盘写速率达到%.1f%%阈值", d.Name, thresholdPercent))
+		}
+	}
+}
+
+func (c *ContainerResourceMonitor) calculateDiskSpaceUsage(containerID string, limit *container.ResourceLimit) float64 {
+	if limit.DiskLimit <= 0 {
+		log.Debugf("Container has no valid Disk space limit, skip Disk calculation")
+		return 0.0
+	}
+
+	inspect, err := c.cli.ContainerInspect(context.Background(), containerID)

@@ -448,3 +448,16 @@ func (c *ContainerResourceMonitor) getContainerResourceLimitNic(containerID stri
 
 	if len(netLimitList) == 0 {
 		log.Debugf("Container %s has no network limit config", containerID[:12])
+		return netLimitMap, nil
+	}
+
+	for _, netLimit := range netLimitList {
+		if netLimit.ContainerInterfaceName == "" {
+			log.Warnf("Container %s network limit has empty container interface name", containerID[:12])
+			continue
+		}
+
+		netLimitMap[netLimit.ContainerInterfaceName] = struct {
+			RxLimit float64
+			TxLimit float64
+		}{

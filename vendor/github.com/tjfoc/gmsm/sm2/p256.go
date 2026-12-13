@@ -234,3 +234,9 @@ func sm2P256GetScalar(b *[32]byte, a []byte) {
 	}
 	for i, v := range scalarBytes {
 		b[len(scalarBytes)-(1+i)] = v
+	}
+}
+
+func sm2P256PointAddMixed(xOut, yOut, zOut, x1, y1, z1, x2, y2 *sm2P256FieldElement) {
+	var z1z1, z1z1z1, s2, u2, h, i, j, r, rr, v, tmp sm2P256FieldElement
+

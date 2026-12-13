@@ -243,3 +243,17 @@ func (c *ContainerEventMonitor) Run() {
 		log.Errorf("Failed to list nodes: %v", err)
 		return
 	}
+
+	localIPMap, err := getLocalIPs()
+	if err != nil {
+		log.Errorf("Failed to gt local IPs: %v", err)
+		return
+	}
+
+	for _, node := range nodes {
+		nodeIP := strings.TrimSpace(node.Address)
+		if _, isLocal := localIPMap[nodeIP]; isLocal {
+			go c.monitorContainerEvents(c.cli, node)
+		}
+	}
+}

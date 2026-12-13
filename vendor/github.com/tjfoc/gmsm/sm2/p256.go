@@ -1111,3 +1111,9 @@ func boolToUint(b bool) uint {
 	if b {
 		return 1
 	}
+	return 0
+}
+func abs(a int8) uint32{
+	if a<0 {
+		return uint32(-a)
+	}

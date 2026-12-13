@@ -105,3 +105,8 @@ func IsVirtualNicExists(macvlan, nicName string) bool {
 		log.Warnf("sysPath = %s, err: %v", sysPath, err)
 		return false
 	}
+	return true
+}
+
+func ReadEncryptedFile(filePath string) ([]string, error) {
+	encContent, err := ioutil.ReadFile(filePath)

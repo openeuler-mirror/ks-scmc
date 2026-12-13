@@ -78,3 +78,9 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 	ctx, cancel := context.WithTimeout(context.Background(), cadvisorCollectTimeout)
 	defer cancel()
 
+	if t.cadvisorClient == nil {
+		t.cadvisorClient = cadvisorclient.NewCAdvisorMetricsClient()
+	}
+
+	containers, err := t.cadvisorClient.FetchContainerStatsOnce(ctx)
+	if err != nil {

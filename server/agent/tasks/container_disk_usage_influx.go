@@ -136,3 +136,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 
 		p, err := client.NewPoint(measurementFSUsageSCMC, tags, fields, now)
 		if err != nil {
+			log.Warnf("ContainerDiskUsageInfluxTask NewPoint container=%s: %v", containerID, err)
+			continue
+		}
+		points.AddPoint(p)
+		written++
+	}

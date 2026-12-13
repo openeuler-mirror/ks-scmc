@@ -15,3 +15,9 @@ import (
 	"scmc/common"
 	"scmc/model/docker"
 	"scmc/model/litedb"
+	"scmc/server/agent/internal"
+)
+
+const (
+	influxDatabaseCadvisor  = "cadvisor"
+	measurementFSUsageSCMC = "fs_usage_scmc"

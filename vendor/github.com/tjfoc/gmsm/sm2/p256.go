@@ -223,3 +223,9 @@ var sm2P256Precomputed = [9 * 2 * 15 * 2]uint32{
 }
 
 func sm2P256GetScalar(b *[32]byte, a []byte) {
+	var scalarBytes []byte
+
+	n := new(big.Int).SetBytes(a)
+	if n.Cmp(sm2P256.N) >= 0 {
+		n.Mod(n, sm2P256.N)
+		scalarBytes = n.Bytes()

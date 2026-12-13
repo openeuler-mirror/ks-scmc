@@ -78,3 +78,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 			return
 		}
 		log.Infof("Starting disk resize task: container=%s newSize=%.2fMB", task.ContainerID, task.NewSizeMB)
+	} else if task.Status == litedb.DiskResizeTaskStatusRunning {
+		log.Infof("Resuming disk resize task: container=%s newSize=%.2fMB", task.ContainerID, task.NewSizeMB)
+	}
+
+	// 检查容器状态，确保容器已停止
+	cli, err := docker.Client()

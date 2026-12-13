@@ -252,3 +252,8 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 
 func statfsUsageBytes(path string) (total uint64, used uint64, err error) {
 	path = strings.TrimSpace(path)
+	if path == "" {
+		return 0, 0, fmt.Errorf("empty path")
+	}
+	var st syscall.Statfs_t
+	if err := syscall.Statfs(path, &st); err != nil {

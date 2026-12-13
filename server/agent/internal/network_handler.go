@@ -888,3 +888,41 @@ func (s *NetworkServer) createNetwork(name, subnet, gateway, parent string) erro
 	if err != nil {
 		log.Warnf("insertAndDeleteLines name=%v err=%v", name, err)
 		return fmt.Errorf("配置网卡文件失败")
+	}
+
+	if !flag {
+		/* 添加规则 */
+		iptbInfo := fmt.Sprintf("iptables -t nat -A POSTROUTING -s %s -o %s -j MASQUERADE", subnet, parent)
+		cmd := exec.Command(
+			"iptables",
+			"-t", "nat",
+			"-A", "POSTROUTING",
+			"-s", subnet,
+			"-o", parent,
+			"-j", "MASQUERADE",
+		)
+		err = cmd.Run()
+		if err != nil {
+			log.Warnf("Run Command: %s, err= %v", iptbInfo, err)
+		}
+		/* 添加规则 */
+	}
+
+	go func() {
+		cmd := exec.Command("sh", "-c", fmt.Sprintf("ifdown %s --force && ifup %s --force", parent, parent))
+		err = cmd.Run()
+		if err != nil {
+			// return fmt.Errorf("failed to execute command: %v", cmd)
+			log.Warnf("failed to execute command: %v", cmd)
+		}
+		setVirtualNicMac(hostName)
+		kaInterface := GetKAInterface()
+		upFlag := (strings.TrimSpace(kaInterface) == strings.TrimSpace(parent))
+		log.Warnf("keepalive interface: %s", kaInterface)
+		if flag && upFlag && strings.TrimSpace(common.Config.Controller.VirtualIP) != "" {
+			ModifyInterface(hostName)
+			cmd := exec.Command("systemctl", "reload", "keepalived.service")
+			cmd.Run()
+		}
+		log.Debugf("NetworkCreate parent=%v name=%v hostName=%v gateway=%v subnet=%v", parent, name, hostName, gateway, subnet)
+	}()

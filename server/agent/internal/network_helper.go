@@ -169,3 +169,32 @@ func checkNetworkInfo(ifaceName, containerId string, ipAddr *string, masklen int
 	return nil
 }
 
+// 设置磁盘限速
+func setdisklimit(containerId string) {
+	outCfg, err := litedb.GetContainerOutConfig(containerId)
+	if err != nil {
+		return
+	}
+
+	rStr := fmt.Sprintf("%d", outCfg.Config.DiskRbw)
+	docker.SetContainerDiskLimit("disk_rbw", containerId, rStr)
+
+	wStr := fmt.Sprintf("%d", outCfg.Config.DiskWbw)
+	docker.SetContainerDiskLimit("disk_wbw", containerId, wStr)
+
+	cfg, err := litedb.GetContainerConfig(containerId)
+	if err == nil && cfg != nil && len(outCfg.Config.Disks) > 0 {
+		disks := fromOutDiskConfigs(outCfg.Config.Disks)
+		if err := applyExtraDiskBlkioLimits(containerId, cfg.UUID, disks, nil); err != nil {
+			log.Warnf("applyExtraDiskBlkioLimits on start container=%s err=%v", containerId, err)
+		}
+	}
+}
+
+// 容器启动，启动容器内配置的相关应用
+func runAppEntry(containerId string) {
+	outCfg, err := litedb.GetContainerOutConfig(containerId)
+	if err != nil {
+		return
+	}
+

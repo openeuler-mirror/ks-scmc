@@ -121,3 +121,16 @@ func (c *ContainerEventMonitor) handleContainerDieEvent(event events.Message, no
 	detail := fmt.Sprintf("%s 容器异常离线", containerName)
 
 	// 创建告警日志：事件模块为容器，事件类型使用 STOP_CONTAINER 以便前端统一分类展示
+	warnlog.Create([]*db.WarnLog{
+		{
+			NodeId:        node.ID,
+			NodeInfo:      fmt.Sprintf("%s (%s)", node.Name, node.Address),
+			EventType:     int64(logging.EVENT_TYPE_STOP_CONTAINER),
+			EventModule:   int64(logging.EVENT_MODULE_CONTAINER),
+			ContainerName: containerName,
+			Detail:        detail,
+		},
+	})
+}
+
+/*

@@ -120,3 +120,124 @@ func (h *KsScmcHandler) StartContainerV3(session_id string, cid string) (string,
 		ListAll: true,
 	})
 	if err != nil {
+		logrus.Error("Failed to get containers ", err)
+		return ResponseFailed("Failed to get containers"), nil
+	}
+	for _, containerInfo := range containerListReply.Containers {
+		if containerInfo.Info.Id != cid {
+			continue
+		}
+		containerName = &containerInfo.Info.Name
+	}
+	if containerName == nil {
+		logrus.Error("Failed to get containerName from containerID")
+		return ResponseFailed("Cannot found Container"), nil
+	}
+	code, _ := h.startContainerInternal(*nodeIP, *containerName)
+	return Response2String(code), nil
+}
+
+func (h *KsScmcHandler) StartContainer(nodeName string, name string) (string, error) {
+	code, _ := h.startContainerInternal(nodeName, name)
+	return Response2String(code), nil
+}
+
+func (h *KsScmcHandler) startContainerInternal(nodeNameorip string, containerName string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	// 启动容器
+	request := containerPB.StartRequest{
+		Ids: []*containerPB.ContainerIdList{
+			{
+				ContainerIds: []string{containerId},
+			},
+		},
+	}
+
+	_, err = cli.Start(ctx_, &request)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) StopContainer(nodeName string, name string) (string, error) {
+	code, _ := h.stopContainerInternal(nodeName, name)
+	return Response2String(code), nil
+}
+
+func (h *KsScmcHandler) RestartContainer(nodeName string, name string) (string, error) {
+	h.stopContainerInternal(nodeName, name)
+	code, _ := h.startContainerInternal(nodeName, name)
+	return Response2String(code), nil
+}
+
+func (h *KsScmcHandler) StopContainerV3(session_id string, cid string) (string, error) {
+	nodeIP := db.SessionManagerGetNodeIP(session_id)
+	var containerName *string
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(*nodeIP)
+	if err != nil {
+		logrus.Error("Failed to get agent connection, because ", err)
+		return ResponseFailed("Failed to get agent connection"), nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+	containerListReply, err := cli.List(ctx_, &containerPB.ListRequest{
+		ListAll: true,
+	})
+	if err != nil {
+		logrus.Error("Failed to get containers ", err)
+		return ResponseFailed("Failed to get containers"), nil
+	}
+	for _, containerInfo := range containerListReply.Containers {
+		if containerInfo.Info.Id != cid {
+			continue
+		}
+		containerName = &containerInfo.Info.Name
+	}
+	if containerName == nil {
+		logrus.Error("Failed to get containerName from containerID")
+		return ResponseFailed("Cannot found Container"), nil
+	}
+	code, _ := h.stopContainerInternal(*nodeIP, *containerName)
+	return Response2String(code), nil
+}
+
+func (h *KsScmcHandler) stopContainerInternal(nodeNameorip string, containerName string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)

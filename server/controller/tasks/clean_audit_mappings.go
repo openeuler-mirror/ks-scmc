@@ -9,3 +9,9 @@ import (
 	"scmc/model/db"
 )
 
+// CleanAuditRuntimeMappings 按与 runtime_logs 相同的 saveLogDays 物理清理审计映射表中已软删过期行。
+type CleanAuditRuntimeMappings struct{}
+
+func (i *CleanAuditRuntimeMappings) Interval() time.Duration {
+	return time.Minute
+}

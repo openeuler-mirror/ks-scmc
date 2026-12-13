@@ -15,3 +15,8 @@ import (
 	"scmc/common/aes"
 )
 
+type MacvlanMonitor struct{}
+
+func (c *MacvlanMonitor) Interval() time.Duration {
+	return 3 * time.Second
+}

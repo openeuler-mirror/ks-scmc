@@ -33,3 +33,8 @@ type ContainerDiskUsageInfluxTask struct {
 	collectSemOnce sync.Once
 }
 
+func NewContainerDiskUsageInfluxTask() *ContainerDiskUsageInfluxTask {
+	return &ContainerDiskUsageInfluxTask{}
+}
+
+func (t *ContainerDiskUsageInfluxTask) Interval() time.Duration { return 20 * time.Second }

@@ -423,3 +423,15 @@ func (c *ContainerResourceMonitor) calculateNetworkRates(containerID string, v *
 			LastTxBytes: currentTx,
 			LastTime:    currentTime,
 		})
+
+		// 存储当前网卡速率
+		netRates[ifaceName] = struct {
+			RxRate float64
+			TxRate float64
+		}{rxRate, txRate}
+
+		log.Debugf("Container %s interface %s Network rate: rx=%.2f MB/s, tx=%.2f MB/s", containerID[:12], ifaceName, rxRate, txRate)
+	}
+
+	return netRates
+}

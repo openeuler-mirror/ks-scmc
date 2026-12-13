@@ -57,3 +57,18 @@ func Server() (*grpc.Server, error) {
 	network.RegisterNetworkServer(s, &internal.NetworkServer{})
 	node.RegisterNodeServer(s, &internal.NodeServer{})
 	user.RegisterUserServer(s, &internal.UserServer{})
+	logging.RegisterLoggingServer(s, &internal.LoggingServer{})
+	system.RegisterSystemServer(s, &internal.SystemServer{})
+	ipc.RegisterIpcBaseServer(s, &internal.IpcBaseServer{})
+
+	go internal.RuntimeLogWriter()
+	if common.Config.ApiTLS.Enable {
+		go thriftapi.ThriftapiMain()
+	}
+
+	tasks.AddTask(
+		&coltasks.SyncImages{},
+		&coltasks.IllegalContainer{},
+		&coltasks.NodeStatus{},
+		&coltasks.UpdateIptables{},
+		&coltasks.CleanLogs{},

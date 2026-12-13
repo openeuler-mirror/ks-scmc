@@ -84,3 +84,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 
 	// 检查容器状态，确保容器已停止
 	cli, err := docker.Client()
+	if err != nil {
+		errMsg := fmt.Sprintf("获取 Docker 客户端失败: %v", err)
+		log.Errorf("Failed to get Docker client: %v", err)
+		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)
+		return
+	}

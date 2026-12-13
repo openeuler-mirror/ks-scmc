@@ -95,3 +95,9 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 		}
 
 		lastStats := info.Stats[len(info.Stats)-1]
+		if lastStats == nil {
+			continue
+		}
+
+		rxBytes, txBytes := sumAllNetworkInterfaces(lastStats)
+		timestamp := lastStats.Timestamp

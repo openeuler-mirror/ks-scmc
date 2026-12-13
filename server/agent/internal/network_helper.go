@@ -27,3 +27,31 @@ import (
 )
 
 func ipv4ToUint(ipaddr net.IP) uint32 {
+	if ipaddr.To4() == nil {
+		return 0
+	}
+	return binary.BigEndian.Uint32(ipaddr.To4())
+}
+
+func ipStrToUint(ipaddr string) uint32 {
+	ip := net.ParseIP(ipaddr)
+	if ip == nil {
+		return 0
+	}
+
+	return ipv4ToUint(ip)
+}
+
+func uintToIPv4(ipaddr uint32) net.IP {
+	ip := make(net.IP, net.IPv4len)
+
+	// Proceed conversion
+	binary.BigEndian.PutUint32(ip, ipaddr)
+
+	return ip
+}
+
+func isPredefinedNetwork(name string) bool {
+	return name == "bridge" || name == "host" || name == "none"
+}
+

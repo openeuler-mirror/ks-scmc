@@ -1335,3 +1335,124 @@ func (h *KsScmcHandler) addContainerEnvInternal(nodeNameorip string, containerNa
 	}
 	/*
 		for k, v := range envs {
+			oldEnvs[k] = v
+		}
+	*/
+	updateReq := containerPB.UpdateRequest{
+		NodeId:         nodeInfo.ID,
+		ContainerId:    containerId,
+		ResourceLimit:  inspect.Configs.ResourceLimit,
+		RestartPolicy:  inspect.Configs.RestartPolicy,
+		Networks:       inspect.Configs.Networks,
+		SecurityConfig: inspect.Configs.SecurityConfig,
+		Mounts:         inspect.Configs.Mounts,
+		Envs:           oldEnvs,
+		Cmd:            inspect.Configs.Cmd,
+	}
+	_, err = cli.Update(ctx_, &updateReq)
+	if err != nil {
+		logrus.Error(err)
+		return 5, nil
+	}
+	return 0, nil
+}
+
+func (h *KsScmcHandler) AddContainerLocalVolume(nodeNameorip string, containerName string, inDir string, outDir string, accessAuth ksscmc.AccessAuth) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+
+	containerServer := internal.ContainerServer{}
+	inspectReq := containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+
+	inspect, err := containerServer.Inspect(ctx_, &inspectReq)
+	if err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+
+	logrus.Warnf("container inspect: %v", inspect)
+
+	fileInfo, err := os.Stat(outDir)
+	if os.IsNotExist(err) {
+		err := os.MkdirAll(outDir, 0o755)
+		if err != nil {
+			logrus.Warnf("create dir: %v faied", outDir)
+			return 5, nil
+		}
+	} else if !fileInfo.IsDir() {
+		logrus.Warnf("%v exist and is not dir", outDir)
+		return 6, nil
+	}
+
+	updateReq := containerPB.UpdateRequest{
+		NodeId:         nodeInfo.ID,
+		ContainerId:    containerId,
+		ResourceLimit:  inspect.Configs.ResourceLimit,
+		RestartPolicy:  inspect.Configs.RestartPolicy,
+		Networks:       inspect.Configs.Networks,
+		SecurityConfig: inspect.Configs.SecurityConfig,
+		Mounts:         inspect.Configs.Mounts,
+		Envs:           inspect.Configs.Envs,
+		Cmd:            inspect.Configs.Cmd,
+	}
+	mountSettings := inspect.Configs.Mounts
+	mountSettings = append(mountSettings, &containerPB.Mount{
+		Type:     "bind",
+		Source:   outDir,
+		Target:   inDir,
+		ReadOnly: accessAuth == ksscmc.AccessAuth_READ_ONLY,
+	})
+
+	updateReq.Mounts = append(updateReq.Mounts, mountSettings...)
+	logrus.Warnf("updateReq: %v", updateReq)
+
+	_, err = cli.Update(ctx_, &updateReq)
+	if err != nil {
+		logrus.Error(err)
+		return 7, nil
+	}
+
+	return 0, nil
+}
+
+func (h *KsScmcHandler) SetContainerDisplayV2(nodeName string, containerName string, enabled bool, display string) (r string, err error) {
+	return Response2String(1), nil
+}
+
+func (h *KsScmcHandler) SetContainerQuota(nodeName string, containerName string, containerLimit *ksscmc.ContainerLimit) (r string, err error) {
+	res, err := h.setContainerQuotaInternal(nodeName, containerName, containerLimit)
+	if err != nil {
+		logrus.Error(err)
+		return fmt.Sprintf("{\"status\": %d, \"message\": %s}", res, "failed"), nil
+	}
+	return fmt.Sprintf("{\"status\": %d, \"message\": %s}", res, "success"), nil
+}
+
+func (h *KsScmcHandler) setContainerQuotaInternal(nodeName string, containerName string, containerLimit *ksscmc.ContainerLimit) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeName)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+

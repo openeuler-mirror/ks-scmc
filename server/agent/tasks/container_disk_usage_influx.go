@@ -96,3 +96,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 			written++
 		} else {
 			log.Warnf("ContainerDiskUsageInfluxTask NewPoint host: %v", err)
+		}
+	}
+
+	for _, c := range containers {
+		containerID := strings.TrimSpace(c.ID)
+		if containerID == "" {

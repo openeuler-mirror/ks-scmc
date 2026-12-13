@@ -970,3 +970,125 @@ func (h *KsScmcHandler) GetAllContainerList(nodeName string) (*ksscmc.GetAllCont
 			MemUsage:        int32(tmpcontainer.Info.ResourceStat.MemStat.Used),
 			DiskUsage:       float64(tmpcontainer.Info.ResourceStat.DiskStat.Used / 1024),
 		}
+		if tmpcontainer.Info.State == "running" {
+			item.ContainerStatus = ksscmc.ContainerStatus_ONLINE
+		}
+		if tmpcontainer.Info.ResourceStat.NetStat == nil {
+			item.NetUpload = 0
+			item.NetDownload = 0
+		} else {
+			item.NetUpload = float64(tmpcontainer.Info.ResourceStat.NetStat.Tx / 1024 / 1024)
+			item.NetDownload = float64(tmpcontainer.Info.ResourceStat.NetStat.Rx / 1024 / 1024)
+		}
+
+		response.Containerlist = append(response.Containerlist, item)
+	}
+
+	logrus.Debugf("get container list: %v", response.Containerlist)
+	response.RetCode = 0
+	return response, nil
+}
+
+func (h *KsScmcHandler) GetAllContainersV2(nid string) (r string, err error) {
+	nodeInfo, err := db.QueryNodeByUUID(nid)
+	if err != nil {
+		resp := &ksscmc.GetAgentNodesResponse{
+			Status:  1,
+			Message: "Failed to found container",
+			Nodes:   []*ksscmc.AgentNode{},
+		}
+		return Struct2JsonString(resp), nil
+	}
+	return h.GetAllContainers(nodeInfo.Name)
+}
+
+func (h *KsScmcHandler) GetContainerNetwork(nodeNameorip string, containerName string) (r string, err error) {
+	res, err := h.getContainerNetworkInternal(nodeNameorip, containerName)
+	if res.RetCode != 0 {
+		logrus.Error(err)
+		return fmt.Sprintf("{\"status\": %d, \"message\": %s}", res.RetCode, "failed"), nil
+	}
+	retData := make(map[string]interface{})
+	retData["status"] = res.RetCode
+	retData["message"] = "success"
+	retData["ip"] = res.ContainerNetInfo.IP
+	retData["mask"] = res.ContainerNetInfo.Mask
+	retData["gw"] = res.ContainerNetInfo.Gateway
+
+	jsonData, err := json.Marshal(retData)
+	if err != nil {
+		logrus.Error(err)
+		return Response2String(1), nil
+	}
+
+	return string(jsonData), nil
+}
+
+func (h *KsScmcHandler) getContainerNetworkInternal(nodeNameorip string, containerName string) (*ksscmc.GetContainerNetworkResponse, error) {
+	response := &ksscmc.GetContainerNetworkResponse{
+		ContainerNetInfo: &ksscmc.ContainerNetInfo{},
+		RetCode:          1, // 成功码
+	}
+
+	nodeInfo, err := GetNodeId(nodeNameorip)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	cli := containerPB.NewContainerClient(conn)
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	containerServer := internal.ContainerServer{}
+	inspectReq := containerPB.InspectRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+
+	inspect, err := containerServer.Inspect(ctx_, &inspectReq)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	response.ContainerNetInfo.IP = inspect.Configs.Networks[0].IpAddress
+	mask := net.CIDRMask(int(inspect.Configs.Networks[0].IpPrefixLen), 32)
+	if mask == nil {
+		logrus.Error(fmt.Sprintf("Failed to conv IPPrefixLen: %d to string", inspect.Configs.Networks[0].IpPrefixLen))
+	}
+
+	response.ContainerNetInfo.Mask = net.IP(mask).String()
+	response.ContainerNetInfo.Gateway = inspect.Configs.Networks[0].Gateway
+	// todo:
+	response.ContainerNetInfo.Port = 0
+	response.RetCode = 0
+	return response, nil
+}
+
+func (h *KsScmcHandler) GetContainerNetRules(nodeName string, containerName string) (*ksscmc.GetContainerNetRulesResponse, error) {
+	response := &ksscmc.GetContainerNetRulesResponse{
+		ContainerNetRules: []*ksscmc.ContainerNetRule{},
+		RetCode:           1, // 成功码
+	}
+
+	nodeInfo, err := GetNodeId(nodeName)
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)

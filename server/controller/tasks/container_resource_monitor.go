@@ -783,3 +783,16 @@ func (c *ContainerResourceMonitor) fireUsageAlertIfNeeded(usage float64, alertKe
 			container.ID[:12], logLabel, usage, thresholdPercent)
 		return
 	}
+	if lastTime, exists := c.lastAlertTime.Load(alertKey); exists {
+		timeSinceLastAlert := time.Since(lastTime.(time.Time))
+		if timeSinceLastAlert < 53*time.Second {
+			log.Debugf("Alert suppressed for %s on container %s（within 53s）", logLabel, container.ID[:12])
+			return
+		}
+		if timeSinceLastAlert <= 57*time.Second {
+			waitTime := 57*time.Second - timeSinceLastAlert
+			log.Debugf("Waiting %v for %s on container %s to align to 60s", waitTime, logLabel, container.ID[:12])
+			time.Sleep(waitTime)
+		}
+	}
+

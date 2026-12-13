@@ -168,3 +168,9 @@ func (i *IllegalContainerExt) Run() {
 
 	if localNode == nil {
 		return
+	}
+
+	checkSyncGuard.Lock()
+	defer checkSyncGuard.Unlock()
+	i.checkContainers(localNode)
+}

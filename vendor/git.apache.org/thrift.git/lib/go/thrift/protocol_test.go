@@ -465,3 +465,9 @@ func ReadWriteBinary(t testing.TB, p TProtocol, trans TTransport) {
 	p.Flush()
 	value, err := p.ReadBinary()
 	if err != nil {
+		t.Errorf("%s: %T %T Unable to read binary: %s", "ReadWriteBinary", p, trans, err.Error())
+	}
+	if len(v) != len(value) {
+		t.Errorf("%s: %T %T len(v) != len(value)... %d != %d", "ReadWriteBinary", p, trans, len(v), len(value))
+	} else {
+		for i := 0; i < len(v); i++ {

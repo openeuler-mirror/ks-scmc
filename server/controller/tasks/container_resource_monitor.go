@@ -307,3 +307,16 @@ func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.C
 	c.checkAndAlert(diskSpaceUsage, "disk", "", container, node, resourceLimit, nil, fmt.Sprintf("磁盘空间使用率达到%.1f%%阈值", thresholdPercent))
 	if readRate > 0 {
 		c.checkAndAlert(readUsage, "diskRead", "", container, node, resourceLimit, nil, fmt.Sprintf("磁盘读速率达到%.1f%%阈值", thresholdPercent))
+	}
+	if writeRate > 0 {
+		c.checkAndAlert(writeUsage, "diskWrite", "", container, node, resourceLimit, nil, fmt.Sprintf("磁盘写速率达到%.1f%%阈值", thresholdPercent))
+	}
+
+	c.checkExtraDiskResources(cntID, &v, container, node, thresholdPercent)
+
+	netLimitMap, err := c.getContainerResourceLimitNic(cntID)
+	if err != nil {
+		log.Warnf("Failed to get resource limit for container %s:%v", cntID[:12], err)
+		return
+	}
+

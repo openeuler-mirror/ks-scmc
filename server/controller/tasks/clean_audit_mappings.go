@@ -31,3 +31,9 @@ func (i *CleanAuditRuntimeMappings) Run() {
 	if err != nil || num < 1 || num > 999 {
 		log.Warnf("CleanAuditRuntimeMappings invalid value, err: %v value: %v", err, value)
 		return
+	}
+
+	if err := db.CleanAuditRuntimeMappings(num); err != nil {
+		log.Warnf("CleanAuditRuntimeMappings failed, err=%v", err)
+	}
+}

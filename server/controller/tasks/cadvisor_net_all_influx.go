@@ -84,3 +84,8 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 
 	containers, err := t.cadvisorClient.FetchContainerStatsOnce(ctx)
 	if err != nil {
+		return nil, err
+	}
+
+	samples := make([]containerNetworkSample, 0, len(containers))
+

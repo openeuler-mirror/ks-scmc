@@ -15,3 +15,8 @@ type CleanAuditRuntimeMappings struct{}
 func (i *CleanAuditRuntimeMappings) Interval() time.Duration {
 	return time.Minute
 }
+
+func (i *CleanAuditRuntimeMappings) RunAtInit() bool {
+	return true
+}
+

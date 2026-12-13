@@ -369,3 +369,32 @@ func getLinkIfs() []string {
 		log.Warnf("NetworkList: %v", err)
 		return linkIfs
 	}
+
+	for _, i := range list {
+		// 因网络访问控制权限是影响指定网卡的对应网段，未防止主机不能通外网，因此只处理桥接网络，不处理macvlan网络
+		if i.Driver != "bridge" {
+			continue
+		}
+
+		// 默认网卡
+		if isPredefinedNetwork(i.Name) {
+			continue
+		}
+
+		if len(i.IPAM.Config) != 1 {
+			log.Warnf("bridge network[%s] unexpect config %v", i.Name, i.IPAM.Config)
+			continue
+		}
+
+		inspect, err := cli.NetworkInspect(context.Background(), i.Name, types.NetworkInspectOptions{})
+		if err != nil {
+			log.Warnf("NetworkInspect: %v", err)
+		}
+
+		if inspect.Options == nil {
+			continue
+		}
+
+		ifs := inspect.Options["com.docker.network.bridge.name"]
+		if ifs == "" {
+			continue

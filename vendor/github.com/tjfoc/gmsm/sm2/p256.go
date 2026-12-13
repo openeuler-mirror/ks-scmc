@@ -921,3 +921,8 @@ func sm2P256ReduceDegree(a *sm2P256FieldElement, b *sm2P256LargeFieldElement) {
 					tmp[i+9] += (x >> 1) & xMask
 				}
 			}
+
+		}
+
+		if i+1 == 9 {
+			break

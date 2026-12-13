@@ -616,3 +616,15 @@ func (c *ContainerResourceMonitor) checkExtraDiskResources(cntID string, v *type
 				if err == nil && usedMB >= 0 {
 					usagePct := (usedMB / d.SizeMB) * 100.0
 					alertKey := fmt.Sprintf("%s-%s-diskExtra-%s", cntID, node.Address, san)
+					c.fireUsageAlertIfNeeded(usagePct, alertKey, "diskExtra:"+san, container, node,
+						fmt.Sprintf("额外数据盘[%s]磁盘空间使用率达到%.1f%%阈值", d.Name, thresholdPercent))
+				}
+			}
+		}
+
+		imgPath := filepath.Join(extraDiskMonitorBaseDir, uuid, san+".img")
+		loopDev, err := loopDevicePathForImage(imgPath)
+		if err != nil || loopDev == "" {
+			continue
+		}
+		maj, min, err := majorMinorForLoopDevicePath(loopDev)

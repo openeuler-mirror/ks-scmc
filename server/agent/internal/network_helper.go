@@ -398,3 +398,31 @@ func getLinkIfs() []string {
 		ifs := inspect.Options["com.docker.network.bridge.name"]
 		if ifs == "" {
 			continue
+		}
+
+		linkIfs = append(linkIfs, ifs)
+	}
+
+	return linkIfs
+}
+
+func NodeWhitelistConfig() error {
+	IPtablesPath := common.Config.Network.IPtablesPath
+	_, err := os.Stat(IPtablesPath)
+	if err != nil {
+		if os.IsNotExist(err) {
+			err := os.MkdirAll(IPtablesPath, 0o666)
+			if err != nil {
+				log.Warnf("mkdir %v err: %v", IPtablesPath, err)
+			}
+		}
+	}
+
+	linkifs := getLinkIfs()
+	for _, ifs := range linkifs {
+		iptables.NodeWhitelistInit(ifs)
+	}
+
+	return nil
+}
+

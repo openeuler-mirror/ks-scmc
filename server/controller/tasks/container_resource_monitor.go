@@ -847,3 +847,16 @@ func (c *ContainerResourceMonitor) fireUsageAlertIfNeeded(usage float64, alertKe
 func (c *ContainerResourceMonitor) checkAndAlert(usage float64, resourceType string, ifaceName string, container types.Container, node *db.NodeInfo, limit *container.ResourceLimit, netLimit *struct{ RxLimit, TxLimit float64 }, alertMsg string) {
 	hasValidLimit := false
 	// var limitValue float64
+	switch resourceType {
+	case "cpu":
+		hasValidLimit = limit.CpuLimit > 0
+		// limitValue = limit.CpuLimit
+	case "memory":
+		hasValidLimit = limit.MemoryLimit > 0
+		// limitValue = limit.MemoryLimit
+	case "disk":
+		hasValidLimit = limit.DiskLimit > 0
+		// limitValue = limit.DiskLimit
+	case "diskRead":
+		hasValidLimit = limit.DiskRbw > 0
+		// limitValue = float64(limit.DiskRbw)

@@ -230,3 +230,16 @@ func (c *ContainerEventMonitor) Run() {
 
 	// 获取 Docker 客户端
 	if c.cli == nil {
+		cli, err := docker.Client()
+		if err != nil {
+			log.Errorf("Failed to create Docker client: %v", err)
+			return
+		}
+		c.cli = cli
+	}
+
+	nodes, err := db.ListNodes()
+	if err != nil {
+		log.Errorf("Failed to list nodes: %v", err)
+		return
+	}

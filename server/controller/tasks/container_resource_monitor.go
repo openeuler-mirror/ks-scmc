@@ -873,3 +873,16 @@ func (c *ContainerResourceMonitor) checkAndAlert(usage float64, resourceType str
 		// if hasValidLimit {
 		// 	limitValue = netLimit.TxLimit
 		// }
+	}
+
+	if !hasValidLimit || usage <= 0 {
+		log.Debugf("Container %s %s: no valid limit or usage, skip alert", container.ID[:12], resourceType)
+		return
+	}
+
+	thresholdPercent := common.Config.Alert.ResourceUsageThreshold
+	if thresholdPercent < 0 || thresholdPercent > 100 {
+		thresholdPercent = 80.0
+	}
+
+	if usage < thresholdPercent {

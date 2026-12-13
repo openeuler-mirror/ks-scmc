@@ -194,3 +194,9 @@ func normalizeDockerContainerName(names []string) string {
 	}
 	return ""
 }
+
+func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, totalBytes uint64, err error) {
+	// Root disk: ks-scmc upper image mount point.
+	rootMP := internal.GetUpperImageMountPoint(containerID)
+	if t, u, e := statfsUsageBytes(rootMP); e == nil && t > 0 {
+		totalBytes += t

@@ -1821,3 +1821,124 @@ func (h *KsScmcHandler) GetVersionsV3(session_id string) (string, error) {
 func (h *KsScmcHandler) GetAllContainersV3(session_id string, nid string) (r string, err error) {
 	nodeIP := db.SessionManagerGetNodeIP(session_id)
 	if nodeIP == nil {
+		resp := &ksscmc.GetAgentNodesResponse{
+			Status:  1,
+			Message: "session id is invalid",
+			Nodes:   []*ksscmc.AgentNode{},
+		}
+		return Struct2JsonString(resp), nil
+	}
+	nodeInfo, err := db.QueryNodeByAddr(*nodeIP)
+	return h.GetAllContainers(nodeInfo.Name)
+}
+
+func (h *KsScmcHandler) CondGetAlarmListV3(session_id string, cond *ksscmc.GetAlarmCond) (r string, err error) {
+	resp := ksscmc.CondGetAlarmListResponse{
+		Status:  0,
+		Message: "success",
+		Total:   0, // todo
+		Nums:    0,
+		Pages:   0,
+		Page:    0, // todo
+		HAlarms: []*ksscmc.CondAlarms{},
+		CAlarms: []*ksscmc.CondAlarms{},
+	}
+	nodeID := int64(0)
+	nodeInfo, err := db.QueryNodeByName(cond.NodeName)
+	readType := ksscmc.ReadType_ALL
+	var entityType []int
+
+	if err != nil {
+		logrus.Error("Failed to get node by ip", err)
+	} else {
+		nodeID = nodeInfo.ID
+	}
+	// thrift 定义中 1：仅获取已读告警；2：仅获取未读告警
+	// 但是内部定义 0:未读 1:已读
+	if ksscmc.ReadType(cond.ReadType) == ksscmc.ReadType_READED {
+		readType = 1
+	}
+	if ksscmc.ReadType(cond.ReadType) == ksscmc.ReadType_UNREAD {
+		readType = 0
+	}
+	if cond.EntityType == 1 || cond.EntityType == 2 {
+		entityType = append(entityType, int(cond.EntityType))
+	} else {
+		entityType = append(entityType, 1, 2)
+	}
+	// 没有对 AlarmType 做处理
+	if cond.AlarmType != -1 {
+		logrus.Warn("Unsupported special alarm type!")
+	}
+	pager, warnLogs, _ := db.GetWarnLog(int(readType),
+		entityType,
+		[]int{int(cond.AlarmType)},
+		nodeID,
+		cond.StartTime,
+		cond.EndTime,
+		int64(cond.Nums),
+		int64(cond.Page),
+		cond.Asc)
+
+	for _, warnLog := range warnLogs {
+		status := 0
+		if warnLog.HaveRead {
+			status = 0
+		} else {
+			status = 1
+		}
+		alarm := &ksscmc.CondAlarms{
+			ID:        int32(warnLog.ID),
+			Status:    int32(status),
+			Message:   warnLog.Detail,
+			AlarmType: int32(warnLog.EventType),
+			CTime:     time.Unix(warnLog.CreatedAt, 0).Format("2025-07-25 18:00:00"),
+			UTime:     time.Unix(warnLog.UpdatedAt, 0).Format("2025-07-25 18:00:00"),
+		}
+		if warnLog.EventModule == int64(logging.EVENT_MODULE_NODE) {
+			resp.HAlarms = append(resp.HAlarms, alarm)
+		}
+		if warnLog.EventModule == int64(logging.EVENT_MODULE_CONTAINER) {
+			resp.CAlarms = append(resp.CAlarms, alarm)
+		}
+	}
+	resp.Nums = int32(len(warnLogs))
+	resp.Page = int32(pager.PageSize)
+	resp.Total = int32(pager.TotalRows)
+	return Struct2JsonString(resp), nil
+}
+
+func (h *KsScmcHandler) GetAgentNodesV3(session_id string) (r string, err error) {
+	nodeIP := db.SessionManagerGetNodeIP(session_id)
+	resp := &ksscmc.GetAgentNodesResponse{}
+	conn, err := internal.GetAgentConn(*nodeIP)
+	if err != nil {
+		logrus.Error("Failed to get agent connection, because ", err)
+		resp.Status = 1
+		resp.Message = err.Error()
+		return Struct2JsonString(resp), nil
+	}
+	nodeInfos, err := db.ListNodes()
+	if err != nil {
+		logrus.Error("Failed to get node infos, because ", err)
+		resp.Status = 1
+		resp.Message = err.Error()
+		return Struct2JsonString(resp), nil
+	}
+	var nodeInfo *db.NodeInfo
+	for _, _nodeInfo := range nodeInfos {
+		if _nodeInfo.Address != *nodeIP {
+			continue
+		}
+		nodeInfo = _nodeInfo
+	}
+	nodeCli := nodePB.NewNodeClient(conn)
+	nodeNetworkCli := networkPB.NewNetworkClient(conn)
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	nodeStatusReply, err := nodeCli.Status(ctx_, &nodePB.StatusRequest{})
+	if err != nil {
+		logrus.Error("Failed to get node status ", err)
+		resp.Status = 1
+		resp.Message = err.Error()
+		return Struct2JsonString(resp), nil

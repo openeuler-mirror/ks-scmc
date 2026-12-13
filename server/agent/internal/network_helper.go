@@ -55,3 +55,32 @@ func isPredefinedNetwork(name string) bool {
 	return name == "bridge" || name == "host" || name == "none"
 }
 
+func getContainerIPs(skipContainerID, matchIface string) (map[uint32]bool, error) {
+	cli, err := docker.Client()
+	if err != nil {
+		return nil, err
+	}
+
+	opts := types.ContainerListOptions{All: true, Size: true}
+	containers, err := cli.ContainerList(context.Background(), opts)
+	if err != nil {
+		log.Warnf("ContainerList: %v", err)
+		return nil, err
+	}
+
+	containerIPs := make(map[uint32]bool)
+	for _, c := range containers {
+		if skipContainerID == c.ID {
+			continue // (self) container id to skip
+		}
+
+		for k, n := range c.NetworkSettings.Networks {
+			if k != matchIface {
+				continue
+			}
+
+			var ipStr string
+			if n.IPAMConfig != nil && n.IPAMConfig.IPv4Address != "" {
+				ipStr = n.IPAMConfig.IPv4Address
+			} else if n.IPAddress != "" {
+				ipStr = n.IPAddress

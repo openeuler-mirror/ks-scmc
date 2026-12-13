@@ -234,3 +234,9 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 			return 0, 0, outErr
 		}
 		return 0, 0, fmt.Errorf("container out config missing")
+	}
+
+	for _, d := range outCfg.Config.Disks {
+		mp := internal.GetExtraDiskMountPoint(uuid, d.Name)
+		if t, u, e := statfsUsageBytes(mp); e == nil && t > 0 {
+			totalBytes += t

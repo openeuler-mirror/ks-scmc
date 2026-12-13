@@ -118,3 +118,9 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 
 func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerNetworkSample) error {
 	if len(samples) == 0 {
+		log.Infof("Skipped influx write because sample list is empty")
+		return nil
+	}
+
+	influxCli, err := t.getInfluxClient()
+	if err != nil {

@@ -334,3 +334,31 @@ func (s *ImageServer) ListDBEx(Address string) (*pb.ListDBReply, error) {
 
 	originalReply, err := pb.NewImageClient(conn).ListDB(ctx, &pb.ListDBRequest{})
 	if err != nil {
+		return nil, err
+	}
+
+	newReply := &pb.ListDBReply{}
+	newReply.Images = make([]*pb.ImageDBInfo, 0, len(originalReply.Images))
+	for _, img := range originalReply.Images {
+		newImg := &pb.ImageDBInfo{
+			Id:             img.Id,
+			Name:           img.Name,
+			Version:        img.Version,
+			Description:    img.Description,
+			VerifyStatus:   img.VerifyStatus,
+			ApprovalStatus: img.ApprovalStatus,
+			Size:           img.Size,
+			UpdateAt:       img.UpdateAt,
+			RejectReason:   img.RejectReason,
+			LoadStatus:     img.LoadStatus,
+			NodeName:       Address,
+		}
+		newReply.Images = append(newReply.Images, newImg)
+	}
+
+	return newReply, nil
+}
+
+func (s *ImageServer) ListDB(ctx context.Context, in *pb.ListDBRequest) (*pb.ListDBReply, error) {
+	uid, ok := auth.UserIDFromContext(ctx)
+	if ok {

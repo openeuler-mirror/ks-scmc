@@ -38,3 +38,9 @@ func NewContainerDiskUsageInfluxTask() *ContainerDiskUsageInfluxTask {
 }
 
 func (t *ContainerDiskUsageInfluxTask) Interval() time.Duration { return 20 * time.Second }
+func (t *ContainerDiskUsageInfluxTask) RunAtInit() bool         { return true }
+
+func (t *ContainerDiskUsageInfluxTask) Run() {
+	t.collectSemOnce.Do(func() { t.collectSem = make(chan struct{}, 1) })
+	select {
+	case t.collectSem <- struct{}{}:

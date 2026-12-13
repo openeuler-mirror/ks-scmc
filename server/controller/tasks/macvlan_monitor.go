@@ -49,3 +49,8 @@ func getMacvlanFiles(dirPath string) ([]string, error) {
 		if entry.IsDir() {
 			continue
 		}
+		fileName := entry.Name()
+		if strings.HasPrefix(fileName, "macvlan-") {
+			macvlanFiles = append(macvlanFiles, fileName)
+		}
+	}

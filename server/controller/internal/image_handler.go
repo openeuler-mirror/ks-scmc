@@ -82,3 +82,31 @@ func (s *ImageServer) noticeAgentSync(removes []string, newImg *db.ImageInfo) {
 	}
 
 	// 遍历各节点通过ImagePull拉取镜像
+	for _, n := range nodes {
+		conn, err := GetAgentConn(n.Address)
+		if err != nil {
+			continue
+		}
+
+		req := pb.AgentSyncRequest{
+			ToRemove: removes,
+			ToLoad:   loads,
+		}
+
+		req.Uuid = n.UUID
+		if _, err = pb.NewImageClient(conn).AgentSync(context.Background(), &req); err != nil {
+			log.Warnf("AgentSync req=%+v node=%+v err=%v", &req, n, err)
+		} else {
+			log.Debugf("AgentSync req=%+v node=%+v OK", &req, n)
+		}
+	}
+}
+
+func (s *ImageServer) noticeNewImage(i *db.ImageInfo) {
+	if i.VerifyStatus == db.VerifyPass && i.ApprovalStatus == db.ApprovalPass {
+		go func() {
+			s.noticeAgentSync(nil, i)
+		}()
+	}
+}
+

@@ -84,3 +84,31 @@ func getContainerIPs(skipContainerID, matchIface string) (map[uint32]bool, error
 				ipStr = n.IPAMConfig.IPv4Address
 			} else if n.IPAddress != "" {
 				ipStr = n.IPAddress
+			}
+			containerIPs[ipStrToUint(ipStr)] = true
+		}
+	}
+	return containerIPs, nil
+}
+
+func checkIPConflict(iface types.NetworkResource, containerId string, ipAddr *string, masklen int) bool {
+	if iface.IPAM.Config == nil || len(iface.IPAM.Config) < 1 {
+		return false
+	}
+
+	containerIPs, err := getContainerIPs(containerId, iface.Name)
+	if err != nil {
+		return false
+	}
+
+	_, subnet, _ := net.ParseCIDR(iface.IPAM.Config[0].Subnet)
+	if *ipAddr != "" { // 处理用户输入的IP
+		if masklen == 0 {
+			masklen, _ = subnet.Mask.Size()
+		}
+		ipNet, _, _ := net.ParseCIDR(fmt.Sprintf("%s/%d", *ipAddr, masklen))
+		if !subnet.Contains(ipNet) {
+			log.Warnf("ipnet=%v not int subnet=%v", ipNet, subnet)
+			return false // ip不在子网段内
+		}
+

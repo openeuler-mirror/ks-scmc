@@ -1942,3 +1942,125 @@ func (h *KsScmcHandler) GetAgentNodesV3(session_id string) (r string, err error)
 		resp.Status = 1
 		resp.Message = err.Error()
 		return Struct2JsonString(resp), nil
+	}
+	nodeNetworkReply, err := nodeNetworkCli.List(ctx_, &networkPB.ListRequest{})
+	if err != nil {
+		logrus.Error("Failed to get node network interface ", err)
+		resp.Status = 1
+		resp.Message = err.Error()
+		return Struct2JsonString(resp), nil
+	}
+	nodeNetworkInterfaces := append(nodeNetworkReply.RealIfs, nodeNetworkReply.VirtualIfs...)
+	nets := []*ksscmc.NetworkInterfaceWithAgentNode{}
+	for _, networkInterface := range nodeNetworkInterfaces {
+		nets = append(nets, &ksscmc.NetworkInterfaceWithAgentNode{
+			EthName: networkInterface.Name,
+			IP:      networkInterface.IpAddress,
+			Mac:     networkInterface.MacAddress,
+			Gateway: networkInterface.Gateway,
+			Netmask: networkInterface.IpMask,
+		})
+	}
+	nodeStatu := nodeStatusReply.StatusList[0]
+	var nodeState int32 = 1
+	if nodeStatu.State == int64(nodePB.NodeState_Online) {
+		nodeState = 0
+	}
+	resp.Status = 0
+	resp.Message = "success"
+	resp.Nodes = append(resp.Nodes, &ksscmc.AgentNode{
+		Nets:                nets,
+		Desc:                nodeInfo.Comment,
+		Name:                nodeInfo.Name,
+		UUID:                nodeInfo.UUID,
+		IP:                  nodeInfo.Address,
+		Stat:                nodeState,
+		CPUUsage:            nodeStatu.CpuStat.UsedPercentage,
+		Cpus:                nodeStatu.CpuStat.Total,
+		MemUsage:            nodeStatu.MemStat.UsedPercentage,
+		MemTotal:            float64(nodeStatu.MemStat.Total),
+		DiskUsage:           nodeStatu.DiskStat.UsedPercentage / 1024,
+		DiskTotal:           float64(nodeStatu.DiskStat.Total) / 1024,
+		DrbdUsage:           0.0, // todo
+		DrbdTotal:           0.0, // todo
+		NetRbw:              0.0,
+		NetWbw:              0.0,
+		DiskRbw:             0.0,
+		DiskWbw:             0.0,
+		DrbdRbw:             0.0,
+		DrbdWbw:             0.0,
+		ContainerNums:       int32(nodeStatu.ContainerStat.Total),
+		OnlineContainerNums: int32(nodeStatu.ContainerStat.Running),
+		MaxContainers:       9999,
+		AlarmNums:           0, // todo,目前所有获取日志的接口都需要分页，获取日志数量总数待实现。
+	})
+	return Struct2JsonString(resp), nil
+}
+
+func (h *KsScmcHandler) SetAlarmReadV3(session_id string, node_name string, id int32) (r string, err error) {
+	if err := db.SetWarnLogRead([]int64{int64(id)}); err != nil {
+		return ResponseFailed(err.Error()), nil
+	}
+	return ResponseSucceed(), nil
+}
+
+func ThriftapiMain() {
+	logrus.Infof("thriftapi serv:")
+	logrus.Infof("CA: %s", common.Config.ApiTLS.CA)
+	logrus.Infof("serverCert: %s", common.Config.ApiTLS.ServerCert)
+	logrus.Infof("serverKey: %s", common.Config.ApiTLS.ServerKey)
+
+	cfg, err := common.LoadApiTLSConfig()
+	if err != nil {
+		logrus.Errorf("loadTLSConfig failed! %v", err)
+		log.Fatalf("loadTLSConfig failed! %v", err)
+	}
+
+	addr := common.Config.ApiController.Addr()
+	logrus.Infof("addr: %s", addr)
+
+	transport, err := thrift.NewTSSLServerSocket(addr, cfg)
+	if err != nil {
+		panic(err)
+	}
+	// fmt.Printf("%T\n", transport);
+
+	ksscmchandler := &KsScmcHandler{}
+	processor := ksscmc.NewKsScmcClientProcessor(ksscmchandler)
+
+	/*multiplexedProcessor := thrift.NewTMultiplexedProcessor()
+
+	        dshandler := &DockerStatsServer{}
+		multiplexedProcessor.RegisterProcessor(
+			"DockerStatsData", // 服务名（必须和生成代码中的一致）
+			node.NewDockerStatsDataProcessor(dshandler),
+		)
+
+	        ksscmchandler := &KsScmcHandler{}
+		multiplexedProcessor.RegisterProcessor(
+			"KsScmcClient", // 服务名（必须和生成代码中的一致）
+			ksscmc.NewKsScmcClientProcessor(ksscmchandler),
+		)*/
+
+	transportFactory := thrift.NewTBufferedTransportFactory(8192)
+	// 也可以选择Framed传输协议，但是必须确保服务端和客户端的传输协议一致
+	// transportFactory := thrift.NewTBufferedTransportFactory(8192)
+	// framedtransportFactory := thrift.NewTFramedTransportFactory(transportFactory)
+
+	// 可以选择任意一种编码协议，但是必须确保服务端和客户端的编码协议一致
+	protocolFactory := thrift.NewTBinaryProtocolFactory(true, true) // 布尔参数strictRead, strictWrite，读和写时是否加入版本校验。
+	// protocolFactory := thrift.NewTCompactProtocolFactory()
+	// protocolFactory := thrift.NewTJSONProtocolFactory()
+
+	server := thrift.NewTSimpleServer4(
+		// multiplexedProcessor,
+		processor,
+		transport,
+		transportFactory,
+		protocolFactory,
+	)
+
+	if err := server.Serve(); err != nil {
+		panic(err)
+	}
+}

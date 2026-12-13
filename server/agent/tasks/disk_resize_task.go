@@ -44,3 +44,9 @@ func (d *DiskResizeTask) processPendingTasks() {
 	tasks, err := litedb.GetPendingDiskResizeTasks()
 	if err != nil {
 		log.Warnf("Failed to get pending disk resize tasks: %v", err)
+		return
+	}
+
+	for _, task := range tasks {
+		// 检查是否已经在执行
+		d.mu.Lock()

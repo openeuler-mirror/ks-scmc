@@ -263,3 +263,9 @@ func statfsUsageBytes(path string) (total uint64, used uint64, err error) {
 	if bsize == 0 {
 		bsize = 4096
 	}
+	total = st.Blocks * bsize
+	// Align with `df` Used: used = Blocks - Bfree; Avail uses Bavail (reserved blocks excluded).
+	used = (st.Blocks - st.Bfree) * bsize
+	return total, used, nil
+}
+

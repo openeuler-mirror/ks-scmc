@@ -101,3 +101,16 @@ func loopDevicePathForImage(imageFile string) (string, error) {
 }
 
 func majorMinorForLoopDevicePath(loopDev string) (uint64, uint64, error) {
+	var st unix.Stat_t
+	if err := unix.Stat(loopDev, &st); err != nil {
+		return 0, 0, err
+	}
+	rd := uint64(st.Rdev)
+	return uint64(unix.Major(rd)), uint64(unix.Minor(rd)), nil
+}
+
+func sumBlkioBytesForDevice(ioList []types.BlkioStatEntry, op string, major, minor uint64) uint64 {
+	op = strings.ToLower(op)
+	var total uint64
+	for _, e := range ioList {
+		if e.Major != major || e.Minor != minor {

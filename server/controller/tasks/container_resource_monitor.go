@@ -127,3 +127,16 @@ func (c *ContainerResourceMonitor) Interval() time.Duration {
 	return 10 * time.Second
 }
 
+func (c *ContainerResourceMonitor) RunAtInit() bool {
+	return true
+}
+
+func (c *ContainerResourceMonitor) Run() {
+	log.Debugf("ContainerResourceMonitor Run start")
+
+	if c.cli == nil {
+		cli, err := docker.Client()
+		if err != nil {
+			log.Errorf("Failed to create Docker client: %v", err)
+			return
+		}

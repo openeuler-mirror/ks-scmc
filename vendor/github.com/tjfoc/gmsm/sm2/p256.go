@@ -1088,3 +1088,9 @@ func sm2GenrateWNaf(b []byte) []int8 {
 		}
 		k.Rsh(k, uint(pos))
 		var digit int
+		digit = int(k.Int64() & mask)
+		if carry {
+			digit++
+		}
+		carry = (digit & sign) != 0
+		if carry {

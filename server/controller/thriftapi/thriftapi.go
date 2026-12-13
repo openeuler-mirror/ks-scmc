@@ -849,3 +849,124 @@ func (h *KsScmcHandler) GetAllContainers(nodeName string) (r string, err error) 
 			tmp.Stat = int32(ksscmc.ContainerStatus_ONLINE)
 		} else {
 			tmp.Stat = int32(ksscmc.ContainerStatus_OFFLINE)
+		}
+		containerInspectReply, err := cli.Inspect(ctx_, &containerPB.InspectRequest{
+			NodeId:      containerInfo.NodeId,
+			ContainerId: containerInfo.Info.Id,
+		})
+
+		for _, containerNetwork := range containerInspectReply.Configs.Networks {
+			if err != nil {
+				logrus.Warnf("Failed to get container: %s network interface", containerInfo.Info.Name)
+			}
+			mask := net.CIDRMask(int(containerNetwork.IpPrefixLen), 32)
+			if mask == nil {
+				logrus.Error(fmt.Sprintf("Failed to conv IPPrefixLen: %d to string", int(containerNetwork.IpPrefixLen)))
+			}
+			tmp.Nets = append(tmp.Nets, &ksscmc.NetworkInterface{
+				EthName: containerNetwork.Interface,
+				IP:      containerNetwork.IpAddress,
+				Mac:     containerNetwork.MacAddress,
+				Gateway: containerNetwork.Gateway,
+				Mask:    net.IP(mask).String(),
+			})
+		}
+		resp.Containers = append(resp.Containers, &tmp)
+	}
+	return Struct2JsonString(resp), nil
+}
+
+func (h *KsScmcHandler) GetAllContainerList(nodeName string) (*ksscmc.GetAllContainerListResponse, error) {
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	response := &ksscmc.GetAllContainerListResponse{
+		Containerlist: []*ksscmc.ContainerMetric{},
+		RetCode:       1, // 成功码
+	}
+
+	// nodes, err := db.ListNodes()
+	node, err := db.QueryNodeByName(nodeName)
+	nodes := []*db.NodeInfo{node}
+	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	idNodeMap := make(map[int64]*db.NodeInfo)
+	for _, node := range nodes {
+		idNodeMap[node.ID] = node
+	}
+
+	var (
+		mtx   sync.Mutex
+		wg    sync.WaitGroup
+		reply containerPB.ListReply
+	)
+
+	for _, n := range nodes {
+
+		wg.Add(1)
+		go func(n *db.NodeInfo) {
+			defer wg.Done()
+			conn, err := internal.GetAgentConn(n.Address)
+			logrus.Infof("agent conn: %v", conn)
+			if err != nil {
+				mtx.Lock()
+				defer mtx.Unlock()
+				// reply.FailNodes = append(reply.FailNodes, n.Address)
+				return
+			}
+
+			r, err := containerPB.NewContainerClient(conn).List(ctx_, &containerPB.ListRequest{
+				NodeIds: []int64{n.ID},
+				ListAll: true,
+			})
+			logrus.Infof("container reply: %v", r)
+			if err != nil {
+				logrus.Warnf("container.List node=%+v, err=%v", n, err)
+				mtx.Lock()
+				defer mtx.Unlock()
+				// reply.FailNodes = append(reply.FailNodes, n.Address)
+				return
+			}
+
+			for i := range r.Containers {
+				r.Containers[i].NodeId = n.ID
+				r.Containers[i].NodeAddress = n.Address
+			}
+			mtx.Lock()
+			defer mtx.Unlock()
+			reply.Containers = append(reply.Containers, r.Containers...)
+		}(n)
+	}
+
+	wg.Wait()
+	sort.Slice(reply.Containers, func(i, j int) bool {
+		c0 := reply.Containers[i]
+		c1 := reply.Containers[j]
+		if c0.NodeId != c1.NodeId {
+			return c0.NodeId < c1.NodeId
+		}
+
+		var n0, n1 string
+		if c0.Info != nil {
+			n0 = c0.Info.Name
+		}
+		if c1.Info != nil {
+			n1 = c1.Info.Name
+		}
+		return strings.Compare(n0, n1) < 0
+	})
+
+	logrus.Infof("get all containers: %v", reply.Containers)
+
+	for _, tmpcontainer := range reply.Containers {
+		item := &ksscmc.ContainerMetric{
+			ContainerName:   tmpcontainer.Info.Name,
+			ContainerID:     tmpcontainer.Info.Id,
+			NodeName:        idNodeMap[tmpcontainer.NodeId].Name,
+			ContainerStatus: ksscmc.ContainerStatus_OFFLINE,
+			CPUUsage:        tmpcontainer.Info.ResourceStat.CpuStat.CoreUsed * 100,
+			MemUsage:        int32(tmpcontainer.Info.ResourceStat.MemStat.Used),
+			DiskUsage:       float64(tmpcontainer.Info.ResourceStat.DiskStat.Used / 1024),
+		}

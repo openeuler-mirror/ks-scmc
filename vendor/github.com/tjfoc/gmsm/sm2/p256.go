@@ -1099,3 +1099,9 @@ func sm2GenrateWNaf(b []byte) []int8 {
 		length += pos
 		wnaf[length] = int8(digit)
 		pos = int(width)
+	}
+	if len(wnaf) > length+1 {
+		t := make([]int8, length+1, length+1)
+		copy(t, wnaf[0:length+1])
+		wnaf = t
+	}

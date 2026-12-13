@@ -200,3 +200,9 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 	rootMP := internal.GetUpperImageMountPoint(containerID)
 	if t, u, e := statfsUsageBytes(rootMP); e == nil && t > 0 {
 		totalBytes += t
+		usedBytes += u
+	}
+
+	// Extra disks: read config to get UUID + disk list.
+	cfg, cfgErr := litedb.GetContainerConfig(containerID)
+	if cfgErr != nil || cfg == nil {

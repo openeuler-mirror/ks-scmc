@@ -621,3 +621,8 @@ func sm2P256Add(c, a, b *sm2P256FieldElement) {
 	sm2P256ReduceCarry(c, carry)
 }
 
+// c = a - b
+func sm2P256Sub(c, a, b *sm2P256FieldElement) {
+	var carry uint32
+
+	for i := 0; ; i++ {

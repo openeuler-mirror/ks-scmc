@@ -131,3 +131,8 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 		fields := map[string]interface{}{
 			// keep field name "value" consistent with existing queries style
 			"value":       int64(usedBytes),
+			"total_bytes": int64(totalBytes),
+		}
+
+		p, err := client.NewPoint(measurementFSUsageSCMC, tags, fields, now)
+		if err != nil {

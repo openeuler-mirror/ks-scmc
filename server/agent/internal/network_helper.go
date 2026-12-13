@@ -455,3 +455,31 @@ func dockerNetworkDisconnect(ctx context.Context, cli *client.Client, containerI
 
 func dockerNetworkConnect(ctx context.Context, cli *client.Client, containerID string, n *pb.NetworkConfig) error {
 	config := &network.EndpointSettings{
+		NetworkID:   n.Interface,
+		Gateway:     n.Gateway,
+		IPAddress:   n.IpAddress,
+		IPPrefixLen: int(n.IpPrefixLen),
+		MacAddress:  n.MacAddress,
+		IPAMConfig: &network.EndpointIPAMConfig{
+			IPv4Address: n.IpAddress,
+		},
+	}
+
+	err := cli.NetworkConnect(ctx, n.Interface, containerID, config)
+	if err != nil {
+		log.Warnf("NetworkConnect: %v", err)
+		return transDockerError(err)
+	}
+	return nil
+}
+
+// 通过网卡名称，返回网卡对应的mac地址
+func getNicMac(nicName string) (string, error) {
+	if strings.TrimSpace(nicName) == "" {
+		return "", fmt.Errorf("Unsupported interface %v", nicName)
+	}
+
+	intf, err := net.InterfaceByName(nicName)
+	if err != nil {
+		return "", fmt.Errorf("Unsupported interface %v, err %v", nicName, err)
+	}

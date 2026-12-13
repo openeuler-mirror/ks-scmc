@@ -141,3 +141,31 @@ func checkIPConflict(iface types.NetworkResource, containerId string, ipAddr *st
 
 func checkNetworkInfo(ifaceName, containerId string, ipAddr *string, masklen int) error {
 	cli, err := docker.Client()
+	if err != nil {
+		return err
+	}
+
+	// 检查网卡是否存在
+	if isPredefinedNetwork(ifaceName) {
+		log.Errorf("Unsupported interface=%v", ifaceName)
+		return status.Error(codes.Internal, "网卡未找到")
+	}
+
+	iface, err := cli.NetworkInspect(context.Background(), ifaceName, types.NetworkInspectOptions{})
+	if err != nil {
+		log.Errorf("NetworkInspect networkID=%v err=%v", iface, err)
+		return status.Error(codes.Internal, "网卡未找到")
+	}
+
+	if *ipAddr == "" && iface.Driver == "bridge" {
+		// bridge 网卡通过docker自动分配IP
+		return nil
+	}
+
+	if !checkIPConflict(iface, containerId, ipAddr, masklen) {
+		return status.Error(codes.InvalidArgument, "IP冲突")
+	}
+
+	return nil
+}
+

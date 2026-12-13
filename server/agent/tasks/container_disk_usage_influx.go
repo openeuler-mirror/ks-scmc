@@ -211,3 +211,9 @@ func collectManagedLoopDiskUsageBytes(containerID string) (usedBytes uint64, tot
 			return usedBytes, totalBytes, nil
 		}
 		if cfgErr != nil {
+			return 0, 0, cfgErr
+		}
+		return 0, 0, fmt.Errorf("container config missing")
+	}
+
+	uuid := strings.TrimSpace(cfg.UUID)

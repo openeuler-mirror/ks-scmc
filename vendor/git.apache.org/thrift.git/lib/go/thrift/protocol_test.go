@@ -408,3 +408,9 @@ func ReadWriteDouble(t testing.TB, p TProtocol, trans TTransport) {
 		value, err := p.ReadDouble()
 		if err != nil {
 			t.Errorf("%s: %T %T %q Error reading double at index %d: %q", "ReadWriteDouble", p, trans, err, k, v)
+		}
+		if math.IsNaN(v) {
+			if !math.IsNaN(value) {
+				t.Errorf("%s: %T %T math.IsNaN(%q) != math.IsNaN(%q)", "ReadWriteDouble", p, trans, v, value)
+			}
+		} else if v != value {

@@ -385,3 +385,8 @@ func ReadWriteI64(t testing.TB, p TProtocol, trans TTransport) {
 	}
 }
 
+func ReadWriteDouble(t testing.TB, p TProtocol, trans TTransport) {
+	thetype := TType(DOUBLE)
+	thelen := len(DOUBLE_VALUES)
+	p.WriteListBegin(thetype, thelen)
+	for _, v := range DOUBLE_VALUES {

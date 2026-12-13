@@ -90,3 +90,9 @@ func (t *ContainerDiskUsageInfluxTask) runCollectAndWriteAsync() {
 		fields := map[string]interface{}{
 			"value":       int64(used),
 			"total_bytes": int64(total),
+		}
+		if p, err := client.NewPoint(measurementFSUsageSCMC, tags, fields, now); err == nil {
+			points.AddPoint(p)
+			written++
+		} else {
+			log.Warnf("ContainerDiskUsageInfluxTask NewPoint host: %v", err)

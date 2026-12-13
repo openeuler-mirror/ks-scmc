@@ -64,3 +64,4 @@
 [10:17:32] [3000/5000] last=358e9b64f877 path=vendor/github.com/tjfoc/gmsm/sm2/p256.go part=26/205
 [10:18:18] [3050/5000] last=a438d37d1d3b path=vendor/github.com/tjfoc/gmsm/sm2/p256.go part=76/205
 [10:19:00] [3100/5000] last=e92af35b6015 path=vendor/github.com/tjfoc/gmsm/sm2/p256.go part=126/205
+[10:19:43] [3150/5000] last=ad198083ef25 path=vendor/github.com/tjfoc/gmsm/sm2/p256.go part=176/205

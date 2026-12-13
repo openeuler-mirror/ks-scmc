@@ -114,3 +114,16 @@ func sumBlkioBytesForDevice(ioList []types.BlkioStatEntry, op string, major, min
 	var total uint64
 	for _, e := range ioList {
 		if e.Major != major || e.Minor != minor {
+			continue
+		}
+		if strings.ToLower(e.Op) == op {
+			total += e.Value
+		}
+	}
+	return total
+}
+
+func (c *ContainerResourceMonitor) Interval() time.Duration {
+	return 10 * time.Second
+}
+

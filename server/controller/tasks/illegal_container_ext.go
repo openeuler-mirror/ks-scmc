@@ -72,3 +72,8 @@ func (i *IllegalContainerExt) containerName(names []string) string {
 func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
 	if common.IsMaster() {
 		warnlog.Create([]*db.WarnLog{
+			{
+				NodeId:        node.ID,
+				NodeInfo:      fmt.Sprintf("%s（%s）", node.Name, node.Address),
+				EventType:     int64(logging.EVENT_TYPE_WARN_ILLEGAL_CONTAINER),
+				EventModule:   int64(logging.EVENT_MODULE_CONTAINER),

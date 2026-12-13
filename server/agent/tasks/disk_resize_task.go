@@ -113,3 +113,8 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 		errMsg := err.Error()
 		log.Errorf("Failed to check underlying filesystem space: %v", err)
 		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)
+		return
+	}
+	log.Infof("Underlying filesystem available space: %.2f MB, required: %.2f MB", availableMB, task.NewSizeMB)
+
+	// 执行磁盘调整

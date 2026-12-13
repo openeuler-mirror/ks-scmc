@@ -55,3 +55,9 @@ func (d *DiskResizeTask) processPendingTasks() {
 			continue
 		}
 		d.runningTasks[task.ContainerID] = true
+		d.mu.Unlock()
+
+		// 异步执行任务
+		go d.executeTask(task)
+	}
+}

@@ -1019,3 +1019,8 @@ func sm2P256FromBig(X *sm2P256FieldElement, a *big.Int) {
 	x := new(big.Int).Lsh(a, 257)
 	x.Mod(x, sm2P256.P)
 	for i := 0; i < 9; i++ {
+		if bits := x.Bits(); len(bits) > 0 {
+			X[i] = uint32(bits[0]) & bottom29Bits
+		} else {
+			X[i] = 0
+		}

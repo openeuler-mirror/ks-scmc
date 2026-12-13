@@ -217,3 +217,16 @@ func (c *ContainerResourceMonitor) monitorNodeResources(node *db.NodeInfo) {
 		return
 	}
 
+	runningContainerIDs := make(map[string]bool)
+	for _, cnt := range containers {
+		runningContainerIDs[cnt.ID] = true
+	}
+
+	for _, container := range containers {
+		c.checkContainerResourceUsage(container, node)
+	}
+
+	c.blkioHistory.Range(func(key, value interface{}) bool {
+		cntID := key.(string)
+		if !runningContainerIDs[cntID] {
+			c.blkioHistory.Delete(cntID)

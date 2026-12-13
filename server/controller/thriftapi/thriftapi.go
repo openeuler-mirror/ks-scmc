@@ -727,3 +727,125 @@ func (h *KsScmcHandler) GetAllNodeList() (*ksscmc.GetAllNodeListResponse, error)
 
 	nodes, err := db.ListNodes()
 	if err != nil {
+		logrus.Error(err)
+		return response, nil
+	}
+
+	for _, n := range nodes {
+		nodestatus := ksscmc.NodeStatusType_NODE_OFFLINE
+		item := &ksscmc.NodeStatus{
+			NodeName:         n.Name,
+			NodeID:           strconv.FormatInt(n.ID, 10),
+			IPAddr:           n.Address,
+			Status:           nodestatus,
+			CPUUsage:         0,
+			CPUTotal:         0,
+			MemUsage:         0,
+			MemTotal:         0,
+			DiskUsage:        0,
+			ContainerNums:    0,
+			ContainerMaxNums: 0,
+		}
+
+		conn, err := internal.GetAgentConn(n.Address)
+		if err == nil {
+			cli := nodePB.NewNodeClient(conn)
+			ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+			defer cancel()
+			r, err := cli.Status(ctx_, &nodePB.StatusRequest{})
+			logrus.Debugf("%v", r)
+			// logrus.Debugf("%v  %v ", r, r.StatusList)
+			if err == nil && int32(r.StatusList[0].State) == int32(nodePB.NodeState_Online) {
+				item.Status = ksscmc.NodeStatusType_NODE_ONLINE
+				item.CPUUsage = float64(r.StatusList[0].CpuStat.UsedPercentage * 100)
+				item.CPUTotal = float64(r.StatusList[0].CpuStat.Total)
+				item.MemUsage = float64(r.StatusList[0].MemStat.Used)
+				item.MemTotal = float64(r.StatusList[0].MemStat.Total)
+				item.DiskUsage = float64(r.StatusList[0].DiskStat.Used / 1024)
+				item.DiskTotal = float64(r.StatusList[0].DiskStat.Total / 1024)
+				item.ContainerNums = int32(r.StatusList[0].ContainerStat.Total)
+				item.ContainerMaxNums = 9999
+			}
+		}
+
+		response.Nodelist = append(response.Nodelist, item)
+	}
+
+	logrus.Debugf("get node list: %v", response.Nodelist)
+	response.RetCode = 0
+	return response, nil
+}
+
+func (h *KsScmcHandler) GetAllContainers(nodeName string) (r string, err error) {
+	resp := ksscmc.GetAllContainersResponse{
+		Status:     0,
+		Message:    "success",
+		Containers: []*ksscmc.ContainerInfo{},
+	}
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	nodeInfo, err := db.QueryNodeByName(nodeName)
+	if err != nil {
+		logrus.Errorf("Failed to get node by name: %s, because %s", nodeName, err.Error())
+		resp.Status = 1
+		resp.Message = "Failed to get node by name"
+		return Struct2JsonString(resp), nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	cli := containerPB.NewContainerClient(conn)
+	containerListReply, err := cli.List(ctx_, &containerPB.ListRequest{
+		ListAll: true,
+	})
+	if err != nil {
+		logrus.Error("Failed to list container, ", err)
+		resp.Status = 1
+		resp.Message = "Failed to list container"
+		return Struct2JsonString(resp), nil
+	}
+	containerStatsReply, err := cli.GetContainerStats(ctx_, &containerPB.StatsRequest{})
+	if err != nil {
+		logrus.Error("Failed to get container stats, ", err)
+		resp.Status = 1
+		resp.Message = "Failed to get container stats"
+		return Struct2JsonString(resp), nil
+	}
+	var containersStatsResponse docker.ResponseJSON
+	if err := json.Unmarshal([]byte(containerStatsReply.StatsData), &containersStatsResponse); err != nil {
+		logrus.Warnf("Failed to get container stats, because: %v", err.Error())
+	}
+	containersStats := containersStatsResponse.Containers
+	for _, containerInfo := range containerListReply.Containers {
+		var containerStats *docker.ContainerInfo
+		for _, tmpContainerStats := range containersStats {
+			if containerInfo.Info.Name != tmpContainerStats.Name {
+				continue
+			}
+			containerStats = &tmpContainerStats
+		}
+		if containerStats == nil {
+			logrus.Warnf("Failed to find container: %s stats", containerInfo.Info.Name)
+			containerStats = &docker.ContainerInfo{}
+		}
+		tmp := ksscmc.ContainerInfo{
+			Name:      containerInfo.Info.Name,
+			UUID:      containerInfo.Info.Id,
+			CPU:       containerStats.CPU,
+			CPUUsage:  containerStats.CPUUsage,
+			MemUsage:  int32(containerStats.MemUsage),
+			MemTotal:  int32(containerStats.MemTotal),
+			DiskUsage: containerInfo.Info.ResourceStat.DiskStat.Used,
+			DiskTotal: int32(containerInfo.Info.ResourceStat.DiskStat.Total),
+			DiskRbw:   float64(containerStats.DiskRBW),
+			DiskWbw:   float64(containerStats.DiskWBW),
+			NetRbw:    float64(containerStats.NetRBW),
+			NetWbw:    float64(containerStats.NetWBW),
+			Image:     containerStats.Image,
+			Version:   containerStats.Version,
+			Ha:        "false",
+			Level:     0,
+		}
+		if strings.EqualFold(containerInfo.Info.State, "running") {
+			tmp.Stat = int32(ksscmc.ContainerStatus_ONLINE)
+		} else {
+			tmp.Stat = int32(ksscmc.ContainerStatus_OFFLINE)

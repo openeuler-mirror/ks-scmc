@@ -810,3 +810,42 @@ func (s *NetworkServer) createNetwork(name, subnet, gateway, parent string) erro
 			if nicMAC != "" { // 如果没有老的 MAC 地址就用当前自动生成的 MAC 地址
 				add = fmt.Sprintf("ip link set dev %s address %s", hostName, nicMAC)
 				newlines = append(newlines, add)
+			}
+		}
+
+		// up 起来 macvlan
+		add = fmt.Sprintf("ip link set dev %s up", hostName)
+		newlines = append(newlines, add)
+
+		defRoute := s.GetDefaultRouteStr(parent)
+		if defRoute != "" {
+			// 删除默认路由
+			add = fmt.Sprintf("ip route delete %s", defRoute)
+			newlines = append(newlines, add)
+
+			// 默认路由到 macvlan 网卡上去
+			oldDevStr := fmt.Sprintf("dev %s", parent)
+			newDevStr := fmt.Sprintf("dev %s", hostName)
+			newRoute := strings.Replace(defRoute, oldDevStr, newDevStr, -1)
+			add = "ip route add " + newRoute
+			newlines = append(newlines, add)
+		}
+
+		// 清掉 IP 地址
+		add = fmt.Sprintf("ip addr flush dev %s", parent)
+		newlines = append(newlines, add)
+
+		newlines = append(newlines, endFlag)
+	} else { // 不是同一个网段
+		newlines = append(newlines, beginFlag)
+
+		add = fmt.Sprintf("ip link set %s promisc on", parent)
+		newlines = append(newlines, add)
+
+		add = fmt.Sprintf("ip link add link %s %s type macvlan mode bridge", parent, hostName)
+		newlines = append(newlines, add)
+
+		// 设置 MAC 地址
+		nicMAC := getMacJSON(hostName)
+		if nicMAC != "" {
+			add = fmt.Sprintf("ip link set dev %s address %s", hostName, nicMAC)

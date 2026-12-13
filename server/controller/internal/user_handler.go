@@ -273,3 +273,38 @@ func (s *UserServer) UpdatePassword(ctx context.Context, in *pb.UpdatePasswordRe
 	}
 
 	if in.NewPassword == in.OldPassword {
+		log.Debugf("new password identical to old one")
+		return nil, status.Error(codes.InvalidArgument, "新密码无变化") // rpc.ErrInvalidArgument
+	}
+
+	if isLegalUserPasswd(u.Username, in.NewPassword); err != nil {
+		return nil, err
+	}
+
+	passwordEn, err := generatePassword(in.NewPassword)
+	if err != nil {
+		return nil, rpc.ErrInternal
+	}
+
+	if err := u.UpdatePassword(passwordEn); err != nil {
+		return nil, rpc.ErrInternal
+	}
+	/*
+		if err := db.RemoveSession(u.ID, session); err != nil {
+			log.Infof("UpdatePassword user_id=%d, RemoveSession err=%v", u.ID, err)
+		}
+	*/
+	if err := db.RemoveAllSessionsByUserID(u.ID); err != nil {
+		log.Infof("UpdatePassword user_id=%d, RemoveSession err=%v", u.ID, err)
+	}
+
+	return &pb.UpdatePasswordReply{NeedRelogin: true}, nil
+}
+
+// 用户列表
+func (s *UserServer) ListUser(ctx context.Context, in *pb.ListUserRequest) (*pb.ListUserReply, error) {
+	users, err := db.ListUser()
+	if err != nil {
+		log.Errorf("ListUser err=%v", err)
+		return nil, rpc.ErrInternal
+	}

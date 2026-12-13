@@ -642,3 +642,31 @@ func (s *ImageServer) Approve(ctx context.Context, in *pb.ApproveRequest) (*pb.A
 		if i.VerifyStatus != db.VerifyPass {
 			return nil, status.Errorf(codes.FailedPrecondition, "镜像校验未通过，无法审批通过")
 		}
+		i.ApprovalStatus = db.ApprovalPass
+	} else {
+		if in.RejectReason == "" && i.VerifyStatus == db.VerifyPass {
+			return nil, status.Errorf(codes.InvalidArgument, "参数错误：拒绝原因不能为空")
+		}
+		i.ApprovalStatus = db.ApprovalReject
+	}
+	i.RejectReason = in.RejectReason
+
+	if err := db.UpdateImage(i); err != nil {
+		log.Infof("Approve image=%+v err=%v", i, err)
+		return nil, rpc.ErrDatabaseFail
+	}
+	_ = db.UpsertRuntimeAuditImageTarget(i.ID, db.ImageAuditDisplay(i.Name, i.Version))
+
+	s.noticeNewImage(i)
+	return &pb.ApproveReply{}, nil
+}
+
+func (s *ImageServer) Remove(ctx context.Context, in *pb.RemoveRequest) (*pb.RemoveReply, error) {
+	images, err := db.QueryImageByIDs(in.ImageIds)
+	if err != nil {
+		log.Infof("DB query image info err=%v", err)
+		return nil, rpc.ErrDatabaseFail
+	}
+	for _, i := range images {
+		if i != nil {
+			_ = db.UpsertRuntimeAuditImageTarget(i.ID, db.ImageAuditDisplay(i.Name, i.Version))

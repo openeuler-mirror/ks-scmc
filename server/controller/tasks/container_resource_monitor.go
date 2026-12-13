@@ -178,3 +178,16 @@ func getLocalIPs() (map[string]struct{}, error) {
 		}
 
 		addrs, err := iface.Addrs()
+		if err != nil {
+			log.Warnf("get interface %s addresses failed: %v", iface.Name, err)
+			continue
+		}
+
+		for _, addr := range addrs {
+			ipNet, ok := addr.(*net.IPNet)
+			if !ok || ipNet.IP.IsLoopback() {
+				continue
+			}
+			if ip4 := ipNet.IP.To4(); ip4 != nil {
+				localIPMap[ip4.String()] = struct{}{} // 存入map
+			}

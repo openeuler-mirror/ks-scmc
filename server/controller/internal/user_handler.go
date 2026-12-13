@@ -445,3 +445,38 @@ func (s *UserServer) UpdateUser(ctx context.Context, in *pb.UpdateUserRequest) (
 			}
 			return nil, rpc.ErrInternal
 		}
+		userInfo.RoleID = in.UserInfo.RoleId
+	}
+
+	if err = db.UpdateUser(ctx, userInfo); err != nil {
+		log.Warnf("updateUser: %v", err)
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrInternal
+	}
+
+	return &pb.UpdateUserReply{
+		UserInfo: &pb.UserInfo{
+			Id:         userInfo.ID,
+			LoginName:  userInfo.Username,
+			RealName:   userInfo.RealName,
+			IsActive:   userInfo.IsActive,
+			IsEditable: userInfo.IsEditable,
+			RoleId:     userInfo.RoleID,
+			CreatedAt:  userInfo.CreatedAt,
+			UpdatedAt:  userInfo.UpdatedAt,
+			RoleInfo: &pb.UserRole{
+				Id:         roleInfo.ID,
+				Name:       roleInfo.Name,
+				IsEditable: roleInfo.IsEditable,
+				CreatedAt:  roleInfo.CreatedAt,
+				UpdatedAt:  roleInfo.UpdatedAt,
+				Perms:      convertPerms(roleInfo.PermsJSON),
+			},
+		},
+	}, nil
+}
+
+// 删除用户
+func (s *UserServer) RemoveUser(ctx context.Context, in *pb.RemoveUserRequest) (*pb.RemoveUserReply, error) {

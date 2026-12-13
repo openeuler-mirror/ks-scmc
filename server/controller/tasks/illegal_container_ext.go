@@ -60,3 +60,9 @@ func (i *IllegalContainerExt) isContainerCreateByShell(id string) bool {
 }
 
 func (i *IllegalContainerExt) containerName(names []string) string {
+	// 参考docker cli实现 去掉link特性连接的其他容器名
+	for _, name := range names {
+		if strings.HasPrefix(name, "/") && len(strings.Split(name[1:], "/")) == 1 {
+			return name[1:]
+		}
+	}

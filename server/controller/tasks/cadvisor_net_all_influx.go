@@ -89,3 +89,9 @@ func (t *CadvisorNetAllInflux) collectContainerNetworkSamples() ([]containerNetw
 
 	samples := make([]containerNetworkSample, 0, len(containers))
 
+	for _, info := range containers {
+		if info == nil || len(info.Stats) == 0 {
+			continue
+		}
+
+		lastStats := info.Stats[len(info.Stats)-1]

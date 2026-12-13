@@ -411,3 +411,37 @@ func (s *UserServer) UpdateUser(ctx context.Context, in *pb.UpdateUserRequest) (
 	if in.UserInfo == nil {
 		return nil, rpc.ErrInvalidArgument
 	} else if len(in.UserInfo.LoginName) < 4 || in.UserInfo.RoleId <= 0 {
+		return nil, rpc.ErrInvalidArgument
+	} else if len(in.UserInfo.Password) > 0 && len(in.UserInfo.Password) < 8 {
+		return nil, rpc.ErrInvalidArgument
+	}
+
+	userInfo, err := db.QueryUserByID(in.UserInfo.Id)
+	if err != nil {
+		if err == db.ErrRecordNotFound {
+			return nil, rpc.ErrNotFound
+		}
+		return nil, rpc.ErrInternal
+	} else if userInfo == nil {
+		return nil, rpc.ErrNotFound
+	}
+
+	userInfo.IsActive = in.UserInfo.IsActive
+	if len(in.UserInfo.RealName) > 0 {
+		userInfo.RealName = in.UserInfo.RealName
+	}
+	if len(in.UserInfo.Password) > 0 {
+		userInfo.PasswordEn, err = generatePassword(in.UserInfo.Password)
+		if err != nil {
+			return nil, rpc.ErrInternal
+		}
+	}
+	var roleInfo *db.UserRole
+	if in.UserInfo.RoleId > 0 {
+		if roleInfo, err = db.QueryRoleById(ctx, in.UserInfo.RoleId); err != nil {
+			log.Warnf("QueryRoleById: %v", err)
+			if err == db.ErrRecordNotFound {
+				return nil, rpc.ErrNotFound
+			}
+			return nil, rpc.ErrInternal
+		}

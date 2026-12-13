@@ -123,3 +123,9 @@ func (i *IllegalContainerExt) checkContainers(node *db.NodeInfo) {
 
 	opts := types.ContainerListOptions{All: false, Size: true}
 	containers, err := cli.ContainerList(context.Background(), opts)
+	if err != nil {
+		log.Warnf("ContainerList err: %v", err)
+		return
+	}
+
+	for _, c := range containers {

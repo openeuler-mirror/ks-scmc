@@ -140,3 +140,9 @@ func (i *IllegalContainerExt) checkContainers(node *db.NodeInfo) {
 				timeout := time.Second
 				cli.ContainerStop(context.Background(), id, &timeout)
 			}(c.ID)
+		}
+	}
+}
+
+func (i *IllegalContainerExt) Run() {
+	nodes, err := db.ListNodes()

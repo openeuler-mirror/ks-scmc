@@ -26,3 +26,9 @@ import (
 )
 
 var checkSyncGuard sync.Mutex
+
+type IllegalContainerExt struct{}
+
+func (i *IllegalContainerExt) Interval() time.Duration {
+	return time.Second
+}

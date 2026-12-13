@@ -118,3 +118,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 	log.Infof("Underlying filesystem available space: %.2f MB, required: %.2f MB", availableMB, task.NewSizeMB)
 
 	// 执行磁盘调整
+	if err := internal.UpdateContainerDiskLimit(task.ContainerID, task.NewSizeMB); err != nil {
+		errMsg := err.Error()
+		log.Errorf("Failed to resize disk: %v", err)
+		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)
+		return
+	}

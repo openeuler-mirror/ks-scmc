@@ -164,3 +164,8 @@ func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerN
 func (t *CadvisorNetAllInflux) getInfluxClient() (client.Client, error) {
 	t.influxMutex.Lock()
 	defer t.influxMutex.Unlock()
+
+	if t.influxClient != nil {
+		return t.influxClient, nil
+	}
+

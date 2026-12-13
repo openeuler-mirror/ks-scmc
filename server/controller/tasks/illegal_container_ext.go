@@ -66,3 +66,9 @@ func (i *IllegalContainerExt) containerName(names []string) string {
 			return name[1:]
 		}
 	}
+	return ""
+}
+
+func (i *IllegalContainerExt) WriteWarnLog(node *db.NodeInfo, cntName string) {
+	if common.IsMaster() {
+		warnlog.Create([]*db.WarnLog{

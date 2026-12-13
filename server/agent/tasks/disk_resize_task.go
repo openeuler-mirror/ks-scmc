@@ -107,3 +107,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 	}
 
 	// 检查底层文件系统可用空间
+	imageFile := internal.GetUpperImageFilePath(task.ContainerID)
+	availableMB, err := internal.CheckAvailableSpace(filepath.Dir(imageFile), task.NewSizeMB)
+	if err != nil {
+		errMsg := err.Error()
+		log.Errorf("Failed to check underlying filesystem space: %v", err)
+		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)

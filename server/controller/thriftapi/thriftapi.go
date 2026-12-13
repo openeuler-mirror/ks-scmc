@@ -1699,3 +1699,125 @@ func (h *KsScmcHandler) LoadImage(nodeIp string, tarPath string) (int32, error) 
 				time.Since(start).Round(time.Second))
 		case *containerPB.LoadProgress_Message:
 			logrus.Infof("[日志] %s\n", update.Message)
+
+		case *containerPB.LoadProgress_Result:
+			if update.Result.Success {
+				logrus.Infof("\n✅ 成功: %s\n", update.Result.Detail)
+			} else {
+				logrus.Infof("\n❌ 失败: %s\n", update.Result.Detail)
+			}
+		}
+	}
+	return 0, nil
+}
+
+func (h *KsScmcHandler) PauseContainer(nodeIp string, containerName string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeIp)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+	pauseReply := &containerPB.PauseRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+	if _, err = cli.Pause(ctx_, pauseReply); err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+	return 0, nil
+}
+
+func (h *KsScmcHandler) UnpauseContainer(nodeIp string, containerName string) (int32, error) {
+	nodeInfo, err := GetNodeId(nodeIp)
+	if err != nil {
+		logrus.Error(err)
+		return 1, nil
+	}
+	conn, err := internal.GetAgentConn(nodeInfo.Address)
+	if err != nil {
+		logrus.Error(err)
+		return 2, nil
+	}
+	cli := containerPB.NewContainerClient(conn)
+
+	ctx_, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	containerId, err := GetContainerId(cli, containerName, ctx_)
+	if err != nil {
+		logrus.Error(err)
+		return 3, nil
+	}
+	pauseReply := &containerPB.UnpauseRequest{
+		NodeId:      nodeInfo.ID,
+		ContainerId: containerId,
+	}
+	if _, err = cli.Unpause(ctx_, pauseReply); err != nil {
+		logrus.Error(err)
+		return 4, nil
+	}
+	return 0, nil
+}
+
+func (h *KsScmcHandler) LoginV3(user string, passwd string, nodeIp string) (r string, err error) {
+	respone := ksscmc.CommonRespone{}
+	if nodeIp == "" {
+		respone.Message = "nodeIp is invalid!"
+		respone.Status = 1
+		return Struct2JsonString(respone), nil
+	}
+	sessionID, err := db.SessionManagerCreateSession(nodeIp)
+	if err != nil {
+		logrus.Error("Failed to create session, because: ", err)
+		respone.Message = "Failed to create session"
+		respone.Status = 1
+		return Struct2JsonString(respone), nil
+	}
+	respone.Message = *sessionID
+	respone.Status = 0
+	return Struct2JsonString(respone), nil
+}
+
+func (h *KsScmcHandler) GetVersionsV3(session_id string) (string, error) {
+	resp := ksscmc.GetVersionsV3Response{}
+	nodeIP := db.SessionManagerGetNodeIP(session_id)
+	var targetNode *db.NodeInfo
+	nodes, err := db.ListNodes()
+	if err != nil {
+		logrus.Error("Failed to get node list")
+		return ResponseFailed("Failed to get node list"), nil
+	}
+	for _, nodeInfo := range nodes {
+		if nodeInfo.Address != *nodeIP {
+			continue
+		}
+		targetNode = nodeInfo
+	}
+	if targetNode == nil {
+		return ResponseFailed("Cannot found node by session"), nil
+	}
+	resp.Nodes = append(resp.Nodes, &ksscmc.NodeVersion{
+		Name:     targetNode.Name,
+		UUID:     targetNode.UUID,
+		Versions: &ksscmc.Version{},
+	})
+	return Struct2JsonString(resp), nil
+}
+
+func (h *KsScmcHandler) GetAllContainersV3(session_id string, nid string) (r string, err error) {
+	nodeIP := db.SessionManagerGetNodeIP(session_id)
+	if nodeIP == nil {

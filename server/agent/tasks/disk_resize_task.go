@@ -101,3 +101,9 @@ func (d *DiskResizeTask) executeTask(task *litedb.DiskResizeTask) {
 
 	if info.State != nil && info.State.Running {
 		errMsg := "容器正在运行中，无法调整磁盘大小"
+		log.Errorf("Container is running, cannot resize disk")
+		litedb.UpdateDiskResizeTaskStatus(task.ID, litedb.DiskResizeTaskStatusFailed, errMsg)
+		return
+	}
+
+	// 检查底层文件系统可用空间

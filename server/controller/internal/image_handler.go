@@ -54,3 +54,31 @@ func (s ImageUpdateStream) Read() ([]byte, error) {
 		return nil, err
 	}
 
+	return r.ChunkData, nil
+}
+
+func (s ImageUpdateStream) Context() context.Context {
+	return s.ss.Context()
+}
+
+type ImageServer struct {
+	pb.UnimplementedImageServer
+}
+
+func (s *ImageServer) noticeAgentSync(removes []string, newImg *db.ImageInfo) {
+	nodes, err := db.ListNodes()
+	if err != nil {
+		log.Errorf("db.ListNodes err=%v", err)
+		return
+	}
+
+	loads := []*pb.LoadInfo{}
+	if newImg != nil {
+		loads = append(loads, &pb.LoadInfo{
+			ImageId: newImg.ImageId,
+			Path:    newImg.FilePath,
+			Tag:     newImg.Name + ":" + newImg.Version,
+		})
+	}
+
+	// 遍历各节点通过ImagePull拉取镜像

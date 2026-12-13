@@ -202,3 +202,17 @@ func (c *ContainerEventMonitor) handleContainerStartEvent(event events.Message, 
 		}
 
 		// 获取 VIP 地址
+		vip := common.GetVIPAddr()
+		if vip != "" {
+			conn, err := internal.GetAgentConn(vip)
+			if err == nil {
+				go func() {
+					cli := pb.NewLoggingClient(conn)
+
+					ctx, cancel := context.WithTimeout(context.Background(), time.Second*10)
+					defer cancel()
+					_, err := cli.ContainerWarnEvent(ctx, &req)
+					if err != nil {
+						log.Warnf("ContainerWarnEvent error: %v", err)
+					}
+				}()

@@ -333,3 +333,8 @@ func ReadWriteI32(t testing.TB, p TProtocol, trans TTransport) {
 		}
 		if thelen != thelen2 {
 			t.Errorf("%s: %T %T len %s != len %s", "ReadWriteI32", p, trans, thelen, thelen2)
+		}
+	}
+	for k, v := range INT32_VALUES {
+		value, err := p.ReadI32()
+		if err != nil {

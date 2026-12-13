@@ -188,3 +188,9 @@ func normalizeDockerContainerName(names []string) string {
 		if strings.HasPrefix(name, "/") {
 			trim := name[1:]
 			if trim != "" && len(strings.Split(trim, "/")) == 1 {
+				return trim
+			}
+		}
+	}
+	return ""
+}

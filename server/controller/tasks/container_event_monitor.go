@@ -25,3 +25,17 @@ import (
 
 type ContainerEventMonitor struct {
 	mu  sync.Map // 存储每个节点的监控状态
+	cli *client.Client
+}
+
+var lastDieTime time.Time
+
+func (c *ContainerEventMonitor) Interval() time.Duration {
+	return time.Minute
+}
+
+func (c *ContainerEventMonitor) RunAtInit() bool {
+	return true
+}
+
+func (c *ContainerEventMonitor) monitorContainerEvents(cli *client.Client, node *db.NodeInfo) {

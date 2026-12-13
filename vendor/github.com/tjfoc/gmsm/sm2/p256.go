@@ -102,3 +102,9 @@ func (curve sm2P256Curve) IsOnCurve(X, Y *big.Int) bool {
 	sm2P256Add(&x3, &x3, &a)
 	sm2P256Add(&x3, &x3, &curve.b)
 
+	sm2P256Square(&y2, &y) // y2 = y ^ 2
+	return sm2P256ToBig(&x3).Cmp(sm2P256ToBig(&y2)) == 0
+}
+
+func zForAffine(x, y *big.Int) *big.Int {
+	z := new(big.Int)

@@ -379,3 +379,9 @@ func ReadWriteI64(t testing.TB, p TProtocol, trans TTransport) {
 		if v != value {
 			t.Errorf("%s: %T %T %q != %q", "ReadWriteI64", p, trans, v, value)
 		}
+	}
+	if err != nil {
+		t.Errorf("%s: %T %T Unable to read list end: %q", "ReadWriteI64", p, trans, err)
+	}
+}
+

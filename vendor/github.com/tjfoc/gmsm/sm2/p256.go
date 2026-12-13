@@ -1030,3 +1030,9 @@ func sm2P256FromBig(X *sm2P256FieldElement, a *big.Int) {
 			break
 		}
 		if bits := x.Bits(); len(bits) > 0 {
+			X[i] = uint32(bits[0]) & bottom28Bits
+		} else {
+			X[i] = 0
+		}
+		x.Rsh(x, 28)
+	}

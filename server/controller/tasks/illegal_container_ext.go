@@ -129,3 +129,8 @@ func (i *IllegalContainerExt) checkContainers(node *db.NodeInfo) {
 	}
 
 	for _, c := range containers {
+		if i.isIpcContainer(c.ID) { // ipc 容器
+			continue
+		}
+
+		if i.isContainerCreateByShell(c.ID) { // 没有在数据库里面

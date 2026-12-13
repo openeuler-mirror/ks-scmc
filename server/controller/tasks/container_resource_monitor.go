@@ -950,3 +950,16 @@ func (c *ContainerResourceMonitor) fromCPUShares(cpuShares int64) int64 {
 
 /*
 func (c *ContainerResourceMonitor) fromBlkioWeight(weight uint16) int64 {
+	if weight <= 600 {
+		return 1
+	} else if weight <= 700 {
+		return 2
+	} else if weight <= 800 {
+		return 3
+	} else if weight <= 900 {
+		return 4
+	} else {
+		return 5
+	}
+}
+// */

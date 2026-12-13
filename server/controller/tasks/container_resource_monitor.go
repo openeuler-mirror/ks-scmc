@@ -487,3 +487,16 @@ func (c *ContainerResourceMonitor) getContainerResourceLimit(containerID string)
 		log.Debugf("Container %s CPU limit: %.2f cores", containerID[:12], limit.CpuLimit)
 	}
 
+	if inspect.HostConfig.Resources.Memory > 0 {
+		limit.MemoryLimit = float64(inspect.HostConfig.Resources.Memory) / (1024 * 1024)
+		log.Debugf("Container %s Memory limit: %.0f MB", containerID[:12], limit.MemoryLimit)
+	}
+
+	if inspect.HostConfig.StorageOpt != nil {
+		if sizeStr, ok := inspect.HostConfig.StorageOpt["size"]; ok {
+			var sizeMB float64
+			if _, err := fmt.Sscanf(sizeStr, "%fM", &sizeMB); err == nil {
+				limit.DiskLimit = sizeMB
+				log.Debugf("Container %s Disk space limit: %.0f MB  (from StorageOpt)", containerID[:12], sizeMB)
+			}
+		}

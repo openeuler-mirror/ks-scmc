@@ -513,3 +513,16 @@ func (c *ContainerResourceMonitor) getContainerResourceLimit(containerID string)
 			log.Debugf("Container %s Disk space limit: %.0f MB (from outConfig)", containerID[:12], limit.DiskLimit)
 		}
 	}
+
+	return limit, nil
+}
+
+func (c *ContainerResourceMonitor) calculateCPUUsage(v *types.StatsJSON, limit *container.ResourceLimit) float64 {
+	if limit.CpuLimit <= 0 || v.CPUStats.OnlineCPUs == 0 {
+		log.Debugf("Container has no valid CPU limit, skip CPU calculation")
+		return 0.0
+	}
+
+	cpuDelta := float64(v.CPUStats.CPUUsage.TotalUsage) - float64(v.PreCPUStats.CPUUsage.TotalUsage)
+	systemDelta := float64(v.CPUStats.SystemUsage) - float64(v.PreCPUStats.SystemUsage)
+	if systemDelta == 0 {

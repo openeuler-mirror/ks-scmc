@@ -146,3 +146,9 @@ func (t *CadvisorNetAllInflux) writeContainerNetworkSamples(samples []containerN
 			return err
 		}
 		txPoint, err := client.NewPoint("tx_bytes", tags, map[string]interface{}{"value": int64(sample.TxBytes)}, sample.Timestamp)
+		if err != nil {
+			return err
+		}
+
+		points.AddPoint(rxPoint)
+		points.AddPoint(txPoint)

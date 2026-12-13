@@ -294,3 +294,16 @@ func (c *ContainerResourceMonitor) checkContainerResourceUsage(container types.C
 		return
 	}
 
+	cpuUsage := c.calculateCPUUsage(&v, resourceLimit)
+	memoryUsage := c.calculateMemoryUsage(&v, resourceLimit)
+	diskSpaceUsage := c.calculateDiskSpaceUsage(cntID, resourceLimit)
+
+	readRate, writeRate := c.calculateDiskIORates(cntID, &v)
+	readUsage := c.calculateDiskIOMonitorUsage(readRate, resourceLimit.DiskRbw)
+	writeUsage := c.calculateDiskIOMonitorUsage(writeRate, resourceLimit.DiskWbw)
+
+	c.checkAndAlert(cpuUsage, "cpu", "", container, node, resourceLimit, nil, fmt.Sprintf("CPU使用率达到%.1f%%阈值", thresholdPercent))
+	c.checkAndAlert(memoryUsage, "memory", "", container, node, resourceLimit, nil, fmt.Sprintf("内存使用率达到%.1f%%阈值", thresholdPercent))
+	c.checkAndAlert(diskSpaceUsage, "disk", "", container, node, resourceLimit, nil, fmt.Sprintf("磁盘空间使用率达到%.1f%%阈值", thresholdPercent))
+	if readRate > 0 {
+		c.checkAndAlert(readUsage, "diskRead", "", container, node, resourceLimit, nil, fmt.Sprintf("磁盘读速率达到%.1f%%阈值", thresholdPercent))

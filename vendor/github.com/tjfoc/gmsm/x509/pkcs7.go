@@ -772,3 +772,9 @@ func DegenerateCertificate(cert []byte) ([]byte, error) {
 	}
 	return asn1.Marshal(signedContent)
 }
+
+const (
+	EncryptionAlgorithmDESCBC = iota
+	EncryptionAlgorithmAES128GCM
+)
+

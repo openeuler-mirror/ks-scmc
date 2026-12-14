@@ -217,3 +217,9 @@ func Verify(pub *PublicKey, hash []byte, r, s *big.Int) bool {
 	}
 	if r.Cmp(N) >= 0 || s.Cmp(N) >= 0 {
 		return false
+	}
+
+	// 调整算法细节以实现SM2
+	t := new(big.Int).Add(r, s)
+	t.Mod(t, N)
+	if t.Sign() == 0 {

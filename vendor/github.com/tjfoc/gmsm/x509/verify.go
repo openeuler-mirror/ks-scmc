@@ -227,3 +227,9 @@ func (c *Certificate) isValid(certType int, currentChain []*Certificate, opts *V
 		if !ok {
 			return CertificateInvalidError{c, CANotAuthorizedForThisName}
 		}
+	}
+
+	// KeyUsage status flags are ignored. From Engineering Security, Peter
+	// Gutmann: A European government CA marked its signing certificates as
+	// being valid for encryption only, but no-one noticed. Another
+	// European CA marked its signature keys as not being valid for

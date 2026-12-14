@@ -200,3 +200,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 
 	if !bytes.Equal(asn1Issuer, asn1Subject) && len(parent.SubjectKeyId) > 0 {
 		template.AuthorityKeyId = parent.SubjectKeyId
+	}
+
+	extensions, err := buildExtensions(template)
+	if err != nil {
+		return nil, err
+	}

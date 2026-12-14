@@ -660,3 +660,9 @@ func (z *zr) Read(dst []byte) (n int, err error) {
 		dst[i] = 0
 	}
 	return len(dst), nil
+}
+
+var zeroReader = &zr{}
+
+func getLastBit(a *big.Int) uint {
+	return a.Bit(0)

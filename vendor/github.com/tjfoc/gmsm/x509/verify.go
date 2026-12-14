@@ -371,3 +371,9 @@ nextRoot:
 		}
 		chains = append(chains, appendToFreshChain(currentChain, root))
 	}
+
+	possibleIntermediates, failedIntermediate, intermediateErr := opts.Intermediates.findVerifiedParents(c)
+nextIntermediate:
+	for _, intermediateNum := range possibleIntermediates {
+		intermediate := opts.Intermediates.certs[intermediateNum]
+		for _, cert := range currentChain {

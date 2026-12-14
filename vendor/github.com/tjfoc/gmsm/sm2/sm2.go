@@ -620,3 +620,9 @@ func randFieldElement(c elliptic.Curve, random io.Reader) (k *big.Int, err error
 	if err != nil {
 		return
 	}
+	k = new(big.Int).SetBytes(b)
+	n := new(big.Int).Sub(params.N, one)
+	k.Mod(k, n)
+	k.Add(k, one)
+	return
+}

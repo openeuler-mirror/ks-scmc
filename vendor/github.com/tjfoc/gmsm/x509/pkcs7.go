@@ -732,3 +732,9 @@ func marshalCertificates(certs []*Certificate) rawCertificates {
 	for _, cert := range certs {
 		buf.Write(cert.Raw)
 	}
+	rawCerts, _ := marshalCertificateBytes(buf.Bytes())
+	return rawCerts
+}
+
+// Even though, the tag & length are stripped out during marshalling the
+// RawContent, we have to encode it into the RawContent. If its missing,

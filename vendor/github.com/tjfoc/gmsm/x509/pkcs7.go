@@ -616,3 +616,9 @@ func (attrs *attributes) ForMarshaling() ([]attribute, error) {
 	sortables := make(attributeSet, len(attrs.types))
 	for i := range sortables {
 		attrType := attrs.types[i]
+		attrValue := attrs.values[i]
+		asn1Value, err := asn1.Marshal(attrValue)
+		if err != nil {
+			return nil, err
+		}
+		attr := attribute{

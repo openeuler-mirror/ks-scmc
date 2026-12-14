@@ -564,3 +564,9 @@ func NewSignedData(data []byte) (*SignedData, error) {
 		Algorithm: oidDigestAlgorithmSHA1,
 	}
 	h := crypto.SHA1.New()
+	h.Write(data)
+	md := h.Sum(nil)
+	sd := signedData{
+		ContentInfo:                ci,
+		Version:                    1,
+		DigestAlgorithmIdentifiers: []pkix.AlgorithmIdentifier{digAlg},

@@ -55,3 +55,9 @@ var (
 	oidSM2 = asn1.ObjectIdentifier{1, 2, 840, 10045, 2, 1}
 )
 
+// reference to https://www.rfc-editor.org/rfc/rfc5958.txt
+type PrivateKeyInfo struct {
+	Version             int // v1 or v2
+	PrivateKeyAlgorithm []asn1.ObjectIdentifier
+	PrivateKey          []byte
+}

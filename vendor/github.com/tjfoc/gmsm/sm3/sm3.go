@@ -56,3 +56,8 @@ func (sm3 *SM3) pad() []byte {
 	msg = append(msg, uint8(sm3.length>>16&0xff))
 	msg = append(msg, uint8(sm3.length>>8&0xff))
 	msg = append(msg, uint8(sm3.length>>0&0xff))
+
+	if len(msg)%64 != 0 {
+		panic("------SM3 Pad: error msgLen =")
+	}
+	return msg

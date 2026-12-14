@@ -1151,3 +1151,9 @@ func sm2P256ScalarMult(xOut, yOut, zOut, x, y *sm2P256FieldElement, scalar []int
 			zeroes++
 			continue
 		}
+		if(zeroes>0){
+			for  ;zeroes>0;zeroes-- {
+				sm2P256PointDouble(xOut, yOut, zOut, xOut, yOut, zOut)
+			}
+		}
+		index = abs(scalar[i])

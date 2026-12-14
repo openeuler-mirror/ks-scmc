@@ -212,3 +212,9 @@ func parseEnvelopedData(data []byte) (*PKCS7, error) {
 // WARNING: Verify does not check signing time or verify certificate chains at
 // this time.
 func (p7 *PKCS7) Verify() (err error) {
+	if len(p7.Signers) == 0 {
+		return errors.New("pkcs7: Message has no signers")
+	}
+	for _, signer := range p7.Signers {
+		if err := verifySignature(p7, signer); err != nil {
+			return err

@@ -79,3 +79,9 @@ func ReadPrivateKeyFromHex(Dhex string) (*sm2.PrivateKey,error) {
 	one := new(big.Int).SetInt64(1)
 	n := new(big.Int).Sub(params.N, one)
 	if k.Cmp(n)>=0{
+      return nil,errors.New("privateKey's D is overflow.")
+	}
+	priv := new(sm2.PrivateKey)
+	priv.PublicKey.Curve = c
+	priv.D = k
+	priv.PublicKey.X, priv.PublicKey.Y = c.ScalarBaseMult(k.Bytes())

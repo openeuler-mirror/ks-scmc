@@ -853,3 +853,9 @@ func encryptDESCBC(content []byte) ([]byte, *encryptedContentInfo, error) {
 	key := make([]byte, 8)
 	iv := make([]byte, des.BlockSize)
 	_, err := rand.Read(key)
+	if err != nil {
+		return nil, nil, err
+	}
+	_, err = rand.Read(iv)
+	if err != nil {
+		return nil, nil, err

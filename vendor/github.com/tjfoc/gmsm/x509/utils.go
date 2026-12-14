@@ -85,3 +85,9 @@ func ReadPrivateKeyFromHex(Dhex string) (*sm2.PrivateKey,error) {
 	priv.PublicKey.Curve = c
 	priv.D = k
 	priv.PublicKey.X, priv.PublicKey.Y = c.ScalarBaseMult(k.Bytes())
+	return priv,nil
+}
+
+
+
+func WritePrivateKeyToHex(key *sm2.PrivateKey) string {

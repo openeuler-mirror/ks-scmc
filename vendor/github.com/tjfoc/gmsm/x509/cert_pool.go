@@ -95,3 +95,9 @@ func loadSystemRoots() (*CertPool, error) {
 				firstErr = err
 			}
 			continue
+		}
+		rootsAdded := false
+		for _, fi := range fis {
+			data, err := ioutil.ReadFile(directory + "/" + fi.Name())
+			if err == nil && roots.AppendCertsFromPEM(data) {
+				rootsAdded = true

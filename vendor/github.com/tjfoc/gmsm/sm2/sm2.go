@@ -643,3 +643,9 @@ func GenerateKey(random io.Reader) (*PrivateKey, error) {
 	n := new(big.Int).Sub(params.N, two)
 	k.Mod(k, n)
 	k.Add(k, one)
+	priv := new(PrivateKey)
+	priv.PublicKey.Curve = c
+	priv.D = k
+	priv.PublicKey.X, priv.PublicKey.Y = c.ScalarBaseMult(k.Bytes())
+
+	return priv, nil

@@ -241,3 +241,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 		signerOpts = &rsa.PSSOptions{
 			SaltLength: rsa.PSSSaltLengthEqualsHash,
 			Hash:       crypto.Hash(hashFunc),
+		}
+	}
+
+	var signature []byte
+	signature, err = signer.Sign(rand.Reader, digest, signerOpts)
+	if err != nil {

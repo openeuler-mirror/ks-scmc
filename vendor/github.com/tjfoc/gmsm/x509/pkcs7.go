@@ -200,3 +200,9 @@ func (raw rawCertificates) Parse() ([]*Certificate, error) {
 
 func parseEnvelopedData(data []byte) (*PKCS7, error) {
 	var ed envelopedData
+	if _, err := asn1.Unmarshal(data, &ed); err != nil {
+		return nil, err
+	}
+	return &PKCS7{
+		raw: ed,
+	}, nil

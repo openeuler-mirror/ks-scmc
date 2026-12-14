@@ -10,3 +10,8 @@ import (
 	"crypto/rand"
 	"crypto/rsa"
 	_ "crypto/sha1" // for crypto.SHA1
+	"crypto/x509/pkix"
+	"encoding/asn1"
+	"errors"
+	"fmt"
+	"math/big"

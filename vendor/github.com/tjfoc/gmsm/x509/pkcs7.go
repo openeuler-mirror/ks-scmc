@@ -680,3 +680,9 @@ func (sd *SignedData) AddCertificate(cert *Certificate) {
 	sd.certs = append(sd.certs, cert)
 }
 
+// Detach removes content from the signed data struct to make it a detached signature.
+// This must be called right before Finish()
+func (sd *SignedData) Detach() {
+	sd.sd.ContentInfo = contentInfo{ContentType: oidData}
+}
+

@@ -692,3 +692,8 @@ func (sd *SignedData) Finish() ([]byte, error) {
 	inner, err := asn1.Marshal(sd.sd)
 	if err != nil {
 		return nil, err
+	}
+	outer := contentInfo{
+		ContentType: oidSignedData,
+		Content:     asn1.RawValue{Class: 2, Tag: 0, Bytes: inner, IsCompound: true},
+	}

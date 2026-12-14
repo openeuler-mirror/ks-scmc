@@ -141,3 +141,8 @@ func pbkdf(password, salt []byte, iter, keyLen int, h func() hash.Hash) []byte {
 			prf.Write(U)
 			U = U[:0]
 			U = prf.Sum(U)
+			for x := range U {
+				T[x] ^= U[x]
+			}
+		}
+	}

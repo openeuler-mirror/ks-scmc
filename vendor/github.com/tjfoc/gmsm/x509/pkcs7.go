@@ -813,3 +813,9 @@ func encryptAES128GCM(content []byte) ([]byte, *encryptedContentInfo, error) {
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		return nil, nil, err
+	}
+
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return nil, nil, err
+	}

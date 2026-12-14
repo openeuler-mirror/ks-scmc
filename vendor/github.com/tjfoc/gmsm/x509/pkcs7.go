@@ -611,3 +611,8 @@ func (sa attributeSet) Attributes() []attribute {
 	}
 	return attrs
 }
+
+func (attrs *attributes) ForMarshaling() ([]attribute, error) {
+	sortables := make(attributeSet, len(attrs.types))
+	for i := range sortables {
+		attrType := attrs.types[i]

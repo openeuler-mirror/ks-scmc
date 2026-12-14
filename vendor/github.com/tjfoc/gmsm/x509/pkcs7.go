@@ -460,3 +460,9 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 	}
 	return plaintext, nil
 }
+
+func selectRecipientForCertificate(recipients []recipientInfo, cert *Certificate) recipientInfo {
+	for _, recp := range recipients {
+		if isCertMatchForIssuerAndSerial(cert, recp.IssuerAndSerialNumber) {
+			return recp
+		}

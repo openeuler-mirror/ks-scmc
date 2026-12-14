@@ -101,3 +101,9 @@ func (h HostnameError) Error() string {
 		if len(c.DNSNames) > 0 {
 			valid = strings.Join(c.DNSNames, ", ")
 		} else {
+			valid = c.Subject.CommonName
+		}
+	}
+
+	if len(valid) == 0 {
+		return "x509: certificate is not valid for any names, but wanted to match " + h.Host

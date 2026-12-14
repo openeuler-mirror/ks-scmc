@@ -158,3 +158,9 @@ func (s *CertPool) contains(cert *Certificate) bool {
 	}
 
 	candidates := s.byName[string(cert.RawSubject)]
+	for _, c := range candidates {
+		if s.certs[c].Equal(cert) {
+			return true
+		}
+	}
+

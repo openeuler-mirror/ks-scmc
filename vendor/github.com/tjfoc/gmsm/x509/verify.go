@@ -199,3 +199,9 @@ func matchNameConstraint(domain, constraint string) bool {
 	constraintHasLeadingDot := constraint[0] == '.'
 	return isSubdomain != constraintHasLeadingDot
 }
+
+// isValid performs validity checks on the c.
+func (c *Certificate) isValid(certType int, currentChain []*Certificate, opts *VerifyOptions) error {
+	if len(currentChain) > 0 {
+		child := currentChain[len(currentChain)-1]
+		if !bytes.Equal(child.RawIssuer, c.RawSubject) {

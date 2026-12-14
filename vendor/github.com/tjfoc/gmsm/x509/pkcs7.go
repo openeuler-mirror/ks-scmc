@@ -697,3 +697,9 @@ func (sd *SignedData) Finish() ([]byte, error) {
 		ContentType: oidSignedData,
 		Content:     asn1.RawValue{Class: 2, Tag: 0, Bytes: inner, IsCompound: true},
 	}
+	return asn1.Marshal(outer)
+}
+
+func cert2issuerAndSerial(cert *Certificate) (issuerAndSerial, error) {
+	var ias issuerAndSerial
+	// The issuer RDNSequence has to match exactly the sequence in the certificate

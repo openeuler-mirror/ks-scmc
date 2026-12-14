@@ -609,3 +609,8 @@ func kdf(length int, x ...[]byte) ([]byte, bool) {
 	}
 	return c, false
 }
+
+func randFieldElement(c elliptic.Curve, random io.Reader) (k *big.Int, err error) {
+	if random == nil {
+		random = rand.Reader //If there is no external trusted random source,please use rand.Reader to instead of it.
+	}

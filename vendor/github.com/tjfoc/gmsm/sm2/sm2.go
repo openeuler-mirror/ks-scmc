@@ -384,3 +384,9 @@ func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpr
 		err = errors.New("Ra not on curve")
 		return
 	}
+	x1hat := keXHat(rpub.X)
+	ramx1, ramy1 := curve.ScalarMult(rpub.X, rpub.Y, x1hat.Bytes())
+	vxt, vyt := curve.Add(pub.X, pub.Y, ramx1, ramy1)
+
+	vx, vy := curve.ScalarMult(vxt, vyt, tb.Bytes())
+	pza := pub

@@ -726,3 +726,9 @@ func signAttributes(attrs []attribute, pkey crypto.PrivateKey, hash crypto.Hash)
 	return nil, ErrPKCS7UnsupportedAlgorithm
 }
 
+// concats and wraps the certificates in the RawValue structure
+func marshalCertificates(certs []*Certificate) rawCertificates {
+	var buf bytes.Buffer
+	for _, cert := range certs {
+		buf.Write(cert.Raw)
+	}

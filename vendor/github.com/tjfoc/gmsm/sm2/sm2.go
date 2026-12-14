@@ -465,3 +465,8 @@ func ZA(pub *PublicKey, uid []byte) ([]byte, error) {
 func zeroByteSlice() []byte {
 	return []byte{
 		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0,

@@ -842,3 +842,9 @@ func encryptAES128GCM(content []byte) ([]byte, *encryptedContentInfo, error) {
 				Bytes: paramBytes,
 			},
 		},
+		EncryptedContent: marshalEncryptedContent(ciphertext),
+	}
+
+	return key, &eci, nil
+}
+

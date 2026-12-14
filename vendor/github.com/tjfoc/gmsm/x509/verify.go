@@ -44,3 +44,9 @@ const (
 	TooManyIntermediates
 	// IncompatibleUsage results when the certificate's key usage indicates
 	// that it may only be used for a different purpose.
+	IncompatibleUsage
+	// NameMismatch results when the subject name of a parent certificate
+	// does not match the issuer name in the child.
+	NameMismatch
+)
+

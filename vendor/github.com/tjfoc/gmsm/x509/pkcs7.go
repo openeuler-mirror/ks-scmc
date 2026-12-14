@@ -952,3 +952,8 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 	// Prepare outer payload structure
 	wrapper := contentInfo{
 		ContentType: oidEnvelopedData,
+		Content:     asn1.RawValue{Class: 2, Tag: 0, IsCompound: true, Bytes: innerContent},
+	}
+
+	return asn1.Marshal(wrapper)
+}

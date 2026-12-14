@@ -518,3 +518,9 @@ func unmarshalAttribute(attrs []attribute, attributeType asn1.ObjectIdentifier, 
 	return errors.New("pkcs7: attribute type not in attributes")
 }
 
+// UnmarshalSignedAttribute decodes a single attribute from the signer info
+func (p7 *PKCS7) UnmarshalSignedAttribute(attributeType asn1.ObjectIdentifier, out interface{}) error {
+	sd, ok := p7.raw.(signedData)
+	if !ok {
+		return errors.New("pkcs7: payload is not signedData content")
+	}

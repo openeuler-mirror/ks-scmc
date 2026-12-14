@@ -204,3 +204,9 @@ func (s *CertPool) AppendCertsFromPEM(pemCerts []byte) (ok bool) {
 		}
 		if block.Type != "CERTIFICATE" || len(block.Headers) != 0 {
 			continue
+		}
+
+		cert, err := ParseCertificate(block.Bytes)
+		if err != nil {
+			continue
+		}

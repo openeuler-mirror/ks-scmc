@@ -55,3 +55,9 @@ var certDirectories = []string{
 	"/system/etc/security/cacerts", // Android
 }
 
+var (
+	once           sync.Once
+	systemRoots    *CertPool
+	systemRootsErr error
+)
+

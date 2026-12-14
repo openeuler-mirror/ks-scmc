@@ -164,3 +164,8 @@ func ParseSm2PublicKey(der []byte) (*sm2.PublicKey, error) {
 		Curve: curve,
 		X:     x,
 		Y:     y,
+	}
+	return &pub, nil
+}
+
+func MarshalSm2PublicKey(key *sm2.PublicKey) ([]byte, error) {

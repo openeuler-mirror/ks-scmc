@@ -21,3 +21,9 @@ import (
 	"fmt"
 	"net"
 	"runtime"
+	"strings"
+	"time"
+	"unicode/utf8"
+)
+
+type InvalidReason int

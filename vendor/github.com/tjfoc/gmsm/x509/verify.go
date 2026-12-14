@@ -532,3 +532,8 @@ NextCert:
 				// The certificate is explicitly good for any usage.
 				continue NextCert
 			}
+		}
+
+		const invalidUsage ExtKeyUsage = -1
+
+	NextRequestedUsage:

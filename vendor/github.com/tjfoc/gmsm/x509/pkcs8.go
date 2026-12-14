@@ -27,3 +27,8 @@ import (
 	"crypto/sha512"
 	"crypto/x509/pkix"
 	"encoding/asn1"
+	"errors"
+	"hash"
+	"math/big"
+	"reflect"
+

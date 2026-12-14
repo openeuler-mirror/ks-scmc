@@ -426,3 +426,8 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 		_, err := asn1.Unmarshal(paramBytes, &params)
 		if err != nil {
 			return nil, err
+		}
+
+		gcm, err := cipher.NewGCM(block)
+		if err != nil {
+			return nil, err

@@ -790,3 +790,9 @@ var ErrUnsupportedEncryptionAlgorithm = errors.New("pkcs7: cannot encrypt conten
 const nonceSize = 12
 
 type aesGCMParameters struct {
+	Nonce  []byte `asn1:"tag:4"`
+	ICVLen int
+}
+
+func encryptAES128GCM(content []byte) ([]byte, *encryptedContentInfo, error) {
+	// Create AES key and nonce

@@ -79,3 +79,9 @@ func marshalLongLength(out *bytes.Buffer, i int) (err error) {
 	n := lengthLength(i)
 
 	for ; n > 0; n-- {
+		err = out.WriteByte(byte(i >> uint((n-1)*8)))
+		if err != nil {
+			return
+		}
+	}
+

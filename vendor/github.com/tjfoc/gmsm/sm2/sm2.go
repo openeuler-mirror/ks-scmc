@@ -614,3 +614,9 @@ func randFieldElement(c elliptic.Curve, random io.Reader) (k *big.Int, err error
 	if random == nil {
 		random = rand.Reader //If there is no external trusted random source,please use rand.Reader to instead of it.
 	}
+	params := c.Params()
+	b := make([]byte, params.BitSize/8+8)
+	_, err = io.ReadFull(random, b)
+	if err != nil {
+		return
+	}

@@ -143,3 +143,8 @@ func CreateCertificateRequestToPem(template *CertificateRequest, signer crypto.S
 	if err != nil {
 		return nil, err
 	}
+	block := &pem.Block{
+		Type:  "CERTIFICATE REQUEST",
+		Bytes: der,
+	}
+	certPem := pem.EncodeToMemory(block)

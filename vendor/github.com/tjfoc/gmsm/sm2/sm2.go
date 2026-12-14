@@ -90,3 +90,9 @@ func (pub *PublicKey) Sm3Digest(msg, uid []byte) ([]byte, error) {
 
 	za, err := ZA(pub, uid)
 	if err != nil {
+		return nil, err
+	}
+
+	e, err := msgHash(za, msg)
+	if err != nil {
+		return nil, err

@@ -124,3 +124,9 @@ type UnknownAuthorityError struct {
 
 func (e UnknownAuthorityError) Error() string {
 	s := "x509: certificate signed by unknown authority"
+	if e.hintErr != nil {
+		certName := e.hintCert.Subject.CommonName
+		if len(certName) == 0 {
+			if len(e.hintCert.Subject.Organization) > 0 {
+				certName = e.hintCert.Subject.Organization[0]
+			} else {

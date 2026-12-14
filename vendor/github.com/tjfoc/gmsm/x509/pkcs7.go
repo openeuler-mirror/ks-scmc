@@ -385,3 +385,9 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 	var cyphertext []byte
 	if eci.EncryptedContent.IsCompound {
 		// Complex case to concat all of the children OCTET STRINGs
+		var buf bytes.Buffer
+		cypherbytes := eci.EncryptedContent.Bytes
+		for {
+			var part []byte
+			cypherbytes, _ = asn1.Unmarshal(cypherbytes, &part)
+			buf.Write(part)

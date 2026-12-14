@@ -240,3 +240,8 @@ func (sm3 *SM3) Sum(in []byte) []byte {
 	if cap(in)-len(in) < needed {
 		newIn := make([]byte, len(in), len(in)+needed)
 		copy(newIn, in)
+		in = newIn
+	}
+	out := in[len(in) : len(in)+needed]
+	for i := 0; i < 8; i++ {
+		binary.BigEndian.PutUint32(out[i*4:], digest[i])

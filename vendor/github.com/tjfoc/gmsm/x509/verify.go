@@ -210,3 +210,9 @@ func (c *Certificate) isValid(certType int, currentChain []*Certificate, opts *V
 	}
 	now := opts.CurrentTime
 	if now.IsZero() {
+		now = time.Now()
+	}
+	if now.Before(c.NotBefore) || now.After(c.NotAfter) {
+		return CertificateInvalidError{c, Expired}
+	}
+	if len(c.PermittedDNSDomains) > 0 {

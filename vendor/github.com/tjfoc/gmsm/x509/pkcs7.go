@@ -530,3 +530,9 @@ func (p7 *PKCS7) UnmarshalSignedAttribute(attributeType asn1.ObjectIdentifier, o
 	attributes := sd.SignerInfos[0].AuthenticatedAttributes
 	return unmarshalAttribute(attributes, attributeType, out)
 }
+
+// SignedData is an opaque data structure for creating signed data payloads
+type SignedData struct {
+	sd            signedData
+	certs         []*Certificate
+	messageDigest []byte

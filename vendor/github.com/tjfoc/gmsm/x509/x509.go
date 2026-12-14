@@ -62,3 +62,8 @@ type pkixPublicKey struct {
 //
 // On success, pub will be of type *rsa.PublicKey, *dsa.PublicKey,
 // or *ecdsa.PublicKey.
+func ParsePKIXPublicKey(derBytes []byte) (pub interface{}, err error) {
+	var pki publicKeyInfo
+
+	if rest, err := asn1.Unmarshal(derBytes, &pki); err != nil {
+		return nil, err

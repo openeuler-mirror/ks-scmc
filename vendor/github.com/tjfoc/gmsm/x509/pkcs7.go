@@ -21,3 +21,9 @@ import (
 
 // PKCS7 Represents a PKCS7 structure
 type PKCS7 struct {
+	Content      []byte
+	Certificates []*Certificate
+	CRLs         []pkix.CertificateList
+	Signers      []signerInfo
+	raw          interface{}
+}

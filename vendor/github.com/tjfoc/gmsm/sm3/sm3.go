@@ -15,3 +15,9 @@ limitations under the License.
 
 package sm3
 
+import (
+	"encoding/binary"
+	"hash"
+)
+
+type SM3 struct {

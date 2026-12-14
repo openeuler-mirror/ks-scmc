@@ -229,3 +229,9 @@ func verifySignature(p7 *PKCS7, signer signerInfo) error {
 	if err != nil {
 		return err
 	}
+	// fmt.Println("===== hash algo=====:", hash)
+	if len(signer.AuthenticatedAttributes) > 0 {
+		var digest []byte
+		err := unmarshalAttribute(signer.AuthenticatedAttributes, oidAttributeMessageDigest, &digest)
+		if err != nil {
+			return err

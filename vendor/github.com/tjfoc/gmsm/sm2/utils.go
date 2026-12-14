@@ -19,3 +19,9 @@ func Decompress(a []byte) *PublicKey {
 	sm2P256Add(&xx3, &xx3, &curve.b)
 
 	y2 := sm2P256ToBig(&xx3)
+	y := new(big.Int).ModSqrt(y2, sm2P256.P)
+	if getLastBit(y)!= uint(a[0]) {
+		y.Sub(sm2P256.P, y)
+	}
+	return &PublicKey{
+		Curve: P256Sm2(),

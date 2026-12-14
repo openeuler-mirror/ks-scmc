@@ -84,3 +84,9 @@ func (sm3 *SM3) update(msg []byte) {
 			SS2 := SS1 ^ sm3.leftRotate(A, 12)
 			TT1 := sm3.ff0(A, B, C) + D + SS2 + w1[i]
 			TT2 := sm3.gg0(E, F, G) + H + SS1 + w[i]
+			D = C
+			C = sm3.leftRotate(B, 9)
+			B = A
+			A = TT1
+			H = G
+			G = sm3.leftRotate(F, 19)

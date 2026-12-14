@@ -235,3 +235,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 		digest = h.Sum(nil)
 	}
 
+	var signerOpts crypto.SignerOpts
+	signerOpts = hashFunc
+	if template.SignatureAlgorithm != 0 && template.SignatureAlgorithm.isRSAPSS() {
+		signerOpts = &rsa.PSSOptions{
+			SaltLength: rsa.PSSSaltLengthEqualsHash,
+			Hash:       crypto.Hash(hashFunc),

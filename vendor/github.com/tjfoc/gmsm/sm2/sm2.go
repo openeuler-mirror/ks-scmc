@@ -603,3 +603,9 @@ func kdf(length int, x ...[]byte) ([]byte, bool) {
 		ct++
 	}
 	for i := 0; i < length; i++ {
+		if c[i] != 0 {
+			return c, true
+		}
+	}
+	return c, false
+}

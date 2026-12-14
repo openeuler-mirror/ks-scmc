@@ -293,3 +293,9 @@ func marshalAttributes(attrs []attribute) ([]byte, error) {
 	_, err = asn1.Unmarshal(encodedAttributes, &raw)
 	if err != nil {
 		return nil, err
+	}
+	return raw.Bytes, nil
+}
+
+var (
+	oidDigestAlgorithmSHA1    = asn1.ObjectIdentifier{1, 3, 14, 3, 2, 26}

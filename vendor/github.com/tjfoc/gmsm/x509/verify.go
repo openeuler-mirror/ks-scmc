@@ -182,3 +182,8 @@ func matchNameConstraint(domain, constraint string) bool {
 		return true
 	}
 
+	if len(domain) < len(constraint) {
+		return false
+	}
+
+	prefixLen := len(domain) - len(constraint)

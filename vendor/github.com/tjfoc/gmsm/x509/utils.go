@@ -114,3 +114,8 @@ func ReadPublicKeyFromHex(Qhex string) (*sm2.PublicKey, error) {
 
 
 func WritePublicKeyToHex(key *sm2.PublicKey) string {
+	x := key.X.Bytes()
+	y := key.Y.Bytes()
+	if n := len(x); n < 32 {
+		x = append(zeroByteSlice()[:32-n], x...)
+	}

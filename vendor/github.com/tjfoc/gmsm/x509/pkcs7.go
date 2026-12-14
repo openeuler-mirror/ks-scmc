@@ -628,3 +628,9 @@ func (attrs *attributes) ForMarshaling() ([]attribute, error) {
 		encoded, err := asn1.Marshal(attr)
 		if err != nil {
 			return nil, err
+		}
+		sortables[i] = sortableAttribute{
+			SortKey:   encoded,
+			Attribute: attr,
+		}
+	}

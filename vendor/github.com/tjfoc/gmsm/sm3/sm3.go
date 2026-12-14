@@ -107,3 +107,9 @@ func (sm3 *SM3) update(msg []byte) {
 			F = E
 			E = sm3.p0(TT2)
 		}
+		a ^= A
+		b ^= B
+		c ^= C
+		d ^= D
+		e ^= E
+		f ^= F

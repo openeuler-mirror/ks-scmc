@@ -125,3 +125,9 @@ func encodeLength(out *bytes.Buffer, length int) (err error) {
 		}
 	} else {
 		err = out.WriteByte(byte(length))
+		if err != nil {
+			return
+		}
+	}
+	return
+}

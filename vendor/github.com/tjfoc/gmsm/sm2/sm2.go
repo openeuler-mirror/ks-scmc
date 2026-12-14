@@ -257,3 +257,9 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 		x2, y2 := curve.ScalarMult(pub.X, pub.Y, k.Bytes())
 		x1Buf := x1.Bytes()
 		y1Buf := y1.Bytes()
+		x2Buf := x2.Bytes()
+		y2Buf := y2.Bytes()
+		if n := len(x1Buf); n < 32 {
+			x1Buf = append(zeroByteSlice()[:32-n], x1Buf...)
+		}
+		if n := len(y1Buf); n < 32 {

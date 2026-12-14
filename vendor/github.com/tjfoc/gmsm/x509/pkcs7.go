@@ -593,3 +593,9 @@ type sortableAttribute struct {
 type attributeSet []sortableAttribute
 
 func (sa attributeSet) Len() int {
+	return len(sa)
+}
+
+func (sa attributeSet) Less(i, j int) bool {
+	return bytes.Compare(sa[i].SortKey, sa[j].SortKey) < 0
+}

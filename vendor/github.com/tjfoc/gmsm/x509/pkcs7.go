@@ -576,3 +576,9 @@ func NewSignedData(data []byte) (*SignedData, error) {
 
 type attributes struct {
 	types  []asn1.ObjectIdentifier
+	values []interface{}
+}
+
+// Add adds the attribute, maintaining insertion order
+func (attrs *attributes) Add(attrType asn1.ObjectIdentifier, value interface{}) {
+	attrs.types = append(attrs.types, attrType)

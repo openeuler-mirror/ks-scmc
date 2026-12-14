@@ -270,3 +270,8 @@ func getSignatureAlgorithmByHash(hash Hash, oid asn1.ObjectIdentifier) Signature
 		switch {
 		case oid.Equal(oidSM3withSM2):
 			return SM2WithSM3
+		}
+	case SHA256:
+		switch {
+		case oid.Equal(oidDSASM2):
+			return SM2WithSHA256

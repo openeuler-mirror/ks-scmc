@@ -333,3 +333,9 @@ func (p7 *PKCS7) GetOnlySigner() *Certificate {
 	signer := p7.Signers[0]
 	return getCertFromCertsByIssuerAndSerial(p7.Certificates, signer.IssuerAndSerialNumber)
 }
+
+// ErrPKCS7UnsupportedAlgorithm tells you when our quick dev assumptions have failed
+var ErrPKCS7UnsupportedAlgorithm = errors.New("pkcs7: cannot decrypt data: only RSA, DES, DES-EDE3, AES-256-CBC and AES-128-GCM supported")
+
+// ErrNotEncryptedContent is returned when attempting to Decrypt data that is not encrypted data
+var ErrNotEncryptedContent = errors.New("pkcs7: content data is a decryptable data type")

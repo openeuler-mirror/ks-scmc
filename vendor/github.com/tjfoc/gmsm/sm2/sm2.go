@@ -540,3 +540,8 @@ func CipherUnmarshal(data []byte) ([]byte, error) {
 		y = append(zeroByteSlice()[:32-n], y...)
 	}
 	c := []byte{}
+	c = append(c, x...)          // x分量
+	c = append(c, y...)          // y分
+	c = append(c, hash...)       // x分量
+	c = append(c, cipherText...) // y分
+	return append([]byte{0x04}, c...), nil

@@ -526,3 +526,9 @@ NextCert:
 			// The certificate doesn't have any extended key usage specified.
 			continue
 		}
+
+		for _, usage := range cert.ExtKeyUsage {
+			if usage == ExtKeyUsageAny {
+				// The certificate is explicitly good for any usage.
+				continue NextCert
+			}

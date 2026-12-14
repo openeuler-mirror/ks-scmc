@@ -67,3 +67,9 @@ type signedData struct {
 type rawCertificates struct {
 	Raw asn1.RawContent
 }
+
+type envelopedData struct {
+	Version              int
+	RecipientInfos       []recipientInfo `asn1:"set"`
+	EncryptedContentInfo encryptedContentInfo
+}

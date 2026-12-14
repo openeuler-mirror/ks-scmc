@@ -555,3 +555,8 @@ NextCert:
 					continue NextRequestedUsage
 				}
 			}
+
+			usages[i] = invalidUsage
+			usagesRemaining--
+			if usagesRemaining == 0 {
+				return false

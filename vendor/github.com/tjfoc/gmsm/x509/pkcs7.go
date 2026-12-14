@@ -825,3 +825,8 @@ func encryptAES128GCM(content []byte) ([]byte, *encryptedContentInfo, error) {
 	// Prepare ASN.1 Encrypted Content Info
 	paramSeq := aesGCMParameters{
 		Nonce:  nonce,
+		ICVLen: gcm.Overhead(),
+	}
+
+	paramBytes, err := asn1.Marshal(paramSeq)
+	if err != nil {

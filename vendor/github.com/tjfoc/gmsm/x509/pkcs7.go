@@ -148,3 +148,9 @@ func ParsePKCS7(data []byte) (p7 *PKCS7, err error) {
 		return parseEnvelopedData(info.Content.Bytes)
 	}
 	return nil, ErrUnsupportedContentType
+}
+
+func parseSignedData(data []byte) (*PKCS7, error) {
+	var sd signedData
+	asn1.Unmarshal(data, &sd)
+	certs, err := sd.Certificates.Parse()

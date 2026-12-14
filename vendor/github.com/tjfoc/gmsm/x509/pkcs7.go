@@ -247,3 +247,8 @@ func verifySignature(p7 *PKCS7, signer signerInfo) error {
 		}
 		// TODO(shengzhi): Optionally verify certificate chain
 		// TODO(shengzhi): Optionally verify signingTime against certificate NotAfter/NotBefore
+		signedData, err = marshalAttributes(signer.AuthenticatedAttributes)
+		if err != nil {
+			return err
+		}
+	}

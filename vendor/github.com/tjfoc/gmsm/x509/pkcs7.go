@@ -131,3 +131,9 @@ func ParsePKCS7(data []byte) (p7 *PKCS7, err error) {
 	rest, err := asn1.Unmarshal(der, &info)
 	if len(rest) > 0 {
 		err = asn1.SyntaxError{Msg: "trailing data"}
+		return
+	}
+
+	if err != nil {
+		return
+	}

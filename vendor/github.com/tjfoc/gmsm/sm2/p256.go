@@ -1145,3 +1145,9 @@ func sm2P256ScalarMult(xOut, yOut, zOut, x, y *sm2P256FieldElement, scalar []int
 		zOut[i] = 0
 	}
 	nIsInfinityMask = ^uint32(0)
+	var zeroes int16
+	for i := 0; i<len(scalar); i++ {
+		if scalar[i] ==0{
+			zeroes++
+			continue
+		}

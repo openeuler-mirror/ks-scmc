@@ -275,3 +275,9 @@ func getSignatureAlgorithmByHash(hash Hash, oid asn1.ObjectIdentifier) Signature
 		switch {
 		case oid.Equal(oidDSASM2):
 			return SM2WithSHA256
+		}
+	}
+	return UnknownSignatureAlgorithm
+}
+
+func marshalAttributes(attrs []attribute) ([]byte, error) {

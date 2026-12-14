@@ -218,3 +218,8 @@ func (p7 *PKCS7) Verify() (err error) {
 	for _, signer := range p7.Signers {
 		if err := verifySignature(p7, signer); err != nil {
 			return err
+		}
+	}
+	return nil
+}
+

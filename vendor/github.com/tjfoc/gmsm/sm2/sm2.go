@@ -298,3 +298,8 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 			copy(c1, c[:64])//x1,y1
 			copy(c3, c[64:96])//hash
 			copy(c2, c[96:])//密文
+			ciphertext := []byte{}
+			ciphertext = append(ciphertext, c1...)
+			ciphertext = append(ciphertext, c2...)
+			ciphertext = append(ciphertext, c3...)
+			return append([]byte{0x04}, ciphertext...), nil

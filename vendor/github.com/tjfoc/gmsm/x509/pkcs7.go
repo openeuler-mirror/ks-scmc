@@ -195,3 +195,8 @@ func (raw rawCertificates) Parse() ([]*Certificate, error) {
 		return nil, err
 	}
 
+	return ParseCertificates(val.Bytes)
+}
+
+func parseEnvelopedData(data []byte) (*PKCS7, error) {
+	var ed envelopedData

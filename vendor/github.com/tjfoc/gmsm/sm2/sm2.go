@@ -534,3 +534,9 @@ func CipherUnmarshal(data []byte) ([]byte, error) {
 		return nil, err
 	}
 	if n := len(x); n < 32 {
+		x = append(zeroByteSlice()[:32-n], x...)
+	}
+	if n := len(y); n < 32 {
+		y = append(zeroByteSlice()[:32-n], y...)
+	}
+	c := []byte{}

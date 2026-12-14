@@ -289,3 +289,9 @@ func ParsePKCS8PrivateKey(der, pwd []byte) (*sm2.PrivateKey, error) {
 func MarshalSm2UnecryptedPrivateKey(key *sm2.PrivateKey) ([]byte, error) {
 	var r pkcs8
 	var priv sm2PrivateKey
+	var algo pkix.AlgorithmIdentifier
+
+	algo.Algorithm = oidSM2
+	algo.Parameters.Class = 0
+	algo.Parameters.Tag = 6
+	algo.Parameters.IsCompound = false

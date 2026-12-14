@@ -15,3 +15,9 @@ limitations under the License.
 
 package x509
 
+import (
+	"encoding/pem"
+	"errors"
+	"io/ioutil"
+	"os"
+	"runtime"

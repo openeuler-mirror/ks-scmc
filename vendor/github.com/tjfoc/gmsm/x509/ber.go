@@ -229,3 +229,8 @@ func readObject(ber []byte, offset int) (asn1Object, int, error) {
 			tagBytes: ber[tagStart:tagEnd],
 			content:  subObjects,
 		}
+	}
+
+	// Apply indefinite form length with 0x0000 terminator.
+	if indefinite {
+		contentEnd = offset + 2

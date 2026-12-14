@@ -182,3 +182,9 @@ func (sm3 *SM3) update2(msg []byte,) [8]uint32 {
 func New() hash.Hash {
 	var sm3 SM3
 
+	sm3.Reset()
+	return &sm3
+}
+
+// BlockSize returns the hash's underlying block size.
+// The Write method must be able to accept any amount

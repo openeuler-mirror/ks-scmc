@@ -553,3 +553,9 @@ type SignerInfoConfig struct {
 // NewSignedData initializes a SignedData with content
 func NewSignedData(data []byte) (*SignedData, error) {
 	content, err := asn1.Marshal(data)
+	if err != nil {
+		return nil, err
+	}
+	ci := contentInfo{
+		ContentType: oidData,
+		Content:     asn1.RawValue{Class: 2, Tag: 0, Bytes: content, IsCompound: true},

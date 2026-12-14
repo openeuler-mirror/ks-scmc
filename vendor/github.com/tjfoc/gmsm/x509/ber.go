@@ -211,3 +211,9 @@ func readObject(ber []byte, offset int) (asn1Object, int, error) {
 			subObj, offset, err = readObject(ber, offset)
 			if err != nil {
 				return nil, 0, err
+			}
+			subObjects = append(subObjects, subObj)
+
+			if indefinite {
+				terminated, err := isIndefiniteTermination(ber, offset)
+				if err != nil {

@@ -859,3 +859,9 @@ func encryptDESCBC(content []byte) ([]byte, *encryptedContentInfo, error) {
 	_, err = rand.Read(iv)
 	if err != nil {
 		return nil, nil, err
+	}
+
+	// Encrypt padded content
+	block, err := des.NewCipher(key)
+	if err != nil {
+		return nil, nil, err

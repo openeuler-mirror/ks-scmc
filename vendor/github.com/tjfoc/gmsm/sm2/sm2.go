@@ -666,3 +666,9 @@ var zeroReader = &zr{}
 
 func getLastBit(a *big.Int) uint {
 	return a.Bit(0)
+}
+
+// crypto.Decrypter
+func (priv *PrivateKey) Decrypt(_ io.Reader, msg []byte, _ crypto.DecrypterOpts) (plaintext []byte, err error) {
+	return Decrypt(priv, msg,C1C3C2)
+}

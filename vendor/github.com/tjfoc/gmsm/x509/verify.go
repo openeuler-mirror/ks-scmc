@@ -457,3 +457,9 @@ func toLowerCaseASCII(in string) string {
 		}
 	}
 
+	if isAlreadyLowerCase {
+		return in
+	}
+
+	out := []byte(in)
+	for i, c := range out {

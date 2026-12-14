@@ -310,3 +310,9 @@ func getCertFromCertsByIssuerAndSerial(certs []*Certificate, ias issuerAndSerial
 	}
 	return nil
 }
+
+func getHashForOID(oid asn1.ObjectIdentifier) (Hash, error) {
+	switch {
+	case oid.Equal(oidDigestAlgorithmSHA1):
+		return SHA1, nil
+	case oid.Equal(oidSHA256):

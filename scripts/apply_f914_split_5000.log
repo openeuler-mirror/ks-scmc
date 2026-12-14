@@ -74,3 +74,4 @@
 [10:24:43] [3500/5000] last=2b3c8edb7e54 path=vendor/github.com/tjfoc/gmsm/x509/pkcs7.go part=41/168
 [10:25:24] [3550/5000] last=8e3e5e5e93e6 path=vendor/github.com/tjfoc/gmsm/x509/pkcs7.go part=91/168
 [10:26:09] [3600/5000] last=542624eb6664 path=vendor/github.com/tjfoc/gmsm/x509/pkcs7.go part=141/168
+[10:26:51] [3650/5000] last=3c23dfd48036 path=vendor/github.com/tjfoc/gmsm/x509/pkcs8.go part=23/65

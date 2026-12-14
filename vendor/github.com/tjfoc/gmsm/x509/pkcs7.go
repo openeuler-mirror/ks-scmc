@@ -15,3 +15,9 @@ import (
 	"errors"
 	"fmt"
 	"math/big"
+	"sort"
+	"time"
+)
+
+// PKCS7 Represents a PKCS7 structure
+type PKCS7 struct {

@@ -321,3 +321,8 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 		c2 := make([]byte, len(data) - 96)
 		c3 := make([]byte, 32)
 		copy(c1, data[:64])//x1,y1
+		copy(c2, data[64:len(data) - 32])//密文
+		copy(c3, data[len(data) - 32:])//hash
+		c := []byte{}
+		c = append(c, c1...)
+		c = append(c, c3...)

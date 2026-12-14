@@ -234,3 +234,9 @@ func (sm3 *SM3) Sum(in []byte) []byte {
 	msg := sm3.pad()
 	//Finalize
 	digest := sm3.update2(msg)
+
+	// save hash to in
+	needed := sm3.Size()
+	if cap(in)-len(in) < needed {
+		newIn := make([]byte, len(in), len(in)+needed)
+		copy(newIn, in)

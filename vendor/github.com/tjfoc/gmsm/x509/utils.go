@@ -189,3 +189,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 	}
 
 	asn1Issuer, err := subjectBytes(parent)
+	if err != nil {
+		return nil, err
+	}
+
+	asn1Subject, err := subjectBytes(template)
+	if err != nil {

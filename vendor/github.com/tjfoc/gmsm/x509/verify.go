@@ -245,3 +245,8 @@ func (c *Certificate) isValid(certType int, currentChain []*Certificate, opts *V
 	// that the certificate had to be used strictly as specified in the
 	// keyUsage, and a keyUsage containing a flag indicating that the RSA
 	// encryption key could only be used for Diffie-Hellman key agreement.
+
+	if certType == intermediateCertificate && (!c.BasicConstraintsValid || !c.IsCA) {
+		return CertificateInvalidError{c, NotAuthorizedToSign}
+	}
+

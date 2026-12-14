@@ -940,3 +940,9 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 
 	// Prepare envelope content
 	envelope := envelopedData{
+		EncryptedContentInfo: *eci,
+		Version:              0,
+		RecipientInfos:       recipientInfos,
+	}
+	innerContent, err := asn1.Marshal(envelope)
+	if err != nil {

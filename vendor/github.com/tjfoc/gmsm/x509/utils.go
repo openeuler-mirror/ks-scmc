@@ -247,3 +247,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 	var signature []byte
 	signature, err = signer.Sign(rand.Reader, digest, signerOpts)
 	if err != nil {
+		return nil, err
+	}
+	return asn1.Marshal(certificate{
+		nil,
+		c,
+		signatureAlgorithm,

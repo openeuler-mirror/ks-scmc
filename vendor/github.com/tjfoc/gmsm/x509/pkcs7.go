@@ -923,3 +923,9 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
+		ias, err := cert2issuerAndSerial(recipient)
+		if err != nil {
+			return nil, err
+		}
+		info := recipientInfo{
+			Version:               0,

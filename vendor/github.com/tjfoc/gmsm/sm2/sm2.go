@@ -148,3 +148,9 @@ func Sm2Sign(priv *PrivateKey, msg, uid []byte, random io.Reader) (r, s *big.Int
 			if r.Sign() != 0 {
 				if t := new(big.Int).Add(r, k); t.Cmp(N) != 0 {
 					break
+				}
+			}
+
+		}
+		rD := new(big.Int).Mul(priv.D, r)
+		s = new(big.Int).Sub(k, rD)

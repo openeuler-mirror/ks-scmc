@@ -634,3 +634,9 @@ func (attrs *attributes) ForMarshaling() ([]attribute, error) {
 			Attribute: attr,
 		}
 	}
+	sort.Sort(sortables)
+	return sortables.Attributes(), nil
+}
+
+// AddSigner signs attributes about the content and adds certificate to payload
+func (sd *SignedData) AddSigner(cert *Certificate, pkey crypto.PrivateKey, config SignerInfoConfig) error {

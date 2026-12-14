@@ -73,3 +73,9 @@ func ber2der(ber []byte) ([]byte, error) {
 
 	return out.Bytes(), nil
 }
+
+// encodes lengths that are longer than 127 into string of bytes
+func marshalLongLength(out *bytes.Buffer, i int) (err error) {
+	n := lengthLength(i)
+
+	for ; n > 0; n-- {

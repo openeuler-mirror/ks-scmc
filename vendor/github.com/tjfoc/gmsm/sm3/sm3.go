@@ -61,3 +61,9 @@ func (sm3 *SM3) pad() []byte {
 		panic("------SM3 Pad: error msgLen =")
 	}
 	return msg
+}
+
+func (sm3 *SM3) update(msg []byte) {
+	var w [68]uint32
+	var w1 [64]uint32
+

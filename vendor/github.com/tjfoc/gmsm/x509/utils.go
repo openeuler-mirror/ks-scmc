@@ -206,3 +206,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 	if err != nil {
 		return nil, err
 	}
+	encodedPublicKey := asn1.BitString{BitLength: len(publicKeyBytes) * 8, Bytes: publicKeyBytes}
+	c := tbsCertificate{
+		Version:            2,
+		SerialNumber:       template.SerialNumber,
+		SignatureAlgorithm: signatureAlgorithm,
+		Issuer:             asn1.RawValue{FullBytes: asn1Issuer},

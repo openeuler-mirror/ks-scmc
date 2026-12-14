@@ -62,3 +62,8 @@ func WritePublicKeyToPem(key *sm2.PublicKey) ([]byte, error) {
 	block := &pem.Block{
 		Type:  "PUBLIC KEY",
 		Bytes: der,
+	}
+	certPem := pem.EncodeToMemory(block)
+	return certPem, nil
+}
+

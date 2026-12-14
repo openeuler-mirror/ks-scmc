@@ -141,3 +141,9 @@ func (e UnknownAuthorityError) Error() string {
 // SystemRootsError results when we fail to load the system root certificates.
 type SystemRootsError struct {
 	Err error
+}
+
+func (se SystemRootsError) Error() string {
+	msg := "x509: failed to load system roots and no roots provided"
+	if se.Err != nil {
+		return msg + "; " + se.Err.Error()

@@ -193,3 +193,9 @@ func matchNameConstraint(domain, constraint string) bool {
 
 	if prefixLen == 0 {
 		return true
+	}
+
+	isSubdomain := domain[prefixLen-1] == '.'
+	constraintHasLeadingDot := constraint[0] == '.'
+	return isSubdomain != constraintHasLeadingDot
+}

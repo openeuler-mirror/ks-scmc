@@ -306,3 +306,9 @@ func MarshalSm2UnecryptedPrivateKey(key *sm2.PrivateKey) ([]byte, error) {
 	return asn1.Marshal(r)
 }
 
+func MarshalSm2EcryptedPrivateKey(PrivKey *sm2.PrivateKey, pwd []byte) ([]byte, error) {
+	der, err := MarshalSm2UnecryptedPrivateKey(PrivKey)
+	if err != nil {
+		return nil, err
+	}
+	iter := 2048

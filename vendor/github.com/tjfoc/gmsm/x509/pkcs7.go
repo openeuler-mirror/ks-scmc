@@ -929,3 +929,8 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 		}
 		info := recipientInfo{
 			Version:               0,
+			IssuerAndSerialNumber: ias,
+			KeyEncryptionAlgorithm: pkix.AlgorithmIdentifier{
+				Algorithm: oidEncryptionAlgorithmRSA,
+			},
+			EncryptedKey: encrypted,

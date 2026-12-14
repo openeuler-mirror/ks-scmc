@@ -15,3 +15,9 @@ limitations under the License.
 
 package x509
 
+import (
+	"crypto/rsa"
+	"encoding/asn1"
+	"errors"
+	"math/big"
+)

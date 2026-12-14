@@ -170,3 +170,9 @@ type VerifyOptions struct {
 }
 
 const (
+	leafCertificate = iota
+	intermediateCertificate
+	rootCertificate
+)
+
+func matchNameConstraint(domain, constraint string) bool {

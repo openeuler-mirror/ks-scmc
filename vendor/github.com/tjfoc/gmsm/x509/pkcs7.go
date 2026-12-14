@@ -536,3 +536,8 @@ type SignedData struct {
 	sd            signedData
 	certs         []*Certificate
 	messageDigest []byte
+}
+
+// Attribute represents a key value pair attribute. Value must be marshalable byte
+// `encoding/asn1`
+type Attribute struct {

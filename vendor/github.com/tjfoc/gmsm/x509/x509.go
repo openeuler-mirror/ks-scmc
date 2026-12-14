@@ -15,3 +15,9 @@ limitations under the License.
 
 // crypto/x509 add sm2 support
 package x509
+
+import (
+	"bytes"
+	"crypto"
+	"crypto/dsa"
+	"crypto/ecdsa"

@@ -73,3 +73,9 @@ func ReadPrivateKeyFromHex(Dhex string) (*sm2.PrivateKey,error) {
 	d,err:=hex.DecodeString(Dhex)
 	if err!=nil{
 		return nil,err
+	}
+	k:= new(big.Int).SetBytes(d)
+	params := c.Params()
+	one := new(big.Int).SetInt64(1)
+	n := new(big.Int).Sub(params.N, one)
+	if k.Cmp(n)>=0{

@@ -38,3 +38,9 @@ type asn1Primitive struct {
 	length   int
 	content  []byte
 }
+
+func (p asn1Primitive) EncodeTo(out *bytes.Buffer) error {
+	_, err := out.Write(p.tagBytes)
+	if err != nil {
+		return err
+	}

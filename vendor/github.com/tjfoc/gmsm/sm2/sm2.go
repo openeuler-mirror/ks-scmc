@@ -580,3 +580,9 @@ func intToBytes(x int) []byte {
 	var buf = make([]byte, 4)
 
 	binary.BigEndian.PutUint32(buf, uint32(x))
+	return buf
+}
+
+func kdf(length int, x ...[]byte) ([]byte, bool) {
+	var c []byte
+

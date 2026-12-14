@@ -258,3 +258,9 @@ func verifySignature(p7 *PKCS7, signer signerInfo) error {
 	}
 
 	algo := getSignatureAlgorithmByHash(hash, signer.DigestEncryptionAlgorithm.Algorithm)
+	if algo == UnknownSignatureAlgorithm {
+		return ErrPKCS7UnsupportedAlgorithm
+	}
+	return cert.CheckSignature(algo, signedData, signer.EncryptedDigest)
+}
+

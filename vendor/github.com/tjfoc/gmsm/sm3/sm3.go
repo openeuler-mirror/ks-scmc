@@ -165,3 +165,9 @@ func (sm3 *SM3) update2(msg []byte,) [8]uint32 {
 		}
 		a ^= A
 		b ^= B
+		c ^= C
+		d ^= D
+		e ^= E
+		f ^= F
+		g ^= G
+		h ^= H

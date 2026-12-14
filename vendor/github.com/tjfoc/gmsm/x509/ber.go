@@ -96,3 +96,9 @@ func lengthLength(i int) (numBytes int) {
 		i >>= 8
 	}
 	return
+}
+
+// encodes the length in DER format
+// If the length fits in 7 bits, the value is encoded directly.
+//
+// Otherwise, the number of bytes to encode the length is first determined.

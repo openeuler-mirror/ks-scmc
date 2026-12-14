@@ -316,3 +316,9 @@ func getHashForOID(oid asn1.ObjectIdentifier) (Hash, error) {
 	case oid.Equal(oidDigestAlgorithmSHA1):
 		return SHA1, nil
 	case oid.Equal(oidSHA256):
+		return SHA256, nil
+	case oid.Equal(oidSM3):
+	case oid.Equal(oidHashSM3):
+		return SM3, nil
+	}
+	return Hash(0), ErrPKCS7UnsupportedAlgorithm

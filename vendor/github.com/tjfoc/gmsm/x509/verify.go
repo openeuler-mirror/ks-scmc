@@ -560,3 +560,9 @@ NextCert:
 			usagesRemaining--
 			if usagesRemaining == 0 {
 				return false
+			}
+		}
+	}
+
+	return true
+}

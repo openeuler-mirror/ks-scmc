@@ -349,3 +349,9 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 		return nil, errors.New("Decrypt: failed to decrypt")
 	}
 	for i := 0; i < length; i++ {
+		c[i] ^= data[i+96]
+	}
+	tm := []byte{}
+	tm = append(tm, x2Buf...)
+	tm = append(tm, c...)
+	tm = append(tm, y2Buf...)

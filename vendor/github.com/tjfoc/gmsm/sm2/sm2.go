@@ -522,3 +522,9 @@ func CipherUnmarshal(data []byte) ([]byte, error) {
 	_, err := asn1.Unmarshal(data, &cipher)
 	if err != nil {
 		return nil, err
+	}
+	x := cipher.XCoordinate.Bytes()
+	y := cipher.YCoordinate.Bytes()
+	hash := cipher.HASH
+	if err != nil {
+		return nil, err

@@ -56,3 +56,8 @@ func (p asn1Primitive) EncodeTo(out *bytes.Buffer) error {
 
 func ber2der(ber []byte) ([]byte, error) {
 	if len(ber) == 0 {
+		return nil, errors.New("ber2der: input ber is empty")
+	}
+	//fmt.Printf("--> ber2der: Transcoding %d bytes\n", len(ber))
+	out := new(bytes.Buffer)
+

@@ -119,3 +119,9 @@ type signerInfo struct {
 }
 
 // ParsePKCS7 decodes a DER encoded PKCS7.
+func ParsePKCS7(data []byte) (p7 *PKCS7, err error) {
+	if len(data) == 0 {
+		return nil, errors.New("pkcs7: input data is empty")
+	}
+	var info contentInfo
+	der, err := ber2der(data)

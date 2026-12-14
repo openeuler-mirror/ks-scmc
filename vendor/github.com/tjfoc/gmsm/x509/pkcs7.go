@@ -796,3 +796,8 @@ type aesGCMParameters struct {
 
 func encryptAES128GCM(content []byte) ([]byte, *encryptedContentInfo, error) {
 	// Create AES key and nonce
+	key := make([]byte, 16)
+	nonce := make([]byte, nonceSize)
+
+	_, err := rand.Read(key)
+	if err != nil {

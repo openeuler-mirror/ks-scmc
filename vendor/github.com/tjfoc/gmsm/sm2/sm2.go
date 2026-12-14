@@ -505,3 +505,9 @@ func DecryptAsn1(pub *PrivateKey, data []byte) ([]byte, error) {
 *  hash
 *  CipherText
  */
+func CipherMarshal(data []byte) ([]byte, error) {
+	data = data[1:]
+	x := new(big.Int).SetBytes(data[:32])
+	y := new(big.Int).SetBytes(data[32:64])
+	hash := data[64:96]
+	cipherText := data[96:]

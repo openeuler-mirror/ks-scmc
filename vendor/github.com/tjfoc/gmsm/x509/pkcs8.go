@@ -209,3 +209,9 @@ func ParseSm2PrivateKey(der []byte) (*sm2.PrivateKey, error) {
 	}
 	copy(privateKey[len(privateKey)-len(privKey.PrivateKey):], privKey.PrivateKey)
 	priv.X, priv.Y = curve.ScalarBaseMult(privateKey)
+	return priv, nil
+}
+
+func ParsePKCS8UnecryptedPrivateKey(der []byte) (*sm2.PrivateKey, error) {
+	var privKey pkcs8
+

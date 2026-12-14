@@ -591,3 +591,9 @@ func kdf(length int, x ...[]byte) ([]byte, bool) {
 	for i, j := 0, (length+31)/32; i < j; i++ {
 		h.Reset()
 		for _, xx := range x {
+			h.Write(xx)
+		}
+		h.Write(intToBytes(ct))
+		hash := h.Sum(nil)
+		if i+1 == j && length%32 != 0 {
+			c = append(c, hash[:length%32]...)

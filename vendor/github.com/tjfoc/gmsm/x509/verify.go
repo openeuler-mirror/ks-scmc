@@ -159,3 +159,8 @@ var errNotParsed = errors.New("x509: missing ASN.1 contents; use ParseCertificat
 // because other PKIX verification APIs have ended up needing many options.
 type VerifyOptions struct {
 	DNSName       string
+	Intermediates *CertPool
+	Roots         *CertPool // if nil, the system roots are used
+	CurrentTime   time.Time // if zero, the current time is used
+	// KeyUsage specifies which Extended Key Usage values are acceptable.
+	// An empty list means ExtKeyUsageServerAuth. Key usage is considered a

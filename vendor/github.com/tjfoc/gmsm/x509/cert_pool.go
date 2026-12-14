@@ -210,3 +210,9 @@ func (s *CertPool) AppendCertsFromPEM(pemCerts []byte) (ok bool) {
 		if err != nil {
 			continue
 		}
+
+		s.AddCert(cert)
+		ok = true
+	}
+
+	return

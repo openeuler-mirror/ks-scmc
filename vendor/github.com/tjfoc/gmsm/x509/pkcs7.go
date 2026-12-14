@@ -137,3 +137,8 @@ func ParsePKCS7(data []byte) (p7 *PKCS7, err error) {
 	if err != nil {
 		return
 	}
+
+	// fmt.Printf("--> Content Type: %s", info.ContentType)
+	switch {
+	case info.ContentType.Equal(oidSignedData):
+		return parseSignedData(info.Content.Bytes)

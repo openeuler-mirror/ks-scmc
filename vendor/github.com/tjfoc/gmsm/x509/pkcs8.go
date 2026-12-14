@@ -15,3 +15,9 @@ limitations under the License.
 
 package x509
 
+import (
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/elliptic"
+	"crypto/hmac"
+	"crypto/md5"

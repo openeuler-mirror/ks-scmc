@@ -442,3 +442,8 @@ func ZA(pub *PublicKey, uid []byte) ([]byte, error) {
 	za.Write([]byte{byte(Entla & 0xFF)})
 	if uidLen > 0 {
 		za.Write(uid)
+	}
+	za.Write(sm2P256ToBig(&sm2P256.a).Bytes())
+	za.Write(sm2P256.B.Bytes())
+	za.Write(sm2P256.Gx.Bytes())
+	za.Write(sm2P256.Gy.Bytes())

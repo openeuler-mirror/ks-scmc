@@ -200,3 +200,8 @@ func Sm2Verify(pub *PublicKey, msg, uid []byte, r, s *big.Int) bool {
 	return x.Cmp(r) == 0
 }
 
+/*
+    za, err := ZA(pub, uid)
+	if err != nil {
+		return
+	}

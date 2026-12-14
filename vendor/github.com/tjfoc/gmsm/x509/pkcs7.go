@@ -882,3 +882,9 @@ func encryptDESCBC(content []byte) ([]byte, *encryptedContentInfo, error) {
 	}
 
 	return key, &eci, nil
+}
+
+// Encrypt creates and returns an envelope data PKCS7 structure with encrypted
+// recipient keys for each recipient public key.
+//
+// The algorithm used to perform encryption is determined by the current value

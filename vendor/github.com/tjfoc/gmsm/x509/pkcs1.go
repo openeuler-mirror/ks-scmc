@@ -107,3 +107,9 @@ func MarshalPKCS1PrivateKey(key *rsa.PrivateKey) []byte {
 		N:       key.N,
 		E:       key.PublicKey.E,
 		D:       key.D,
+		P:       key.Primes[0],
+		Q:       key.Primes[1],
+		Dp:      key.Precomputed.Dp,
+		Dq:      key.Precomputed.Dq,
+		Qinv:    key.Precomputed.Qinv,
+	}

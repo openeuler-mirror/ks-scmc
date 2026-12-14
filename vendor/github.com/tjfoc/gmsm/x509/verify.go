@@ -497,3 +497,9 @@ func (c *Certificate) VerifyHostname(h string) error {
 				return nil
 			}
 		}
+		// If Subject Alt Name is given, we ignore the common name.
+	} else if matchHostnames(toLowerCaseASCII(c.Subject.CommonName), lowered) {
+		return nil
+	}
+
+	return HostnameError{c, h}

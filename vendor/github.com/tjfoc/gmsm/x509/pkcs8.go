@@ -175,3 +175,9 @@ func MarshalSm2PublicKey(key *sm2.PublicKey) ([]byte, error) {
 	if key.Curve.Params() != sm2.P256Sm2().Params() {
 		return nil, errors.New("x509: unsupported elliptic curve")
 	}
+	algo.Algorithm = oidSM2
+	algo.Parameters.Class = 0
+	algo.Parameters.Tag = 6
+	algo.Parameters.IsCompound = false
+	algo.Parameters.FullBytes = []byte{6, 8, 42, 129, 28, 207, 85, 1, 130, 45} // asn1.Marshal(asn1.ObjectIdentifier{1, 2, 156, 10197, 1, 301})
+	r.Algo = algo

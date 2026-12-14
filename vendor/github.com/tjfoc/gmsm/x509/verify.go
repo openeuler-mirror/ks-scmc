@@ -405,3 +405,9 @@ nextIntermediate:
 			hintErr = intermediateErr
 			hintCert = failedIntermediate
 		}
+		err = UnknownAuthorityError{c, hintErr, hintCert}
+	}
+
+	return
+}
+

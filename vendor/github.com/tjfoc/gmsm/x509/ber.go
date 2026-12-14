@@ -102,3 +102,9 @@ func lengthLength(i int) (numBytes int) {
 // If the length fits in 7 bits, the value is encoded directly.
 //
 // Otherwise, the number of bytes to encode the length is first determined.
+// This number is likely to be 4 or less for a 32bit length. This number is
+// added to 0x80. The length is encoded in big endian encoding follow after
+//
+// Examples:
+//  length | byte 1 | bytes n
+//  0      | 0x00   | -

@@ -113,3 +113,9 @@ func lengthLength(i int) (numBytes int) {
 //  500    | 0x82   | 0x01 0xF4
 //
 func encodeLength(out *bytes.Buffer, length int) (err error) {
+	if length >= 128 {
+		l := lengthLength(length)
+		err = out.WriteByte(0x80 | byte(l))
+		if err != nil {
+			return
+		}

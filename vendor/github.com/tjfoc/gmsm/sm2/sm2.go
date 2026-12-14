@@ -326,3 +326,9 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 		c := []byte{}
 		c = append(c, c1...)
 		c = append(c, c3...)
+		c = append(c, c2...)
+		data = c
+	default:
+		data = data[1:]
+	}
+	length := len(data) - 96

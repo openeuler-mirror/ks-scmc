@@ -96,3 +96,9 @@ func WritePrivateKeyToHex(key *sm2.PrivateKey) string {
 
 func ReadPublicKeyFromHex(Qhex string) (*sm2.PublicKey, error) {
 	q,err:=hex.DecodeString(Qhex)
+	if err!=nil{
+		return nil,err
+	}
+	if len(q)==65&&q[0]==byte(0x04){
+		q=q[1:]
+	}

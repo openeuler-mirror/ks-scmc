@@ -495,3 +495,9 @@ func unpad(data []byte, blocklen int) ([]byte, error) {
 	}
 
 	// the last byte is the length of padding
+	padlen := int(data[len(data)-1])
+
+	// check padding integrity, all bytes should be the same
+	pad := data[len(data)-padlen:]
+	for _, padbyte := range pad {
+		if padbyte != byte(padlen) {

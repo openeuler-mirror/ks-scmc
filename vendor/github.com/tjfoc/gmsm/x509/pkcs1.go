@@ -113,3 +113,9 @@ func MarshalPKCS1PrivateKey(key *rsa.PrivateKey) []byte {
 		Dq:      key.Precomputed.Dq,
 		Qinv:    key.Precomputed.Qinv,
 	}
+
+	priv.AdditionalPrimes = make([]pkcs1AdditionalRSAPrime, len(key.Precomputed.CRTValues))
+	for i, values := range key.Precomputed.CRTValues {
+		priv.AdditionalPrimes[i].Prime = key.Primes[2+i]
+		priv.AdditionalPrimes[i].Exp = values.Exp
+		priv.AdditionalPrimes[i].Coeff = values.Coeff

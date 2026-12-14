@@ -322,3 +322,8 @@ func getHashForOID(oid asn1.ObjectIdentifier) (Hash, error) {
 		return SM3, nil
 	}
 	return Hash(0), ErrPKCS7UnsupportedAlgorithm
+}
+
+// GetOnlySigner returns an x509.Certificate for the first signer of the signed
+// data payload. If there are more or less than one signer, nil is returned
+func (p7 *PKCS7) GetOnlySigner() *Certificate {

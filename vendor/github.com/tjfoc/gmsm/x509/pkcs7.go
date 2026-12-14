@@ -512,3 +512,9 @@ func unmarshalAttribute(attrs []attribute, attributeType asn1.ObjectIdentifier, 
 	for _, attr := range attrs {
 		if attr.Type.Equal(attributeType) {
 			_, err := asn1.Unmarshal(attr.Value.Bytes, out)
+			return err
+		}
+	}
+	return errors.New("pkcs7: attribute type not in attributes")
+}
+

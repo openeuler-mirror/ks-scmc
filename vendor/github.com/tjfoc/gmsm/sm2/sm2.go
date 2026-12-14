@@ -286,3 +286,9 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 		c = append(c, ct...)
 		for i := 0; i < length; i++ {
 			c[96+i] ^= data[i]
+		}
+		switch mode{
+	
+		case C1C3C2:
+			return append([]byte{0x04}, c...), nil
+		case C1C2C3:

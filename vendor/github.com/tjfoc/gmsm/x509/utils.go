@@ -119,3 +119,9 @@ func WritePublicKeyToHex(key *sm2.PublicKey) string {
 	if n := len(x); n < 32 {
 		x = append(zeroByteSlice()[:32-n], x...)
 	}
+	if n := len(y); n < 32 {
+		y = append(zeroByteSlice()[:32-n], y...)
+	}
+	c := []byte{}
+	c = append(c, x...)
+	c = append(c, y...)

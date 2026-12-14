@@ -73,3 +73,9 @@ type envelopedData struct {
 	RecipientInfos       []recipientInfo `asn1:"set"`
 	EncryptedContentInfo encryptedContentInfo
 }
+
+type recipientInfo struct {
+	Version                int
+	IssuerAndSerialNumber  issuerAndSerial
+	KeyEncryptionAlgorithm pkix.AlgorithmIdentifier
+	EncryptedKey           []byte

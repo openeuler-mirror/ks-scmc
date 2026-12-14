@@ -709,3 +709,9 @@ func cert2issuerAndSerial(cert *Certificate) (issuerAndSerial, error) {
 
 	return ias, nil
 }
+
+// signs the DER encoded form of the attributes with the private key
+func signAttributes(attrs []attribute, pkey crypto.PrivateKey, hash crypto.Hash) ([]byte, error) {
+	attrBytes, err := marshalAttributes(attrs)
+	if err != nil {
+		return nil, err

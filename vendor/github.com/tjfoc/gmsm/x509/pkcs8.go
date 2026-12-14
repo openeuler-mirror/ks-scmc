@@ -66,3 +66,9 @@ type PrivateKeyInfo struct {
 type EncryptedPrivateKeyInfo struct {
 	EncryptionAlgorithm Pbes2Algorithms
 	EncryptedData       []byte
+}
+
+// reference to https://www.ietf.org/rfc/rfc2898.txt
+type Pbes2Algorithms struct {
+	IdPBES2     asn1.ObjectIdentifier
+	Pbes2Params Pbes2Params

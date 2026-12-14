@@ -911,3 +911,9 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 	default:
 		return nil, ErrUnsupportedEncryptionAlgorithm
 	}
+
+	if err != nil {
+		return nil, err
+	}
+
+	// Prepare each recipient's encrypted cipher key

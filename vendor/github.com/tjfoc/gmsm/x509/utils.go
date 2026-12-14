@@ -50,3 +50,9 @@ func ReadPublicKeyFromPem(publicKeyPem []byte) (*sm2.PublicKey, error) {
 	block, _ := pem.Decode(publicKeyPem)
 	if block == nil || block.Type != "PUBLIC KEY" {
 		return nil, errors.New("failed to decode public key")
+	}
+	return ParseSm2PublicKey(block.Bytes)
+}
+
+func WritePublicKeyToPem(key *sm2.PublicKey) ([]byte, error) {
+	der, err := MarshalSm2PublicKey(key) //Convert publick key to DER format

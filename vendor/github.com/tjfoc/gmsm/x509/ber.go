@@ -183,3 +183,8 @@ func readObject(ber []byte, offset int) (asn1Object, int, error) {
 		indefinite = true
 	} else {
 		length = (int)(l)
+	}
+
+	//fmt.Printf("--> length        : %d\n", length)
+	contentEnd := offset + length
+	if contentEnd > len(ber) {

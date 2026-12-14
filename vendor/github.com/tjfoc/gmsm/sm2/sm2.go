@@ -275,3 +275,8 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 		c = append(c, y1Buf...) // y分量
 		tm := []byte{}
 		tm = append(tm, x2Buf...)
+		tm = append(tm, data...)
+		tm = append(tm, y2Buf...)
+		h := sm3.Sm3Sum(tm)
+		c = append(c, h...)
+		ct, ok := kdf(length, x2Buf, y2Buf) // 密文

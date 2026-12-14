@@ -489,3 +489,9 @@ func pad(data []byte, blocklen int) ([]byte, error) {
 func unpad(data []byte, blocklen int) ([]byte, error) {
 	if blocklen < 1 {
 		return nil, fmt.Errorf("invalid blocklen %d", blocklen)
+	}
+	if len(data)%blocklen != 0 || len(data) == 0 {
+		return nil, fmt.Errorf("invalid data len %d", len(data))
+	}
+
+	// the last byte is the length of padding

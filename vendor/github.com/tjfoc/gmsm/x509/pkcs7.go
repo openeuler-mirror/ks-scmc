@@ -819,3 +819,9 @@ func encryptAES128GCM(content []byte) ([]byte, *encryptedContentInfo, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+
+	ciphertext := gcm.Seal(nil, nonce, content, nil)
+
+	// Prepare ASN.1 Encrypted Content Info
+	paramSeq := aesGCMParameters{
+		Nonce:  nonce,

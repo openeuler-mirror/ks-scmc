@@ -367,3 +367,8 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 // keyExchange 为SM2密钥交换算法的第二部和第三步复用部分，协商的双方均调用此函数计算共同的字节串
 // klen: 密钥长度
 // ida, idb: 协商双方的标识，ida为密钥协商算法发起方标识，idb为响应方标识
+// pri: 函数调用者的密钥
+// pub: 对方的公钥
+// rpri: 函数调用者生成的临时SM2密钥
+// rpub: 对方发来的临时SM2公钥
+// thisIsA: 如果是A调用，文档中的协商第三步，设置为true，否则设置为false

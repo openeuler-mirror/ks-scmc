@@ -211,3 +211,9 @@ func (sm3 *SM3) Reset() {
 	sm3.length = 0 // Reset numberic states
 	sm3.unhandleMsg = []byte{}
 }
+
+// Write (via the embedded io.Writer interface) adds more data to the running hash.
+// It never returns an error.
+func (sm3 *SM3) Write(p []byte) (int, error) {
+	toWrite := len(p)
+	sm3.length += uint64(len(p) * 8)

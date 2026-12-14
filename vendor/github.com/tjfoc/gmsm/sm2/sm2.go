@@ -482,3 +482,9 @@ func EncryptAsn1(pub *PublicKey, data []byte, rand io.Reader) ([]byte, error) {
 	cipher, err := Encrypt(pub, data, rand,C1C3C2)
 	if err != nil {
 		return nil, err
+	}
+	return CipherMarshal(cipher)
+}
+
+/*
+sm2解密，解析asn.1编码格式的密文内容

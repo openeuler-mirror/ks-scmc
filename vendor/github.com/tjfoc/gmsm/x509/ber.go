@@ -90,3 +90,9 @@ func marshalLongLength(out *bytes.Buffer, i int) (err error) {
 
 // computes the byte length of an encoded length value
 func lengthLength(i int) (numBytes int) {
+	numBytes = 1
+	for i > 255 {
+		numBytes++
+		i >>= 8
+	}
+	return

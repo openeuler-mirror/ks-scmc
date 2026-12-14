@@ -361,3 +361,9 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 	}
 	return c, nil
 }
+
+
+
+// keyExchange 为SM2密钥交换算法的第二部和第三步复用部分，协商的双方均调用此函数计算共同的字节串
+// klen: 密钥长度
+// ida, idb: 协商双方的标识，ida为密钥协商算法发起方标识，idb为响应方标识

@@ -193,3 +193,8 @@ func (s *CertPool) AddCert(cert *Certificate) {
 // It appends any certificates found to s and reports whether any certificates
 // were successfully parsed.
 //
+// On many Linux systems, /etc/ssl/cert.pem will contain the system wide set
+// of root CAs in a format suitable for this function.
+func (s *CertPool) AppendCertsFromPEM(pemCerts []byte) (ok bool) {
+	for len(pemCerts) > 0 {
+		var block *pem.Block

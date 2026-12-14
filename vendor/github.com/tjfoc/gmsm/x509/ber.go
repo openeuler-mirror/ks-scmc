@@ -21,3 +21,9 @@ func (s asn1Structured) EncodeTo(out *bytes.Buffer) error {
 	encodeIndent++
 	inner := new(bytes.Buffer)
 	for _, obj := range s.content {
+		err := obj.EncodeTo(inner)
+		if err != nil {
+			return err
+		}
+	}
+	encodeIndent--

@@ -73,3 +73,8 @@ func (e CertificateInvalidError) Error() string {
 		return "x509: issuer name does not match subject from issuing certificate"
 	}
 	return "x509: unknown error"
+}
+
+// HostnameError results when the set of authorized names doesn't match the
+// requested name.
+type HostnameError struct {

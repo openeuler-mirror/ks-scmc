@@ -372,3 +372,9 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 // rpri: 函数调用者生成的临时SM2密钥
 // rpub: 对方发来的临时SM2公钥
 // thisIsA: 如果是A调用，文档中的协商第三步，设置为true，否则设置为false
+// 返回 k 为klen长度的字节串
+func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpri *PrivateKey, rpub *PublicKey, thisISA bool) (k, s1, s2 []byte, err error) {
+	curve := P256Sm2()
+	N := curve.Params().N
+	x2hat := keXHat(rpri.PublicKey.X)
+	x2rb := new(big.Int).Mul(x2hat, rpri.D)

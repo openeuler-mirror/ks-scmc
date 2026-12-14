@@ -183,3 +183,9 @@ func parseSignedData(data []byte) (*PKCS7, error) {
 		CRLs:         sd.CRLs,
 		Signers:      sd.SignerInfos,
 		raw:          sd}, nil
+}
+
+func (raw rawCertificates) Parse() ([]*Certificate, error) {
+	if len(raw.Raw) == 0 {
+		return nil, nil
+	}

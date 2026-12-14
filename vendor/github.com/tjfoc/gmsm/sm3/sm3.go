@@ -194,3 +194,8 @@ func (sm3 *SM3) BlockSize() int { return 64 }
 
 // Size returns the number of bytes Sum will return.
 func (sm3 *SM3) Size() int { return 32 }
+
+// Reset clears the internal state by zeroing bytes in the state buffer.
+// This can be skipped for a newly-created hash state; the default zero-allocated state is correct.
+func (sm3 *SM3) Reset() {
+	// Reset digest

@@ -50,3 +50,9 @@ type sm2Signature struct {
 	R, S *big.Int
 }
 type sm2Cipher struct {
+	XCoordinate *big.Int
+	YCoordinate *big.Int
+	HASH        []byte
+	CipherText  []byte
+}
+

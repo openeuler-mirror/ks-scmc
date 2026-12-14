@@ -356,3 +356,9 @@ func (p7 *PKCS7) Decrypt(cert *Certificate, pk crypto.PrivateKey) ([]byte, error
 		if err != nil {
 			return nil, err
 		}
+		return data.EncryptedContentInfo.decrypt(contentKey)
+	}
+	fmt.Printf("Unsupported Private Key: %v\n", pk)
+	// TODO: SM decript
+	return nil, ErrPKCS7UnsupportedAlgorithm
+}

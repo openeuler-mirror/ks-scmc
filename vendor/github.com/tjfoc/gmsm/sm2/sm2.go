@@ -84,3 +84,9 @@ func (pub *PublicKey) Verify(msg []byte, sign []byte) bool {
 }
 
 func (pub *PublicKey) Sm3Digest(msg, uid []byte) ([]byte, error) {
+	if len(uid) == 0 {
+		uid = default_uid
+	}
+
+	za, err := ZA(pub, uid)
+	if err != nil {

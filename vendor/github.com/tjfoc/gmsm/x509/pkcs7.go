@@ -622,3 +622,9 @@ func (attrs *attributes) ForMarshaling() ([]attribute, error) {
 			return nil, err
 		}
 		attr := attribute{
+			Type:  attrType,
+			Value: asn1.RawValue{Tag: 17, IsCompound: true, Bytes: asn1Value}, // 17 == SET tag
+		}
+		encoded, err := asn1.Marshal(attr)
+		if err != nil {
+			return nil, err

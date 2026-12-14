@@ -917,3 +917,9 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 	}
 
 	// Prepare each recipient's encrypted cipher key
+	recipientInfos := make([]recipientInfo, len(recipients))
+	for i, recipient := range recipients {
+		encrypted, err := encryptKey(key, recipient)
+		if err != nil {
+			return nil, err
+		}

@@ -407,3 +407,9 @@ func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpr
 	}
 	zb, err := ZA(pzb, idb)
 	k, ok := kdf(klen, vx.Bytes(), vy.Bytes(), za, zb)
+	if !ok {
+		err = errors.New("kdf: zero key")
+		return
+	}
+	h1 := BytesCombine(vx.Bytes(), za, zb, rpub.X.Bytes(), rpub.Y.Bytes(), rpri.X.Bytes(), rpri.Y.Bytes())
+	if !thisISA {

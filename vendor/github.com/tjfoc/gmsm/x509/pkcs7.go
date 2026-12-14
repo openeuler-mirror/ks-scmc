@@ -391,3 +391,9 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 			var part []byte
 			cypherbytes, _ = asn1.Unmarshal(cypherbytes, &part)
 			buf.Write(part)
+			if cypherbytes == nil {
+				break
+			}
+		}
+		cyphertext = buf.Bytes()
+	} else {

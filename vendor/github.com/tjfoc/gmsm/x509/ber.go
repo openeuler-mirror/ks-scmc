@@ -108,3 +108,8 @@ func lengthLength(i int) (numBytes int) {
 // Examples:
 //  length | byte 1 | bytes n
 //  0      | 0x00   | -
+//  120    | 0x78   | -
+//  200    | 0x81   | 0xC8
+//  500    | 0x82   | 0x01 0xF4
+//
+func encodeLength(out *bytes.Buffer, length int) (err error) {

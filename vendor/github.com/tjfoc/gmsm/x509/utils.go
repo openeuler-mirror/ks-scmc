@@ -108,3 +108,9 @@ func ReadPublicKeyFromHex(Qhex string) (*sm2.PublicKey, error) {
 	pub := new(sm2.PublicKey)
 	pub.Curve = sm2.P256Sm2()
 	pub.X = new(big.Int).SetBytes(q[:32])
+	pub.Y = new(big.Int).SetBytes(q[32:])
+	return pub, nil
+}
+
+
+func WritePublicKeyToHex(key *sm2.PublicKey) string {

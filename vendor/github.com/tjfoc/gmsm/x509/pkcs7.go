@@ -241,3 +241,9 @@ func verifySignature(p7 *PKCS7, signer signerInfo) error {
 		computed := h.Sum(nil)
 		if !hmac.Equal(digest, computed) {
 			return &MessageDigestMismatchError{
+				ExpectedDigest: digest,
+				ActualDigest:   computed,
+			}
+		}
+		// TODO(shengzhi): Optionally verify certificate chain
+		// TODO(shengzhi): Optionally verify signingTime against certificate NotAfter/NotBefore

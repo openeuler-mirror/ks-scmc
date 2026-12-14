@@ -224,3 +224,8 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 	}
 
 	c.Raw = tbsCertContents
+
+	digest := tbsCertContents
+	switch template.SignatureAlgorithm {
+	case SM2WithSM3, SM2WithSHA1, SM2WithSHA256:
+		break

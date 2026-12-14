@@ -516,3 +516,9 @@ func CipherMarshal(data []byte) ([]byte, error) {
 
 /*
 sm2密文asn.1编码格式转C1|C3|C2拼接格式
+*/
+func CipherUnmarshal(data []byte) ([]byte, error) {
+	var cipher sm2Cipher
+	_, err := asn1.Unmarshal(data, &cipher)
+	if err != nil {
+		return nil, err

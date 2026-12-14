@@ -72,3 +72,9 @@ type EncryptedPrivateKeyInfo struct {
 type Pbes2Algorithms struct {
 	IdPBES2     asn1.ObjectIdentifier
 	Pbes2Params Pbes2Params
+}
+
+// reference to https://www.ietf.org/rfc/rfc2898.txt
+type Pbes2Params struct {
+	KeyDerivationFunc Pbes2KDfs // PBES2-KDFs
+	EncryptionScheme  Pbes2Encs // PBES2-Encs

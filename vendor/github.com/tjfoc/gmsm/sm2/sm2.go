@@ -240,3 +240,9 @@ func Verify(pub *PublicKey, hash []byte, r, s *big.Int) bool {
 /*
  * sm2密文结构如下:
  *  x
+ *  y
+ *  hash
+ *  CipherText
+ */
+func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, error) {
+	length := len(data)

@@ -545,3 +545,9 @@ func CipherUnmarshal(data []byte) ([]byte, error) {
 	c = append(c, hash...)       // x分量
 	c = append(c, cipherText...) // y分
 	return append([]byte{0x04}, c...), nil
+}
+
+// keXHat 计算 x = 2^w + (x & (2^w-1))
+// 密钥协商算法辅助函数
+func keXHat(x *big.Int) (xul *big.Int) {
+	buf := x.Bytes()

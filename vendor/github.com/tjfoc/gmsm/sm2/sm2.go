@@ -38,3 +38,9 @@ var (
 
 type PublicKey struct {
 	elliptic.Curve
+	X, Y *big.Int
+}
+
+type PrivateKey struct {
+	PublicKey
+	D *big.Int

@@ -223,3 +223,9 @@ func readObject(ber []byte, offset int) (asn1Object, int, error) {
 				if terminated {
 					break
 				}
+			}
+		}
+		obj = asn1Structured{
+			tagBytes: ber[tagStart:tagEnd],
+			content:  subObjects,
+		}

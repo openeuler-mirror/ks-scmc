@@ -388,3 +388,9 @@ nextIntermediate:
 		var childChains [][]*Certificate
 		childChains, ok := cache[intermediateNum]
 		if !ok {
+			childChains, err = intermediate.buildChains(cache, appendToFreshChain(currentChain, intermediate), opts)
+			cache[intermediateNum] = childChains
+		}
+		chains = append(chains, childChains...)
+	}
+

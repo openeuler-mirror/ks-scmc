@@ -499,3 +499,9 @@ func DecryptAsn1(pub *PrivateKey, data []byte) ([]byte, error) {
 
 /*
 *sm2密文转asn.1编码格式
+*sm2密文结构如下:
+*  x
+*  y
+*  hash
+*  CipherText
+ */

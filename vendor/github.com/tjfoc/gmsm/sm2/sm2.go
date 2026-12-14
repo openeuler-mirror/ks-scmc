@@ -390,3 +390,8 @@ func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpr
 
 	vx, vy := curve.ScalarMult(vxt, vyt, tb.Bytes())
 	pza := pub
+	if thisISA {
+		pza = &pri.PublicKey
+	}
+	za, err := ZA(pza, ida)
+	if err != nil {

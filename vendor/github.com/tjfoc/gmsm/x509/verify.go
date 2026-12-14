@@ -423,3 +423,8 @@ func matchHostnames(pattern, host string) bool {
 	hostParts := strings.Split(host, ".")
 
 	if len(patternParts) != len(hostParts) {
+		return false
+	}
+
+	for i, patternPart := range patternParts {
+		if i == 0 && patternPart == "*" {

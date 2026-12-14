@@ -761,3 +761,9 @@ func DegenerateCertificate(cert []byte) ([]byte, error) {
 		ContentInfo:  emptyContent,
 		Certificates: rawCert,
 		CRLs:         []pkix.CertificateList{},
+	}
+	content, err := asn1.Marshal(sd)
+	if err != nil {
+		return nil, err
+	}
+	signedContent := contentInfo{

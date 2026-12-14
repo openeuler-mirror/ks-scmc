@@ -205,3 +205,9 @@ func Sm2Verify(pub *PublicKey, msg, uid []byte, r, s *big.Int) bool {
 	if err != nil {
 		return
 	}
+	e, err := msgHash(za, msg)
+	hash=e.getBytes()
+*/
+func Verify(pub *PublicKey, hash []byte, r, s *big.Int) bool {
+	c := pub.Curve
+	N := c.Params().N

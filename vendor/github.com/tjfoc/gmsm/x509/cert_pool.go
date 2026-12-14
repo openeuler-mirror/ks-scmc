@@ -107,3 +107,8 @@ func loadSystemRoots() (*CertPool, error) {
 			return roots, nil
 		}
 	}
+
+	return nil, firstErr
+}
+
+// SystemCertPool returns a copy of the system cert pool.

@@ -378,3 +378,9 @@ func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpr
 	N := curve.Params().N
 	x2hat := keXHat(rpri.PublicKey.X)
 	x2rb := new(big.Int).Mul(x2hat, rpri.D)
+	tbt := new(big.Int).Add(pri.D, x2rb)
+	tb := new(big.Int).Mod(tbt, N)
+	if !curve.IsOnCurve(rpub.X, rpub.Y) {
+		err = errors.New("Ra not on curve")
+		return
+	}

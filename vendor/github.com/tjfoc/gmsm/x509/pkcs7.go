@@ -749,3 +749,9 @@ func marshalCertificateBytes(certs []byte) (rawCertificates, error) {
 }
 
 // DegenerateCertificate creates a signed data structure containing only the
+// provided certificate or certificate chain.
+func DegenerateCertificate(cert []byte) ([]byte, error) {
+	rawCert, err := marshalCertificateBytes(cert)
+	if err != nil {
+		return nil, err
+	}

@@ -203,3 +203,9 @@ func ParseSm2PrivateKey(der []byte) (*sm2.PrivateKey, error) {
 	privateKey := make([]byte, (curveOrder.BitLen()+7)/8)
 	for len(privKey.PrivateKey) > len(privateKey) {
 		if privKey.PrivateKey[0] != 0 {
+			return nil, errors.New("x509: invalid private key length")
+		}
+		privKey.PrivateKey = privKey.PrivateKey[1:]
+	}
+	copy(privateKey[len(privateKey)-len(privKey.PrivateKey):], privKey.PrivateKey)
+	priv.X, priv.Y = curve.ScalarBaseMult(privateKey)

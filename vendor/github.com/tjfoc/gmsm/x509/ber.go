@@ -154,3 +154,8 @@ func readObject(ber []byte, offset int) (asn1Object, int, error) {
 		if kind == 0 {
 			fmt.Print("--> Primitive\n")
 		} else {
+			fmt.Print("--> Constructed\n")
+		}
+	*/
+	// read length
+	var length int

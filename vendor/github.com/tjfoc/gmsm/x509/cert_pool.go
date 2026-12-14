@@ -84,3 +84,9 @@ func loadSystemRoots() (*CertPool, error) {
 			return roots, nil
 		}
 		if firstErr == nil && !os.IsNotExist(err) {
+			firstErr = err
+		}
+	}
+
+	for _, directory := range certDirectories {
+		fis, err := ioutil.ReadDir(directory)

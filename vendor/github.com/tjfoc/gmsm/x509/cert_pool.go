@@ -130,3 +130,8 @@ func SystemCertPool() (*CertPool, error) {
 // rejected.
 func (s *CertPool) findVerifiedParents(cert *Certificate) (parents []int, errCert *Certificate, err error) {
 	if s == nil {
+		return
+	}
+	var candidates []int
+
+	if len(cert.AuthorityKeyId) > 0 {

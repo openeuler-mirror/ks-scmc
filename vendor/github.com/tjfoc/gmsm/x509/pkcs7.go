@@ -877,3 +877,8 @@ func encryptDESCBC(content []byte) ([]byte, *encryptedContentInfo, error) {
 		ContentEncryptionAlgorithm: pkix.AlgorithmIdentifier{
 			Algorithm:  oidEncryptionAlgorithmDESCBC,
 			Parameters: asn1.RawValue{Tag: 4, Bytes: iv},
+		},
+		EncryptedContent: marshalEncryptedContent(cyphertext),
+	}
+
+	return key, &eci, nil

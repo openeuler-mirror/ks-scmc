@@ -344,3 +344,8 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 	if n := len(y2Buf); n < 32 {
 		y2Buf = append(zeroByteSlice()[:32-n], y2Buf...)
 	}
+	c, ok := kdf(length, x2Buf, y2Buf)
+	if !ok {
+		return nil, errors.New("Decrypt: failed to decrypt")
+	}
+	for i := 0; i < length; i++ {

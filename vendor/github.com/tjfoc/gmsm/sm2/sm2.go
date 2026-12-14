@@ -511,3 +511,8 @@ func CipherMarshal(data []byte) ([]byte, error) {
 	y := new(big.Int).SetBytes(data[32:64])
 	hash := data[64:96]
 	cipherText := data[96:]
+	return asn1.Marshal(sm2Cipher{x, y, hash, cipherText})
+}
+
+/*
+sm2密文asn.1编码格式转C1|C3|C2拼接格式

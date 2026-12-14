@@ -574,3 +574,9 @@ func BytesCombine(pBytes ...[]byte) []byte {
 	}
 	sep := []byte("")
 	return bytes.Join(s, sep)
+}
+
+func intToBytes(x int) []byte {
+	var buf = make([]byte, 4)
+
+	binary.BigEndian.PutUint32(buf, uint32(x))

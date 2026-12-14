@@ -957,3 +957,9 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 
 	return asn1.Marshal(wrapper)
 }
+
+func marshalEncryptedContent(content []byte) asn1.RawValue {
+	asn1Content, _ := asn1.Marshal(content)
+	return asn1.RawValue{Tag: 0, Class: 2, Bytes: asn1Content, IsCompound: true}
+}
+

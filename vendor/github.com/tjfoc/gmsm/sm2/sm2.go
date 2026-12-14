@@ -234,3 +234,9 @@ func Verify(pub *PublicKey, hash []byte, r, s *big.Int) bool {
 	e := new(big.Int).SetBytes(hash)
 	x.Add(x, e)
 	x.Mod(x, N)
+	return x.Cmp(r) == 0
+}
+
+/*
+ * sm2密文结构如下:
+ *  x

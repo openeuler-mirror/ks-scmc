@@ -744,3 +744,8 @@ func marshalCertificateBytes(certs []byte) (rawCertificates, error) {
 	b, err := asn1.Marshal(val)
 	if err != nil {
 		return rawCertificates{}, err
+	}
+	return rawCertificates{Raw: b}, nil
+}
+
+// DegenerateCertificate creates a signed data structure containing only the

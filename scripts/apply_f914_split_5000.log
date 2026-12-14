@@ -70,3 +70,4 @@
 [10:21:56] [3300/5000] last=41d7864a62bf path=vendor/github.com/tjfoc/gmsm/sm2/utils.go part=4/11
 [10:22:36] [3350/5000] last=15b3ac72ce31 path=vendor/github.com/tjfoc/gmsm/sm3/sm3.go part=42/45
 [10:23:19] [3400/5000] last=d173d3569f2d path=vendor/github.com/tjfoc/gmsm/x509/cert_pool.go part=4/40
+[10:24:01] [3450/5000] last=0b761a9a62d0 path=vendor/github.com/tjfoc/gmsm/x509/pkcs1.go part=14/23

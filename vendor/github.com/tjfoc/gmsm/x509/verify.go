@@ -78,3 +78,9 @@ func (e CertificateInvalidError) Error() string {
 // HostnameError results when the set of authorized names doesn't match the
 // requested name.
 type HostnameError struct {
+	Certificate *Certificate
+	Host        string
+}
+
+func (h HostnameError) Error() string {
+	c := h.Certificate

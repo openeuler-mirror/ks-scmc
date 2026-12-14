@@ -484,3 +484,8 @@ func pad(data []byte, blocklen int) ([]byte, error) {
 	}
 	pad := bytes.Repeat([]byte{byte(padlen)}, padlen)
 	return append(data, pad...), nil
+}
+
+func unpad(data []byte, blocklen int) ([]byte, error) {
+	if blocklen < 1 {
+		return nil, fmt.Errorf("invalid blocklen %d", blocklen)

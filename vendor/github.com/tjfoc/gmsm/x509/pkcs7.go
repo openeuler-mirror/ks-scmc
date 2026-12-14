@@ -605,3 +605,9 @@ func (sa attributeSet) Swap(i, j int) {
 }
 
 func (sa attributeSet) Attributes() []attribute {
+	attrs := make([]attribute, len(sa))
+	for i, attr := range sa {
+		attrs[i] = attr.Attribute
+	}
+	return attrs
+}

@@ -281,3 +281,9 @@ func ParseSm2CertifateToX509(asn1data []byte) (*x509.Certificate, error) {
 	return sm2Cert.ToX509Certificate(), nil
 }
 // 32byte
+func zeroByteSlice() []byte {
+	return []byte{
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0,

@@ -395,3 +395,9 @@ func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpr
 	}
 	za, err := ZA(pza, ida)
 	if err != nil {
+		return
+	}
+	zero := new(big.Int)
+	if vx.Cmp(zero) == 0 || vy.Cmp(zero) == 0 {
+		err = errors.New("V is infinite")
+	}

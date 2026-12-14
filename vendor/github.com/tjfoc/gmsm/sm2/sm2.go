@@ -586,3 +586,8 @@ func intToBytes(x int) []byte {
 func kdf(length int, x ...[]byte) ([]byte, bool) {
 	var c []byte
 
+	ct := 1
+	h := sm3.New()
+	for i, j := 0, (length+31)/32; i < j; i++ {
+		h.Reset()
+		for _, xx := range x {

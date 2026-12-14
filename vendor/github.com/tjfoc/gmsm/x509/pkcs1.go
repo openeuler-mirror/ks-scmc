@@ -27,3 +27,8 @@ type pkcs1PrivateKey struct {
 	Version int
 	N       *big.Int
 	E       int
+	D       *big.Int
+	P       *big.Int
+	Q       *big.Int
+	// We ignore these values, if present, because rsa will calculate them.
+	Dp   *big.Int `asn1:"optional"`

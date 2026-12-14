@@ -551,3 +551,9 @@ func CipherUnmarshal(data []byte) ([]byte, error) {
 // 密钥协商算法辅助函数
 func keXHat(x *big.Int) (xul *big.Int) {
 	buf := x.Bytes()
+	for i := 0; i < len(buf)-16; i++ {
+		buf[i] = 0
+	}
+	if len(buf) >= 16 {
+		c := buf[len(buf)-16]
+		buf[len(buf)-16] = c & 0x7f

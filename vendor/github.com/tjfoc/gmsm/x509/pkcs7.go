@@ -720,3 +720,9 @@ func signAttributes(attrs []attribute, pkey crypto.PrivateKey, hash crypto.Hash)
 	h.Write(attrBytes)
 	hashed := h.Sum(nil)
 	switch priv := pkey.(type) {
+	case *rsa.PrivateKey:
+		return rsa.SignPKCS1v15(rand.Reader, priv, crypto.SHA1, hashed)
+	}
+	return nil, ErrPKCS7UnsupportedAlgorithm
+}
+

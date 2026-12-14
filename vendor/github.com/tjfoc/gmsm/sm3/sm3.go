@@ -142,3 +142,9 @@ func (sm3 *SM3) update2(msg []byte,) [8]uint32 {
 			TT2 := sm3.gg0(E, F, G) + H + SS1 + w[i]
 			D = C
 			C = sm3.leftRotate(B, 9)
+			B = A
+			A = TT1
+			H = G
+			G = sm3.leftRotate(F, 19)
+			F = E
+			E = sm3.p0(TT2)

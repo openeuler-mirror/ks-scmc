@@ -309,3 +309,9 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 }
 }
 
+
+
+func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
+	switch mode {
+	case C1C3C2:
+		data = data[1:]

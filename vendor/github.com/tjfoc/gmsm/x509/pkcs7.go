@@ -102,3 +102,9 @@ type issuerAndSerial struct {
 type MessageDigestMismatchError struct {
 	ExpectedDigest []byte
 	ActualDigest   []byte
+}
+
+func (err *MessageDigestMismatchError) Error() string {
+	return fmt.Sprintf("pkcs7: Message digest mismatch\n\tExpected: %X\n\tActual  : %X", err.ExpectedDigest, err.ActualDigest)
+}
+

@@ -141,3 +141,9 @@ func (s *CertPool) findVerifiedParents(cert *Certificate) (parents []int, errCer
 		candidates = s.byName[string(cert.RawIssuer)]
 	}
 
+	for _, c := range candidates {
+		if err = cert.CheckSignatureFrom(s.certs[c]); err == nil {
+			parents = append(parents, c)
+		} else {
+			errCert = s.certs[c]
+		}

@@ -78,3 +78,4 @@
 [10:27:32] [3700/5000] last=51c2d075f2e9 path=vendor/github.com/tjfoc/gmsm/x509/utils.go part=8/51
 [10:28:33] [3750/5000] last=768aaea17a2a path=vendor/github.com/tjfoc/gmsm/x509/verify.go part=7/99
 [10:29:27] [3800/5000] last=f186da38938e path=vendor/github.com/tjfoc/gmsm/x509/verify.go part=57/99
+[10:30:15] [3850/5000] last=bbb74da5e1fe path=vendor/github.com/tjfoc/gmsm/x509/x509.go part=8/426

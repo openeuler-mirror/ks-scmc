@@ -171,3 +171,8 @@ func (sm3 *SM3) update2(msg []byte,) [8]uint32 {
 		f ^= F
 		g ^= G
 		h ^= H
+		msg = msg[64:]
+	}
+	var digest [8]uint32
+	digest[0], digest[1], digest[2], digest[3], digest[4], digest[5], digest[6], digest[7] = a, b, c, d, e, f, g, h
+	return digest

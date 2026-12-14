@@ -365,3 +365,9 @@ nextRoot:
 			}
 		}
 
+		err = root.isValid(rootCertificate, currentChain, opts)
+		if err != nil {
+			continue
+		}
+		chains = append(chains, appendToFreshChain(currentChain, root))
+	}

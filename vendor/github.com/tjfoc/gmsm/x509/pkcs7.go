@@ -223,3 +223,9 @@ func (p7 *PKCS7) Verify() (err error) {
 	return nil
 }
 
+func verifySignature(p7 *PKCS7, signer signerInfo) error {
+	signedData := p7.Content
+	hash, err := getHashForOID(signer.DigestAlgorithm.Algorithm)
+	if err != nil {
+		return err
+	}

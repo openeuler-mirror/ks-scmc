@@ -187,3 +187,9 @@ func matchNameConstraint(domain, constraint string) bool {
 	}
 
 	prefixLen := len(domain) - len(constraint)
+	if !strings.EqualFold(domain[prefixLen:], constraint) {
+		return false
+	}
+
+	if prefixLen == 0 {
+		return true

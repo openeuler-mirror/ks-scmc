@@ -192,3 +192,9 @@ func ParseSm2PrivateKey(der []byte) (*sm2.PrivateKey, error) {
 		return nil, errors.New("x509: failed to parse SM2 private key: " + err.Error())
 	}
 	curve := sm2.P256Sm2()
+	k := new(big.Int).SetBytes(privKey.PrivateKey)
+	curveOrder := curve.Params().N
+	if k.Cmp(curveOrder) >= 0 {
+		return nil, errors.New("x509: invalid elliptic curve private key value")
+	}
+	priv := new(sm2.PrivateKey)

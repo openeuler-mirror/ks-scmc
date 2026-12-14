@@ -187,3 +187,9 @@ func (s *CertPool) AddCert(cert *Certificate) {
 	}
 	name := string(cert.RawSubject)
 	s.byName[name] = append(s.byName[name], n)
+}
+
+// AppendCertsFromPEM attempts to parse a series of PEM encoded certificates.
+// It appends any certificates found to s and reports whether any certificates
+// were successfully parsed.
+//

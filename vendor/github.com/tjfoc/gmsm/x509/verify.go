@@ -486,3 +486,8 @@ func (c *Certificate) VerifyHostname(h string) error {
 				return nil
 			}
 		}
+		return HostnameError{c, candidateIP}
+	}
+
+	lowered := toLowerCaseASCII(h)
+

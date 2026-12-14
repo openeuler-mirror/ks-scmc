@@ -147,3 +147,9 @@ func (s *CertPool) findVerifiedParents(cert *Certificate) (parents []int, errCer
 		} else {
 			errCert = s.certs[c]
 		}
+	}
+
+	return
+}
+
+func (s *CertPool) contains(cert *Certificate) bool {

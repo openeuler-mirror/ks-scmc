@@ -15,3 +15,9 @@ limitations under the License.
 
 package sm2
 
+// reference to ecdsa
+import (
+	"bytes"
+	"crypto"
+	"crypto/elliptic"
+	"crypto/rand"

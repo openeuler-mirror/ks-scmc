@@ -228,3 +228,9 @@ func Verify(pub *PublicKey, hash []byte, r, s *big.Int) bool {
 
 	var x *big.Int
 	x1, y1 := c.ScalarBaseMult(s.Bytes())
+	x2, y2 := c.ScalarMult(pub.X, pub.Y, t.Bytes())
+	x, _ = c.Add(x1, y1, x2, y2)
+
+	e := new(big.Int).SetBytes(hash)
+	x.Add(x, e)
+	x.Mod(x, N)

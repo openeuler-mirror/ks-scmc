@@ -287,3 +287,9 @@ func marshalAttributes(attrs []attribute) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	// Remove the leading sequence octets
+	var raw asn1.RawValue
+	_, err = asn1.Unmarshal(encodedAttributes, &raw)
+	if err != nil {
+		return nil, err

@@ -419,3 +419,8 @@ func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpr
 	h2 := BytesCombine([]byte{0x02}, vy.Bytes(), hash)
 	S1 := sm3.Sm3Sum(h2)
 	h3 := BytesCombine([]byte{0x03}, vy.Bytes(), hash)
+	S2 := sm3.Sm3Sum(h3)
+	return k, S1, S2, nil
+}
+
+func msgHash(za, msg []byte) (*big.Int, error) {

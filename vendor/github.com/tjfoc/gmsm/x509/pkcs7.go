@@ -397,3 +397,9 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 		}
 		cyphertext = buf.Bytes()
 	} else {
+		// Simple case, the bytes _are_ the cyphertext
+		cyphertext = eci.EncryptedContent.Bytes
+	}
+
+	var block cipher.Block
+	var err error

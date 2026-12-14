@@ -263,3 +263,9 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 			x1Buf = append(zeroByteSlice()[:32-n], x1Buf...)
 		}
 		if n := len(y1Buf); n < 32 {
+			y1Buf = append(zeroByteSlice()[:32-n], y1Buf...)
+		}
+		if n := len(x2Buf); n < 32 {
+			x2Buf = append(zeroByteSlice()[:32-n], x2Buf...)
+		}
+		if n := len(y2Buf); n < 32 {

@@ -32,3 +32,9 @@ import (
 	"math/big"
 	"reflect"
 
+	"github.com/tjfoc/gmsm/sm2"
+)
+
+/*
+ * reference to RFC5959 and RFC2898
+ */

@@ -21,3 +21,9 @@ func ReadPrivateKeyFromPem(privateKeyPem []byte, pwd []byte) (*sm2.PrivateKey, e
 	if block == nil {
 		return nil, errors.New("failed to decode private key")
 	}
+	priv, err := ParsePKCS8PrivateKey(block.Bytes, pwd)
+	return priv, err
+}
+
+func WritePrivateKeyToPem(key *sm2.PrivateKey, pwd []byte) ([]byte, error) {
+	var block *pem.Block

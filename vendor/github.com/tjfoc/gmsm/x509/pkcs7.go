@@ -894,3 +894,9 @@ func encryptDESCBC(content []byte) ([]byte, *encryptedContentInfo, error) {
 //
 //     ContentEncryptionAlgorithm = EncryptionAlgorithmAES128GCM
 //
+// TODO(fullsailor): Add support for encrypting content with other algorithms
+func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
+	var eci *encryptedContentInfo
+	var key []byte
+	var err error
+

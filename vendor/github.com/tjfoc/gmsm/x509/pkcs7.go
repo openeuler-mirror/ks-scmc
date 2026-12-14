@@ -674,3 +674,9 @@ func (sd *SignedData) AddSigner(cert *Certificate, pkey crypto.PrivateKey, confi
 	sd.sd.SignerInfos = append(sd.sd.SignerInfos, signer)
 	return nil
 }
+
+// AddCertificate adds the certificate to the payload. Useful for parent certificates
+func (sd *SignedData) AddCertificate(cert *Certificate) {
+	sd.certs = append(sd.certs, cert)
+}
+

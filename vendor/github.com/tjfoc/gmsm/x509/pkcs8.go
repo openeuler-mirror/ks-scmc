@@ -152,3 +152,9 @@ func pbkdf(password, salt []byte, iter, keyLen int, h func() hash.Hash) []byte {
 func ParseSm2PublicKey(der []byte) (*sm2.PublicKey, error) {
 	var pubkey pkixPublicKey
 
+	if _, err := asn1.Unmarshal(der, &pubkey); err != nil {
+		return nil, err
+	}
+	if !reflect.DeepEqual(pubkey.Algo.Algorithm, oidSM2) {
+		return nil, errors.New("x509: not sm2 elliptic curve")
+	}

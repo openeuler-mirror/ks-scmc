@@ -188,3 +188,9 @@ func New() hash.Hash {
 
 // BlockSize returns the hash's underlying block size.
 // The Write method must be able to accept any amount
+// of data, but it may operate more efficiently if all writes
+// are a multiple of the block size.
+func (sm3 *SM3) BlockSize() int { return 64 }
+
+// Size returns the number of bytes Sum will return.
+func (sm3 *SM3) Size() int { return 32 }

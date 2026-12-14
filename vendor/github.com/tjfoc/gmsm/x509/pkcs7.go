@@ -570,3 +570,9 @@ func NewSignedData(data []byte) (*SignedData, error) {
 		ContentInfo:                ci,
 		Version:                    1,
 		DigestAlgorithmIdentifiers: []pkix.AlgorithmIdentifier{digAlg},
+	}
+	return &SignedData{sd: sd, messageDigest: md}, nil
+}
+
+type attributes struct {
+	types  []asn1.ObjectIdentifier

@@ -84,3 +84,8 @@ type Pbes2Params struct {
 type Pbes2KDfs struct {
 	IdPBKDF2    asn1.ObjectIdentifier
 	Pkdf2Params Pkdf2Params
+}
+
+type Pbes2Encs struct {
+	EncryAlgo asn1.ObjectIdentifier
+	IV        []byte

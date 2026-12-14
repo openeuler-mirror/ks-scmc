@@ -131,3 +131,9 @@ func WritePublicKeyToHex(key *sm2.PublicKey) string {
 
 
 func ReadCertificateRequestFromPem(certPem []byte) (*CertificateRequest, error) {
+	block, _ := pem.Decode(certPem)
+	if block == nil {
+		return nil, errors.New("failed to decode certificate request")
+	}
+	return ParseCertificateRequest(block.Bytes)
+}

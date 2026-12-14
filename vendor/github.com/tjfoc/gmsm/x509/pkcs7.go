@@ -264,3 +264,9 @@ func verifySignature(p7 *PKCS7, signer signerInfo) error {
 	return cert.CheckSignature(algo, signedData, signer.EncryptedDigest)
 }
 
+func getSignatureAlgorithmByHash(hash Hash, oid asn1.ObjectIdentifier) SignatureAlgorithm {
+	switch hash {
+	case SM3:
+		switch {
+		case oid.Equal(oidSM3withSM2):
+			return SM2WithSM3

@@ -588,3 +588,8 @@ func (attrs *attributes) Add(attrType asn1.ObjectIdentifier, value interface{}) 
 type sortableAttribute struct {
 	SortKey   []byte
 	Attribute attribute
+}
+
+type attributeSet []sortableAttribute
+
+func (sa attributeSet) Len() int {

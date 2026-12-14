@@ -431,3 +431,9 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 		gcm, err := cipher.NewGCM(block)
 		if err != nil {
 			return nil, err
+		}
+
+		if len(params.Nonce) != gcm.NonceSize() {
+			return nil, errors.New("pkcs7: encryption algorithm parameters are incorrect")
+		}
+		if params.ICVLen != gcm.Overhead() {

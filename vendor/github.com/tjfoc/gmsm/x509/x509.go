@@ -67,3 +67,9 @@ func ParsePKIXPublicKey(derBytes []byte) (pub interface{}, err error) {
 
 	if rest, err := asn1.Unmarshal(derBytes, &pki); err != nil {
 		return nil, err
+	} else if len(rest) != 0 {
+		return nil, errors.New("x509: trailing data after ASN.1 of public-key")
+	}
+	algo := getPublicKeyAlgorithmFromOID(pki.Algorithm.Algorithm)
+	if algo == UnknownPublicKeyAlgorithm {
+		return nil, errors.New("x509: unknown public key algorithm")

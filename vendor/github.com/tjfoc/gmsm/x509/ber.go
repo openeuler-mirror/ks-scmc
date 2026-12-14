@@ -33,3 +33,8 @@ func (s asn1Structured) EncodeTo(out *bytes.Buffer) error {
 	return nil
 }
 
+type asn1Primitive struct {
+	tagBytes []byte
+	length   int
+	content  []byte
+}

@@ -256,3 +256,9 @@ func (c *Certificate) isValid(certType int, currentChain []*Certificate, opts *V
 			return CertificateInvalidError{c, TooManyIntermediates}
 		}
 	}
+
+	return nil
+}
+
+// Verify attempts to verify c by building one or more chains from c to a
+// certificate in opts.Roots, using certificates in opts.Intermediates if

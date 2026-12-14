@@ -181,3 +181,8 @@ func MarshalSm2PublicKey(key *sm2.PublicKey) ([]byte, error) {
 	algo.Parameters.IsCompound = false
 	algo.Parameters.FullBytes = []byte{6, 8, 42, 129, 28, 207, 85, 1, 130, 45} // asn1.Marshal(asn1.ObjectIdentifier{1, 2, 156, 10197, 1, 301})
 	r.Algo = algo
+	r.BitString = asn1.BitString{Bytes: elliptic.Marshal(key.Curve, key.X, key.Y)}
+	return asn1.Marshal(r)
+}
+
+func ParseSm2PrivateKey(der []byte) (*sm2.PrivateKey, error) {

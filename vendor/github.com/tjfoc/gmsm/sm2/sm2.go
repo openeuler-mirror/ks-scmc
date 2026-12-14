@@ -269,3 +269,9 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 			x2Buf = append(zeroByteSlice()[:32-n], x2Buf...)
 		}
 		if n := len(y2Buf); n < 32 {
+			y2Buf = append(zeroByteSlice()[:32-n], y2Buf...)
+		}
+		c = append(c, x1Buf...) // x分量
+		c = append(c, y1Buf...) // y分量
+		tm := []byte{}
+		tm = append(tm, x2Buf...)

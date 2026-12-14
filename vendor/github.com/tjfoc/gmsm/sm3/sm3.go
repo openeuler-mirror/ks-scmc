@@ -205,3 +205,9 @@ func (sm3 *SM3) Reset() {
 	sm3.digest[3] = 0xda8a0600
 	sm3.digest[4] = 0xa96f30bc
 	sm3.digest[5] = 0x163138aa
+	sm3.digest[6] = 0xe38dee4d
+	sm3.digest[7] = 0xb0fb0e4e
+
+	sm3.length = 0 // Reset numberic states
+	sm3.unhandleMsg = []byte{}
+}

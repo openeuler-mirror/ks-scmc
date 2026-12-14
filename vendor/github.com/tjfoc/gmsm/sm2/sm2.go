@@ -79,3 +79,8 @@ func (pub *PublicKey) Verify(msg []byte, sign []byte) bool {
 	_, err := asn1.Unmarshal(sign, &sm2Sign)
 	if err != nil {
 		return false
+	}
+	return Sm2Verify(pub, msg, default_uid, sm2Sign.R, sm2Sign.S)
+}
+
+func (pub *PublicKey) Sm3Digest(msg, uid []byte) ([]byte, error) {

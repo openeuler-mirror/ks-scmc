@@ -78,3 +78,9 @@ type Pbes2Algorithms struct {
 type Pbes2Params struct {
 	KeyDerivationFunc Pbes2KDfs // PBES2-KDFs
 	EncryptionScheme  Pbes2Encs // PBES2-Encs
+}
+
+// reference to https://www.ietf.org/rfc/rfc2898.txt
+type Pbes2KDfs struct {
+	IdPBKDF2    asn1.ObjectIdentifier
+	Pkdf2Params Pkdf2Params

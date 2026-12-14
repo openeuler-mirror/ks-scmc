@@ -206,3 +206,9 @@ func parseEnvelopedData(data []byte) (*PKCS7, error) {
 	return &PKCS7{
 		raw: ed,
 	}, nil
+}
+
+// Verify checks the signatures of a PKCS7 object
+// WARNING: Verify does not check signing time or verify certificate chains at
+// this time.
+func (p7 *PKCS7) Verify() (err error) {

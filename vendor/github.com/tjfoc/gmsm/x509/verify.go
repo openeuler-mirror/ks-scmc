@@ -434,3 +434,9 @@ func matchHostnames(pattern, host string) bool {
 			return false
 		}
 	}
+
+	return true
+}
+
+// toLowerCaseASCII returns a lower-case version of in. See RFC 6125 6.4.1. We use
+// an explicitly ASCII function to avoid any sharp corners resulting from

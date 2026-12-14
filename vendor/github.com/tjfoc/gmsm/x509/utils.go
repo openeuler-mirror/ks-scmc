@@ -44,3 +44,9 @@ func WritePrivateKeyToPem(key *sm2.PrivateKey, pwd []byte) ([]byte, error) {
 	}
 	certPem := pem.EncodeToMemory(block)
 	return certPem, nil
+}
+
+func ReadPublicKeyFromPem(publicKeyPem []byte) (*sm2.PublicKey, error) {
+	block, _ := pem.Decode(publicKeyPem)
+	if block == nil || block.Type != "PUBLIC KEY" {
+		return nil, errors.New("failed to decode public key")

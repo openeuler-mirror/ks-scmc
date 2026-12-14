@@ -934,3 +934,9 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 				Algorithm: oidEncryptionAlgorithmRSA,
 			},
 			EncryptedKey: encrypted,
+		}
+		recipientInfos[i] = info
+	}
+
+	// Prepare envelope content
+	envelope := envelopedData{

@@ -25,3 +25,8 @@ func Decompress(a []byte) *PublicKey {
 	}
 	return &PublicKey{
 		Curve: P256Sm2(),
+		X:     x,
+		Y:     y,
+	}
+}
+

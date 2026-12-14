@@ -476,3 +476,9 @@ func zeroByteSlice() []byte {
 }
 
 /*
+sm2加密，返回asn.1编码格式的密文内容
+*/
+func EncryptAsn1(pub *PublicKey, data []byte, rand io.Reader) ([]byte, error) {
+	cipher, err := Encrypt(pub, data, rand,C1C3C2)
+	if err != nil {
+		return nil, err

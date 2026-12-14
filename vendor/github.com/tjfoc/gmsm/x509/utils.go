@@ -229,3 +229,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 	switch template.SignatureAlgorithm {
 	case SM2WithSM3, SM2WithSHA1, SM2WithSHA256:
 		break
+	default:
+		h := hashFunc.New()
+		h.Write(tbsCertContents)
+		digest = h.Sum(nil)
+	}
+

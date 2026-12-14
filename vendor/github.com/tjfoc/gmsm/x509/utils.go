@@ -154,3 +154,9 @@ func CreateCertificateRequestToPem(template *CertificateRequest, signer crypto.S
 func ReadCertificateFromPem(certPem []byte) (*Certificate, error) {
 	block, _ := pem.Decode(certPem)
 	if block == nil {
+		return nil, errors.New("failed to decode certificate request")
+	}
+	return ParseCertificate(block.Bytes)
+}
+
+// CreateCertificate creates a new certificate based on a template. The

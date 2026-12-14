@@ -147,3 +147,9 @@ func (se SystemRootsError) Error() string {
 	msg := "x509: failed to load system roots and no roots provided"
 	if se.Err != nil {
 		return msg + "; " + se.Err.Error()
+	}
+	return msg
+}
+
+// errNotParsed is returned when a certificate without ASN.1 contents is
+// verified. Platform-specific verification needs the ASN.1 contents.

@@ -292,3 +292,9 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 		case C1C3C2:
 			return append([]byte{0x04}, c...), nil
 		case C1C2C3:
+			c1 := make([]byte, 64)
+			c2 := make([]byte, len(c) - 96)
+			c3 := make([]byte, 32)
+			copy(c1, c[:64])//x1,y1
+			copy(c3, c[64:96])//hash
+			copy(c2, c[96:])//密文

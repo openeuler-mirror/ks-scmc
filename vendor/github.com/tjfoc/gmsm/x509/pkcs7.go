@@ -547,3 +547,9 @@ type Attribute struct {
 
 // SignerInfoConfig are optional values to include when adding a signer
 type SignerInfoConfig struct {
+	ExtraSignedAttributes []Attribute
+}
+
+// NewSignedData initializes a SignedData with content
+func NewSignedData(data []byte) (*SignedData, error) {
+	content, err := asn1.Marshal(data)

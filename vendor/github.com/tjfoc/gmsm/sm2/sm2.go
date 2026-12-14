@@ -528,3 +528,9 @@ func CipherUnmarshal(data []byte) ([]byte, error) {
 	hash := cipher.HASH
 	if err != nil {
 		return nil, err
+	}
+	cipherText := cipher.CipherText
+	if err != nil {
+		return nil, err
+	}
+	if n := len(x); n < 32 {

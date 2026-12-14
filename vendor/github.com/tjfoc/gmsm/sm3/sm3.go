@@ -245,3 +245,9 @@ func (sm3 *SM3) Sum(in []byte) []byte {
 	out := in[len(in) : len(in)+needed]
 	for i := 0; i < 8; i++ {
 		binary.BigEndian.PutUint32(out[i*4:], digest[i])
+	}
+	return out
+
+}
+
+func Sm3Sum(data []byte) []byte {

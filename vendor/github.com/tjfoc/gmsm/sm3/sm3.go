@@ -228,3 +228,9 @@ func (sm3 *SM3) Write(p []byte) (int, error) {
 
 // 返回SM3哈希算法摘要值
 // Sum appends the current hash to b and returns the resulting slice.
+// It does not change the underlying hash state.
+func (sm3 *SM3) Sum(in []byte) []byte {
+	_, _ = sm3.Write(in)
+	msg := sm3.pad()
+	//Finalize
+	digest := sm3.update2(msg)

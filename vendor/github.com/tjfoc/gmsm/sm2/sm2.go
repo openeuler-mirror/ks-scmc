@@ -102,3 +102,8 @@ func (pub *PublicKey) Sm3Digest(msg, uid []byte) ([]byte, error) {
 }
 
 //****************************Encryption algorithm****************************//
+func (pub *PublicKey) EncryptAsn1(data []byte, random io.Reader) ([]byte, error) {
+	return EncryptAsn1(pub, data, random)
+}
+
+func (priv *PrivateKey) DecryptAsn1(data []byte) ([]byte, error) {

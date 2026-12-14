@@ -158,3 +158,9 @@ func ParseSm2PublicKey(der []byte) (*sm2.PublicKey, error) {
 	if !reflect.DeepEqual(pubkey.Algo.Algorithm, oidSM2) {
 		return nil, errors.New("x509: not sm2 elliptic curve")
 	}
+	curve := sm2.P256Sm2()
+	x, y := elliptic.Unmarshal(curve, pubkey.BitString.Bytes)
+	pub := sm2.PublicKey{
+		Curve: curve,
+		X:     x,
+		Y:     y,

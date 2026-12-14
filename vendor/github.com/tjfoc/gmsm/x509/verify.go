@@ -446,3 +446,8 @@ func toLowerCaseASCII(in string) string {
 	isAlreadyLowerCase := true
 	for _, c := range in {
 		if c == utf8.RuneError {
+			// If we get a UTF-8 error then there might be
+			// upper-case ASCII bytes in the invalid sequence.
+			isAlreadyLowerCase = false
+			break
+		}

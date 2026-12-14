@@ -394,3 +394,9 @@ nextIntermediate:
 		chains = append(chains, childChains...)
 	}
 
+	if len(chains) > 0 {
+		err = nil
+	}
+
+	if len(chains) == 0 && err == nil {
+		hintErr := rootErr

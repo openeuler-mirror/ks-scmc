@@ -234,3 +234,9 @@ func readObject(ber []byte, offset int) (asn1Object, int, error) {
 	// Apply indefinite form length with 0x0000 terminator.
 	if indefinite {
 		contentEnd = offset + 2
+	}
+
+	return obj, contentEnd, nil
+}
+
+func isIndefiniteTermination(ber []byte, offset int) (bool, error) {

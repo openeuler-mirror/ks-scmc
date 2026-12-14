@@ -218,3 +218,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 		Extensions:         extensions,
 	}
 
+	tbsCertContents, err := asn1.Marshal(c)
+	if err != nil {
+		return nil, err
+	}
+
+	c.Raw = tbsCertContents

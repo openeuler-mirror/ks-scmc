@@ -56,3 +56,8 @@ type sm2Cipher struct {
 	CipherText  []byte
 }
 
+// The SM2's private key contains the public key
+func (priv *PrivateKey) Public() crypto.PublicKey {
+	return &priv.PublicKey
+}
+

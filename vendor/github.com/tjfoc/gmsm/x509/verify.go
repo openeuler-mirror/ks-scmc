@@ -509,3 +509,8 @@ func checkChainForKeyUsage(chain []*Certificate, keyUsages []ExtKeyUsage) bool {
 	usages := make([]ExtKeyUsage, len(keyUsages))
 	copy(usages, keyUsages)
 
+	if len(chain) == 0 {
+		return false
+	}
+
+	usagesRemaining := len(usages)

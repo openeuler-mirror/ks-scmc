@@ -865,3 +865,9 @@ func encryptDESCBC(content []byte) ([]byte, *encryptedContentInfo, error) {
 	block, err := des.NewCipher(key)
 	if err != nil {
 		return nil, nil, err
+	}
+	mode := cipher.NewCBCEncrypter(block, iv)
+	plaintext, err := pad(content, mode.BlockSize())
+	cyphertext := make([]byte, len(plaintext))
+	mode.CryptBlocks(cyphertext, plaintext)
+

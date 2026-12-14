@@ -159,3 +159,9 @@ func Sm2Sign(priv *PrivateKey, msg, uid []byte, random io.Reader) (r, s *big.Int
 		s.Mul(s, d1Inv)
 		s.Mod(s, N)
 		if s.Sign() != 0 {
+			break
+		}
+	}
+	return
+}
+func Sm2Verify(pub *PublicKey, msg, uid []byte, r, s *big.Int) bool {

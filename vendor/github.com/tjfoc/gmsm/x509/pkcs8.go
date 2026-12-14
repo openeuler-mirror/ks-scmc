@@ -283,3 +283,9 @@ func ParsePKCS8PrivateKey(der, pwd []byte) (*sm2.PrivateKey, error) {
 
 		return ParsePKCS8UnecryptedPrivateKey(der)
 	}
+	return ParsePKCS8EcryptedPrivateKey(der, pwd)
+}
+
+func MarshalSm2UnecryptedPrivateKey(key *sm2.PrivateKey) ([]byte, error) {
+	var r pkcs8
+	var priv sm2PrivateKey

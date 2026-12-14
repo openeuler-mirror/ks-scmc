@@ -332,3 +332,9 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 		data = data[1:]
 	}
 	length := len(data) - 96
+	curve := priv.Curve
+	x := new(big.Int).SetBytes(data[:32])
+	y := new(big.Int).SetBytes(data[32:64])
+	x2, y2 := curve.ScalarMult(x, y, priv.D.Bytes())
+	x2Buf := x2.Bytes()
+	y2Buf := y2.Bytes()

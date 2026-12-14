@@ -303,3 +303,9 @@ func Encrypt(pub *PublicKey, data []byte, random io.Reader,mode int) ([]byte, er
 			ciphertext = append(ciphertext, c2...)
 			ciphertext = append(ciphertext, c3...)
 			return append([]byte{0x04}, ciphertext...), nil
+    	default:
+			return append([]byte{0x04}, c...), nil
+	}
+}
+}
+

@@ -101,3 +101,9 @@ func MarshalPKCS1PrivateKey(key *rsa.PrivateKey) []byte {
 	if len(key.Primes) > 2 {
 		version = 1
 	}
+
+	priv := pkcs1PrivateKey{
+		Version: version,
+		N:       key.N,
+		E:       key.PublicKey.E,
+		D:       key.D,

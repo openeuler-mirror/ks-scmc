@@ -189,3 +189,9 @@ func (raw rawCertificates) Parse() ([]*Certificate, error) {
 	if len(raw.Raw) == 0 {
 		return nil, nil
 	}
+
+	var val asn1.RawValue
+	if _, err := asn1.Unmarshal(raw.Raw, &val); err != nil {
+		return nil, err
+	}
+

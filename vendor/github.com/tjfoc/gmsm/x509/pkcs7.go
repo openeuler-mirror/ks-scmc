@@ -443,3 +443,9 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 		plaintext, err := gcm.Open(nil, params.Nonce, cyphertext, nil)
 		if err != nil {
 			return nil, err
+		}
+
+		return plaintext, nil
+	}
+
+	iv := eci.ContentEncryptionAlgorithm.Parameters.Bytes

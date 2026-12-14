@@ -226,3 +226,9 @@ func ParsePKCS8UnecryptedPrivateKey(der []byte) (*sm2.PrivateKey, error) {
 
 func ParsePKCS8EcryptedPrivateKey(der, pwd []byte) (*sm2.PrivateKey, error) {
 	var keyInfo EncryptedPrivateKeyInfo
+
+	_, err := asn1.Unmarshal(der, &keyInfo)
+	if err != nil {
+		return nil, errors.New("x509: unknown format")
+	}
+	if !reflect.DeepEqual(keyInfo.EncryptionAlgorithm.IdPBES2, oidPBES2) {

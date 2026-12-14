@@ -363,3 +363,9 @@ func MarshalSm2EcryptedPrivateKey(PrivKey *sm2.PrivateKey, pwd []byte) ([]byte, 
 	return asn1.Marshal(encryptedPkey)
 }
 
+func MarshalSm2PrivateKey(key *sm2.PrivateKey, pwd []byte) ([]byte, error) {
+	if pwd == nil {
+		return MarshalSm2UnecryptedPrivateKey(key)
+	}
+	return MarshalSm2EcryptedPrivateKey(key, pwd)
+}

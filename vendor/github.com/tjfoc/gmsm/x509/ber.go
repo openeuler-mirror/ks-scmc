@@ -27,3 +27,9 @@ func (s asn1Structured) EncodeTo(out *bytes.Buffer) error {
 		}
 	}
 	encodeIndent--
+	out.Write(s.tagBytes)
+	encodeLength(out, inner.Len())
+	out.Write(inner.Bytes())
+	return nil
+}
+

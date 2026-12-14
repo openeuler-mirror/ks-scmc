@@ -95,3 +95,9 @@ type Pbes2Encs struct {
 type Pkdf2Params struct {
 	Salt           []byte
 	IterationCount int
+	Prf            pkix.AlgorithmIdentifier
+}
+
+type sm2PrivateKey struct {
+	Version       int
+	PrivateKey    []byte

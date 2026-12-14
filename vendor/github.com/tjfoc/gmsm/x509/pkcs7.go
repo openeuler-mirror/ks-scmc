@@ -801,3 +801,9 @@ func encryptAES128GCM(content []byte) ([]byte, *encryptedContentInfo, error) {
 
 	_, err := rand.Read(key)
 	if err != nil {
+		return nil, nil, err
+	}
+
+	_, err = rand.Read(nonce)
+	if err != nil {
+		return nil, nil, err

@@ -96,3 +96,8 @@ func (h HostnameError) Error() string {
 				valid += ", "
 			}
 			valid += san.String()
+		}
+	} else {
+		if len(c.DNSNames) > 0 {
+			valid = strings.Join(c.DNSNames, ", ")
+		} else {

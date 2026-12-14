@@ -181,3 +181,9 @@ func (s *CertPool) AddCert(cert *Certificate) {
 	n := len(s.certs)
 	s.certs = append(s.certs, cert)
 
+	if len(cert.SubjectKeyId) > 0 {
+		keyId := string(cert.SubjectKeyId)
+		s.bySubjectKeyId[keyId] = append(s.bySubjectKeyId[keyId], n)
+	}
+	name := string(cert.RawSubject)
+	s.byName[name] = append(s.byName[name], n)

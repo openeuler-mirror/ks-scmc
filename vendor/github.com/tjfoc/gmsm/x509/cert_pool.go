@@ -175,3 +175,9 @@ func (s *CertPool) AddCert(cert *Certificate) {
 
 	// Check that the certificate isn't being added twice.
 	if s.contains(cert) {
+		return
+	}
+
+	n := len(s.certs)
+	s.certs = append(s.certs, cert)
+

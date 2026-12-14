@@ -626,3 +626,9 @@ func randFieldElement(c elliptic.Curve, random io.Reader) (k *big.Int, err error
 	k.Add(k, one)
 	return
 }
+
+func GenerateKey(random io.Reader) (*PrivateKey, error) {
+	c := P256Sm2()
+	if random == nil {
+		random = rand.Reader //If there is no external trusted random source,please use rand.Reader to instead of it.
+	}

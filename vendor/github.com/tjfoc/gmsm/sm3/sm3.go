@@ -44,3 +44,9 @@ func (sm3 *SM3) pad() []byte {
 	msg := sm3.unhandleMsg
 	msg = append(msg, 0x80) // Append '1'
 	blockSize := 64         // Append until the resulting message length (in bits) is congruent to 448 (mod 512)
+	for len(msg)%blockSize != 56 {
+		msg = append(msg, 0x00)
+	}
+	// append message length
+	msg = append(msg, uint8(sm3.length>>56&0xff))
+	msg = append(msg, uint8(sm3.length>>48&0xff))

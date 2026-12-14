@@ -253,3 +253,8 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 		nil,
 		c,
 		signatureAlgorithm,
+		asn1.BitString{Bytes: signature, BitLength: len(signature) * 8},
+	})
+}
+
+// CreateCertificateToPem creates a new certificate based on a template and

@@ -118,3 +118,9 @@ type UnknownAuthorityError struct {
 	// authority wasn't found.
 	hintErr error
 	// hintCert contains a possible authority certificate that was rejected
+	// because of the error in hintErr.
+	hintCert *Certificate
+}
+
+func (e UnknownAuthorityError) Error() string {
+	s := "x509: certificate signed by unknown authority"

@@ -61,3 +61,9 @@ var (
 	systemRootsErr error
 )
 
+func systemRootsPool() *CertPool {
+	once.Do(initSystemRoots)
+	return systemRoots
+}
+
+func initSystemRoots() {

@@ -146,3 +146,9 @@ func pbkdf(password, salt []byte, iter, keyLen int, h func() hash.Hash) []byte {
 			}
 		}
 	}
+	return dk[:keyLen]
+}
+
+func ParseSm2PublicKey(der []byte) (*sm2.PublicKey, error) {
+	var pubkey pkixPublicKey
+

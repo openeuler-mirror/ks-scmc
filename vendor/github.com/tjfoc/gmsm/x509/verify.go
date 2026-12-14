@@ -451,3 +451,9 @@ func toLowerCaseASCII(in string) string {
 			isAlreadyLowerCase = false
 			break
 		}
+		if 'A' <= c && c <= 'Z' {
+			isAlreadyLowerCase = false
+			break
+		}
+	}
+

@@ -106,3 +106,9 @@ type sm2PrivateKey struct {
 }
 
 type pkcs8 struct {
+	Version    int
+	Algo       pkix.AlgorithmIdentifier
+	PrivateKey []byte
+}
+
+// copy from crypto/pbkdf2.go

@@ -52,3 +52,8 @@ func SignDataToSignDigit(sign []byte) (*big.Int, *big.Int, error) {
 
 	_, err := asn1.Unmarshal(sign, &sm2Sign)
 	if err != nil {
+		return nil, nil, err
+	}
+	return sm2Sign.R, sm2Sign.S, nil
+}
+

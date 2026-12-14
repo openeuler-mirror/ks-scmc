@@ -582,3 +582,9 @@ type attributes struct {
 // Add adds the attribute, maintaining insertion order
 func (attrs *attributes) Add(attrType asn1.ObjectIdentifier, value interface{}) {
 	attrs.types = append(attrs.types, attrType)
+	attrs.values = append(attrs.values, value)
+}
+
+type sortableAttribute struct {
+	SortKey   []byte
+	Attribute attribute

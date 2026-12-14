@@ -315,3 +315,9 @@ func Decrypt(priv *PrivateKey, data []byte,mode int) ([]byte, error) {
 	switch mode {
 	case C1C3C2:
 		data = data[1:]
+	case  C1C2C3:
+		data = data[1:]
+		c1 := make([]byte, 64)
+		c2 := make([]byte, len(data) - 96)
+		c3 := make([]byte, 32)
+		copy(c1, data[:64])//x1,y1

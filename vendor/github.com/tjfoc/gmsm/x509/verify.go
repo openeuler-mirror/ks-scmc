@@ -400,3 +400,8 @@ nextIntermediate:
 
 	if len(chains) == 0 && err == nil {
 		hintErr := rootErr
+		hintCert := failedRoot
+		if hintErr == nil {
+			hintErr = intermediateErr
+			hintCert = failedIntermediate
+		}

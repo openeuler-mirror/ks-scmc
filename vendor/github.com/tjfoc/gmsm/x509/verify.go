@@ -222,3 +222,8 @@ func (c *Certificate) isValid(certType int, currentChain []*Certificate, opts *V
 			if ok {
 				break
 			}
+		}
+
+		if !ok {
+			return CertificateInvalidError{c, CANotAuthorizedForThisName}
+		}

@@ -251,3 +251,9 @@ func (sm3 *SM3) Sum(in []byte) []byte {
 }
 
 func Sm3Sum(data []byte) []byte {
+	var sm3 SM3
+
+	sm3.Reset()
+	_, _ = sm3.Write(data)
+	return sm3.Sum(nil)
+}

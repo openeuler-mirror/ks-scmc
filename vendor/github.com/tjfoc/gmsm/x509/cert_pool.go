@@ -135,3 +135,9 @@ func (s *CertPool) findVerifiedParents(cert *Certificate) (parents []int, errCer
 	var candidates []int
 
 	if len(cert.AuthorityKeyId) > 0 {
+		candidates = s.bySubjectKeyId[string(cert.AuthorityKeyId)]
+	}
+	if len(candidates) == 0 {
+		candidates = s.byName[string(cert.RawIssuer)]
+	}
+

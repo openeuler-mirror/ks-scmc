@@ -637,3 +637,9 @@ func GenerateKey(random io.Reader) (*PrivateKey, error) {
 	_, err := io.ReadFull(random, b)
 	if err != nil {
 		return nil, err
+	}
+
+	k := new(big.Int).SetBytes(b)
+	n := new(big.Int).Sub(params.N, two)
+	k.Mod(k, n)
+	k.Add(k, one)

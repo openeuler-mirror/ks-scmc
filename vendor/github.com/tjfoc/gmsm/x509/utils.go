@@ -91,3 +91,8 @@ func ReadPrivateKeyFromHex(Dhex string) (*sm2.PrivateKey,error) {
 
 
 func WritePrivateKeyToHex(key *sm2.PrivateKey) string {
+	return key.D.Text(16)
+}
+
+func ReadPublicKeyFromHex(Qhex string) (*sm2.PublicKey, error) {
+	q,err:=hex.DecodeString(Qhex)

@@ -537,3 +537,9 @@ NextCert:
 		const invalidUsage ExtKeyUsage = -1
 
 	NextRequestedUsage:
+		for i, requestedUsage := range usages {
+			if requestedUsage == invalidUsage {
+				continue
+			}
+
+			for _, usage := range cert.ExtKeyUsage {

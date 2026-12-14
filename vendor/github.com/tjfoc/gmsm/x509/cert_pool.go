@@ -153,3 +153,8 @@ func (s *CertPool) findVerifiedParents(cert *Certificate) (parents []int, errCer
 }
 
 func (s *CertPool) contains(cert *Certificate) bool {
+	if s == nil {
+		return false
+	}
+
+	candidates := s.byName[string(cert.RawSubject)]

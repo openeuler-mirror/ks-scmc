@@ -164,3 +164,9 @@ func (s *CertPool) contains(cert *Certificate) bool {
 		}
 	}
 
+	return false
+}
+
+// AddCert adds a certificate to a pool.
+func (s *CertPool) AddCert(cert *Certificate) {
+	if cert == nil {

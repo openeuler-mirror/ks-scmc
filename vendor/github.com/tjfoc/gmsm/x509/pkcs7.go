@@ -403,3 +403,8 @@ func (eci encryptedContentInfo) decrypt(key []byte) ([]byte, error) {
 
 	var block cipher.Block
 	var err error
+
+	switch {
+	case alg.Equal(oidEncryptionAlgorithmDESCBC):
+		block, err = des.NewCipher(key)
+	case alg.Equal(oidEncryptionAlgorithmDESEDE3CBC):

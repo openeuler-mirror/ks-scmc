@@ -276,3 +276,8 @@ func CreateCertificateToPem(template, parent *Certificate, pubKey *sm2.PublicKey
 func ParseSm2CertifateToX509(asn1data []byte) (*x509.Certificate, error) {
 	sm2Cert, err := ParseCertificate(asn1data)
 	if err != nil {
+		return nil, err
+	}
+	return sm2Cert.ToX509Certificate(), nil
+}
+// 32byte

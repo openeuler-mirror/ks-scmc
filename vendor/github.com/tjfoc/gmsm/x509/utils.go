@@ -177,3 +177,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 	if template.SerialNumber == nil {
 		return nil, errors.New("x509: no SerialNumber given")
 	}
+
+	hashFunc, signatureAlgorithm, err := signingParamsForPublicKey(signer.Public(), template.SignatureAlgorithm)
+	if err != nil {
+		return nil, err
+	}
+

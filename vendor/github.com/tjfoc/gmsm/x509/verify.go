@@ -463,3 +463,8 @@ func toLowerCaseASCII(in string) string {
 
 	out := []byte(in)
 	for i, c := range out {
+		if 'A' <= c && c <= 'Z' {
+			out[i] += 'a' - 'A'
+		}
+	}
+	return string(out)

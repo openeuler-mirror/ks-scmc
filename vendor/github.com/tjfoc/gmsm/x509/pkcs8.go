@@ -261,3 +261,8 @@ func ParsePKCS8EcryptedPrivateKey(der, pwd []byte) (*sm2.PrivateKey, error) {
 		break
 	case pkdf2Params.Prf.Algorithm.Equal(oidKEYSHA512):
 		key = pbkdf(pwd, salt, iter, 32, sha512.New)
+		break
+	default:
+		return nil, errors.New("x509: unknown hash algorithm")
+	}
+	block, err := aes.NewCipher(key)

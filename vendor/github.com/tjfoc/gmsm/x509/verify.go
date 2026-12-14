@@ -15,3 +15,9 @@ limitations under the License.
 
 package x509
 
+import (
+	"bytes"
+	"errors"
+	"fmt"
+	"net"
+	"runtime"

@@ -318,3 +318,8 @@ func MarshalSm2EcryptedPrivateKey(PrivKey *sm2.PrivateKey, pwd []byte) ([]byte, 
 	rand.Reader.Read(iv)
 	key := pbkdf(pwd, salt, iter, 32, sha1.New) // 默认是SHA1
 	padding := aes.BlockSize - len(der)%aes.BlockSize
+	if padding > 0 {
+		n := len(der)
+		der = append(der, make([]byte, padding)...)
+		for i := 0; i < padding; i++ {
+			der[n+i] = byte(padding)

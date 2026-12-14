@@ -472,3 +472,9 @@ func selectRecipientForCertificate(recipients []recipientInfo, cert *Certificate
 
 func isCertMatchForIssuerAndSerial(cert *Certificate, ias issuerAndSerial) bool {
 	return cert.SerialNumber.Cmp(ias.SerialNumber) == 0 && bytes.Compare(cert.RawIssuer, ias.IssuerName.FullBytes) == 0
+}
+
+func pad(data []byte, blocklen int) ([]byte, error) {
+	if blocklen < 1 {
+		return nil, fmt.Errorf("invalid blocklen %d", blocklen)
+	}

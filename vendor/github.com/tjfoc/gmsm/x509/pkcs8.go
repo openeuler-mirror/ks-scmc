@@ -61,3 +61,8 @@ type PrivateKeyInfo struct {
 	PrivateKeyAlgorithm []asn1.ObjectIdentifier
 	PrivateKey          []byte
 }
+
+// reference to https://www.rfc-editor.org/rfc/rfc5958.txt
+type EncryptedPrivateKeyInfo struct {
+	EncryptionAlgorithm Pbes2Algorithms
+	EncryptedData       []byte

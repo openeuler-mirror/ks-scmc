@@ -101,3 +101,8 @@ type Pkdf2Params struct {
 type sm2PrivateKey struct {
 	Version       int
 	PrivateKey    []byte
+	NamedCurveOID asn1.ObjectIdentifier `asn1:"optional,explicit,tag:0"`
+	PublicKey     asn1.BitString        `asn1:"optional,explicit,tag:1"`
+}
+
+type pkcs8 struct {

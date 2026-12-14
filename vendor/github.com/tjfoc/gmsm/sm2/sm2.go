@@ -459,3 +459,9 @@ func ZA(pub *PublicKey, uid []byte) ([]byte, error) {
 	za.Write(xBuf)
 	za.Write(yBuf)
 	return za.Sum(nil)[:32], nil
+}
+
+// 32byte
+func zeroByteSlice() []byte {
+	return []byte{
+		0, 0, 0, 0,

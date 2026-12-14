@@ -905,3 +905,9 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 	case EncryptionAlgorithmDESCBC:
 		key, eci, err = encryptDESCBC(content)
 
+	case EncryptionAlgorithmAES128GCM:
+		key, eci, err = encryptAES128GCM(content)
+
+	default:
+		return nil, ErrUnsupportedEncryptionAlgorithm
+	}

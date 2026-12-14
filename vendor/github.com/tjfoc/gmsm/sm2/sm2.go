@@ -401,3 +401,9 @@ func keyExchange(klen int, ida, idb []byte, pri *PrivateKey, pub *PublicKey, rpr
 	if vx.Cmp(zero) == 0 || vy.Cmp(zero) == 0 {
 		err = errors.New("V is infinite")
 	}
+	pzb := pub
+	if !thisISA {
+		pzb = &pri.PublicKey
+	}
+	zb, err := ZA(pzb, idb)
+	k, ok := kdf(klen, vx.Bytes(), vy.Bytes(), za, zb)

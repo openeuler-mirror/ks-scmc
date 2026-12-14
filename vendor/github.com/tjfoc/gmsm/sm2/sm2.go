@@ -107,3 +107,9 @@ func (pub *PublicKey) EncryptAsn1(data []byte, random io.Reader) ([]byte, error)
 }
 
 func (priv *PrivateKey) DecryptAsn1(data []byte) ([]byte, error) {
+	return DecryptAsn1(priv, data)
+}
+
+//**************************Key agreement algorithm**************************//
+// KeyExchangeB 协商第二部，用户B调用， 返回共享密钥k
+func KeyExchangeB(klen int, ida, idb []byte, priB *PrivateKey, pubA *PublicKey, rpri *PrivateKey, rpubA *PublicKey) (k, s1, s2 []byte, err error) {

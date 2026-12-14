@@ -264,3 +264,9 @@ func CreateCertificateToPem(template, parent *Certificate, pubKey *sm2.PublicKey
 	der, err := CreateCertificate(template, parent, pubKey, signer)
 	if err != nil {
 		return nil, err
+	}
+	block := &pem.Block{
+		Type:  "CERTIFICATE",
+		Bytes: der,
+	}
+	certPem := pem.EncodeToMemory(block)

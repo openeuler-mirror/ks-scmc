@@ -243,3 +243,9 @@ func ParsePKCS8EcryptedPrivateKey(der, pwd []byte) (*sm2.PrivateKey, error) {
 	if !reflect.DeepEqual(encryptionScheme.EncryAlgo, oidAES128CBC) &&
 		!reflect.DeepEqual(encryptionScheme.EncryAlgo, oidAES256CBC) {
 		return nil, errors.New("x509: unknow encryption algorithm")
+	}
+	iv := encryptionScheme.IV
+	salt := pkdf2Params.Salt
+	iter := pkdf2Params.IterationCount
+	encryptedKey := keyInfo.EncryptedData
+	var key []byte

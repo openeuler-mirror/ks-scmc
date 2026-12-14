@@ -900,3 +900,8 @@ func PKCS7Encrypt(content []byte, recipients []*Certificate) ([]byte, error) {
 	var key []byte
 	var err error
 
+	// Apply chosen symmetric encryption method
+	switch ContentEncryptionAlgorithm {
+	case EncryptionAlgorithmDESCBC:
+		key, eci, err = encryptDESCBC(content)
+

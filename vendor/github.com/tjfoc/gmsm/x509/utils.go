@@ -102,3 +102,9 @@ func ReadPublicKeyFromHex(Qhex string) (*sm2.PublicKey, error) {
 	if len(q)==65&&q[0]==byte(0x04){
 		q=q[1:]
 	}
+	if len(q)!=64{
+		return nil,errors.New("publicKey is not uncompressed.")
+	}
+	pub := new(sm2.PublicKey)
+	pub.Curve = sm2.P256Sm2()
+	pub.X = new(big.Int).SetBytes(q[:32])

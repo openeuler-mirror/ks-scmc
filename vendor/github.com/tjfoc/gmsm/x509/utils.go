@@ -38,3 +38,9 @@ func WritePrivateKeyToPem(key *sm2.PrivateKey, pwd []byte) ([]byte, error) {
 		}
 	} else {
 		block = &pem.Block{
+			Type:  "PRIVATE KEY",
+			Bytes: der,
+		}
+	}
+	certPem := pem.EncodeToMemory(block)
+	return certPem, nil

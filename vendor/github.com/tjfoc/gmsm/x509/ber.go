@@ -85,3 +85,8 @@ func marshalLongLength(out *bytes.Buffer, i int) (err error) {
 		}
 	}
 
+	return nil
+}
+
+// computes the byte length of an encoded length value
+func lengthLength(i int) (numBytes int) {

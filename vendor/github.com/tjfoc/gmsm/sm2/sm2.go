@@ -119,3 +119,9 @@ func KeyExchangeB(klen int, ida, idb []byte, priB *PrivateKey, pubA *PublicKey, 
 // KeyExchangeA 协商第二部，用户A调用，返回共享密钥k
 func KeyExchangeA(klen int, ida, idb []byte, priA *PrivateKey, pubB *PublicKey, rpri *PrivateKey, rpubB *PublicKey) (k, s1, s2 []byte, err error) {
 	return keyExchange(klen, ida, idb, priA, pubB, rpri, rpubB, true)
+}
+
+//****************************************************************************//
+
+func Sm2Sign(priv *PrivateKey, msg, uid []byte, random io.Reader) (r, s *big.Int, err error) {
+	digest, err := priv.PublicKey.Sm3Digest(msg, uid)

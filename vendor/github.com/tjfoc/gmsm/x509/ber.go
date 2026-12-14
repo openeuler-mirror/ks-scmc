@@ -217,3 +217,9 @@ func readObject(ber []byte, offset int) (asn1Object, int, error) {
 			if indefinite {
 				terminated, err := isIndefiniteTermination(ber, offset)
 				if err != nil {
+					return nil, 0, err
+				}
+
+				if terminated {
+					break
+				}

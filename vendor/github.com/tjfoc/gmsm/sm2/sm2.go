@@ -493,3 +493,9 @@ func DecryptAsn1(pub *PrivateKey, data []byte) ([]byte, error) {
 	cipher, err := CipherUnmarshal(data)
 	if err != nil {
 		return nil, err
+	}
+	return Decrypt(pub, cipher,C1C3C2)
+}
+
+/*
+*sm2密文转asn.1编码格式

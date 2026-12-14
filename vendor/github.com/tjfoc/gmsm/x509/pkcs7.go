@@ -599,3 +599,9 @@ func (sa attributeSet) Len() int {
 func (sa attributeSet) Less(i, j int) bool {
 	return bytes.Compare(sa[i].SortKey, sa[j].SortKey) < 0
 }
+
+func (sa attributeSet) Swap(i, j int) {
+	sa[i], sa[j] = sa[j], sa[i]
+}
+
+func (sa attributeSet) Attributes() []attribute {

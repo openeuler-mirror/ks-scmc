@@ -488,3 +488,8 @@ func EncryptAsn1(pub *PublicKey, data []byte, rand io.Reader) ([]byte, error) {
 
 /*
 sm2解密，解析asn.1编码格式的密文内容
+*/
+func DecryptAsn1(pub *PrivateKey, data []byte) ([]byte, error) {
+	cipher, err := CipherUnmarshal(data)
+	if err != nil {
+		return nil, err

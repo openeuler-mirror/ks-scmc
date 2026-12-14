@@ -649,3 +649,9 @@ func GenerateKey(random io.Reader) (*PrivateKey, error) {
 	priv.PublicKey.X, priv.PublicKey.Y = c.ScalarBaseMult(k.Bytes())
 
 	return priv, nil
+}
+
+type zr struct {
+	io.Reader
+}
+

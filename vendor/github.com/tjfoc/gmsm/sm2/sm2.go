@@ -96,3 +96,9 @@ func (pub *PublicKey) Sm3Digest(msg, uid []byte) ([]byte, error) {
 	e, err := msgHash(za, msg)
 	if err != nil {
 		return nil, err
+	}
+
+	return e.Bytes(), nil
+}
+
+//****************************Encryption algorithm****************************//

@@ -258,3 +258,9 @@ func CreateCertificate(template, parent *Certificate, publicKey *sm2.PublicKey, 
 }
 
 // CreateCertificateToPem creates a new certificate based on a template and
+// encodes it to PEM format. It uses CreateCertificate to create certificate
+// and returns its PEM format.
+func CreateCertificateToPem(template, parent *Certificate, pubKey *sm2.PublicKey, signer crypto.Signer) ([]byte, error) {
+	der, err := CreateCertificate(template, parent, pubKey, signer)
+	if err != nil {
+		return nil, err

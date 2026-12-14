@@ -44,3 +44,9 @@ type PublicKey struct {
 type PrivateKey struct {
 	PublicKey
 	D *big.Int
+}
+
+type sm2Signature struct {
+	R, S *big.Int
+}
+type sm2Cipher struct {

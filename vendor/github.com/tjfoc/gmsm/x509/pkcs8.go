@@ -89,3 +89,9 @@ type Pbes2KDfs struct {
 type Pbes2Encs struct {
 	EncryAlgo asn1.ObjectIdentifier
 	IV        []byte
+}
+
+// reference to https://www.ietf.org/rfc/rfc2898.txt
+type Pkdf2Params struct {
+	Salt           []byte
+	IterationCount int

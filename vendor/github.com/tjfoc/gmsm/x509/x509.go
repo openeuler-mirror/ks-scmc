@@ -241,3 +241,9 @@ const (
 	SHA512_224                 // import crypto/sha512
 	SHA512_256                 // import crypto/sha512
 	SM3
+	maxHash
+)
+
+var digestSizes = []uint8{
+	MD4:        16,
+	MD5:        16,

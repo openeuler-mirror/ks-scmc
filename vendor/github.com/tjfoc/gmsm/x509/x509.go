@@ -397,3 +397,9 @@ const (
 //    signatures(4) ecdsa-with-SHA1(1)}
 //
 //
+// RFC 4055 5 PKCS #1 Version 1.5
+//
+// sha256WithRSAEncryption OBJECT IDENTIFIER ::= { pkcs-1 11 }
+//
+// sha384WithRSAEncryption OBJECT IDENTIFIER ::= { pkcs-1 12 }
+//

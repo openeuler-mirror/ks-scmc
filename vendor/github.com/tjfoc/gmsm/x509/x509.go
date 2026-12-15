@@ -1866,3 +1866,9 @@ func signingParamsForPublicKey(pub interface{}, requestedSigAlgo SignatureAlgori
 			if details.pubKeyAlgo != pubType {
 				err = errors.New("x509: requested SignatureAlgorithm does not match private key type")
 				return
+			}
+			sigAlgo.Algorithm, hashFunc = details.oid, details.hash
+			if hashFunc == 0 {
+				err = errors.New("x509: cannot sign with hash function requested")
+				return
+			}

@@ -507,3 +507,9 @@ func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 	case SHA384:
 		hashOID = oidSHA384
 	case SHA512:
+		hashOID = oidSHA512
+	}
+
+	params := pssParameters{
+		Hash: pkix.AlgorithmIdentifier{
+			Algorithm: hashOID,

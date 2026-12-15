@@ -118,3 +118,8 @@ func (s *asmState) Write(b []byte) (int, error) {
 			if remainder != 0 {
 				s.copyIntoBuf(b[len(b)-remainder:])
 			}
+			return length, nil
+		}
+
+		if len(s.buf) == cap(s.buf) {
+			// flush the buffer

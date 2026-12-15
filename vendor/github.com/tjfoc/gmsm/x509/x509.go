@@ -2196,3 +2196,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 				// this extension and it takes priority.
 				continue
 			}
+
+			atvs = append(atvs, pkix.AttributeTypeAndValue{
+				// There is no place for the critical flag in a CSR.
+				Type:  e.Id,
+				Value: e.Value,
+			})

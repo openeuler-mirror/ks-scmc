@@ -2051,3 +2051,9 @@ type tbsCertificateRequest struct {
 	PublicKey     publicKeyInfo
 	RawAttributes []asn1.RawValue `asn1:"tag:0"`
 }
+
+type certificateRequest struct {
+	Raw                asn1.RawContent
+	TBSCSR             tbsCertificateRequest
+	SignatureAlgorithm pkix.AlgorithmIdentifier
+	SignatureValue     asn1.BitString

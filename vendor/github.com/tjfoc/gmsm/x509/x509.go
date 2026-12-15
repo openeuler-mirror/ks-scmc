@@ -2364,3 +2364,8 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		SignatureAlgorithm: x509.SignatureAlgorithm(c.SignatureAlgorithm),
 
 		PublicKeyAlgorithm: x509.PublicKeyAlgorithm(c.PublicKeyAlgorithm),
+		PublicKey:          c.PublicKey,
+
+		Version:      c.Version,
+		SerialNumber: c.SerialNumber,
+		Issuer:       c.Issuer,

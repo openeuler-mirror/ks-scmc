@@ -187,3 +187,9 @@
 	XORQ rBi, rBo;         \
 	MOVQ rBo, _gi(oState); \
 	                       \
+	/* Result k */         \
+	MOVQ _be(iState), rBa; \
+	MOVQ _gi(iState), rBe; \
+	MOVQ _ko(iState), rBi; \
+	MOVQ _mu(iState), rBo; \
+	MOVQ _sa(iState), rBu; \

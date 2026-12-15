@@ -382,3 +382,9 @@ TEXT ·keccakF1600(SB), 0, $200-8
 	// Revert the internal state to the user state
 	NOTQ _be(rpState)
 	NOTQ _bi(rpState)
+	NOTQ _go(rpState)
+	NOTQ _ki(rpState)
+	NOTQ _mi(rpState)
+	NOTQ _sa(rpState)
+
+	RET

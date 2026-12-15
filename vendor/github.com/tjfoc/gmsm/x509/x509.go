@@ -536,3 +536,9 @@ func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 	if err != nil {
 		panic(err)
 	}
+
+	serialized, err := asn1.Marshal(params)
+	if err != nil {
+		panic(err)
+	}
+

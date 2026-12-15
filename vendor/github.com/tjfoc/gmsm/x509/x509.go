@@ -1803,3 +1803,8 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 
 func subjectBytes(cert *Certificate) ([]byte, error) {
 	if len(cert.RawSubject) > 0 {
+		return cert.RawSubject, nil
+	}
+
+	return asn1.Marshal(cert.Subject.ToRDNSequence())
+}

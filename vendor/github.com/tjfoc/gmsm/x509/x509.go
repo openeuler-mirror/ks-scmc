@@ -2410,3 +2410,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 
 		// CRL Distribution Points
 		CRLDistributionPoints: c.CRLDistributionPoints,
+
+		PolicyIdentifiers: c.PolicyIdentifiers,
+	}
+
+	for _, val := range c.ExtKeyUsage {
+		x509cert.ExtKeyUsage = append(x509cert.ExtKeyUsage, x509.ExtKeyUsage(val))

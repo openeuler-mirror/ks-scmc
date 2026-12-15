@@ -141,3 +141,9 @@
 	XORQ rBo, rBu;         \
 	XORQ rBe, rBi;         \
 	MOVQ rBu, _bo(oState); \
+	MOVQ rBi, _be(oState); \
+	B_RBI_RCE;             \
+	                       \
+	/* Result g */         \
+	MOVQ _gu(iState), rBe; \
+	XORQ rDu, rBe;         \

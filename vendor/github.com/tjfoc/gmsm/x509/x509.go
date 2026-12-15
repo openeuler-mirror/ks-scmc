@@ -2277,3 +2277,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 
 	return asn1.Marshal(certificateRequest{
 		TBSCSR:             tbsCSR,
+		SignatureAlgorithm: sigAlgo,
+		SignatureValue: asn1.BitString{
+			Bytes:     signature,
+			BitLength: len(signature) * 8,
+		},
+	})

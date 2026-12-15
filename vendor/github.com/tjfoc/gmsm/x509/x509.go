@@ -1583,3 +1583,9 @@ var (
 	oidExtensionBasicConstraints      = []int{2, 5, 29, 19}
 	oidExtensionSubjectAltName        = []int{2, 5, 29, 17}
 	oidExtensionCertificatePolicies   = []int{2, 5, 29, 32}
+	oidExtensionNameConstraints       = []int{2, 5, 29, 30}
+	oidExtensionCRLDistributionPoints = []int{2, 5, 29, 31}
+	oidExtensionAuthorityInfoAccess   = []int{1, 3, 6, 1, 5, 5, 7, 1, 1}
+)
+
+var (

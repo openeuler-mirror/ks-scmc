@@ -163,3 +163,9 @@ func (s *asmState) Read(out []byte) (n int, err error) {
 	}
 
 	for len(out) > 0 {
+		// flush the buffer
+		if len(s.buf) != 0 {
+			c := copy(out, s.buf)
+			out = out[c:]
+			s.buf = s.buf[c:]
+			continue

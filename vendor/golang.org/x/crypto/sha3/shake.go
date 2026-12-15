@@ -38,3 +38,9 @@ type ShakeHash interface {
 	// Reset resets the ShakeHash to its initial state.
 	Reset()
 }
+
+// cSHAKE specific context
+type cshakeState struct {
+	*state // SHA-3 state context and Read/Write operations
+
+	// initBlock is the cSHAKE specific initialization set of bytes. It is initialized

@@ -83,3 +83,8 @@ func (d *digest) Write(p []byte) (nn int, err error) {
 	p = p[n:]
 	if len(p) > 0 {
 		d.nx = copy(d.x[:], p)
+	}
+	return
+}
+
+func (d0 *digest) Sum(in []byte) []byte {

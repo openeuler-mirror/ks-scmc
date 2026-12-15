@@ -2404,3 +2404,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		EmailAddresses: c.EmailAddresses,
 		IPAddresses:    c.IPAddresses,
 
+		// Name constraints
+		PermittedDNSDomainsCritical: c.PermittedDNSDomainsCritical,
+		PermittedDNSDomains:         c.PermittedDNSDomains,
+
+		// CRL Distribution Points
+		CRLDistributionPoints: c.CRLDistributionPoints,

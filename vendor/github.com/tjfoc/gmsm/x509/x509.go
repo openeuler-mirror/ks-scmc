@@ -2456,3 +2456,9 @@ func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {
 	c.PermittedDNSDomainsCritical = x509Cert.PermittedDNSDomainsCritical
 	c.PermittedDNSDomains = x509Cert.PermittedDNSDomains
 	c.CRLDistributionPoints = x509Cert.CRLDistributionPoints
+	c.PolicyIdentifiers = x509Cert.PolicyIdentifiers
+
+	for _, val := range x509Cert.ExtKeyUsage {
+		c.ExtKeyUsage = append(c.ExtKeyUsage, ExtKeyUsage(val))
+	}
+}

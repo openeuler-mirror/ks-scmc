@@ -2329,3 +2329,9 @@ func parseCertificateRequest(in *certificateRequest) (*CertificateRequest, error
 		return nil, errors.New("x509: trailing data after X.509 Subject")
 	}
 
+	out.Subject.FillFromRDNSequence(&subject)
+
+	if out.Extensions, err = parseCSRExtensions(in.TBSCSR.RawAttributes); err != nil {
+		return nil, err
+	}
+

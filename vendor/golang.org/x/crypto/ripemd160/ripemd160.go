@@ -54,3 +54,9 @@ func (d *digest) Reset() {
 func New() hash.Hash {
 	result := new(digest)
 	result.Reset()
+	return result
+}
+
+func (d *digest) Size() int { return Size }
+
+func (d *digest) BlockSize() int { return BlockSize }

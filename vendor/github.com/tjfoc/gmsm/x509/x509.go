@@ -831,3 +831,9 @@ type Certificate struct {
 
 	BasicConstraintsValid bool // if true then the next two fields are valid.
 	IsCA                  bool
+	MaxPathLen            int
+	// MaxPathLenZero indicates that BasicConstraintsValid==true and
+	// MaxPathLen==0 should be interpreted as an actual maximum path length
+	// of zero. Otherwise, that combination is interpreted as MaxPathLen
+	// not being set.
+	MaxPathLenZero bool

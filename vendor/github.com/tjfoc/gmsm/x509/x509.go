@@ -2422,3 +2422,8 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 }
 
 func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {
+	c.Raw = x509Cert.Raw
+	c.RawTBSCertificate = x509Cert.RawTBSCertificate
+	c.RawSubjectPublicKeyInfo = x509Cert.RawSubjectPublicKeyInfo
+	c.RawSubject = x509Cert.RawSubject
+	c.RawIssuer = x509Cert.RawIssuer

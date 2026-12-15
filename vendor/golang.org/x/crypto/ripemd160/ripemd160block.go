@@ -146,3 +146,9 @@ func _Block(md *digest, p []byte) int {
 			alpha = bits.RotateLeft32(alpha, s) + ee
 			beta = bits.RotateLeft32(cc, 10)
 			aa, bb, cc, dd, ee = ee, alpha, bb, beta, dd
+
+			i++
+		}
+
+		// combine results
+		dd += c + md.s[1]

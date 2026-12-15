@@ -1444,3 +1444,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 						out.ExtKeyUsage = append(out.ExtKeyUsage, extKeyUsage)
 					} else {
 						out.UnknownExtKeyUsage = append(out.UnknownExtKeyUsage, u)
+					}
+				}
+
+			case 14:
+				// RFC 5280, 4.2.1.2
+				var keyid []byte

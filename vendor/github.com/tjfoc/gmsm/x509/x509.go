@@ -195,3 +195,8 @@ type publicKeyInfo struct {
 type authKeyId struct {
 	Id []byte `asn1:"optional,tag:0"`
 }
+
+type SignatureAlgorithm int
+
+type Hash uint
+

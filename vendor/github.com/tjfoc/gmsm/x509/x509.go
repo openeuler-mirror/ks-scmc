@@ -362,3 +362,9 @@ func (algo SignatureAlgorithm) String() string {
 	}
 	return strconv.Itoa(int(algo))
 }
+
+type PublicKeyAlgorithm int
+
+const (
+	UnknownPublicKeyAlgorithm PublicKeyAlgorithm = iota
+	RSA

@@ -96,3 +96,9 @@ func newCShake(N, S []byte, rate int, dsbyte byte) ShakeHash {
 
 // Reset resets the hash to initial state.
 func (c *cshakeState) Reset() {
+	c.state.Reset()
+	c.Write(bytepad(c.initBlock, c.rate))
+}
+
+// Clone returns copy of a cSHAKE context within its current state.
+func (c *cshakeState) Clone() ShakeHash {

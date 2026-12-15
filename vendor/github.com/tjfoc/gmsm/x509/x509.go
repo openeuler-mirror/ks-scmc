@@ -1346,3 +1346,8 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 				// GeneralSubtrees ::= SEQUENCE SIZE (1..MAX) OF GeneralSubtree
 				//
 				// GeneralSubtree ::= SEQUENCE {
+				//      base                    GeneralName,
+				//      minimum         [0]     BaseDistance DEFAULT 0,
+				//      maximum         [1]     BaseDistance OPTIONAL }
+				//
+				// BaseDistance ::= INTEGER (0..MAX)

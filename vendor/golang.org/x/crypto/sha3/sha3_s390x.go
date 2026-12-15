@@ -72,3 +72,9 @@ func newAsmState(function code) *asmState {
 		s.rate = 168
 	case shake_256:
 		s.rate = 136
+	default:
+		panic("sha3: unrecognized function code")
+	}
+
+	// limit s.buf size to a multiple of s.rate
+	s.resetBuf()

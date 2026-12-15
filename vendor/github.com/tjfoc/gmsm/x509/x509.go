@@ -1982,3 +1982,9 @@ func (c *Certificate) CreateCRL(rand io.Reader, priv interface{}, revokedCerts [
 	digest := tbsCertListContents
 	switch hashFunc {
 	case SM3:
+		break
+	default:
+		h := hashFunc.New()
+		h.Write(tbsCertListContents)
+		digest = h.Sum(nil)
+	}

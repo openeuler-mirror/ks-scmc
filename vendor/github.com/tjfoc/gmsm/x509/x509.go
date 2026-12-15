@@ -484,3 +484,9 @@ var signatureAlgorithmDetails = []struct {
 	//	{SM3WithRSA, oidSignatureSM3WithRSA, RSA, SM3},
 }
 
+// pssParameters reflects the parameters in an AlgorithmIdentifier that
+// specifies RSA PSS. See https://tools.ietf.org/html/rfc3447#appendix-A.2.3
+type pssParameters struct {
+	// The following three fields are not marked as
+	// optional because the default values specify SHA-1,
+	// which is no longer suitable for use in signatures.

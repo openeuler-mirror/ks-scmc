@@ -1722,3 +1722,8 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 			aiaValues = append(aiaValues, authorityInfoAccess{
 				Method:   oidAuthorityInfoAccessIssuers,
 				Location: asn1.RawValue{Tag: 6, Class: 2, Bytes: []byte(name)},
+			})
+		}
+		ret[n].Value, err = asn1.Marshal(aiaValues)
+		if err != nil {
+			return

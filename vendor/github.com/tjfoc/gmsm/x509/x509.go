@@ -1565,3 +1565,9 @@ func asn1BitLength(bitString []byte) int {
 		b := bitString[len(bitString)-i-1]
 
 		for bit := uint(0); bit < 8; bit++ {
+			if (b>>bit)&1 == 1 {
+				return bitLen
+			}
+			bitLen--
+		}
+	}

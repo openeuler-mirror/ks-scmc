@@ -987,3 +987,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 	default:
 		return ErrUnsupportedAlgorithm
 	}
+
+	if !hashType.Available() {
+		return ErrUnsupportedAlgorithm
+	}
+	fnHash := func() []byte {
+		h := hashType.New()

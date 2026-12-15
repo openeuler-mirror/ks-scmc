@@ -209,3 +209,9 @@ func (s *asmState) Reset() {
 		s.a[i] = 0
 	}
 	s.resetBuf()
+	s.state = spongeAbsorbing
+}
+
+// Size returns the number of bytes Sum will return.
+func (s *asmState) Size() int {
+	return s.outputLen

@@ -1311,3 +1311,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 				}
 				out.KeyUsage = KeyUsage(usage)
 
+			case 19:
+				// RFC 5280, 4.2.1.9
+				var constraints basicConstraints
+				if rest, err := asn1.Unmarshal(e.Value, &constraints); err != nil {
+					return nil, err
+				} else if len(rest) != 0 {

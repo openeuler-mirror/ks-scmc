@@ -20,3 +20,9 @@ func new224Asm() hash.Hash { return nil }
 func new256Asm() hash.Hash { return nil }
 
 // new384Asm returns an assembly implementation of SHA3-384 if available,
+// otherwise it returns nil.
+func new384Asm() hash.Hash { return nil }
+
+// new512Asm returns an assembly implementation of SHA3-512 if available,
+// otherwise it returns nil.
+func new512Asm() hash.Hash { return nil }

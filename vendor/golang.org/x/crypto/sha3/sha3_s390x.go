@@ -135,3 +135,8 @@ func (s *asmState) Write(b []byte) (int, error) {
 		s.copyIntoBuf(b[:n])
 		b = b[n:]
 	}
+	return length, nil
+}
+
+// Read squeezes an arbitrary number of bytes from the sponge.
+func (s *asmState) Read(out []byte) (n int, err error) {

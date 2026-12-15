@@ -2092,3 +2092,9 @@ func parseRawAttributes(rawAttributes []asn1.RawValue) []pkix.AttributeTypeAndVa
 		if err == nil && len(rest) == 0 {
 			attributes = append(attributes, attr)
 		}
+	}
+	return attributes
+}
+
+// parseCSRExtensions parses the attributes from a CSR and extracts any
+// requested extensions.

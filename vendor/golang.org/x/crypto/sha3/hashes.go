@@ -21,3 +21,9 @@ func New224() hash.Hash {
 	}
 	return &state{rate: 144, outputLen: 28, dsbyte: 0x06}
 }
+
+// New256 creates a new SHA3-256 hash.
+// Its generic security strength is 256 bits against preimage attacks,
+// and 128 bits against collision attacks.
+func New256() hash.Hash {
+	if h := new256Asm(); h != nil {

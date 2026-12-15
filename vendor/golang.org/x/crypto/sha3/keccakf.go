@@ -32,3 +32,9 @@ var rc = [24]uint64{
 	0x8000000080008081,
 	0x8000000000008080,
 	0x0000000080000001,
+	0x8000000080008008,
+}
+
+// keccakF1600 applies the Keccak permutation to a 1600b-wide
+// state represented as a slice of 25 uint64s.
+func keccakF1600(a *[25]uint64) {

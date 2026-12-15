@@ -1213,3 +1213,8 @@ func parseSANExtension(value []byte) (dnsNames, emailAddresses []string, ipAddre
 	if rest, err = asn1.Unmarshal(value, &seq); err != nil {
 		return
 	} else if len(rest) != 0 {
+		err = errors.New("x509: trailing data after X.509 extension")
+		return
+	}
+	if !seq.IsCompound || seq.Tag != 16 || seq.Class != 0 {
+		err = asn1.StructuralError{Msg: "bad SAN sequence"}

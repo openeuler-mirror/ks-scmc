@@ -1670,3 +1670,8 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		if err != nil {
 			return
 		}
+		n++
+	}
+
+	if template.BasicConstraintsValid && !oidInExtensions(oidExtensionBasicConstraints, template.ExtraExtensions) {
+		// Leaving MaxPathLen as zero indicates that no maximum path

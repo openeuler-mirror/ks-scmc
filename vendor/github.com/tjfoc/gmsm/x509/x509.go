@@ -530,3 +530,9 @@ func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 			Tag: 5, /* ASN.1 NULL */
 		},
 	}
+
+	var err error
+	params.MGF.Parameters.FullBytes, err = asn1.Marshal(mgf1Params)
+	if err != nil {
+		panic(err)
+	}

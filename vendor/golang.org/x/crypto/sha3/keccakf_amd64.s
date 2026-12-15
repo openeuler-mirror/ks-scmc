@@ -256,3 +256,9 @@
 	XORQ rBe, rT1;         \
 	MOVQ rT1, _me(oState); \
 	M_RT1_RCE;             \
+	                       \
+	XORQ rDo, rBu;         \
+	ROLQ $56, rBu;         \
+	NOTQ rBo;              \
+	MOVQ rBo, rT1;         \
+	ORQ  rBu, rT1;         \

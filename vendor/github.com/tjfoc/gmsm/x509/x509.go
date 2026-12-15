@@ -224,3 +224,8 @@ func (h Hash) HashFunc() crypto.Hash {
 	return crypto.Hash(h)
 }
 
+const (
+	MD4        Hash = 1 + iota // import golang.org/x/crypto/md4
+	MD5                        // import crypto/md5
+	SHA1                       // import crypto/sha1
+	SHA224                     // import crypto/sha256

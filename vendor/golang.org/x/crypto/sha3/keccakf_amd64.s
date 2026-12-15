@@ -245,3 +245,8 @@
 	XORQ rDu, rBa;         \
 	MOVQ _so(iState), rBu; \
 	ROLQ $27, rBa;         \
+	XORQ rBa, rT1;         \
+	MOVQ rT1, _ma(oState); \
+	M_RT1_RCA;             \
+	                       \
+	XORQ rDi, rBo;         \

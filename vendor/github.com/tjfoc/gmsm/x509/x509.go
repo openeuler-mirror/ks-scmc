@@ -1207,3 +1207,9 @@ func parseSANExtension(value []byte) (dnsNames, emailAddresses []string, ipAddre
 	//      ediPartyName                    [5]     EDIPartyName,
 	//      uniformResourceIdentifier       [6]     IA5String,
 	//      iPAddress                       [7]     OCTET STRING,
+	//      registeredID                    [8]     OBJECT IDENTIFIER }
+	var seq asn1.RawValue
+	var rest []byte
+	if rest, err = asn1.Unmarshal(value, &seq); err != nil {
+		return
+	} else if len(rest) != 0 {

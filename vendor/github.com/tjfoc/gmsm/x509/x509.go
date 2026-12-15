@@ -2011,3 +2011,9 @@ type CertificateRequest struct {
 
 	Version            int
 	Signature          []byte
+	SignatureAlgorithm SignatureAlgorithm
+
+	PublicKeyAlgorithm PublicKeyAlgorithm
+	PublicKey          interface{}
+
+	Subject pkix.Name

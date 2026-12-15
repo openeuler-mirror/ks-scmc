@@ -1010,3 +1010,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 		} else if len(rest) != 0 {
 			return errors.New("x509: trailing data after DSA signature")
 		}
+		if dsaSig.R.Sign() <= 0 || dsaSig.S.Sign() <= 0 {
+			return errors.New("x509: DSA signature contained zero or negative values")
+		}
+		if !dsa.Verify(pub, fnHash(), dsaSig.R, dsaSig.S) {
+			return errors.New("x509: DSA verification failure")
+		}

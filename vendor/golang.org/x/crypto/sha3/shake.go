@@ -79,3 +79,8 @@ func leftEncode(value uint64) []byte {
 	// Prepend number of encoded bytes
 	b[i-1] = 9 - i
 	return b[i-1:]
+}
+
+func newCShake(N, S []byte, rate int, dsbyte byte) ShakeHash {
+	c := cshakeState{state: &state{rate: rate, dsbyte: dsbyte}}
+

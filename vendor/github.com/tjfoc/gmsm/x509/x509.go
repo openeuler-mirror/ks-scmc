@@ -1028,3 +1028,8 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 			return errors.New("x509: ECDSA signature contained zero or negative values")
 		}
 		switch pub.Curve {
+		case sm2.P256Sm2():
+			sm2pub := &sm2.PublicKey{
+				Curve: pub.Curve,
+				X:     pub.X,
+				Y:     pub.Y,

@@ -118,3 +118,9 @@
 	MOVQ rc, rT1;          \
 	ORQ  rBi, rCa;         \
 	XORQ rBa, rT1;         \
+	XORQ rT1, rCa;         \
+	MOVQ rCa, _ba(oState); \
+	                       \
+	XORQ rDu, rBu;         \
+	ROLQ $14, rBu;         \
+	MOVQ rBa, rCu;         \

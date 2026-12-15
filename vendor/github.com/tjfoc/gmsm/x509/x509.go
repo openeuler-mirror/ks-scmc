@@ -1808,3 +1808,9 @@ func subjectBytes(cert *Certificate) ([]byte, error) {
 
 	return asn1.Marshal(cert.Subject.ToRDNSequence())
 }
+
+// signingParamsForPublicKey returns the parameters to use for signing with
+// priv. If requestedSigAlgo is not zero then it overrides the default
+// signature algorithm.
+func signingParamsForPublicKey(pub interface{}, requestedSigAlgo SignatureAlgorithm) (hashFunc Hash, sigAlgo pkix.AlgorithmIdentifier, err error) {
+	var pubType PublicKeyAlgorithm

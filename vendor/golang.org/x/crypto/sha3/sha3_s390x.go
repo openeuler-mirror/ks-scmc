@@ -186,3 +186,9 @@ func (s *asmState) Read(out []byte) (n int, err error) {
 	}
 	return
 }
+
+// Sum appends the current hash to b and returns the resulting slice.
+// It does not change the underlying hash state.
+func (s *asmState) Sum(b []byte) []byte {
+	if s.outputLen == 0 {
+		panic("sha3: cannot call Sum on SHAKE functions")

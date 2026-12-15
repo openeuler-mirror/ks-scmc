@@ -1074,3 +1074,9 @@ type policyInformation struct {
 type nameConstraints struct {
 	Permitted []generalSubtree `asn1:"optional,tag:0"`
 	Excluded  []generalSubtree `asn1:"optional,tag:1"`
+}
+
+type generalSubtree struct {
+	Name string `asn1:"tag:2,optional,ia5"`
+}
+

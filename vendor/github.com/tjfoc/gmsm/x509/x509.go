@@ -1641,3 +1641,8 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		l := 1
 		if a[1] != 0 {
 			l = 2
+		}
+
+		bitString := a[:l]
+		ret[n].Value, err = asn1.Marshal(asn1.BitString{Bytes: bitString, BitLength: asn1BitLength(bitString)})
+		if err != nil {

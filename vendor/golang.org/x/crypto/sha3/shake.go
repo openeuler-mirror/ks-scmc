@@ -84,3 +84,9 @@ func leftEncode(value uint64) []byte {
 func newCShake(N, S []byte, rate int, dsbyte byte) ShakeHash {
 	c := cshakeState{state: &state{rate: rate, dsbyte: dsbyte}}
 
+	// leftEncode returns max 9 bytes
+	c.initBlock = make([]byte, 0, 9*2+len(N)+len(S))
+	c.initBlock = append(c.initBlock, leftEncode(uint64(len(N)*8))...)
+	c.initBlock = append(c.initBlock, N...)
+	c.initBlock = append(c.initBlock, leftEncode(uint64(len(S)*8))...)
+	c.initBlock = append(c.initBlock, S...)

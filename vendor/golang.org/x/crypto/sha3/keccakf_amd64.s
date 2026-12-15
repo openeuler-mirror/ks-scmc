@@ -273,3 +273,9 @@
 	XORQ rBo, rBu;         \
 	MOVQ rBu, _mo(oState); \
 	M_RBE_RCU;             \
+	                       \
+	/* Result s */         \
+	MOVQ _bi(iState), rBa; \
+	MOVQ _go(iState), rBe; \
+	MOVQ _ku(iState), rBi; \
+	XORQ rDi, rBa;         \

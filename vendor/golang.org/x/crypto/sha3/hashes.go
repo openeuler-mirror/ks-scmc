@@ -66,3 +66,9 @@ func NewLegacyKeccak512() hash.Hash { return &state{rate: 72, outputLen: 64, dsb
 
 // Sum224 returns the SHA3-224 digest of the data.
 func Sum224(data []byte) (digest [28]byte) {
+	h := New224()
+	h.Write(data)
+	h.Sum(digest[:0])
+	return
+}
+

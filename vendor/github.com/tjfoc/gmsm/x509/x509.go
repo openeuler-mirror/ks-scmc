@@ -2398,3 +2398,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		// RFC 5280, 4.2.2.1 (Authority Information Access)
 		OCSPServer:            c.OCSPServer,
 		IssuingCertificateURL: c.IssuingCertificateURL,
+
+		// Subject Alternate Name values
+		DNSNames:       c.DNSNames,
+		EmailAddresses: c.EmailAddresses,
+		IPAddresses:    c.IPAddresses,
+

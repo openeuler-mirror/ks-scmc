@@ -1519,3 +1519,9 @@ func ParseCertificate(asn1Data []byte) (*Certificate, error) {
 	}
 
 	return parseCertificate(&cert)
+}
+
+// ParseCertificates parses one or more certificates from the given ASN.1 DER
+// data. The certificates must be concatenated with no intermediate padding.
+func ParseCertificates(asn1Data []byte) ([]*Certificate, error) {
+	var v []*certificate

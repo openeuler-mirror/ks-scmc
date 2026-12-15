@@ -38,3 +38,9 @@
 #define rT1  AX
 
 // Round vars
+#define rpState DI
+#define rpStack SP
+
+#define rDa BX
+#define rDe CX
+#define rDi DX

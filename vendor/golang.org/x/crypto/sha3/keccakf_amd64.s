@@ -4,3 +4,8 @@
 
 // +build amd64,!purego,gc
 
+// This code was translated into a form compatible with 6a from the public
+// domain sources at https://github.com/gvanas/KeccakCodePackage
+
+// Offsets in state
+#define _ba  (0*8)

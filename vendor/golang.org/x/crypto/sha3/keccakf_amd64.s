@@ -50,3 +50,8 @@
 #define rBa R10
 #define rBe R11
 #define rBi R12
+#define rBo R13
+#define rBu R14
+
+#define rCa SI
+#define rCe BP

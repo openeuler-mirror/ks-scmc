@@ -99,3 +99,9 @@ func (d0 *digest) Sum(in []byte) []byte {
 		d.Write(tmp[0 : 56-tc%64])
 	} else {
 		d.Write(tmp[0 : 64+56-tc%64])
+	}
+
+	// Length in bits.
+	tc <<= 3
+	for i := uint(0); i < 8; i++ {
+		tmp[i] = byte(tc >> (8 * i))

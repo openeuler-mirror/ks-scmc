@@ -1357,3 +1357,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 					return nil, err
 				} else if len(rest) != 0 {
 					return nil, errors.New("x509: trailing data after X.509 NameConstraints")
+				}
+
+				if len(constraints.Excluded) > 0 && e.Critical {
+					return out, UnhandledCriticalExtension{}
+				}
+

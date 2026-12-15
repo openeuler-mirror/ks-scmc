@@ -1537,3 +1537,8 @@ func ParseCertificates(asn1Data []byte) ([]*Certificate, error) {
 	}
 
 	ret := make([]*Certificate, len(v))
+	for i, ci := range v {
+		cert, err := parseCertificate(ci)
+		if err != nil {
+			return nil, err
+		}

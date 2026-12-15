@@ -1033,3 +1033,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 				Curve: pub.Curve,
 				X:     pub.X,
 				Y:     pub.Y,
+			}
+			if !sm2.Sm2Verify(sm2pub, signed, nil, ecdsaSig.R, ecdsaSig.S) {
+				return errors.New("x509: SM2 verification failure")
+			}
+		default:
+			if !ecdsa.Verify(pub, fnHash(), ecdsaSig.R, ecdsaSig.S) {

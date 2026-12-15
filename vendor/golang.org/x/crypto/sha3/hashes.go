@@ -38,3 +38,9 @@ func New256() hash.Hash {
 func New384() hash.Hash {
 	if h := new384Asm(); h != nil {
 		return h
+	}
+	return &state{rate: 104, outputLen: 48, dsbyte: 0x06}
+}
+
+// New512 creates a new SHA3-512 hash.
+// Its generic security strength is 512 bits against preimage attacks,

@@ -2028,3 +2028,9 @@ type CertificateRequest struct {
 
 	// ExtraExtensions contains extensions to be copied, raw, into any
 	// marshaled CSR. Values override any extensions that would otherwise
+	// be produced based on the other fields but are overridden by any
+	// extensions specified in Attributes.
+	//
+	// The ExtraExtensions field is not populated when parsing CSRs, see
+	// Extensions.
+	ExtraExtensions []pkix.Extension

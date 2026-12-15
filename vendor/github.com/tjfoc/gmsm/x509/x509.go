@@ -542,3 +542,8 @@ func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 		panic(err)
 	}
 
+	return asn1.RawValue{FullBytes: serialized}
+}
+
+func getSignatureAlgorithmFromAI(ai pkix.AlgorithmIdentifier) SignatureAlgorithm {
+	if !ai.Algorithm.Equal(oidSignatureRSAPSS) {

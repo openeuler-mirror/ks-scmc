@@ -2445,3 +2445,8 @@ func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {
 	c.BasicConstraintsValid = x509Cert.BasicConstraintsValid
 	c.IsCA = x509Cert.IsCA
 	c.MaxPathLen = x509Cert.MaxPathLen
+	c.MaxPathLenZero = x509Cert.MaxPathLenZero
+	c.SubjectKeyId = x509Cert.SubjectKeyId
+	c.AuthorityKeyId = x509Cert.AuthorityKeyId
+	c.OCSPServer = x509Cert.OCSPServer
+	c.IssuingCertificateURL = x509Cert.IssuingCertificateURL

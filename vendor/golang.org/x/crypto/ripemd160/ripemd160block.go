@@ -112,3 +112,8 @@ func _Block(md *digest, p []byte) int {
 			aa, bb, cc, dd, ee = ee, alpha, bb, beta, dd
 
 			i++
+		}
+
+		// round 4
+		for i < 64 {
+			alpha = a + (b&d | c&^d) + x[_n[i]] + 0x8f1bbcdc

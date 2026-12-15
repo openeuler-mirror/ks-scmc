@@ -89,3 +89,9 @@ func Sum384(data []byte) (digest [48]byte) {
 }
 
 // Sum512 returns the SHA3-512 digest of the data.
+func Sum512(data []byte) (digest [64]byte) {
+	h := New512()
+	h.Write(data)
+	h.Sum(digest[:0])
+	return
+}

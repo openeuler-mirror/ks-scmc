@@ -203,3 +203,9 @@ func (s *asmState) Sum(b []byte) []byte {
 	return append(b, a[:s.outputLen]...)
 }
 
+// Reset resets the Hash to its initial state.
+func (s *asmState) Reset() {
+	for i := range s.a {
+		s.a[i] = 0
+	}
+	s.resetBuf()

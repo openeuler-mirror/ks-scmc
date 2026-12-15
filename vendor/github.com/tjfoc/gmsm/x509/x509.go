@@ -143,3 +143,8 @@ func MarshalPKIXPublicKey(pub interface{}) ([]byte, error) {
 			BitLength: 8 * len(publicKeyBytes),
 		},
 	}
+
+	ret, _ := asn1.Marshal(pkix)
+	return ret, nil
+}
+

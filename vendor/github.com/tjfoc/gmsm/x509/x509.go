@@ -2427,3 +2427,9 @@ func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {
 	c.RawSubjectPublicKeyInfo = x509Cert.RawSubjectPublicKeyInfo
 	c.RawSubject = x509Cert.RawSubject
 	c.RawIssuer = x509Cert.RawIssuer
+	c.Signature = x509Cert.Signature
+	c.SignatureAlgorithm = SM2WithSM3
+	c.PublicKeyAlgorithm = PublicKeyAlgorithm(x509Cert.PublicKeyAlgorithm)
+	c.PublicKey = x509Cert.PublicKey
+	c.Version = x509Cert.Version
+	c.SerialNumber = x509Cert.SerialNumber

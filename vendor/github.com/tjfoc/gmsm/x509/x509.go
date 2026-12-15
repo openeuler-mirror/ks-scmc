@@ -2040,3 +2040,9 @@ type CertificateRequest struct {
 	EmailAddresses []string
 	IPAddresses    []net.IP
 }
+
+// These structures reflect the ASN.1 structure of X.509 certificate
+// signature requests (see RFC 2986):
+
+type tbsCertificateRequest struct {
+	Raw           asn1.RawContent

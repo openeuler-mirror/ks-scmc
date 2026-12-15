@@ -2208,3 +2208,8 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 		appended := false
 		for _, atvSet := range attributes {
 			if !atvSet.Type.Equal(oidExtensionRequest) || len(atvSet.Value) == 0 {
+				continue
+			}
+
+			atvSet.Value[0] = append(atvSet.Value[0], atvs...)
+			appended = true

@@ -1091,3 +1091,9 @@ type distributionPoint struct {
 	DistributionPoint distributionPointName `asn1:"optional,tag:0"`
 	Reason            asn1.BitString        `asn1:"optional,tag:1"`
 	CRLIssuer         asn1.RawValue         `asn1:"optional,tag:2"`
+}
+
+type distributionPointName struct {
+	FullName     asn1.RawValue    `asn1:"optional,tag:0"`
+	RelativeName pkix.RDNSequence `asn1:"optional,tag:1"`
+}

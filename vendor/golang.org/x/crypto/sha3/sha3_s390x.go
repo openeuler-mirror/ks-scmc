@@ -152,3 +152,9 @@ func (s *asmState) Read(out []byte) (n int, err error) {
 			s.buf = s.buf[:0]
 			return
 		}
+
+		// write hash into buffer
+		max := cap(s.buf)
+		if max > len(out) {
+			max = (len(out)/s.rate)*s.rate + s.rate
+		}

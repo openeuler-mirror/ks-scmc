@@ -56,3 +56,8 @@ const (
 	dsbyteShake  = 0x1f
 	dsbyteCShake = 0x04
 	rate128      = 168
+	rate256      = 136
+)
+
+func bytepad(input []byte, w int) []byte {
+	// leftEncode always returns max 9 bytes

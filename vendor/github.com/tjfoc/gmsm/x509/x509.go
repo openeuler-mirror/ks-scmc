@@ -218,3 +218,9 @@ func init() {
 	RegisterHash(SHA512_256, sha512.New512_256)
 	RegisterHash(SM3, sm3.New)
 }
+
+// HashFunc simply returns the value of h so that Hash implements SignerOpts.
+func (h Hash) HashFunc() crypto.Hash {
+	return crypto.Hash(h)
+}
+

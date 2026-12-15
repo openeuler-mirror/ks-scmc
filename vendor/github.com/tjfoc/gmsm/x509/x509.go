@@ -1785,3 +1785,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 					FullName: asn1.RawValue{Tag: 0, Class: 2, IsCompound: true, Bytes: rawFullName},
 				},
 			}
+			crlDp = append(crlDp, dp)
+		}
+
+		ret[n].Value, err = asn1.Marshal(crlDp)
+		if err != nil {
+			return

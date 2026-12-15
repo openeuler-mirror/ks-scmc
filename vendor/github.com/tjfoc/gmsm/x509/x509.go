@@ -258,3 +258,9 @@ var digestSizes = []uint8{
 	SHA3_256:   32,
 	SHA3_384:   48,
 	SHA3_512:   64,
+	MD5SHA1:    36,
+	RIPEMD160:  20,
+	SM3:        32,
+}
+
+// Size returns the length, in bytes, of a digest resulting from the given hash

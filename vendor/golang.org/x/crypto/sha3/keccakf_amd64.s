@@ -44,3 +44,9 @@
 #define rDa BX
 #define rDe CX
 #define rDi DX
+#define rDo R8
+#define rDu R9
+
+#define rBa R10
+#define rBe R11
+#define rBi R12

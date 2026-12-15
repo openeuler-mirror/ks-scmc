@@ -1918,3 +1918,9 @@ func ParseCRL(crlBytes []byte) (*pkix.CertificateList, error) {
 		block, _ := pem.Decode(crlBytes)
 		if block != nil && block.Type == pemType {
 			crlBytes = block.Bytes
+		}
+	}
+	return ParseDERCRL(crlBytes)
+}
+
+// ParseDERCRL parses a DER encoded CRL from the given bytes.

@@ -1762,3 +1762,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 
 		var out nameConstraints
 		out.Permitted = make([]generalSubtree, len(template.PermittedDNSDomains))
+		for i, permitted := range template.PermittedDNSDomains {
+			out.Permitted[i] = generalSubtree{Name: permitted}
+		}
+		ret[n].Value, err = asn1.Marshal(out)
+		if err != nil {
+			return

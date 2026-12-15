@@ -2144,3 +2144,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 	if err != nil {
 		return nil, err
 	}
+
+	var publicKeyBytes []byte
+	var publicKeyAlgorithm pkix.AlgorithmIdentifier
+	publicKeyBytes, publicKeyAlgorithm, err = marshalPublicKey(signer.Public())
+	if err != nil {
+		return nil, err

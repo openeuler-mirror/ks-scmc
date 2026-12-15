@@ -308,3 +308,8 @@
 	ORQ  rBo, rDe;         \
 	XORQ rBe, rDe;         \
 	MOVQ rDe, _se(oState); \
+	S_RDE_RCE;             \
+	                       \
+	MOVQ rBo, rDi;         \
+	MOVQ rBu, rDo;         \
+	ANDQ rBu, rDi;         \

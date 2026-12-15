@@ -461,3 +461,9 @@ var signatureAlgorithmDetails = []struct {
 	oid        asn1.ObjectIdentifier
 	pubKeyAlgo PublicKeyAlgorithm
 	hash       Hash
+}{
+	{MD2WithRSA, oidSignatureMD2WithRSA, RSA, Hash(0) /* no value for MD2 */},
+	{MD5WithRSA, oidSignatureMD5WithRSA, RSA, MD5},
+	{SHA1WithRSA, oidSignatureSHA1WithRSA, RSA, SHA1},
+	{SHA1WithRSA, oidISOSignatureSHA1WithRSA, RSA, SHA1},
+	{SHA256WithRSA, oidSignatureSHA256WithRSA, RSA, SHA256},

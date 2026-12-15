@@ -239,3 +239,9 @@
 	XORQ rDe, rBi;         \
 	MOVQ _bu(iState), rBa; \
 	ROLQ $10, rBi;         \
+	MOVQ rBe, rT1;         \
+	MOVQ _mi(iState), rBo; \
+	ANDQ rBi, rT1;         \
+	XORQ rDu, rBa;         \
+	MOVQ _so(iState), rBu; \
+	ROLQ $27, rBa;         \

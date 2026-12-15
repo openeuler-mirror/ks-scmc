@@ -513,3 +513,9 @@ func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 	params := pssParameters{
 		Hash: pkix.AlgorithmIdentifier{
 			Algorithm: hashOID,
+			Parameters: asn1.RawValue{
+				Tag: 5, /* ASN.1 NULL */
+			},
+		},
+		MGF: pkix.AlgorithmIdentifier{
+			Algorithm: oidMGF1,

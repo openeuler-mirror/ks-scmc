@@ -26,3 +26,9 @@ const (
 	sha3_224  code = 32
 	sha3_256       = 33
 	sha3_384       = 34
+	sha3_512       = 35
+	shake_128      = 36
+	shake_256      = 37
+	nopad          = 0x100
+)
+

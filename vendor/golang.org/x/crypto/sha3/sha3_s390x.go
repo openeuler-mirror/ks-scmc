@@ -129,3 +129,9 @@ func (s *asmState) Write(b []byte) (int, error) {
 
 		// copy as much as we can into the buffer
 		n := len(b)
+		if len(b) > cap(s.buf)-len(s.buf) {
+			n = cap(s.buf) - len(s.buf)
+		}
+		s.copyIntoBuf(b[:n])
+		b = b[n:]
+	}

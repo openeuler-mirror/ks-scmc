@@ -1242,3 +1242,8 @@ func parseSANExtension(value []byte) (dnsNames, emailAddresses []string, ipAddre
 				return
 			}
 		}
+	}
+
+	return
+}
+

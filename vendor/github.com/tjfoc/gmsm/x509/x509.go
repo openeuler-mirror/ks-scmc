@@ -2393,3 +2393,8 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		MaxPathLenZero: c.MaxPathLenZero,
 
 		SubjectKeyId:   c.SubjectKeyId,
+		AuthorityKeyId: c.AuthorityKeyId,
+
+		// RFC 5280, 4.2.2.1 (Authority Information Access)
+		OCSPServer:            c.OCSPServer,
+		IssuingCertificateURL: c.IssuingCertificateURL,

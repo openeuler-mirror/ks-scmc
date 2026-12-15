@@ -333,3 +333,9 @@ func (algo SignatureAlgorithm) isRSAPSS() bool {
 		return false
 	}
 }
+
+var algoName = [...]string{
+	MD2WithRSA:  "MD2-RSA",
+	MD5WithRSA:  "MD5-RSA",
+	SHA1WithRSA: "SHA1-RSA",
+	//	SM3WithRSA:       "SM3-RSA", reserve

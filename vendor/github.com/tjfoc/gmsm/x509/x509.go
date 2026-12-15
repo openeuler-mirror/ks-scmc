@@ -2381,3 +2381,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		UnhandledCriticalExtensions: c.UnhandledCriticalExtensions,
 
 		//ExtKeyUsage:	[]x509.ExtKeyUsage(c.ExtKeyUsage) ,
+		UnknownExtKeyUsage: c.UnknownExtKeyUsage,
+
+		BasicConstraintsValid: c.BasicConstraintsValid,
+		IsCA:                  c.IsCA,
+		MaxPathLen:            c.MaxPathLen,
+		// MaxPathLenZero indicates that BasicConstraintsValid==true and

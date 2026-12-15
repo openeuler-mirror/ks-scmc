@@ -49,3 +49,9 @@ func New512() hash.Hash {
 	if h := new512Asm(); h != nil {
 		return h
 	}
+	return &state{rate: 72, outputLen: 64, dsbyte: 0x06}
+}
+
+// NewLegacyKeccak256 creates a new Keccak-256 hash.
+//
+// Only use this function if you require compatibility with an existing cryptosystem

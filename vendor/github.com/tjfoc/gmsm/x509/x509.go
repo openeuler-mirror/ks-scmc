@@ -1797,3 +1797,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 
 	// Adding another extension here? Remember to update the maximum number
 	// of elements in the make() at the top of the function.
+
+	return append(ret[:n], template.ExtraExtensions...), nil
+}
+
+func subjectBytes(cert *Certificate) ([]byte, error) {
+	if len(cert.RawSubject) > 0 {

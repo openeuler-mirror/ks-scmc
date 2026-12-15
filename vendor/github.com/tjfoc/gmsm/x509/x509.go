@@ -1531,3 +1531,9 @@ func ParseCertificates(asn1Data []byte) ([]*Certificate, error) {
 		var err error
 		asn1Data, err = asn1.Unmarshal(asn1Data, cert)
 		if err != nil {
+			return nil, err
+		}
+		v = append(v, cert)
+	}
+
+	ret := make([]*Certificate, len(v))

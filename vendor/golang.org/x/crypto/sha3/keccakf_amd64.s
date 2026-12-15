@@ -90,3 +90,9 @@
 	XORQ _mo(iState), rDo; \
 	XORQ rDo, rCo;         \
 	                       \
+	MOVQ rCo, rDi;         \
+	ROLQ $1, rDi;          \
+	                       \
+	MOVQ rCu, rDo;         \
+	XORQ rCe, rDi;         \
+	ROLQ $1, rDo;          \

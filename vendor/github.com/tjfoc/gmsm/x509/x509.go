@@ -1774,3 +1774,8 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 
 	if len(template.CRLDistributionPoints) > 0 &&
 		!oidInExtensions(oidExtensionCRLDistributionPoints, template.ExtraExtensions) {
+		ret[n].Id = oidExtensionCRLDistributionPoints
+
+		var crlDp []distributionPoint
+		for _, name := range template.CRLDistributionPoints {
+			rawFullName, _ := asn1.Marshal(asn1.RawValue{Tag: 6, Class: 2, Bytes: []byte(name)})

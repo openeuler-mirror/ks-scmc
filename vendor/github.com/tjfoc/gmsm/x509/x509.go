@@ -247,3 +247,8 @@ const (
 var digestSizes = []uint8{
 	MD4:        16,
 	MD5:        16,
+	SHA1:       20,
+	SHA224:     28,
+	SHA256:     32,
+	SHA384:     48,
+	SHA512:     64,

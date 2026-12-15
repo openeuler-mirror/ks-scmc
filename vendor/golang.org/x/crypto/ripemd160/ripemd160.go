@@ -15,3 +15,9 @@ package ripemd160 // import "golang.org/x/crypto/ripemd160"
 
 import (
 	"crypto"
+	"hash"
+)
+
+func init() {
+	crypto.RegisterHash(crypto.RIPEMD160, New)
+}

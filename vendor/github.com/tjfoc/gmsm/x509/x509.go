@@ -2236,3 +2236,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 	}
 
 	rawAttributes, err := newRawAttributes(attributes)
+	if err != nil {
+		return
+	}
+
+	tbsCSR := tbsCertificateRequest{
+		Version: 0, // PKCS #10, RFC 2986

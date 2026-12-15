@@ -107,3 +107,9 @@
 	XORQ rCo, rDu;         \
 	MOVQ _ki(iState), rBi; \
 	MOVQ _mo(iState), rBo; \
+	MOVQ _su(iState), rBu; \
+	XORQ rDe, rBe;         \
+	ROLQ $44, rBe;         \
+	XORQ rDi, rBi;         \
+	XORQ rDa, rBa;         \
+	ROLQ $43, rBi;         \

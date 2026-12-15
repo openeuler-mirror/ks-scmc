@@ -32,3 +32,9 @@
 #define _se (21*8)
 #define _si (22*8)
 #define _so (23*8)
+#define _su (24*8)
+
+// Temporary registers
+#define rT1  AX
+
+// Round vars

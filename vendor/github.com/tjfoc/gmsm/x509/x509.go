@@ -999,3 +999,8 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 	switch pub := publicKey.(type) {
 	case *rsa.PublicKey:
 		if algo.isRSAPSS() {
+			return rsa.VerifyPSS(pub, crypto.Hash(hashType), fnHash(), signature, &rsa.PSSOptions{SaltLength: rsa.PSSSaltLengthEqualsHash})
+		} else {
+			return rsa.VerifyPKCS1v15(pub, crypto.Hash(hashType), fnHash(), signature)
+		}
+	case *dsa.PublicKey:

@@ -993,3 +993,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 	}
 	fnHash := func() []byte {
 		h := hashType.New()
+		h.Write(signed)
+		return h.Sum(nil)
+	}
+	switch pub := publicKey.(type) {
+	case *rsa.PublicKey:
+		if algo.isRSAPSS() {

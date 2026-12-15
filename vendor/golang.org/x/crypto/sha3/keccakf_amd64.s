@@ -153,3 +153,9 @@
 	ROLQ $3, rBi;          \
 	MOVQ _bo(iState), rBa; \
 	MOVQ rBe, rT1;         \
+	ORQ  rBi, rT1;         \
+	XORQ rDo, rBa;         \
+	MOVQ _me(iState), rBo; \
+	MOVQ _si(iState), rBu; \
+	ROLQ $28, rBa;         \
+	XORQ rBa, rT1;         \

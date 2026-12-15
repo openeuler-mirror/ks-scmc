@@ -157,3 +157,9 @@ func _Block(md *digest, p []byte) int {
 		md.s[3] = md.s[4] + a + bb
 		md.s[4] = md.s[0] + b + cc
 		md.s[0] = dd
+
+		p = p[BlockSize:]
+		n += BlockSize
+	}
+	return n
+}

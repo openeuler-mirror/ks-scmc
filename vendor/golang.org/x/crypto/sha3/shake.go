@@ -50,3 +50,9 @@ type cshakeState struct {
 	// initial state.
 	initBlock []byte
 }
+
+// Consts for configuring initial SHA-3 state
+const (
+	dsbyteShake  = 0x1f
+	dsbyteCShake = 0x04
+	rate128      = 168

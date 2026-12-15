@@ -279,3 +279,9 @@
 	MOVQ _go(iState), rBe; \
 	MOVQ _ku(iState), rBi; \
 	XORQ rDi, rBa;         \
+	MOVQ _ma(iState), rBo; \
+	ROLQ $62, rBa;         \
+	XORQ rDo, rBe;         \
+	MOVQ _se(iState), rBu; \
+	ROLQ $55, rBe;         \
+	                       \

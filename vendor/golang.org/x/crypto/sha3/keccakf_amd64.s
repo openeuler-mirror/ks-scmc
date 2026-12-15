@@ -73,3 +73,8 @@
 	MOVQ rCe, rDa;         \
 	ROLQ $1, rDa;          \
 	                       \
+	MOVQ _bi(iState), rCi; \
+	XORQ _gi(iState), rDi; \
+	XORQ rCu, rDa;         \
+	XORQ _ki(iState), rCi; \
+	XORQ _mi(iState), rDi; \

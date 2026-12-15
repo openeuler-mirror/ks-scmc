@@ -756,3 +756,8 @@ var extKeyUsageOIDs = []struct {
 	{ExtKeyUsageClientAuth, oidExtKeyUsageClientAuth},
 	{ExtKeyUsageCodeSigning, oidExtKeyUsageCodeSigning},
 	{ExtKeyUsageEmailProtection, oidExtKeyUsageEmailProtection},
+	{ExtKeyUsageIPSECEndSystem, oidExtKeyUsageIPSECEndSystem},
+	{ExtKeyUsageIPSECTunnel, oidExtKeyUsageIPSECTunnel},
+	{ExtKeyUsageIPSECUser, oidExtKeyUsageIPSECUser},
+	{ExtKeyUsageTimeStamping, oidExtKeyUsageTimeStamping},
+	{ExtKeyUsageOCSPSigning, oidExtKeyUsageOCSPSigning},

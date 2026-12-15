@@ -285,3 +285,8 @@
 	MOVQ _se(iState), rBu; \
 	ROLQ $55, rBe;         \
 	                       \
+	XORQ rDu, rBi;         \
+	MOVQ rBa, rDu;         \
+	XORQ rDe, rBu;         \
+	ROLQ $2, rBu;          \
+	ANDQ rBe, rDu;         \

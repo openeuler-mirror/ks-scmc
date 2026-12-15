@@ -2034,3 +2034,9 @@ type CertificateRequest struct {
 	// The ExtraExtensions field is not populated when parsing CSRs, see
 	// Extensions.
 	ExtraExtensions []pkix.Extension
+
+	// Subject Alternate Name values.
+	DNSNames       []string
+	EmailAddresses []string
+	IPAddresses    []net.IP
+}

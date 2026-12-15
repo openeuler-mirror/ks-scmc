@@ -32,3 +32,8 @@ const (
 	_s0 = 0x67452301
 	_s1 = 0xefcdab89
 	_s2 = 0x98badcfe
+	_s3 = 0x10325476
+	_s4 = 0xc3d2e1f0
+)
+
+// digest represents the partial evaluation of a checksum.

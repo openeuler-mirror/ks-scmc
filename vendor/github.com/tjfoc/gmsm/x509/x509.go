@@ -1369,3 +1369,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 							return out, UnhandledCriticalExtension{}
 						}
 						continue
+					}
+					out.PermittedDNSDomains = append(out.PermittedDNSDomains, subtree.Name)
+				}
+
+			case 31:
+				// RFC 5280, 4.2.1.13

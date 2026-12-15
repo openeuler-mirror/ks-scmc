@@ -113,3 +113,8 @@
 	XORQ rDi, rBi;         \
 	XORQ rDa, rBa;         \
 	ROLQ $43, rBi;         \
+	                       \
+	MOVQ rBe, rCa;         \
+	MOVQ rc, rT1;          \
+	ORQ  rBi, rCa;         \
+	XORQ rBa, rT1;         \

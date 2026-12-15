@@ -837,3 +837,8 @@ type Certificate struct {
 	// of zero. Otherwise, that combination is interpreted as MaxPathLen
 	// not being set.
 	MaxPathLenZero bool
+
+	SubjectKeyId   []byte
+	AuthorityKeyId []byte
+
+	// RFC 5280, 4.2.2.1 (Authority Information Access)

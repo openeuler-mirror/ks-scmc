@@ -21,3 +21,8 @@ import (
 // the Principles of Operation.
 type code uint64
 
+const (
+	// function codes for KIMD/KLMD
+	sha3_224  code = 32
+	sha3_256       = 33
+	sha3_384       = 34

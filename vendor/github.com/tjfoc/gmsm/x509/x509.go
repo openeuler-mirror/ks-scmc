@@ -1664,3 +1664,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 			}
 		}
 
+		oids = append(oids, template.UnknownExtKeyUsage...)
+
+		ret[n].Value, err = asn1.Marshal(oids)
+		if err != nil {
+			return
+		}

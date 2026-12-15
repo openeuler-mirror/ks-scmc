@@ -61,3 +61,8 @@ func newAsmState(function code) *asmState {
 		s.outputLen = 28
 	case sha3_256:
 		s.rate = 136
+		s.outputLen = 32
+	case sha3_384:
+		s.rate = 104
+		s.outputLen = 48
+	case sha3_512:

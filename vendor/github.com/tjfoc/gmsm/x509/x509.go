@@ -183,3 +183,9 @@ type ecdsaSignature dsaSignature
 
 type validity struct {
 	NotBefore, NotAfter time.Time
+}
+
+type publicKeyInfo struct {
+	Raw       asn1.RawContent
+	Algorithm pkix.AlgorithmIdentifier
+	PublicKey asn1.BitString

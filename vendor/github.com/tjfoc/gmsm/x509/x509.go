@@ -1548,3 +1548,9 @@ func ParseCertificates(asn1Data []byte) ([]*Certificate, error) {
 	return ret, nil
 }
 
+func reverseBitsInAByte(in byte) byte {
+	b1 := in>>4 | in<<4
+	b2 := b1>>2&0x33 | b1<<2&0xcc
+	b3 := b2>>1&0x55 | b2<<1&0xaa
+	return b3
+}

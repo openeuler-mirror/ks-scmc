@@ -198,3 +198,8 @@ func (s *asmState) Sum(b []byte) []byte {
 	a := s.a
 
 	// Hash the buffer. Note that we don't clear it because we
+	// aren't updating the state.
+	klmd(s.function, &a, nil, s.buf)
+	return append(b, a[:s.outputLen]...)
+}
+

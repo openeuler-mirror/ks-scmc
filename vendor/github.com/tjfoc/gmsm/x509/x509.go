@@ -1884,3 +1884,8 @@ func signingParamsForPublicKey(pub interface{}, requestedSigAlgo SignatureAlgori
 		err = errors.New("x509: unknown SignatureAlgorithm")
 	}
 
+	return
+}
+
+// CreateCertificateToMem creates a new certificate based on a template. The
+// following members of template are used: SerialNumber, Subject, NotBefore,

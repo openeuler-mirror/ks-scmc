@@ -1791,3 +1791,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		ret[n].Value, err = asn1.Marshal(crlDp)
 		if err != nil {
 			return
+		}
+		n++
+	}
+
+	// Adding another extension here? Remember to update the maximum number
+	// of elements in the make() at the top of the function.

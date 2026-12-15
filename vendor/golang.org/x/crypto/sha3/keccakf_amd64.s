@@ -199,3 +199,8 @@
 	ROLQ $25, rBi;         \
 	MOVQ rBe, rT1;         \
 	ORQ  rBi, rT1;         \
+	XORQ rDe, rBa;         \
+	ROLQ $1, rBa;          \
+	XORQ rBa, rT1;         \
+	MOVQ rT1, _ka(oState); \
+	K_RT1_RCA;             \

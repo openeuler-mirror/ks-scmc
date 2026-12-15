@@ -96,3 +96,8 @@
 	MOVQ rCu, rDo;         \
 	XORQ rCe, rDi;         \
 	ROLQ $1, rDo;          \
+	                       \
+	MOVQ rCa, rDu;         \
+	XORQ rCi, rDo;         \
+	ROLQ $1, rDu;          \
+	                       \

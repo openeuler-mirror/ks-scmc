@@ -842,3 +842,9 @@ type Certificate struct {
 	AuthorityKeyId []byte
 
 	// RFC 5280, 4.2.2.1 (Authority Information Access)
+	OCSPServer            []string
+	IssuingCertificateURL []string
+
+	// Subject Alternate Name values
+	DNSNames       []string
+	EmailAddresses []string

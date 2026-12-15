@@ -1068,3 +1068,9 @@ type basicConstraints struct {
 type policyInformation struct {
 	Policy asn1.ObjectIdentifier
 	// policyQualifiers omitted
+}
+
+// RFC 5280, 4.2.1.10
+type nameConstraints struct {
+	Permitted []generalSubtree `asn1:"optional,tag:0"`
+	Excluded  []generalSubtree `asn1:"optional,tag:1"`

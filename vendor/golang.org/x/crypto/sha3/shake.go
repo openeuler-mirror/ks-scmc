@@ -73,3 +73,9 @@ func leftEncode(value uint64) []byte {
 	binary.BigEndian.PutUint64(b[1:], value)
 	// Trim all but last leading zero bytes
 	i := byte(1)
+	for i < 8 && b[i] == 0 {
+		i++
+	}
+	// Prepend number of encoded bytes
+	b[i-1] = 9 - i
+	return b[i-1:]

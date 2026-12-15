@@ -77,3 +77,9 @@ func (d *digest) Write(p []byte) (nn int, err error) {
 			_Block(d, d.x[0:])
 			d.nx = 0
 		}
+		p = p[n:]
+	}
+	n := _Block(d, p)
+	p = p[n:]
+	if len(p) > 0 {
+		d.nx = copy(d.x[:], p)

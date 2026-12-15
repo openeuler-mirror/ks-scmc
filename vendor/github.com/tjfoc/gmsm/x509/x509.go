@@ -137,3 +137,9 @@ func MarshalPKIXPublicKey(pub interface{}) ([]byte, error) {
 	}
 
 	pkix := pkixPublicKey{
+		Algo: publicKeyAlgorithm,
+		BitString: asn1.BitString{
+			Bytes:     publicKeyBytes,
+			BitLength: 8 * len(publicKeyBytes),
+		},
+	}

@@ -2283,3 +2283,8 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 			BitLength: len(signature) * 8,
 		},
 	})
+}
+
+// ParseCertificateRequest parses a single certificate request from the
+// given ASN.1 DER data.
+func ParseCertificateRequest(asn1Data []byte) (*CertificateRequest, error) {

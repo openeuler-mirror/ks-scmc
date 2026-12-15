@@ -981,3 +981,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 	case SHA512WithRSA, SHA512WithRSAPSS, ECDSAWithSHA512:
 		hashType = SHA512
 	case MD2WithRSA, MD5WithRSA:
+		return InsecureAlgorithmError(algo)
+	case SM2WithSM3: // SM3WithRSA reserve
+		hashType = SM3
+	default:
+		return ErrUnsupportedAlgorithm
+	}

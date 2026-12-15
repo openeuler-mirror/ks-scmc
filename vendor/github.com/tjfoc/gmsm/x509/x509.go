@@ -1490,3 +1490,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 				}
 				if v.Method.Equal(oidAuthorityInfoAccessOcsp) {
 					out.OCSPServer = append(out.OCSPServer, string(v.Location.Bytes))
+				} else if v.Method.Equal(oidAuthorityInfoAccessIssuers) {
+					out.IssuingCertificateURL = append(out.IssuingCertificateURL, string(v.Location.Bytes))
+				}
+			}
+		} else {
+			// Unknown extensions are recorded if critical.

@@ -2439,3 +2439,9 @@ func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {
 	c.NotAfter = x509Cert.NotAfter
 	c.KeyUsage = KeyUsage(x509Cert.KeyUsage)
 	c.Extensions = x509Cert.Extensions
+	c.ExtraExtensions = x509Cert.ExtraExtensions
+	c.UnhandledCriticalExtensions = x509Cert.UnhandledCriticalExtensions
+	c.UnknownExtKeyUsage = x509Cert.UnknownExtKeyUsage
+	c.BasicConstraintsValid = x509Cert.BasicConstraintsValid
+	c.IsCA = x509Cert.IsCA
+	c.MaxPathLen = x509Cert.MaxPathLen

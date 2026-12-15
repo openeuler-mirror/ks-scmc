@@ -67,3 +67,9 @@ func bytepad(input []byte, w int) []byte {
 	padlen := w - (len(buf) % w)
 	return append(buf, make([]byte, padlen)...)
 }
+
+func leftEncode(value uint64) []byte {
+	var b [9]byte
+	binary.BigEndian.PutUint64(b[1:], value)
+	// Trim all but last leading zero bytes
+	i := byte(1)

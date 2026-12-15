@@ -55,3 +55,9 @@ type asmState struct {
 func newAsmState(function code) *asmState {
 	var s asmState
 	s.function = function
+	switch function {
+	case sha3_224:
+		s.rate = 144
+		s.outputLen = 28
+	case sha3_256:
+		s.rate = 136

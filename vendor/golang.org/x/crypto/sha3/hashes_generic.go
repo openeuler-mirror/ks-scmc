@@ -4,3 +4,8 @@
 
 //go:build !gc || purego || !s390x
 // +build !gc purego !s390x
+
+package sha3
+
+import (
+	"hash"

@@ -170,3 +170,9 @@
 	MOVQ rT1, _ge(oState); \
 	G_RT1_RCE;             \
 	                       \
+	XORQ rDi, rBu;         \
+	ROLQ $61, rBu;         \
+	MOVQ rBu, rT1;         \
+	ORQ  rBa, rT1;         \
+	XORQ rBo, rT1;         \
+	MOVQ rT1, _go(oState); \

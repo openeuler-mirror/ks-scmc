@@ -169,3 +169,9 @@ func (s *asmState) Read(out []byte) (n int, err error) {
 			out = out[c:]
 			s.buf = s.buf[c:]
 			continue
+		}
+
+		// write hash directly into out if possible
+		if len(out)%s.rate == 0 {
+			klmd(s.function|nopad, &s.a, out, nil)
+			return

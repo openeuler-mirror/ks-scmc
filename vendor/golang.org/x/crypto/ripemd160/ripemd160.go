@@ -43,3 +43,9 @@ type digest struct {
 	nx int             // index into x
 	tc uint64          // total count of bytes processed
 }
+
+func (d *digest) Reset() {
+	d.s[0], d.s[1], d.s[2], d.s[3], d.s[4] = _s0, _s1, _s2, _s3, _s4
+	d.nx = 0
+	d.tc = 0
+}

@@ -2254,3 +2254,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 	}
 
 	tbsCSRContents, err := asn1.Marshal(tbsCSR)
+	if err != nil {
+		return
+	}
+	tbsCSR.Raw = tbsCSRContents
+
+	digest := tbsCSRContents

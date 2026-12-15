@@ -270,3 +270,9 @@ func (h Hash) Size() int {
 	if h > 0 && h < maxHash {
 		return int(digestSizes[h])
 	}
+	panic("crypto: Size of unknown hash function")
+}
+
+var hashes = make([]func() hash.Hash, maxHash)
+
+// New returns a new hash.Hash calculating the given hash function. New panics

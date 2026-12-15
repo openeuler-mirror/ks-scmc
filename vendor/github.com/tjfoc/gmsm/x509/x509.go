@@ -1976,3 +1976,9 @@ func (c *Certificate) CreateCRL(rand io.Reader, priv interface{}, revokedCerts [
 
 	tbsCertListContents, err := asn1.Marshal(tbsCertList)
 	if err != nil {
+		return
+	}
+
+	digest := tbsCertListContents
+	switch hashFunc {
+	case SM3:

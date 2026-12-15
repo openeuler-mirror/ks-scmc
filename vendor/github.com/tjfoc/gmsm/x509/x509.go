@@ -2161,3 +2161,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 			return nil, err
 		}
 
+		extensions = append(extensions, pkix.Extension{
+			Id:    oidExtensionSubjectAltName,
+			Value: sanBytes,
+		})
+	}
+

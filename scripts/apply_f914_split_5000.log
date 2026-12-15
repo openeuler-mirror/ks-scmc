@@ -88,3 +88,4 @@
 [10:35:36] [4200/5000] last=15006d1d9378 path=vendor/github.com/tjfoc/gmsm/x509/x509.go part=358/426
 [10:36:23] [4250/5000] last=236565e625cf path=vendor/github.com/tjfoc/gmsm/x509/x509.go part=408/426
 [10:37:05] [4300/5000] last=7e0451bda12f path=vendor/golang.org/x/crypto/ripemd160/ripemd160block.go part=10/29
+[10:37:50] [4350/5000] last=7feddaeccc95 path=vendor/golang.org/x/crypto/sha3/hashes_generic.go part=2/5

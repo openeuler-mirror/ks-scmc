@@ -7,3 +7,8 @@
 
 package sha3
 
+// This function is implemented in keccakf_amd64.s.
+
+//go:noescape
+
+func keccakF1600(a *[25]uint64)

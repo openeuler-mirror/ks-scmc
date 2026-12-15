@@ -95,3 +95,8 @@ func _Block(md *digest, p []byte) int {
 
 			i++
 		}
+
+		// round 3
+		for i < 48 {
+			alpha = a + (b | ^c ^ d) + x[_n[i]] + 0x6ed9eba1
+			s := int(_r[i])

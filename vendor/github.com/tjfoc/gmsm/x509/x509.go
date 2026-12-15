@@ -1496,3 +1496,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 			}
 		} else {
 			// Unknown extensions are recorded if critical.
+			unhandled = true
+		}
+
+		if e.Critical && unhandled {
+			out.UnhandledCriticalExtensions = append(out.UnhandledCriticalExtensions, e.Id)
+		}

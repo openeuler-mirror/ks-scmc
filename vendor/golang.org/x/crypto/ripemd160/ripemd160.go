@@ -21,3 +21,8 @@ import (
 func init() {
 	crypto.RegisterHash(crypto.RIPEMD160, New)
 }
+
+// The size of the checksum in bytes.
+const Size = 20
+
+// The block size of the hash algorithm in bytes.

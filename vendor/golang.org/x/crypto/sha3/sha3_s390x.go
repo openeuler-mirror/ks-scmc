@@ -95,3 +95,9 @@ func (s *asmState) copyIntoBuf(b []byte) {
 	copy(s.buf[bufLen:], b)
 }
 
+// resetBuf points buf at storage, sets the length to 0 and sets cap to be a
+// multiple of the rate.
+func (s *asmState) resetBuf() {
+	max := (cap(s.storage) / s.rate) * s.rate
+	s.buf = s.storage[:0:max]
+}

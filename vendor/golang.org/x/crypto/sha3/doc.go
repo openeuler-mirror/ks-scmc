@@ -9,3 +9,8 @@
 // permutation. For a detailed specification see http://keccak.noekeon.org/
 //
 //
+// Guidance
+//
+// If you aren't sure what function you need, use SHAKE256 with at least 64
+// bytes of output. The SHAKE instances are faster than the SHA3 instances;
+// the latter have to allocate memory to conform to the hash.Hash interface.

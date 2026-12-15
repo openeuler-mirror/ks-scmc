@@ -1560,3 +1560,8 @@ func reverseBitsInAByte(in byte) byte {
 // matches ASN.1, but differs from almost everything else.
 func asn1BitLength(bitString []byte) int {
 	bitLen := len(bitString) * 8
+
+	for i := range bitString {
+		b := bitString[len(bitString)-i-1]
+
+		for bit := uint(0); bit < 8; bit++ {

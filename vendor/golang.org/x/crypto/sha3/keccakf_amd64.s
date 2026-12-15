@@ -176,3 +176,9 @@
 	ORQ  rBa, rT1;         \
 	XORQ rBo, rT1;         \
 	MOVQ rT1, _go(oState); \
+	                       \
+	ANDQ rBe, rBa;         \
+	XORQ rBu, rBa;         \
+	MOVQ rBa, _gu(oState); \
+	NOTQ rBu;              \
+	G_RBA_RCU;             \

@@ -210,3 +210,9 @@
 	MOVQ rBi, rT1;         \
 	ANDQ rBo, rT1;         \
 	XORQ rBe, rT1;         \
+	MOVQ rT1, _ke(oState); \
+	K_RT1_RCE;             \
+	                       \
+	XORQ rDa, rBu;         \
+	ROLQ $18, rBu;         \
+	NOTQ rBo;              \

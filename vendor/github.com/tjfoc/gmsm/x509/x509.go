@@ -2184,3 +2184,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 
 			for _, atvs := range atvSet.Value {
 				for _, atv := range atvs {
+					specifiedExtensions[atv.Type.String()] = true
+				}
+			}
+		}
+
+		atvs := make([]pkix.AttributeTypeAndValue, 0, len(extensions))

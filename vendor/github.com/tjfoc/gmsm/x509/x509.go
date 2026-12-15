@@ -2450,3 +2450,9 @@ func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {
 	c.AuthorityKeyId = x509Cert.AuthorityKeyId
 	c.OCSPServer = x509Cert.OCSPServer
 	c.IssuingCertificateURL = x509Cert.IssuingCertificateURL
+	c.DNSNames = x509Cert.DNSNames
+	c.EmailAddresses = x509Cert.EmailAddresses
+	c.IPAddresses = x509Cert.IPAddresses
+	c.PermittedDNSDomainsCritical = x509Cert.PermittedDNSDomainsCritical
+	c.PermittedDNSDomains = x509Cert.PermittedDNSDomains
+	c.CRLDistributionPoints = x509Cert.CRLDistributionPoints

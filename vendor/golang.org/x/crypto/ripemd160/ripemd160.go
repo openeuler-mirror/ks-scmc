@@ -111,3 +111,8 @@ func (d0 *digest) Sum(in []byte) []byte {
 	if d.nx != 0 {
 		panic("d.nx != 0")
 	}
+
+	var digest [Size]byte
+	for i, s := range d.s {
+		digest[i*4] = byte(s)
+		digest[i*4+1] = byte(s >> 8)

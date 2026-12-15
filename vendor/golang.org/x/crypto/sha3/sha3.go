@@ -129,3 +129,8 @@ func (d *state) Write(p []byte) (written int, err error) {
 	}
 	if d.buf == nil {
 		d.buf = d.storage.asBytes()[:0]
+	}
+	written = len(p)
+
+	for len(p) > 0 {
+		if len(d.buf) == 0 && len(p) >= d.rate {

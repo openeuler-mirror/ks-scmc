@@ -159,3 +159,8 @@
 	MOVQ _si(iState), rBu; \
 	ROLQ $28, rBa;         \
 	XORQ rBa, rT1;         \
+	MOVQ rT1, _ga(oState); \
+	G_RT1_RCA;             \
+	                       \
+	XORQ rDe, rBo;         \
+	ROLQ $45, rBo;         \

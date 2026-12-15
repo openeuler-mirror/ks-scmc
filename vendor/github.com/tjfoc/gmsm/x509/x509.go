@@ -1837,3 +1837,9 @@ func signingParamsForPublicKey(pub interface{}, requestedSigAlgo SignatureAlgori
 			hashFunc = SHA512
 			sigAlgo.Algorithm = oidSignatureECDSAWithSHA512
 		default:
+			err = errors.New("x509: unknown elliptic curve")
+		}
+	case *sm2.PublicKey:
+		pubType = ECDSA
+		switch pub.Curve {
+		case sm2.P256Sm2():

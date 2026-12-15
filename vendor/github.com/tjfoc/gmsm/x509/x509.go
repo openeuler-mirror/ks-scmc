@@ -1351,3 +1351,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 				//      maximum         [1]     BaseDistance OPTIONAL }
 				//
 				// BaseDistance ::= INTEGER (0..MAX)
+
+				var constraints nameConstraints
+				if rest, err := asn1.Unmarshal(e.Value, &constraints); err != nil {
+					return nil, err
+				} else if len(rest) != 0 {
+					return nil, errors.New("x509: trailing data after X.509 NameConstraints")

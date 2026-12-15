@@ -268,3 +268,8 @@
 	ORQ  rBa, rBe;         \
 	XORQ rBu, rBe;         \
 	MOVQ rBe, _mu(oState); \
+	                       \
+	ANDQ rBa, rBu;         \
+	XORQ rBo, rBu;         \
+	MOVQ rBu, _mo(oState); \
+	M_RBE_RCU;             \

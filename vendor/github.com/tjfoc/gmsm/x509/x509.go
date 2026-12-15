@@ -796,3 +796,9 @@ type Certificate struct {
 
 	PublicKeyAlgorithm PublicKeyAlgorithm
 	PublicKey          interface{}
+
+	Version             int
+	SerialNumber        *big.Int
+	Issuer              pkix.Name
+	Subject             pkix.Name
+	NotBefore, NotAfter time.Time // Validity bounds.

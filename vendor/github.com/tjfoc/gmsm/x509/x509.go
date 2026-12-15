@@ -1855,3 +1855,8 @@ func signingParamsForPublicKey(pub interface{}, requestedSigAlgo SignatureAlgori
 	if err != nil {
 		return
 	}
+
+	if requestedSigAlgo == 0 {
+		return
+	}
+

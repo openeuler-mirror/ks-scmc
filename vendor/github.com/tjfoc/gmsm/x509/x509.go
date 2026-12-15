@@ -1415,3 +1415,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 
 			case 35:
 				// RFC 5280, 4.2.1.1
+				var a authKeyId
+				if rest, err := asn1.Unmarshal(e.Value, &a); err != nil {
+					return nil, err
+				} else if len(rest) != 0 {
+					return nil, errors.New("x509: trailing data after X.509 authority key-id")
+				}

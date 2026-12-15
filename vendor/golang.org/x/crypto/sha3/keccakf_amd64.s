@@ -204,3 +204,9 @@
 	XORQ rBa, rT1;         \
 	MOVQ rT1, _ka(oState); \
 	K_RT1_RCA;             \
+	                       \
+	XORQ rDu, rBo;         \
+	ROLQ $8, rBo;          \
+	MOVQ rBi, rT1;         \
+	ANDQ rBo, rT1;         \
+	XORQ rBe, rT1;         \

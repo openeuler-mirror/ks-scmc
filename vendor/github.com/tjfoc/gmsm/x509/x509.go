@@ -1727,3 +1727,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		ret[n].Value, err = asn1.Marshal(aiaValues)
 		if err != nil {
 			return
+		}
+		n++
+	}
+
+	if (len(template.DNSNames) > 0 || len(template.EmailAddresses) > 0 || len(template.IPAddresses) > 0) &&
+		!oidInExtensions(oidExtensionSubjectAltName, template.ExtraExtensions) {

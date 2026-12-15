@@ -305,3 +305,8 @@ func RegisterHash(h Hash, f func() hash.Hash) {
 const (
 	UnknownSignatureAlgorithm SignatureAlgorithm = iota
 	MD2WithRSA
+	MD5WithRSA
+	//	SM3WithRSA reserve
+	SHA1WithRSA
+	SHA256WithRSA
+	SHA384WithRSA

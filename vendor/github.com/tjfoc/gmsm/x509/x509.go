@@ -1635,3 +1635,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		ret[n].Critical = true
 
 		var a [2]byte
+		a[0] = reverseBitsInAByte(byte(template.KeyUsage))
+		a[1] = reverseBitsInAByte(byte(template.KeyUsage >> 8))
+
+		l := 1
+		if a[1] != 0 {
+			l = 2

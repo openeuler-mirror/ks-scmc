@@ -61,3 +61,8 @@ func _Block(md *digest, p []byte) int {
 
 		// round 1
 		i := 0
+		for i < 16 {
+			alpha = a + (b ^ c ^ d) + x[_n[i]]
+			s := int(_r[i])
+			alpha = bits.RotateLeft32(alpha, s) + e
+			beta = bits.RotateLeft32(c, 10)

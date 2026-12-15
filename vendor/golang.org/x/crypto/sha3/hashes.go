@@ -27,3 +27,8 @@ func New224() hash.Hash {
 // and 128 bits against collision attacks.
 func New256() hash.Hash {
 	if h := new256Asm(); h != nil {
+		return h
+	}
+	return &state{rate: 136, outputLen: 32, dsbyte: 0x06}
+}
+

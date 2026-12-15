@@ -467,3 +467,8 @@ var signatureAlgorithmDetails = []struct {
 	{SHA1WithRSA, oidSignatureSHA1WithRSA, RSA, SHA1},
 	{SHA1WithRSA, oidISOSignatureSHA1WithRSA, RSA, SHA1},
 	{SHA256WithRSA, oidSignatureSHA256WithRSA, RSA, SHA256},
+	{SHA384WithRSA, oidSignatureSHA384WithRSA, RSA, SHA384},
+	{SHA512WithRSA, oidSignatureSHA512WithRSA, RSA, SHA512},
+	{SHA256WithRSAPSS, oidSignatureRSAPSS, RSA, SHA256},
+	{SHA384WithRSAPSS, oidSignatureRSAPSS, RSA, SHA384},
+	{SHA512WithRSAPSS, oidSignatureRSAPSS, RSA, SHA512},

@@ -501,3 +501,9 @@ type pssParameters struct {
 func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 	var hashOID asn1.ObjectIdentifier
 
+	switch hashFunc {
+	case SHA256:
+		hashOID = oidSHA256
+	case SHA384:
+		hashOID = oidSHA384
+	case SHA512:

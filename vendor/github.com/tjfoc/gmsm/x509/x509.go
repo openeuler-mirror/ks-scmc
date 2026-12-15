@@ -2375,3 +2375,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		KeyUsage:     x509.KeyUsage(c.KeyUsage),
 
 		Extensions: c.Extensions,
+
+		ExtraExtensions: c.ExtraExtensions,
+
+		UnhandledCriticalExtensions: c.UnhandledCriticalExtensions,
+
+		//ExtKeyUsage:	[]x509.ExtKeyUsage(c.ExtKeyUsage) ,

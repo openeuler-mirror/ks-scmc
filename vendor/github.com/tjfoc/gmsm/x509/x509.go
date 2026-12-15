@@ -2260,3 +2260,8 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 	tbsCSR.Raw = tbsCSRContents
 
 	digest := tbsCSRContents
+	switch template.SignatureAlgorithm {
+	case SM2WithSM3, SM2WithSHA1, SM2WithSHA256, UnknownSignatureAlgorithm:
+		break
+	default:
+		h := hashFunc.New()

@@ -1571,3 +1571,9 @@ func asn1BitLength(bitString []byte) int {
 			bitLen--
 		}
 	}
+
+	return 0
+}
+
+var (
+	oidExtensionSubjectKeyId          = []int{2, 5, 29, 14}

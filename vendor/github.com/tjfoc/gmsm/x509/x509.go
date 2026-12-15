@@ -299,3 +299,9 @@ func RegisterHash(h Hash, f func() hash.Hash) {
 	if h >= maxHash {
 		panic("crypto: RegisterHash of unknown hash function")
 	}
+	hashes[h] = f
+}
+
+const (
+	UnknownSignatureAlgorithm SignatureAlgorithm = iota
+	MD2WithRSA

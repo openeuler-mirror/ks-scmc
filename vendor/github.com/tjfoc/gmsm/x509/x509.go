@@ -172,3 +172,8 @@ type tbsCertificate struct {
 }
 
 type dsaAlgorithmParameters struct {
+	P, Q, G *big.Int
+}
+
+type dsaSignature struct {
+	R, S *big.Int

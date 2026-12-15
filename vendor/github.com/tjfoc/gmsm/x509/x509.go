@@ -524,3 +524,9 @@ func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 		TrailerField: 1,
 	}
 
+	mgf1Params := pkix.AlgorithmIdentifier{
+		Algorithm: hashOID,
+		Parameters: asn1.RawValue{
+			Tag: 5, /* ASN.1 NULL */
+		},
+	}

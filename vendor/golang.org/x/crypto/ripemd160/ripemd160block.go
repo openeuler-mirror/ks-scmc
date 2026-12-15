@@ -66,3 +66,9 @@ func _Block(md *digest, p []byte) int {
 			s := int(_r[i])
 			alpha = bits.RotateLeft32(alpha, s) + e
 			beta = bits.RotateLeft32(c, 10)
+			a, b, c, d, e = e, alpha, b, beta, d
+
+			// parallel line
+			alpha = aa + (bb ^ (cc | ^dd)) + x[n_[i]] + 0x50a28be6
+			s = int(r_[i])
+			alpha = bits.RotateLeft32(alpha, s) + ee

@@ -1109,3 +1109,8 @@ func parsePublicKey(algo PublicKeyAlgorithm, keyData *publicKeyInfo) (interface{
 		// (https://tools.ietf.org/html/rfc3279#section-2.3.1).
 		if !bytes.Equal(keyData.Algorithm.Parameters.FullBytes, asn1Null) {
 			return nil, errors.New("x509: RSA key missing NULL parameters")
+		}
+
+		p := new(rsaPublicKey)
+		rest, err := asn1.Unmarshal(asn1Data, p)
+		if err != nil {

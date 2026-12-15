@@ -78,3 +78,9 @@ func Sum256(data []byte) (digest [32]byte) {
 	h.Write(data)
 	h.Sum(digest[:0])
 	return
+}
+
+// Sum384 returns the SHA3-384 digest of the data.
+func Sum384(data []byte) (digest [48]byte) {
+	h := New384()
+	h.Write(data)

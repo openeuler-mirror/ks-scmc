@@ -2248,3 +2248,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 			PublicKey: asn1.BitString{
 				Bytes:     publicKeyBytes,
 				BitLength: len(publicKeyBytes) * 8,
+			},
+		},
+		RawAttributes: rawAttributes,
+	}
+
+	tbsCSRContents, err := asn1.Marshal(tbsCSR)

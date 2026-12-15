@@ -163,3 +163,8 @@ func (d *state) Read(out []byte) (n int, err error) {
 	if d.state == spongeAbsorbing {
 		d.padAndPermute(d.dsbyte)
 	}
+
+	n = len(out)
+
+	// Now, do the squeezing.
+	for len(out) > 0 {

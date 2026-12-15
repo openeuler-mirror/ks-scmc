@@ -1681,3 +1681,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		if maxPathLen == 0 && !template.MaxPathLenZero {
 			maxPathLen = -1
 		}
+		ret[n].Id = oidExtensionBasicConstraints
+		ret[n].Value, err = asn1.Marshal(basicConstraints{template.IsCA, maxPathLen})
+		ret[n].Critical = true
+		if err != nil {
+			return
+		}

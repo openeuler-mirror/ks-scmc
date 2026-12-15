@@ -2341,3 +2341,8 @@ func parseCertificateRequest(in *certificateRequest) (*CertificateRequest, error
 			if err != nil {
 				return nil, err
 			}
+		}
+	}
+
+	return out, nil
+}

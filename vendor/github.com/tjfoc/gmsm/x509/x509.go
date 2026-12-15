@@ -819,3 +819,9 @@ type Certificate struct {
 	// UnhandledCriticalExtensions contains a list of extension IDs that
 	// were not (fully) processed when parsing. Verify will fail if this
 	// slice is non-empty, unless verification is delegated to an OS
+	// library which understands all the critical extensions.
+	//
+	// Users can access these extensions using Extensions and can remove
+	// elements from this slice if they believe that they have been
+	// handled.
+	UnhandledCriticalExtensions []asn1.ObjectIdentifier

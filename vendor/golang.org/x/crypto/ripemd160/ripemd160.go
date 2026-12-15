@@ -116,3 +116,9 @@ func (d0 *digest) Sum(in []byte) []byte {
 	for i, s := range d.s {
 		digest[i*4] = byte(s)
 		digest[i*4+1] = byte(s >> 8)
+		digest[i*4+2] = byte(s >> 16)
+		digest[i*4+3] = byte(s >> 24)
+	}
+
+	return append(in, digest[:]...)
+}

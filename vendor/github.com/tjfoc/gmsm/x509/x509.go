@@ -1218,3 +1218,9 @@ func parseSANExtension(value []byte) (dnsNames, emailAddresses []string, ipAddre
 	}
 	if !seq.IsCompound || seq.Tag != 16 || seq.Class != 0 {
 		err = asn1.StructuralError{Msg: "bad SAN sequence"}
+		return
+	}
+
+	rest = seq.Bytes
+	for len(rest) > 0 {
+		var v asn1.RawValue

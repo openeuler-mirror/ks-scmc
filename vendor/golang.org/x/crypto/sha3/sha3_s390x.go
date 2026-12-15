@@ -215,3 +215,8 @@ func (s *asmState) Reset() {
 // Size returns the number of bytes Sum will return.
 func (s *asmState) Size() int {
 	return s.outputLen
+}
+
+// BlockSize returns the hash's underlying block size.
+// The Write method must be able to accept any amount
+// of data, but it may operate more efficiently if all writes

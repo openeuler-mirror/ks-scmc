@@ -2202,3 +2202,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 				Type:  e.Id,
 				Value: e.Value,
 			})
+		}
+
+		// Append the extensions to an existing attribute if possible.
+		appended := false
+		for _, atvSet := range attributes {
+			if !atvSet.Type.Equal(oidExtensionRequest) || len(atvSet.Value) == 0 {

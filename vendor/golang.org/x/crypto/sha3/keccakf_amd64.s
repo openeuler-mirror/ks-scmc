@@ -216,3 +216,9 @@
 	XORQ rDa, rBu;         \
 	ROLQ $18, rBu;         \
 	NOTQ rBo;              \
+	MOVQ rBo, rT1;         \
+	ANDQ rBu, rT1;         \
+	XORQ rBi, rT1;         \
+	MOVQ rT1, _ki(oState); \
+	                       \
+	MOVQ rBu, rT1;         \

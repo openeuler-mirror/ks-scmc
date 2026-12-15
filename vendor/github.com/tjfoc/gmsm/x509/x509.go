@@ -2369,3 +2369,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		Version:      c.Version,
 		SerialNumber: c.SerialNumber,
 		Issuer:       c.Issuer,
+		Subject:      c.Subject,
+		NotBefore:    c.NotBefore,
+		NotAfter:     c.NotAfter,
+		KeyUsage:     x509.KeyUsage(c.KeyUsage),
+
+		Extensions: c.Extensions,

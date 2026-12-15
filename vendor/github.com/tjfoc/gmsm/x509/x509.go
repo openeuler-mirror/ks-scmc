@@ -889,3 +889,9 @@ func (c *Certificate) Equal(other *Certificate) bool {
 // according to PKIX.
 // We recognise this certificate by its SubjectPublicKeyInfo and exempt it
 // from the Basic Constraints requirement.
+// See http://www.entrust.net/knowledge-base/technote.cfm?tn=7869
+//
+// TODO(agl): remove this hack once their reissued root is sufficiently
+// widespread.
+var entrustBrokenSPKI = []byte{
+	0x30, 0x82, 0x01, 0x22, 0x30, 0x0d, 0x06, 0x09,

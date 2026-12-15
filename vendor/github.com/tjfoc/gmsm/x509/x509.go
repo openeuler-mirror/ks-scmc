@@ -1768,3 +1768,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		ret[n].Value, err = asn1.Marshal(out)
 		if err != nil {
 			return
+		}
+		n++
+	}
+
+	if len(template.CRLDistributionPoints) > 0 &&
+		!oidInExtensions(oidExtensionCRLDistributionPoints, template.ExtraExtensions) {

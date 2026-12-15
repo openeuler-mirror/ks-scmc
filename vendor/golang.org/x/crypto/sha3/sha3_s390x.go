@@ -158,3 +158,8 @@ func (s *asmState) Read(out []byte) (n int, err error) {
 		if max > len(out) {
 			max = (len(out)/s.rate)*s.rate + s.rate
 		}
+		klmd(s.function, &s.a, s.buf[:max], s.buf)
+		s.buf = s.buf[:max]
+	}
+
+	for len(out) > 0 {

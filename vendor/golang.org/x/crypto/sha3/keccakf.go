@@ -130,3 +130,9 @@ func keccakF1600(a *[25]uint64) {
 		t = a[8] ^ d3
 		bc1 = t<<55 | t>>(64-55)
 		t = a[14] ^ d4
+		bc2 = t<<39 | t>>(64-39)
+		a[15] = bc0 ^ (bc2 &^ bc1)
+		a[21] = bc1 ^ (bc3 &^ bc2)
+		a[2] = bc2 ^ (bc4 &^ bc3)
+		a[8] = bc3 ^ (bc0 &^ bc4)
+		a[14] = bc4 ^ (bc1 &^ bc0)

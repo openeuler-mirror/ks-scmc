@@ -1375,3 +1375,8 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 
 			case 31:
 				// RFC 5280, 4.2.1.13
+
+				// CRLDistributionPoints ::= SEQUENCE SIZE (1..MAX) OF DistributionPoint
+				//
+				// DistributionPoint ::= SEQUENCE {
+				//     distributionPoint       [0]     DistributionPointName OPTIONAL,

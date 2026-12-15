@@ -124,3 +124,9 @@
 	XORQ rDu, rBu;         \
 	ROLQ $14, rBu;         \
 	MOVQ rBa, rCu;         \
+	ANDQ rBe, rCu;         \
+	XORQ rBu, rCu;         \
+	MOVQ rCu, _bu(oState); \
+	                       \
+	XORQ rDo, rBo;         \
+	ROLQ $21, rBo;         \

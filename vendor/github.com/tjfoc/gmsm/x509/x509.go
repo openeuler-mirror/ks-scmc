@@ -2046,3 +2046,8 @@ type CertificateRequest struct {
 
 type tbsCertificateRequest struct {
 	Raw           asn1.RawContent
+	Version       int
+	Subject       asn1.RawValue
+	PublicKey     publicKeyInfo
+	RawAttributes []asn1.RawValue `asn1:"tag:0"`
+}

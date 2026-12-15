@@ -1542,3 +1542,9 @@ func ParseCertificates(asn1Data []byte) ([]*Certificate, error) {
 		if err != nil {
 			return nil, err
 		}
+		ret[i] = cert
+	}
+
+	return ret, nil
+}
+

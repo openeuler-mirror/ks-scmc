@@ -1195,3 +1195,9 @@ func parseSANExtension(value []byte) (dnsNames, emailAddresses []string, ipAddre
 	// RFC 5280, 4.2.1.6
 
 	// SubjectAltName ::= GeneralNames
+	//
+	// GeneralNames ::= SEQUENCE SIZE (1..MAX) OF GeneralName
+	//
+	// GeneralName ::= CHOICE {
+	//      otherName                       [0]     OtherName,
+	//      rfc822Name                      [1]     IA5String,

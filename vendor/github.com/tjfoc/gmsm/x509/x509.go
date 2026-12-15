@@ -1184,3 +1184,9 @@ func parsePublicKey(algo PublicKeyAlgorithm, keyData *publicKeyInfo) (interface{
 			Curve: namedCurve,
 			X:     x,
 			Y:     y,
+		}
+		return pub, nil
+	default:
+		return nil, nil
+	}
+}

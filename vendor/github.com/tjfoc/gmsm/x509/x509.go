@@ -2346,3 +2346,9 @@ func parseCertificateRequest(in *certificateRequest) (*CertificateRequest, error
 
 	return out, nil
 }
+
+// CheckSignature reports whether the signature on c is valid.
+func (c *CertificateRequest) CheckSignature() error {
+	return checkSignature(c.SignatureAlgorithm, c.RawTBSCertificateRequest, c.Signature, c.PublicKey)
+}
+

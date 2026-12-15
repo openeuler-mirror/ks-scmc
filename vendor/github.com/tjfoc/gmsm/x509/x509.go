@@ -1039,3 +1039,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 			}
 		default:
 			if !ecdsa.Verify(pub, fnHash(), ecdsaSig.R, ecdsaSig.S) {
+				return errors.New("x509: ECDSA verification failure")
+			}
+		}
+		return
+	}
+	return ErrUnsupportedAlgorithm

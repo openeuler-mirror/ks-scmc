@@ -182,3 +182,8 @@
 	MOVQ rBa, _gu(oState); \
 	NOTQ rBu;              \
 	G_RBA_RCU;             \
+	                       \
+	ORQ  rBu, rBo;         \
+	XORQ rBi, rBo;         \
+	MOVQ rBo, _gi(oState); \
+	                       \

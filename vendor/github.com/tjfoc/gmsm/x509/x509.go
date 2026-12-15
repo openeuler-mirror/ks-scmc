@@ -2190,3 +2190,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 		}
 
 		atvs := make([]pkix.AttributeTypeAndValue, 0, len(extensions))
+		for _, e := range extensions {
+			if specifiedExtensions[e.Id.String()] {
+				// Attributes already contained a value for
+				// this extension and it takes priority.
+				continue
+			}

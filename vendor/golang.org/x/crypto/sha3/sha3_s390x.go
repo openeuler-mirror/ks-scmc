@@ -78,3 +78,9 @@ func newAsmState(function code) *asmState {
 
 	// limit s.buf size to a multiple of s.rate
 	s.resetBuf()
+	return &s
+}
+
+func (s *asmState) clone() *asmState {
+	c := *s
+	c.buf = c.storage[:len(s.buf):cap(s.buf)]

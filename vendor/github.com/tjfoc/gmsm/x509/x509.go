@@ -368,3 +368,9 @@ type PublicKeyAlgorithm int
 const (
 	UnknownPublicKeyAlgorithm PublicKeyAlgorithm = iota
 	RSA
+	DSA
+	ECDSA
+	SM2
+)
+
+// OIDs for signature algorithms

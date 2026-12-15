@@ -2265,3 +2265,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 		break
 	default:
 		h := hashFunc.New()
+		h.Write(tbsCSRContents)
+		digest = h.Sum(nil)
+	}
+
+	var signature []byte
+	signature, err = signer.Sign(rand, digest, hashFunc)

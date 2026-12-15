@@ -101,3 +101,9 @@
 	XORQ rCi, rDo;         \
 	ROLQ $1, rDu;          \
 	                       \
+	/* Result b */         \
+	MOVQ _ba(iState), rBa; \
+	MOVQ _ge(iState), rBe; \
+	XORQ rCo, rDu;         \
+	MOVQ _ki(iState), rBi; \
+	MOVQ _mo(iState), rBo; \

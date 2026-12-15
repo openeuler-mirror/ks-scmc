@@ -1323,3 +1323,8 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 				out.BasicConstraintsValid = true
 				out.IsCA = constraints.IsCA
 				out.MaxPathLen = constraints.MaxPathLen
+				out.MaxPathLenZero = out.MaxPathLen == 0
+
+			case 17:
+				out.DNSNames, out.EmailAddresses, out.IPAddresses, err = parseSANExtension(e.Value)
+				if err != nil {

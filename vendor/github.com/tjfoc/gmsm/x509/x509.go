@@ -1739,3 +1739,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 			return
 		}
 		n++
+	}
+
+	if len(template.PolicyIdentifiers) > 0 &&
+		!oidInExtensions(oidExtensionCertificatePolicies, template.ExtraExtensions) {
+		ret[n].Id = oidExtensionCertificatePolicies
+		policies := make([]policyInformation, len(template.PolicyIdentifiers))

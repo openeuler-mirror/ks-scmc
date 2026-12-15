@@ -66,3 +66,8 @@ func (d *digest) Write(p []byte) (nn int, err error) {
 	d.tc += uint64(nn)
 	if d.nx > 0 {
 		n := len(p)
+		if n > BlockSize-d.nx {
+			n = BlockSize - d.nx
+		}
+		for i := 0; i < n; i++ {
+			d.x[d.nx+i] = p[i]

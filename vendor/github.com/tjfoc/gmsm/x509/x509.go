@@ -1016,3 +1016,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 		if !dsa.Verify(pub, fnHash(), dsaSig.R, dsaSig.S) {
 			return errors.New("x509: DSA verification failure")
 		}
+		return
+	case *ecdsa.PublicKey:
+		ecdsaSig := new(ecdsaSignature)
+		if rest, err := asn1.Unmarshal(signature, ecdsaSig); err != nil {
+			return err
+		} else if len(rest) != 0 {

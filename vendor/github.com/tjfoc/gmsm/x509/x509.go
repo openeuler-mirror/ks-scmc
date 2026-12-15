@@ -1988,3 +1988,8 @@ func (c *Certificate) CreateCRL(rand io.Reader, priv interface{}, revokedCerts [
 		h.Write(tbsCertListContents)
 		digest = h.Sum(nil)
 	}
+
+	var signature []byte
+	signature, err = key.Sign(rand, digest, hashFunc)
+	if err != nil {
+		return

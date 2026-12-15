@@ -92,3 +92,4 @@
 [10:38:36] [4400/5000] last=8b8ea23f5ef3 path=vendor/golang.org/x/crypto/sha3/keccakf.go part=47/72
 [10:39:20] [4450/5000] last=134545b9a277 path=vendor/golang.org/x/crypto/sha3/keccakf_amd64.s part=22/68
 [10:40:00] [4500/5000] last=70864a032bf1 path=vendor/golang.org/x/crypto/sha3/register.go part=4/4
+[10:40:43] [4550/5000] last=641f92c2c00b path=vendor/golang.org/x/crypto/sha3/sha3_s390x.go part=16/50

@@ -1230,3 +1230,9 @@ func parseSANExtension(value []byte) (dnsNames, emailAddresses []string, ipAddre
 		}
 		switch v.Tag {
 		case 1:
+			emailAddresses = append(emailAddresses, string(v.Bytes))
+		case 2:
+			dnsNames = append(dnsNames, string(v.Bytes))
+		case 7:
+			switch len(v.Bytes) {
+			case net.IPv4len, net.IPv6len:

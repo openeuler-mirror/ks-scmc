@@ -2358,3 +2358,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		RawTBSCertificate:       c.RawTBSCertificate,
 		RawSubjectPublicKeyInfo: c.RawSubjectPublicKeyInfo,
 		RawSubject:              c.RawSubject,
+		RawIssuer:               c.RawIssuer,
+
+		Signature:          c.Signature,
+		SignatureAlgorithm: x509.SignatureAlgorithm(c.SignatureAlgorithm),
+
+		PublicKeyAlgorithm: x509.PublicKeyAlgorithm(c.PublicKeyAlgorithm),

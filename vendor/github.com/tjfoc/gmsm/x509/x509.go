@@ -1930,3 +1930,9 @@ func ParseDERCRL(derBytes []byte) (*pkix.CertificateList, error) {
 		return nil, err
 	} else if len(rest) != 0 {
 		return nil, errors.New("x509: trailing data after CRL")
+	}
+	return certList, nil
+}
+
+// CreateCRL returns a DER encoded CRL, signed by this Certificate, that
+// contains the given list of revoked certificates.

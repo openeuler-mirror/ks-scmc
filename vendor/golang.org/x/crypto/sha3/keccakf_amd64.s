@@ -302,3 +302,9 @@
 	XORQ rBa, rDa;         \
 	MOVQ rDa, _sa(oState); \
 	S_RDA_RCA;             \
+	                       \
+	ROLQ $41, rBo;         \
+	MOVQ rBi, rDe;         \
+	ORQ  rBo, rDe;         \
+	XORQ rBe, rDe;         \
+	MOVQ rDe, _se(oState); \

@@ -78,3 +78,9 @@
 	XORQ rCu, rDa;         \
 	XORQ _ki(iState), rCi; \
 	XORQ _mi(iState), rDi; \
+	XORQ rDi, rCi;         \
+	                       \
+	MOVQ rCi, rDe;         \
+	ROLQ $1, rDe;          \
+	                       \
+	MOVQ _bo(iState), rCo; \

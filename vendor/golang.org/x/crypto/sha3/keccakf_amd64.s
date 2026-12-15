@@ -325,3 +325,9 @@ TEXT ·keccakF1600(SB), 0, $200-8
 
 	// Convert the user state into an internal state
 	NOTQ _be(rpState)
+	NOTQ _bi(rpState)
+	NOTQ _go(rpState)
+	NOTQ _ki(rpState)
+	NOTQ _mi(rpState)
+	NOTQ _sa(rpState)
+

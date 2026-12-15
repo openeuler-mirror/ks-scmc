@@ -1409,3 +1409,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 					// the SEQUENCE can appear.
 
 					if n.Tag == 6 {
+						out.CRLDistributionPoints = append(out.CRLDistributionPoints, string(n.Bytes))
+					}
+				}
+
+			case 35:
+				// RFC 5280, 4.2.1.1

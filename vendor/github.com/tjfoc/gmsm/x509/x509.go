@@ -1473,3 +1473,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 			default:
 				// Unknown extensions are recorded if critical.
 				unhandled = true
+			}
+		} else if e.Id.Equal(oidExtensionAuthorityInfoAccess) {
+			// RFC 5280 4.2.2.1: Authority Information Access
+			var aia []authorityInfoAccess
+			if rest, err := asn1.Unmarshal(e.Value, &aia); err != nil {
+				return nil, err

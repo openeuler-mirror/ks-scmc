@@ -2416,3 +2416,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 
 	for _, val := range c.ExtKeyUsage {
 		x509cert.ExtKeyUsage = append(x509cert.ExtKeyUsage, x509.ExtKeyUsage(val))
+	}
+
+	return x509cert
+}
+
+func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {

@@ -123,3 +123,9 @@ func (s *asmState) Write(b []byte) (int, error) {
 
 		if len(s.buf) == cap(s.buf) {
 			// flush the buffer
+			kimd(s.function, &s.a, s.buf)
+			s.buf = s.buf[:0]
+		}
+
+		// copy as much as we can into the buffer
+		n := len(b)

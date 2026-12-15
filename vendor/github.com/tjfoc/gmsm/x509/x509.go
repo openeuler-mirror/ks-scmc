@@ -2433,3 +2433,9 @@ func (c *Certificate) FromX509Certificate(x509Cert *x509.Certificate) {
 	c.PublicKey = x509Cert.PublicKey
 	c.Version = x509Cert.Version
 	c.SerialNumber = x509Cert.SerialNumber
+	c.Issuer = x509Cert.Issuer
+	c.Subject = x509Cert.Subject
+	c.NotBefore = x509Cert.NotBefore
+	c.NotAfter = x509Cert.NotAfter
+	c.KeyUsage = KeyUsage(x509Cert.KeyUsage)
+	c.Extensions = x509Cert.Extensions

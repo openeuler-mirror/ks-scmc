@@ -2387,3 +2387,9 @@ func (c *Certificate) ToX509Certificate() *x509.Certificate {
 		IsCA:                  c.IsCA,
 		MaxPathLen:            c.MaxPathLen,
 		// MaxPathLenZero indicates that BasicConstraintsValid==true and
+		// MaxPathLen==0 should be interpreted as an actual maximum path length
+		// of zero. Otherwise, that combination is interpreted as MaxPathLen
+		// not being set.
+		MaxPathLenZero: c.MaxPathLenZero,
+
+		SubjectKeyId:   c.SubjectKeyId,

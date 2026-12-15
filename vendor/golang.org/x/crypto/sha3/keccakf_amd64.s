@@ -27,3 +27,8 @@
 #define _me (16*8)
 #define _mi (17*8)
 #define _mo (18*8)
+#define _mu (19*8)
+#define _sa (20*8)
+#define _se (21*8)
+#define _si (22*8)
+#define _so (23*8)

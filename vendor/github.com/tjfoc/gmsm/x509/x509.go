@@ -2219,3 +2219,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 		// Otherwise, add a new attribute for the extensions.
 		if !appended {
 			attributes = append(attributes, pkix.AttributeTypeAndValueSET{
+				Type: oidExtensionRequest,
+				Value: [][]pkix.AttributeTypeAndValue{
+					atvs,
+				},
+			})
+		}

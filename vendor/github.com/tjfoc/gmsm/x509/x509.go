@@ -1363,3 +1363,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 					return out, UnhandledCriticalExtension{}
 				}
 
+				for _, subtree := range constraints.Permitted {
+					if len(subtree.Name) == 0 {
+						if e.Critical {
+							return out, UnhandledCriticalExtension{}
+						}
+						continue

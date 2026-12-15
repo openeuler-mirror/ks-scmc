@@ -2167,3 +2167,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 		})
 	}
 
+	extensions = append(extensions, template.ExtraExtensions...)
+
+	var attributes []pkix.AttributeTypeAndValueSET
+	attributes = append(attributes, template.Attributes...)
+
+	if len(extensions) > 0 {

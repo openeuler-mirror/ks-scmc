@@ -33,3 +33,8 @@ type ShakeHash interface {
 	io.Reader
 
 	// Clone returns a copy of the ShakeHash in its current state.
+	Clone() ShakeHash
+
+	// Reset resets the ShakeHash to its initial state.
+	Reset()
+}

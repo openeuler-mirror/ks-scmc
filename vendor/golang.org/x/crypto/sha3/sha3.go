@@ -180,3 +180,8 @@ func (d *state) Read(out []byte) (n int, err error) {
 
 	return
 }
+
+// Sum applies padding to the hash state and then squeezes out the desired
+// number of output bytes.
+func (d *state) Sum(in []byte) []byte {
+	// Make a copy of the original hash so that caller can keep writing

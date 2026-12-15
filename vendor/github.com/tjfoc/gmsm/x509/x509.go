@@ -1554,3 +1554,9 @@ func reverseBitsInAByte(in byte) byte {
 	b3 := b2>>1&0x55 | b2<<1&0xaa
 	return b3
 }
+
+// asn1BitLength returns the bit-length of bitString by considering the
+// most-significant bit in a byte to be the "first" bit. This convention
+// matches ASN.1, but differs from almost everything else.
+func asn1BitLength(bitString []byte) int {
+	bitLen := len(bitString) * 8

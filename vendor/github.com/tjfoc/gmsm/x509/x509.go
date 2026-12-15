@@ -212,3 +212,9 @@ func init() {
 	RegisterHash(RIPEMD160, ripemd160.New)
 	RegisterHash(SHA3_224, sha3.New224)
 	RegisterHash(SHA3_256, sha3.New256)
+	RegisterHash(SHA3_384, sha3.New384)
+	RegisterHash(SHA3_512, sha3.New512)
+	RegisterHash(SHA512_224, sha512.New512_224)
+	RegisterHash(SHA512_256, sha512.New512_256)
+	RegisterHash(SM3, sm3.New)
+}

@@ -328,3 +328,8 @@ const (
 func (algo SignatureAlgorithm) isRSAPSS() bool {
 	switch algo {
 	case SHA256WithRSAPSS, SHA384WithRSAPSS, SHA512WithRSAPSS:
+		return true
+	default:
+		return false
+	}
+}

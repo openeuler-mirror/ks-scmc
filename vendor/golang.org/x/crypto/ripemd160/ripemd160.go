@@ -71,3 +71,9 @@ func (d *digest) Write(p []byte) (nn int, err error) {
 		}
 		for i := 0; i < n; i++ {
 			d.x[d.nx+i] = p[i]
+		}
+		d.nx += n
+		if d.nx == BlockSize {
+			_Block(d, d.x[0:])
+			d.nx = 0
+		}

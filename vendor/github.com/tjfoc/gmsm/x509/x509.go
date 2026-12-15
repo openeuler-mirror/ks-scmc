@@ -1224,3 +1224,9 @@ func parseSANExtension(value []byte) (dnsNames, emailAddresses []string, ipAddre
 	rest = seq.Bytes
 	for len(rest) > 0 {
 		var v asn1.RawValue
+		rest, err = asn1.Unmarshal(rest, &v)
+		if err != nil {
+			return
+		}
+		switch v.Tag {
+		case 1:

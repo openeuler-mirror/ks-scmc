@@ -146,3 +146,8 @@ func (d *state) Write(p []byte) (written int, err error) {
 			}
 			d.buf = append(d.buf, p[:todo]...)
 			p = p[todo:]
+
+			// If the sponge is full, apply the permutation.
+			if len(d.buf) == d.rate {
+				d.permute()
+			}

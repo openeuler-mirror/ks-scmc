@@ -2150,3 +2150,8 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 	publicKeyBytes, publicKeyAlgorithm, err = marshalPublicKey(signer.Public())
 	if err != nil {
 		return nil, err
+	}
+
+	var extensions []pkix.Extension
+
+	if (len(template.DNSNames) > 0 || len(template.EmailAddresses) > 0 || len(template.IPAddresses) > 0) &&

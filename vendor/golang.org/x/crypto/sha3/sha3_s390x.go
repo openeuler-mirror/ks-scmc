@@ -180,3 +180,9 @@ func (s *asmState) Read(out []byte) (n int, err error) {
 		// write hash into buffer
 		s.resetBuf()
 		if cap(s.buf) > len(out) {
+			s.buf = s.buf[:(len(out)/s.rate)*s.rate+s.rate]
+		}
+		klmd(s.function|nopad, &s.a, s.buf, nil)
+	}
+	return
+}

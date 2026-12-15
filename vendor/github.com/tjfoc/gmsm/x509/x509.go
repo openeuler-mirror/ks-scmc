@@ -2231,3 +2231,8 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 	if len(asn1Subject) == 0 {
 		asn1Subject, err = asn1.Marshal(template.Subject.ToRDNSequence())
 		if err != nil {
+			return
+		}
+	}
+
+	rawAttributes, err := newRawAttributes(attributes)

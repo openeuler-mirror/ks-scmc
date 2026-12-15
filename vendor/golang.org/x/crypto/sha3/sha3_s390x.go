@@ -49,3 +49,9 @@ type asmState struct {
 	storage   [3072]byte      // underlying storage for buf
 	outputLen int             // output length if fixed, 0 if not
 	function  code            // KIMD/KLMD function code
+	state     spongeDirection // whether the sponge is absorbing or squeezing
+}
+
+func newAsmState(function code) *asmState {
+	var s asmState
+	s.function = function

@@ -193,3 +193,9 @@
 	MOVQ _ko(iState), rBi; \
 	MOVQ _mu(iState), rBo; \
 	MOVQ _sa(iState), rBu; \
+	XORQ rDi, rBe;         \
+	ROLQ $6, rBe;          \
+	XORQ rDo, rBi;         \
+	ROLQ $25, rBi;         \
+	MOVQ rBe, rT1;         \
+	ORQ  rBi, rT1;         \

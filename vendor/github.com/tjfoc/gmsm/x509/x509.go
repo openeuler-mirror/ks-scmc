@@ -1282,3 +1282,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 		return nil, errors.New("x509: trailing data after X.509 subject")
 	}
 
+	out.Issuer.FillFromRDNSequence(&issuer)
+	out.Subject.FillFromRDNSequence(&subject)
+
+	out.NotBefore = in.TBSCertificate.Validity.NotBefore
+	out.NotAfter = in.TBSCertificate.Validity.NotAfter
+

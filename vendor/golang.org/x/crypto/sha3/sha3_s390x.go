@@ -146,3 +146,9 @@ func (s *asmState) Read(out []byte) (n int, err error) {
 	if s.state == spongeAbsorbing {
 		s.state = spongeSqueezing
 
+		// write hash directly into out if possible
+		if len(out)%s.rate == 0 {
+			klmd(s.function, &s.a, out, s.buf) // len(out) may be 0
+			s.buf = s.buf[:0]
+			return
+		}

@@ -313,3 +313,9 @@
 	MOVQ rBo, rDi;         \
 	MOVQ rBu, rDo;         \
 	ANDQ rBu, rDi;         \
+	ORQ  rBa, rDo;         \
+	XORQ rBi, rDi;         \
+	XORQ rBo, rDo;         \
+	MOVQ rDi, _si(oState); \
+	MOVQ rDo, _so(oState)  \
+

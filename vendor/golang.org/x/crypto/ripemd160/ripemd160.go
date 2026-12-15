@@ -105,3 +105,9 @@ func (d0 *digest) Sum(in []byte) []byte {
 	tc <<= 3
 	for i := uint(0); i < 8; i++ {
 		tmp[i] = byte(tc >> (8 * i))
+	}
+	d.Write(tmp[0:8])
+
+	if d.nx != 0 {
+		panic("d.nx != 0")
+	}

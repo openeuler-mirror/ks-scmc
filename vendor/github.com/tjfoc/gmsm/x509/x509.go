@@ -1658,3 +1658,9 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		var oids []asn1.ObjectIdentifier
 		for _, u := range template.ExtKeyUsage {
 			if oid, ok := oidFromExtKeyUsage(u); ok {
+				oids = append(oids, oid)
+			} else {
+				panic("internal error")
+			}
+		}
+

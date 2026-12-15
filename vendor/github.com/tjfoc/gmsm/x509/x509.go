@@ -2173,3 +2173,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 	attributes = append(attributes, template.Attributes...)
 
 	if len(extensions) > 0 {
+		// specifiedExtensions contains all the extensions that we
+		// found specified via template.Attributes.
+		specifiedExtensions := make(map[string]bool)
+
+		for _, atvSet := range template.Attributes {
+			if !atvSet.Type.Equal(oidExtensionRequest) {

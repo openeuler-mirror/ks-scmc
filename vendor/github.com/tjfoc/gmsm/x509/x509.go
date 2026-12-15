@@ -322,3 +322,9 @@ const (
 	SHA512WithRSAPSS
 	SM2WithSM3
 	SM2WithSHA1
+	SM2WithSHA256
+)
+
+func (algo SignatureAlgorithm) isRSAPSS() bool {
+	switch algo {
+	case SHA256WithRSAPSS, SHA384WithRSAPSS, SHA512WithRSAPSS:

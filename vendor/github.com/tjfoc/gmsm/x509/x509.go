@@ -519,3 +519,8 @@ func rsaPSSParameters(hashFunc Hash) asn1.RawValue {
 		},
 		MGF: pkix.AlgorithmIdentifier{
 			Algorithm: oidMGF1,
+		},
+		SaltLength:   hashFunc.Size(),
+		TrailerField: 1,
+	}
+

@@ -8,3 +8,7 @@
 package sha3
 
 import (
+	"crypto"
+)
+
+func init() {

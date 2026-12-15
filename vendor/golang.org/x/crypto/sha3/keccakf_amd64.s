@@ -290,3 +290,9 @@
 	XORQ rDe, rBu;         \
 	ROLQ $2, rBu;          \
 	ANDQ rBe, rDu;         \
+	XORQ rBu, rDu;         \
+	MOVQ rDu, _su(oState); \
+	                       \
+	ROLQ $39, rBi;         \
+	S_RDU_RCU;             \
+	NOTQ rBe;              \

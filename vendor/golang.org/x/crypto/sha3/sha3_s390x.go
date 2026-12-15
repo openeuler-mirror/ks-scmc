@@ -237,3 +237,9 @@ func new224Asm() hash.Hash {
 		return newAsmState(sha3_224)
 	}
 	return nil
+}
+
+// new256Asm returns an assembly implementation of SHA3-256 if available,
+// otherwise it returns nil.
+func new256Asm() hash.Hash {
+	if cpu.S390X.HasSHA3 {

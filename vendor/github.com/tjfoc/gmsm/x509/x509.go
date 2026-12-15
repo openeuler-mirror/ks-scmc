@@ -698,3 +698,9 @@ const (
 	KeyUsageCRLSign
 	KeyUsageEncipherOnly
 	KeyUsageDecipherOnly
+)
+
+// RFC 5280, 4.2.1.12  Extended Key Usage
+//
+// anyExtendedKeyUsage OBJECT IDENTIFIER ::= { id-ce-extKeyUsage 0 }
+//

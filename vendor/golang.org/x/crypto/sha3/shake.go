@@ -27,3 +27,9 @@ type ShakeHash interface {
 	// written to it after output has been read from it.
 	io.Writer
 
+	// Read reads more output from the hash; reading affects the hash's
+	// state. (ShakeHash.Read is thus very different from Hash.Sum)
+	// It never returns an error.
+	io.Reader
+
+	// Clone returns a copy of the ShakeHash in its current state.

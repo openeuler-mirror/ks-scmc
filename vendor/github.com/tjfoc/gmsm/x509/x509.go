@@ -1004,3 +1004,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 			return rsa.VerifyPKCS1v15(pub, crypto.Hash(hashType), fnHash(), signature)
 		}
 	case *dsa.PublicKey:
+		dsaSig := new(dsaSignature)
+		if rest, err := asn1.Unmarshal(signature, dsaSig); err != nil {
+			return err
+		} else if len(rest) != 0 {
+			return errors.New("x509: trailing data after DSA signature")
+		}

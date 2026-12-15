@@ -262,3 +262,9 @@
 	NOTQ rBo;              \
 	MOVQ rBo, rT1;         \
 	ORQ  rBu, rT1;         \
+	XORQ rBi, rT1;         \
+	MOVQ rT1, _mi(oState); \
+	                       \
+	ORQ  rBa, rBe;         \
+	XORQ rBu, rBe;         \
+	MOVQ rBe, _mu(oState); \

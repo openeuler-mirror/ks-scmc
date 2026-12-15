@@ -2179,3 +2179,8 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 
 		for _, atvSet := range template.Attributes {
 			if !atvSet.Type.Equal(oidExtensionRequest) {
+				continue
+			}
+
+			for _, atvs := range atvSet.Value {
+				for _, atv := range atvs {

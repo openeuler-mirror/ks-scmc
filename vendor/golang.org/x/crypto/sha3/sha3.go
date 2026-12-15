@@ -151,3 +151,9 @@ func (d *state) Write(p []byte) (written int, err error) {
 			if len(d.buf) == d.rate {
 				d.permute()
 			}
+		}
+	}
+
+	return
+}
+

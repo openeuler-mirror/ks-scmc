@@ -2017,3 +2017,8 @@ type CertificateRequest struct {
 	PublicKey          interface{}
 
 	Subject pkix.Name
+
+	// Attributes is the dried husk of a bug and shouldn't be used.
+	Attributes []pkix.AttributeTypeAndValueSET
+
+	// Extensions contains raw X.509 extensions. When parsing CSRs, this

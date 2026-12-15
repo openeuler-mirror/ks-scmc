@@ -1259,3 +1259,9 @@ func parseCertificate(in *certificate) (*Certificate, error) {
 	out.SignatureAlgorithm =
 		getSignatureAlgorithmFromAI(in.TBSCertificate.SignatureAlgorithm)
 
+	out.PublicKeyAlgorithm =
+		getPublicKeyAlgorithmFromOID(in.TBSCertificate.PublicKey.Algorithm.Algorithm)
+	var err error
+	out.PublicKey, err = parsePublicKey(out.PublicKeyAlgorithm, &in.TBSCertificate.PublicKey)
+	if err != nil {
+		return nil, err

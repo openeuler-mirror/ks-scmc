@@ -222,3 +222,8 @@
 	MOVQ rT1, _ki(oState); \
 	                       \
 	MOVQ rBu, rT1;         \
+	ORQ  rBa, rT1;         \
+	XORQ rBo, rT1;         \
+	MOVQ rT1, _ko(oState); \
+	                       \
+	ANDQ rBe, rBa;         \

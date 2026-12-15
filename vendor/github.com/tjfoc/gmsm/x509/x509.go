@@ -2213,3 +2213,9 @@ func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, sign
 
 			atvSet.Value[0] = append(atvSet.Value[0], atvs...)
 			appended = true
+			break
+		}
+
+		// Otherwise, add a new attribute for the extensions.
+		if !appended {
+			attributes = append(attributes, pkix.AttributeTypeAndValueSET{

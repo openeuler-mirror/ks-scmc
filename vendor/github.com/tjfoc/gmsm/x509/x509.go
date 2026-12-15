@@ -1751,3 +1751,8 @@ func buildExtensions(template *Certificate) (ret []pkix.Extension, err error) {
 		ret[n].Value, err = asn1.Marshal(policies)
 		if err != nil {
 			return
+		}
+		n++
+	}
+
+	if len(template.PermittedDNSDomains) > 0 &&

@@ -77,3 +77,9 @@ func (d *state) clone() *state {
 
 // permute applies the KeccakF-1600 permutation. It handles
 // any input-output buffering.
+func (d *state) permute() {
+	switch d.state {
+	case spongeAbsorbing:
+		// If we're absorbing, we need to xor the input into the state
+		// before applying the permutation.
+		xorIn(d, d.buf)

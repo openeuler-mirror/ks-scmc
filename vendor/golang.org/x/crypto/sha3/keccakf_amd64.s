@@ -336,3 +336,9 @@ TEXT ·keccakF1600(SB), 0, $200-8
 	MOVQ _be(rpState), rCe
 	MOVQ _bu(rpState), rCu
 
+	XORQ _ga(rpState), rCa
+	XORQ _ge(rpState), rCe
+	XORQ _gu(rpState), rCu
+
+	XORQ _ka(rpState), rCa
+	XORQ _ke(rpState), rCe

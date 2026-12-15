@@ -174,3 +174,9 @@ func (d *state) Read(out []byte) (n int, err error) {
 
 		// Apply the permutation if we've squeezed the sponge dry.
 		if len(d.buf) == 0 {
+			d.permute()
+		}
+	}
+
+	return
+}

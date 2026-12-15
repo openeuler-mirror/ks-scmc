@@ -2294,3 +2294,9 @@ func ParseCertificateRequest(asn1Data []byte) (*CertificateRequest, error) {
 	if err != nil {
 		return nil, err
 	} else if len(rest) != 0 {
+		return nil, asn1.SyntaxError{Msg: "trailing data"}
+	}
+
+	return parseCertificateRequest(&csr)
+}
+

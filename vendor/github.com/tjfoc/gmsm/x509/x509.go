@@ -1022,3 +1022,9 @@ func checkSignature(algo SignatureAlgorithm, signed, signature []byte, publicKey
 		if rest, err := asn1.Unmarshal(signature, ecdsaSig); err != nil {
 			return err
 		} else if len(rest) != 0 {
+			return errors.New("x509: trailing data after ECDSA signature")
+		}
+		if ecdsaSig.R.Sign() <= 0 || ecdsaSig.S.Sign() <= 0 {
+			return errors.New("x509: ECDSA signature contained zero or negative values")
+		}
+		switch pub.Curve {

@@ -108,3 +108,8 @@ func (c *cshakeState) Clone() ShakeHash {
 }
 
 // Clone returns copy of SHAKE context within its current state.
+func (c *state) Clone() ShakeHash {
+	return c.clone()
+}
+
+// NewShake128 creates a new SHAKE128 variable-output-length ShakeHash.

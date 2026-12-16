@@ -13,3 +13,8 @@ func newShake128Asm() ShakeHash {
 	return nil
 }
 
+// newShake256Asm returns an assembly implementation of SHAKE-256 if available,
+// otherwise it returns nil.
+func newShake256Asm() ShakeHash {
+	return nil
+}

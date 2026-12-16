@@ -165,3 +165,9 @@ func ShakeSum128(hash, data []byte) {
 	h.Read(hash)
 }
 
+// ShakeSum256 writes an arbitrary-length digest of data into hash.
+func ShakeSum256(hash, data []byte) {
+	h := NewShake256()
+	h.Write(data)
+	h.Read(hash)
+}

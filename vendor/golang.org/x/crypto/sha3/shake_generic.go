@@ -3,3 +3,8 @@
 // license that can be found in the LICENSE file.
 
 //go:build !gc || purego || !s390x
+// +build !gc purego !s390x
+
+package sha3
+
+// newShake128Asm returns an assembly implementation of SHAKE-128 if available,

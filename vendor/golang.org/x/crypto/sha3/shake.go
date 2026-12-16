@@ -131,3 +131,8 @@ func NewShake256() ShakeHash {
 	}
 	return &state{rate: rate256, dsbyte: dsbyteShake}
 }
+
+// NewCShake128 creates a new instance of cSHAKE128 variable-output-length ShakeHash,
+// a customizable variant of SHAKE128.
+// N is used to define functions based on cSHAKE, it can be empty when plain cSHAKE is
+// desired. S is a customization byte string used for domain separation - two cSHAKE
